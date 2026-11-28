@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'background_permission_service.dart';
+import 'presentation/android_backup_section.dart';
 import 'presentation/capture_section.dart';
 import 'presentation/folders_section.dart';
 import 'presentation/licences_link.dart';
@@ -12,7 +13,8 @@ import 'presentation/phone_memory_section.dart';
 import 'presentation/synthesis_section.dart';
 
 /// Settings, most-used first: folders, automatic synthesis, the notes view, models and capture, then the
-/// collapsed phone-memory and permissions sections, and the licences link at the very end.
+/// collapsed phone-memory and permissions sections, the Google backup switch, and the licences link at the
+/// very end.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -74,6 +76,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           PhoneMemorySection(),
           SizedBox(height: 12),
           PermissionsSection(),
+          SizedBox(height: 20),
+          AndroidBackupSection(),
           SizedBox(height: 12),
           LicencesLink(),
           SizedBox(height: 24),

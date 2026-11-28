@@ -47,7 +47,7 @@ class BusyActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderRadius = BorderRadius.circular(radius);
-    final textStyle = TextStyle(fontSize: fontSize, fontWeight: FontWeight.w700, color: Colors.white);
+    final textStyle = TextStyle(fontSize: fontSize, fontWeight: FontWeight.w700, color: AppColors.onAccent);
     final measureStyle = DefaultTextStyle.of(context).style.merge(textStyle);
     final idleWidth = (icon != null ? _iconSize + 4 : 0) + _textWidth(context, label, measureStyle);
     // The spark and its gap, then the label.
@@ -76,7 +76,7 @@ class BusyActionButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (icon != null) ...[
-                          Icon(icon, size: _iconSize, color: Colors.white),
+                          Icon(icon, size: _iconSize, color: AppColors.onAccent),
                           const SizedBox(width: 4),
                         ],
                         // May wrap on a very narrow screen instead of overflowing.

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -225,65 +227,71 @@ class _SynthesisScreenPreviewState extends State<SynthesisScreenPreview> with Au
           ),
         ),
         Expanded(
-          child: SynthesisView(
-            notes: _notes,
-            folderNames: SynthesisPreviewData.folderNames,
-            folder: _folder,
-            triage: _triage,
-            readMode: _readMode,
-            panelOpen: _panelOpen,
-            isOpen: (id) => _open[id] ?? false,
-            hasWritingModel: true,
-            pendingThoughts: _pendingThoughts,
-            synthesisBusy: _synthesizing,
-            onFolderButton: () => setState(() => _panelOpen = !_panelOpen),
-            onDismissPanel: () => setState(() => _panelOpen = false),
-            onToggleAll: (ids, open) => setState(() {
-              for (final id in ids) {
-                _open[id] = open;
-              }
-            }),
-            onReadModeChanged: (readMode) => setState(() => _readMode = readMode),
-            onSelectAllNotes: () => setState(() {
-              _folder = null;
-              _panelOpen = false;
-            }),
-            onSelectFolder: (name) => setState(() {
-              _folder = name;
-              _panelOpen = false;
-            }),
-            onTriageChanged: (triage) => setState(() => _triage = triage),
-            onManageFolders: () {
-              setState(() => _panelOpen = false);
-              _say('Settings would open here.');
-            },
-            onAddFolder: () => _say('The new-folder editor would open here.'),
-            onChooseModel: () => _say('The model setup would open here.'),
-            onSynthesizeNow: () {
-              _startFakeRun();
-              _say('Triggered on-demand synthesis clustering.');
-            },
-            onToggleNote: (note) {
-              final wasOpen = _open[note.clusterId] ?? false;
-              setState(() => _open[note.clusterId] = !wasOpen);
-              if (!wasOpen) _change(note.clusterId, (n) => n.copyWith(isUnread: false));
-            },
-            onNoteRead: (id) => _change(id, (n) => n.copyWith(isUnread: false)),
-            onTaskToggled: (id, index, checked) =>
-                _change(id, (n) => n.copyWith(synthesizedContent: setTaskChecked(n.synthesizedContent, index, checked))),
-            onToggleThoughts: (id) => _change(id, (n) => n.copyWith(isExpanded: !n.isExpanded)),
-            onFolderChanged: (id, name) => _change(id, (n) => n.copyWith(folder: name)),
-            onStyle: _chooseStyle,
-            onEditText: _editText,
-            editingId: _editingId,
-            draftText: _draft,
-            onSaveText: _saveText,
-            onCancelEdit: () => setState(() => _editingId = null),
-            onDraftChanged: (text) => _draft = text,
-            onOpenThought: (id) => _say('Capture would open on thought #$id here.'),
-            onMerge: _merge,
-            onDelete: (note) => setState(() => _notes = [for (final n in _notes) if (n.clusterId != note.clusterId) n]),
-            onMoveOut: _moveOut,
+          // The production in-place editor hands its Save / Cancel to the shell's bar, through a
+          // provider: this preview hosts that bar itself.
+          child: ProviderScope(
+            child: EditCommitFrame(
+              child: SynthesisView(
+                notes: _notes,
+                folderNames: SynthesisPreviewData.folderNames,
+                folder: _folder,
+                triage: _triage,
+                readMode: _readMode,
+                panelOpen: _panelOpen,
+                isOpen: (id) => _open[id] ?? false,
+                hasWritingModel: true,
+                pendingThoughts: _pendingThoughts,
+                synthesisBusy: _synthesizing,
+                onFolderButton: () => setState(() => _panelOpen = !_panelOpen),
+                onDismissPanel: () => setState(() => _panelOpen = false),
+                onToggleAll: (ids, open) => setState(() {
+                  for (final id in ids) {
+                    _open[id] = open;
+                  }
+                }),
+                onReadModeChanged: (readMode) => setState(() => _readMode = readMode),
+                onSelectAllNotes: () => setState(() {
+                  _folder = null;
+                  _panelOpen = false;
+                }),
+                onSelectFolder: (name) => setState(() {
+                  _folder = name;
+                  _panelOpen = false;
+                }),
+                onTriageChanged: (triage) => setState(() => _triage = triage),
+                onManageFolders: () {
+                  setState(() => _panelOpen = false);
+                  _say('Settings would open here.');
+                },
+                onAddFolder: () => _say('The new-folder editor would open here.'),
+                onChooseModel: () => _say('The model setup would open here.'),
+                onSynthesizeNow: () {
+                  _startFakeRun();
+                  _say('Triggered on-demand synthesis clustering.');
+                },
+                onToggleNote: (note) {
+                  final wasOpen = _open[note.clusterId] ?? false;
+                  setState(() => _open[note.clusterId] = !wasOpen);
+                  if (!wasOpen) _change(note.clusterId, (n) => n.copyWith(isUnread: false));
+                },
+                onNoteRead: (id) => _change(id, (n) => n.copyWith(isUnread: false)),
+                onTaskToggled: (id, index, checked) =>
+                    _change(id, (n) => n.copyWith(synthesizedContent: setTaskChecked(n.synthesizedContent, index, checked))),
+                onToggleThoughts: (id) => _change(id, (n) => n.copyWith(isExpanded: !n.isExpanded)),
+                onFolderChanged: (id, name) => _change(id, (n) => n.copyWith(folder: name)),
+                onStyle: _chooseStyle,
+                onEditText: _editText,
+                editingId: _editingId,
+                draftText: _draft,
+                onSaveText: _saveText,
+                onCancelEdit: () => setState(() => _editingId = null),
+                onDraftChanged: (text) => _draft = text,
+                onOpenThought: (id) => _say('Capture would open on thought #$id here.'),
+                onMerge: _merge,
+                onDelete: (note) => setState(() => _notes = [for (final n in _notes) if (n.clusterId != note.clusterId) n]),
+                onMoveOut: _moveOut,
+              ),
+            ),
           ),
         ),
       ],

@@ -52,6 +52,19 @@ class FakeNativeCaptureChannel implements NativeCaptureChannel {
     _onCaptureSaved = null;
   }
 
+  NativeWrittenNoteListener? _onWrittenNoteSaved;
+
+  @override
+  void setWrittenNoteListener(NativeWrittenNoteListener? onWrittenNoteSaved) =>
+      _onWrittenNoteSaved = onWrittenNoteSaved;
+
+  /// The native compose window saved a note. Throws when nobody listens, like [emitSaved].
+  void emitWrittenNoteSaved() {
+    final listener = _onWrittenNoteSaved;
+    if (listener == null) throw StateError('No written-note listener was set');
+    listener();
+  }
+
   /// A native-side change (capsule, notification or widget) pushed to Dart.
   void emitState(NativeCaptureState next) {
     _requireInitialised();

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Modify this file to customize your launch splash screen -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="?android:colorBackground" />
+    <!-- The Honey background (colors.xml), so the app does not flash another colour at start. -->
+    <item android:drawable="@color/capture_background" />
 
     <!-- You can insert your own image assets here -->
     <!-- <item>

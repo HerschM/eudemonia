@@ -160,9 +160,9 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
   }
 
   /// Removes deleted thought [noteId] from the session holding it. A session left without
-  /// thoughts is removed; otherwise it is flagged so its note is rewritten from the thoughts
-  /// that remain, unless the note was edited by hand (it is never rewritten automatically).
-  /// Returns true when a session now waits for that rewrite.
+  /// thoughts is removed; otherwise its note is rewritten from the thoughts that remain (see
+  /// [_rewrittenFromThoughts]), unless the note was edited by hand (it is never rewritten
+  /// automatically). Returns true when a session now waits for a run to rewrite it.
   bool removeThought(int noteId) {
     final cluster = sessionOfThought(noteId);
     if (cluster == null) return false;
@@ -171,20 +171,17 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
       state = state.where((c) => c.clusterId != cluster.clusterId).toList();
       return false;
     }
-    final rewrite = !cluster.isHandEdited;
-    _replace(_spanning(cluster, remaining).copyWith(isReprocessing: rewrite ? true : null));
-    return rewrite;
+    return _thoughtsChanged(cluster, _spanning(cluster, remaining));
   }
 
-  /// Gives thought [noteId] its edited [text] in the session holding it and flags the session
-  /// so its note is rewritten, unless the note was edited by hand. Returns true when a session
-  /// now waits for that rewrite.
+  /// Gives thought [noteId] its edited [text] in the session holding it; its note is then
+  /// rewritten as for [removeThought]. Returns true when a session now waits for a run to rewrite it.
   bool updateThoughtText(int noteId, String text) {
     final cluster = sessionOfThought(noteId);
     if (cluster == null) return false;
     final origin = cluster.originNotes.firstWhere((o) => o.id == noteId);
     if (origin.cleanedText == text) return false;
-    _replace(cluster.copyWith(
+    return _thoughtsChanged(cluster, cluster.copyWith(
       originNotes: [
         for (final o in cluster.originNotes)
           if (o.id == noteId)
@@ -198,10 +195,33 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
           else
             o,
       ],
-      isReprocessing: cluster.isHandEdited ? null : true,
     ));
-    return !cluster.isHandEdited;
   }
+
+  /// Stores [updated], the session [cluster] with changed thoughts: a note edited by hand keeps its
+  /// text (and any flag it had), any other is rewritten from its thoughts. True when it now waits
+  /// for a run.
+  bool _thoughtsChanged(SynthesisCluster cluster, SynthesisCluster updated) {
+    final next = cluster.isHandEdited ? updated : _rewrittenFromThoughts(updated);
+    _replace(next);
+    return !cluster.isHandEdited && next.isReprocessing;
+  }
+
+  /// The one place a session is flagged so that a run rewrites its note from its thoughts. A note
+  /// whose style needs no model (Original words, see [noteWithoutModel]) is rebuilt from them at
+  /// once instead and not flagged. A session left without thoughts is still flagged, so the run
+  /// removes it.
+  static SynthesisCluster _rewrittenFromThoughts(SynthesisCluster c) {
+    final text = c.originNotes.isEmpty ? null : _withoutModel(c, c.originNotes);
+    return text == null ? c.copyWith(isReprocessing: true) : c.copyWith(synthesizedContent: text, isReprocessing: false);
+  }
+
+  /// The note of [c] made from [origins] without the model, or null when its style needs the model.
+  static String? _withoutModel(SynthesisCluster c, List<SynthesisOriginNote> origins) => noteWithoutModel(
+        c.appliedStyleId,
+        currentNote: c.synthesizedContent,
+        thoughtTexts: [for (final o in _timeSorted(origins)) o.cleanedText],
+      );
 
   /// Replaces the session's note with [text] the user wrote by hand: its style becomes
   /// [manualStyleId], a pending rewrite is dropped and the note is not marked unread.
@@ -209,8 +229,9 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
       clusterId,
       (c) => c.copyWith(synthesizedContent: text, appliedStyleId: manualStyleId, isReprocessing: false));
 
-  /// Flags a session so the next synthesis run rewrites its note from its thoughts.
-  void markForRewrite(String clusterId) => _update(clusterId, (c) => c.copyWith(isReprocessing: true));
+  /// Flags a session so the next synthesis run rewrites its note from its thoughts (a note in
+  /// Original words is rebuilt at once, see [_rewrittenFromThoughts]).
+  void markForRewrite(String clusterId) => _update(clusterId, _rewrittenFromThoughts);
 
   /// Ends a rewrite that produced no valid note: the session keeps its note and is no longer flagged.
   void clearReprocessing(String clusterId) => _update(clusterId, (c) => c.copyWith(isReprocessing: false));
@@ -298,21 +319,17 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
     ];
   }
 
-  /// Stores the chosen style and flags the session so its note is rewritten in it. Starting that
-  /// rewrite is `SessionActions.applyStyle`'s job.
-  void applyStyle(String clusterId, String stylePresetId) {
-    state = [
-      for (final cluster in state)
-        if (cluster.clusterId == clusterId)
-          cluster.copyWith(
-            appliedStyleId: stylePresetId,
-            isReprocessing: true,
-          )
-        else
-          cluster,
-    ];
-  }
+  /// Stores the chosen style and flags the session so its note is rewritten in it; a style that
+  /// needs no model (Original words) is applied at once and not flagged. Starting the rewrite is
+  /// `SessionActions.applyStyle`'s job. The note is not marked unread.
+  void applyStyle(String clusterId, String stylePresetId) =>
+      _update(clusterId, (c) => _rewrittenFromThoughts(c.copyWith(appliedStyleId: stylePresetId)));
 
+  /// Merges the source session into the target and removes the source. The merge is finished at
+  /// once (Round 6, decision 10): the source's text goes under the target's, its title kept as a
+  /// heading ([appendMergedNote]), and the target keeps its style, its read state and any flag it
+  /// already had; no rewrite is flagged. A target whose style needs no model (Original words) is
+  /// rebuilt from all its thoughts instead.
   void mergeClusters(String sourceClusterId, String targetClusterId) {
     final sourceCluster =
         state.where((c) => c.clusterId == sourceClusterId).firstOrNull;
@@ -327,11 +344,9 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
       ...sourceCluster.originNotes,
     ];
 
-    final updatedTarget = targetCluster.copyWith(
-      originNotes: mergedOriginNotes,
-      synthesizedContent:
-          '${targetCluster.synthesizedContent}\n\n${sourceCluster.synthesizedContent}',
-      isReprocessing: true,
+    final updatedTarget = _spanning(targetCluster, mergedOriginNotes).copyWith(
+      synthesizedContent: _withoutModel(targetCluster, mergedOriginNotes) ??
+          appendMergedNote(targetCluster.synthesizedContent, sourceCluster.synthesizedContent),
     );
 
     state = [
@@ -355,20 +370,14 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
 
     final updatedSourceNotes =
         sourceCluster.originNotes.where((n) => n.id != rawNoteId).toList();
-    final updatedSource = sourceCluster.copyWith(
-      originNotes: updatedSourceNotes,
-      isReprocessing: true,
-    );
+    final updatedSource = _rewrittenFromThoughts(sourceCluster.copyWith(originNotes: updatedSourceNotes));
 
     state = [
       for (final cluster in state)
         if (cluster.clusterId == sourceClusterId)
           updatedSource
         else if (cluster.clusterId == targetClusterId)
-          cluster.copyWith(
-            originNotes: [...cluster.originNotes, noteToMove],
-            isReprocessing: true,
-          )
+          _rewrittenFromThoughts(cluster.copyWith(originNotes: [...cluster.originNotes, noteToMove]))
         else
           cluster,
     ];
@@ -389,10 +398,7 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
 
     final updatedSourceNotes =
         sourceCluster.originNotes.where((n) => n.id != rawNoteId).toList();
-    final updatedSource = sourceCluster.copyWith(
-      originNotes: updatedSourceNotes,
-      isReprocessing: true,
-    );
+    final updatedSource = _rewrittenFromThoughts(sourceCluster.copyWith(originNotes: updatedSourceNotes));
 
     final allocated = _allocateSession(noteToMove.timestamp);
     final newCluster = SynthesisCluster(

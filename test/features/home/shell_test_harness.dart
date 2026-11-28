@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
 import 'package:eudemonia/features/capture/capture_inbox_ingestor.dart';
@@ -58,6 +59,7 @@ class ShellHarness {
     PipelineStatus? status,
     int? maxDurationMs,
     int initialIndex = 0,
+    List<Override> overrides = const [],
   }) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -85,6 +87,7 @@ class ShellHarness {
         ),
       ),
       if (status != null) pipelineStatusProvider.overrideWithValue(status),
+      ...overrides,
     ]);
     addTearDown(container.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(

@@ -168,7 +168,8 @@ void main() {
 
       await tapRow(tester, 'capture_view_show_unread');
       expect(title(tester), 'Unread');
-      expect(find.byKey(const Key('capture_view_filter_badge')), findsOneWidget);
+      // Round 6, decision 2: no dot when a filter is on; the title names the view.
+      expect(find.byKey(const Key('capture_view_filter_badge')), findsNothing);
       // The Status counts now count among the unread.
       expect(count(tester, 'capture_view_status_all'), '2');
       expect(count(tester, 'capture_view_status_processed'), '2');

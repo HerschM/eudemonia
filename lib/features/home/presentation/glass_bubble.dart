@@ -40,7 +40,7 @@ class GlassBubble extends StatelessWidget {
       decoration: BoxDecoration(
         color: solidTint ?? AppColors.surface.withValues(alpha: 0.55),
         borderRadius: radius,
-        border: Border.all(color: borderColor ?? Colors.white.withValues(alpha: 0.14), width: 1.0),
+        border: Border.all(color: borderColor ?? AppColors.borderSubtle, width: 1.0),
       ),
       child: Material(
         type: MaterialType.transparency,

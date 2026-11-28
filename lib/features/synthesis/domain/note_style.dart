@@ -22,8 +22,53 @@ const String manualStyleLabel = 'Edited by hand';
 /// The heading above thoughts added to a note edited by hand.
 const String addedLaterHeading = '**Added later**';
 
-/// The label shown for the style [id], including [manualStyleId].
-String noteStyleLabel(String id) => id == manualStyleId ? manualStyleLabel : noteStyleById(id).label;
+/// The style id of a note that is its thoughts exactly as captured (see [originalWordsNote]). Not
+/// one of [noteStyles]: it has no prompt, is never a folder's default and never needs the model.
+const String originalWordsStyleId = 'original';
+
+const String originalWordsLabel = 'Original words';
+
+const String originalWordsDescription =
+    'Your thoughts exactly as you said or wrote them, in order. Nothing is rewritten.';
+
+/// The label shown for the style [id], including [manualStyleId] and [originalWordsStyleId].
+String noteStyleLabel(String id) => switch (id) {
+      manualStyleId => manualStyleLabel,
+      originalWordsStyleId => originalWordsLabel,
+      _ => noteStyleById(id).label,
+    };
+
+/// The one rule for a note whose style needs no language model: its text, made from
+/// [currentNote] and its thoughts' [thoughtTexts] (in time order), or null when the style [id]
+/// is written by the model. Every path that would otherwise flag a note for a rewrite, and the
+/// write turn of a run, asks this first (TASK-113).
+String? noteWithoutModel(String id, {required String currentNote, required List<String> thoughtTexts}) =>
+    id == originalWordsStyleId ? originalWordsNote(currentNote, thoughtTexts) : null;
+
+/// A note in [originalWordsStyleId]: the title line of [currentNote] (its first line, when that is
+/// a heading), then every text of [thoughtTexts] as it was captured, separated by blank lines.
+/// A note without a title line gets none, and a blank thought is left out.
+String originalWordsNote(String currentNote, List<String> thoughtTexts) {
+  final first = currentNote.split(RegExp(r'\r\n|\r|\n')).map((l) => l.trim()).where((l) => l.isNotEmpty).firstOrNull;
+  return [
+    if (first != null && _isHeading(first)) first,
+    for (final t in thoughtTexts)
+      if (t.trim().isNotEmpty) t.trim(),
+  ].join('\n\n');
+}
+
+/// [target] with [source] (a note merged into it) underneath after a blank line. The source's
+/// title stays as it is and reads as a heading there; a source that is only a title gets it as
+/// plain text, so no heading is left without anything under it.
+String appendMergedNote(String target, String source) {
+  final kept = target.trimRight();
+  var added = source.trim();
+  final title = added.split(RegExp(r'\r\n|\r|\n')).first.trim();
+  if (_isHeading(title) && _withoutTitle(added).isEmpty) added = _headingWords(title);
+  if (kept.trim().isEmpty) return added;
+  if (added.isEmpty) return kept;
+  return '$kept\n\n$added';
+}
 
 /// [note], edited by hand, with [fragment] (newly written thoughts) appended: under a new
 /// [addedLaterHeading], or under the existing one when it is already the note's last heading. The
@@ -220,6 +265,9 @@ final RegExp _sentenceEnd = RegExp(r'[.!?]+(?=\s|$)');
 bool _isTask(String line) => _taskLine.hasMatch(line);
 bool _isBullet(String line) => !_isTask(line) && _bulletLine.hasMatch(line);
 bool _isHeading(String line) => _headingLine.hasMatch(line);
+
+/// The words of heading [line] without its `**` or `#` markers (a trailing colon is kept).
+String _headingWords(String line) => line.replaceFirst(RegExp(r'^#{1,6}\s+'), '').replaceAll('**', '').trim();
 
 /// The note's non-blank lines, trimmed, after its title (a first line that is a heading).
 List<String> _bodyLines(String note) {

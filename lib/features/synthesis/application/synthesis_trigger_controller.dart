@@ -16,10 +16,10 @@ typedef TimerFactory = Timer Function(Duration duration, void Function() callbac
 /// Starts automatic synthesis runs (FR11.8): when enough thoughts wait in Capture, when capture
 /// has been quiet for the configured window, and whenever a session is flagged for rewrite.
 ///
-/// A flagged session (a merge, a moved, deleted or edited thought, a style or folder change, or
-/// a flag left from before a restart) never sits without a run: one starts as soon as no run is
-/// going and capture is idle (no recording, nothing waiting to be transcribed), also at app
-/// start. A run that ends without rewriting it starts the next one: at once after it completed,
+/// A flagged session (a moved, deleted or edited thought, a style or folder change, Write again,
+/// or a flag left from before a restart; a merge flags nothing) never sits without a run: one
+/// starts as soon as no run is going and capture is idle (no recording, nothing waiting to be
+/// transcribed), also at app start. A run that ends without rewriting it starts the next one: at once after it completed,
 /// when capture clears or after [busyRetryDelay] when it was busy or preempted. A run that failed
 /// or found no writing model is not repeated for the same flagged sessions until they change or
 /// a writing model is chosen, so a model that cannot load is not loaded again and again.

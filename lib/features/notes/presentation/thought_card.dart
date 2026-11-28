@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:eudemonia/core/formatting/thought_timestamp.dart';
 import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudemonia/features/home/presentation/in_place_text_editor.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'package:eudemonia/features/theme/app_icons.dart';
 import 'package:eudemonia/features/theme/widgets/unread_dot.dart';
@@ -33,6 +34,11 @@ class ThoughtCard extends StatefulWidget {
   /// Opens the session that consumed this thought; makes the Synthesized badge a button.
   final VoidCallback? onOpenSession;
 
+  /// A tap on the text of a synthesized thought, where a waiting thought would start editing: the
+  /// owner tells the user that it is edited in its note (Round 6, decision 14). The tap also counts
+  /// as a tap on the card.
+  final VoidCallback? onTapSynthesizedText;
+
   const ThoughtCard({
     super.key,
     required this.note,
@@ -50,17 +56,27 @@ class ThoughtCard extends StatefulWidget {
     this.highlighted = false,
     this.synthesizedSessionLabel,
     this.onOpenSession,
+    this.onTapSynthesizedText,
   });
 
   @override
   State<ThoughtCard> createState() => _ThoughtCardState();
 }
 
+/// The play button's icon at the start of the header.
+const double _playIconSize = 32;
+
+/// The box the play button takes (its touch target, the Material minimum), which the pen of a
+/// written thought takes too, so both sit exactly alike.
+const double _leadingControlBox = kMinInteractiveDimension;
+
 class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStateMixin {
   late AnimationController _shimmerController;
   late Animation<double> _shimmerAnimation;
   bool _isEditing = false;
-  late TextEditingController _textController;
+
+  /// Where the caret starts in the editor: where the text was tapped, or the end (null).
+  int? _editCaretOffset;
   String? _editedText;
 
   String get _currentText => _editedText ?? widget.note.correctedText;
@@ -74,7 +90,37 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
   /// A tap on the text edits it: the same thought, under the same condition, as the Edit button.
   bool get _canEditInline => widget.note.state == ThoughtState.processed && !_isEditing;
 
-  void _startEditing() => setState(() => _isEditing = true);
+  void _startEditing({int? caretOffset}) => setState(() {
+        _isEditing = true;
+        _editCaretOffset = caretOffset;
+      });
+
+  void _stopEditing() => setState(() => _isEditing = false);
+
+  /// The editor's Save (from the shell's bar): the card shows the new text at once and hands it on.
+  Future<bool> _saveEdit(String text) async {
+    setState(() {
+      _isEditing = false;
+      _editedText = text;
+    });
+    widget.onEdit?.call(text);
+    return true;
+  }
+
+  TextStyle? _bodyTextStyle(BuildContext context) =>
+      Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 15, height: 1.4);
+
+  /// The text position under [local] (a point in the read text) when the text is [maxWidth] wide.
+  int _textOffsetAt(BuildContext context, Offset local, double maxWidth) {
+    final painter = TextPainter(
+      text: TextSpan(text: _currentText, style: DefaultTextStyle.of(context).style.merge(_bodyTextStyle(context))),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: maxWidth);
+    final offset = painter.getPositionForOffset(local).offset;
+    painter.dispose();
+    return offset;
+  }
 
   /// A recording that held no speech: shown as a calm note, not as a failure.
   bool get _isSilent =>
@@ -91,8 +137,6 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
       _shimmerController.repeat(reverse: true);
     }
     _shimmerAnimation = Tween<double>(begin: 0.4, end: 1.0).animate(_shimmerController);
-
-    _textController = TextEditingController(text: widget.note.correctedText);
   }
 
   @override
@@ -106,50 +150,20 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
 
     if (oldWidget.note.correctedText != widget.note.correctedText && !_isEditing) {
       _editedText = null;
-      _textController.text = widget.note.correctedText;
     }
   }
 
   @override
   void dispose() {
     _shimmerController.dispose();
-    _textController.dispose();
     super.dispose();
-  }
-
-  Color _getBackgroundColor(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    if (_isSilent) return isDark ? const Color(0xFF161B22) : const Color(0xFFF3F4F6);
-    switch (widget.note.state) {
-      case ThoughtState.enqueued:
-        return isDark ? const Color(0xFF26200A) : const Color(0xFFFEF3C7);
-      case ThoughtState.processed:
-        return isDark ? const Color(0xFF111827) : const Color(0xFFDBEAFE);
-      case ThoughtState.failed:
-        return isDark ? const Color(0xFF271111) : const Color(0xFFFEE2E2);
-      case ThoughtState.synthesized:
-        return isDark ? const Color(0xFF0D2319) : const Color(0xFFDCFCE7);
-    }
-  }
-
-  Color _getBorderColor(BuildContext context) {
-    if (_isSilent) return Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.15);
-    switch (widget.note.state) {
-      case ThoughtState.enqueued:
-        return const Color(0xFFF59E0B).withValues(alpha: 0.4);
-      case ThoughtState.processed:
-        return const Color(0xFF3B82F6).withValues(alpha: 0.3);
-      case ThoughtState.failed:
-        return const Color(0xFFEF4444).withValues(alpha: 0.4);
-      case ThoughtState.synthesized:
-        return const Color(0xFF10B981).withValues(alpha: 0.4);
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = _getBackgroundColor(context);
-    final borderColor = _getBorderColor(context);
+    // One card colour and one line colour for every state: state is told by the chips, not the card.
+    const bgColor = AppColors.surface;
+    const borderColor = AppColors.borderSubtle;
     final note = widget.note;
 
     return Container(
@@ -208,18 +222,18 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
                       ),
 
                     // 2. Play Audio Button; a written note has no recording, so it shows a pen that tells
-                    // it was typed (not a button), and a voice thought without one a muted "no longer kept" icon.
+                    // it was typed (not a button), in the play button's box (Round 6, decision 8), and a
+                    // voice thought without one a muted "no longer kept" icon.
                     if (note.isWritten)
                       Tooltip(
                         message: 'Written note',
                         excludeFromSemantics: true,
                         child: Semantics(
                           label: 'Written note',
-                          child: Icon(
-                            AppIcons.writtenNote,
+                          child: SizedBox.square(
                             key: const Key('written_note_marker'),
-                            color: _getActionColor(),
-                            size: 24,
+                            dimension: _leadingControlBox,
+                            child: Icon(AppIcons.writtenNote, color: _getActionColor(), size: 24),
                           ),
                         ),
                       )
@@ -229,12 +243,13 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
                         icon: Icon(
                           widget.isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
                           color: _getActionColor(),
-                          size: 32,
+                          size: _playIconSize,
                         ),
                         onPressed: widget.onPlayAudio,
                         tooltip: widget.isPlaying ? 'Pause original audio' : 'Play original audio',
                         padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
+                        // The size it has on a phone anyway (the touch-target minimum), on every platform.
+                        constraints: const BoxConstraints.tightFor(width: _leadingControlBox, height: _leadingControlBox),
                       )
                     else
                       // A voice thought whose recording was removed (Settings, Keep original recordings):
@@ -336,19 +351,8 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
     );
   }
 
-  Color _getActionColor() {
-    if (_isSilent) return const Color(0xFF6B7280);
-    switch (widget.note.state) {
-      case ThoughtState.enqueued:
-        return const Color(0xFFD97706);
-      case ThoughtState.processed:
-        return const Color(0xFF2563EB);
-      case ThoughtState.failed:
-        return const Color(0xFFDC2626);
-      case ThoughtState.synthesized:
-        return const Color(0xFF059669);
-    }
-  }
+  /// The play control and the written-note pen: the accent, muted for a silent recording.
+  Color _getActionColor() => _isSilent ? AppColors.textTertiary : AppColors.accentAction;
 
   /// Footer trailing element. Capture cards never show a folder: thoughts are
   /// only assigned to folders once they are synthesized into a session.
@@ -356,19 +360,19 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
     final note = widget.note;
     switch (note.state) {
       case ThoughtState.enqueued:
-        return _buildStateBadge('⏳ Enqueued', const Color(0xFFF59E0B), const Color(0xFFB45309));
+        return _buildStateBadge('⏳ Enqueued', AppColors.accentWarning);
       case ThoughtState.failed:
         if (_isSilent) return const SizedBox.shrink();
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildStateBadge('⚠️ Failed', const Color(0xFFEF4444), const Color(0xFFB91C1C)),
+            _buildStateBadge('⚠️ Failed', AppColors.accentError),
             const SizedBox(width: 6),
             ElevatedButton.icon(
               key: const Key('retry_button'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFEF4444),
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.accentError,
+                foregroundColor: AppColors.onAccent,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 visualDensity: VisualDensity.compact,
@@ -387,11 +391,10 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
         final onOpen = widget.onOpenSession;
         final badge = _buildStateBadge(
           session != null ? '🧩 Synthesized in $session' : '🧩 Synthesized',
-          const Color(0xFF10B981),
-          const Color(0xFF047857),
+          AppColors.accentCapture,
           trailing: onOpen == null
               ? null
-              : const Icon(Icons.chevron_right, size: 14, color: Color(0xFF047857)),
+              : const Icon(Icons.chevron_right, size: 14, color: AppColors.accentCapture),
         );
         if (onOpen == null) return KeyedSubtree(key: const Key('synthesized_badge'), child: badge);
         // The session number opens that note in the Synthesis tab.
@@ -405,9 +408,8 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
           ),
         );
       case ThoughtState.processed:
-        if (_isEditing) return const SizedBox.shrink();
-        return TextButton.icon(
-          key: const Key('edit_text_button'),
+        final edit = TextButton.icon(
+          key: _isEditing ? null : const Key('edit_text_button'),
           style: TextButton.styleFrom(
             foregroundColor: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -417,20 +419,23 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
           ),
           icon: const Icon(Icons.edit_outlined, size: 15),
           label: const Text('Edit', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
-          onPressed: _startEditing,
+          onPressed: _isEditing ? null : _startEditing,
         );
+        // While editing the button is gone but keeps its room, so the card keeps its length.
+        if (!_isEditing) return edit;
+        return ExcludeSemantics(child: Visibility.maintain(visible: false, child: edit));
     }
   }
 
-  Widget _buildStateBadge(String label, Color tint, Color textColor, {Widget? trailing}) {
+  Widget _buildStateBadge(String label, Color tint, {Widget? trailing}) {
     final text = Text(
       label,
-      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: textColor),
+      style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: tint),
     );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: tint.withValues(alpha: 0.2),
+        color: tint.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(20),
       ),
       child: trailing == null
@@ -447,7 +452,7 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
         opacity: _shimmerAnimation,
         child: Row(
           children: [
-            const VoiceWaveIndicator(height: 14, bars: 5, color: Color(0xFFD97706)),
+            const VoiceWaveIndicator(height: 14, bars: 5, color: AppColors.accentWarning),
             const SizedBox(width: 10),
             Text(
               'Transcribing & organizing speech...',
@@ -480,77 +485,56 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
         style: const TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: Color(0xFFB91C1C),
+          color: AppColors.accentError,
         ),
       );
     }
 
-    // Processed or Synthesized Thought
+    // Processed or Synthesized Thought, read or edited in place (Round 6, decision 3). The read text
+    // leaves the editor's caret room at the end of its lines, so the editor wraps it alike.
+    final style = _bodyTextStyle(context);
     if (_isEditing) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          TextField(
-            key: const Key('inline_edit_textfield'),
-            controller: _textController,
-            maxLines: null,
-            autofocus: true,
-            decoration: InputDecoration(
-              isDense: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextButton(
-                onPressed: () {
-                  setState(() {
-                    _isEditing = false;
-                    _textController.text = note.correctedText;
-                  });
-                },
-                child: const Text('Cancel'),
-              ),
-              const SizedBox(width: 8),
-              ElevatedButton(
-                key: const Key('save_edit_button'),
-                onPressed: () {
-                  setState(() {
-                    _isEditing = false;
-                    _editedText = _textController.text;
-                  });
-                  widget.onEdit?.call(_textController.text);
-                },
-                child: const Text('Save'),
-              ),
-            ],
-          ),
-        ],
+      return InPlaceTextEditor(
+        fieldKey: const Key('inline_edit_textfield'),
+        initialText: _currentText,
+        initialCaretOffset: _editCaretOffset,
+        style: style,
+        onSave: _saveEdit,
+        onCancel: _stopEditing,
       );
     }
 
-    final text = Text(
-      _currentText,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            fontSize: 15,
-            height: 1.4,
-          ),
+    final text = Padding(
+      padding: const EdgeInsets.only(right: inPlaceCaretMargin),
+      child: Text(_currentText, style: style),
     );
+    if (note.state == ThoughtState.synthesized && widget.onTapSynthesizedText != null) {
+      // Where a waiting thought would start editing, a synthesized one says where it is edited.
+      return GestureDetector(
+        key: const Key('thought_text_tap_target'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          widget.onTap?.call();
+          widget.onTapSynthesizedText!();
+        },
+        child: SizedBox(width: double.infinity, child: text),
+      );
+    }
     if (!_canEditInline) return text;
-    // Tap the text to edit it in place. The tap also counts as a tap on the card (it marks the
-    // thought read); a long press still reaches the card and copies.
-    return GestureDetector(
-      key: const Key('thought_text_tap_target'),
-      behavior: HitTestBehavior.opaque,
-      onTap: () {
-        widget.onTap?.call();
-        _startEditing();
-      },
-      child: SizedBox(width: double.infinity, child: text),
+    // Tap the text to edit it in place, with the caret where it was tapped. The tap also counts as a
+    // tap on the card (it marks the thought read); a long press still reaches the card and copies.
+    return LayoutBuilder(
+      builder: (context, constraints) => GestureDetector(
+        key: const Key('thought_text_tap_target'),
+        behavior: HitTestBehavior.opaque,
+        onTapUp: (details) {
+          widget.onTap?.call();
+          _startEditing(
+            caretOffset: _textOffsetAt(context, details.localPosition, constraints.maxWidth - inPlaceCaretMargin),
+          );
+        },
+        child: SizedBox(width: double.infinity, child: text),
+      ),
     );
   }
 

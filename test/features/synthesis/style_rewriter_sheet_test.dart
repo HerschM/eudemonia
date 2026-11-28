@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  Future<List<StylePreset>> open(WidgetTester tester, {String selected = 'organised'}) async {
+  Future<List<StylePreset>> open(WidgetTester tester, {String selected = 'organised', VoidCallback? onWriteAgain}) async {
     final chosen = <StylePreset>[];
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -20,6 +20,7 @@ void main() {
               sequenceLabel: '#S-01',
               selectedPresetId: selected,
               onSelectPreset: chosen.add,
+              onWriteAgain: onWriteAgain,
             ),
             child: const Text('open'),
           ),
@@ -108,6 +109,57 @@ void main() {
       await open(tester);
       expect(find.byIcon(Icons.draw_outlined), findsOneWidget);
       expect(find.byIcon(Icons.auto_awesome), findsNothing);
+    });
+  });
+
+  // TASK-113, Round 6, decision 10: writing a note again is an explicit choice, and Original words
+  // is offered as the last row.
+  group('Write again and Original words', () {
+    testWidgets('Write again is the first row, names the current style, reports the choice and closes', (tester) async {
+      var again = 0;
+      final chosen = await open(tester, selected: 'journal', onWriteAgain: () => again++);
+
+      final row = find.byKey(const Key('style_write_again'));
+      expect(row, findsOneWidget);
+      expect(find.descendant(of: row, matching: find.text('Write again')), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.text("From this note's thoughts, in the current style (Journal entry).")),
+          findsOneWidget);
+      expect(tester.getTopLeft(row).dy, lessThan(tester.getTopLeft(find.text('Organised')).dy));
+
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(again, 1);
+      expect(chosen, isEmpty);
+      expect(find.byKey(const Key('style_write_again')), findsNothing, reason: 'the sheet closed');
+    });
+
+    testWidgets('without a way to write it again there is no Write again row', (tester) async {
+      await open(tester);
+      expect(find.byKey(const Key('style_write_again')), findsNothing);
+    });
+
+    testWidgets('Original words is the last row with its description and is returned when chosen', (tester) async {
+      final chosen = await open(tester);
+      final scrollable = find.byType(Scrollable).last;
+      await tester.scrollUntilVisible(find.byKey(const Key('style_original_words')), 50, scrollable: scrollable);
+      final row = find.byKey(const Key('style_original_words'));
+      expect(find.descendant(of: row, matching: find.text('Original words')), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.text(originalWordsDescription)), findsOneWidget);
+      expect(tester.getTopLeft(row).dy, greaterThan(tester.getTopLeft(find.text('Casual note')).dy));
+
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(chosen.single.id, originalWordsStyleId);
+    });
+
+    testWidgets('a note in Original words has it marked Active', (tester) async {
+      await open(tester, selected: originalWordsStyleId);
+      final scrollable = find.byType(Scrollable).last;
+      await tester.scrollUntilVisible(find.byKey(const Key('style_original_words')), 50, scrollable: scrollable);
+      expect(find.descendant(of: find.byKey(const Key('style_original_words')), matching: find.text('Active')),
+          findsOneWidget);
     });
   });
 }

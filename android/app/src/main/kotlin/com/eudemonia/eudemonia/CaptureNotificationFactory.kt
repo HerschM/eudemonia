@@ -11,11 +11,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 
 /**
  * Builds the persistent capture notification. It is public on the lock screen so a thought
- * can be recorded without unlocking. The Record / Stop & Save button is part of the body, so
- * it works with one tap without expanding the notification; tapping elsewhere opens the app.
+ * can be recorded without unlocking. Its body holds symbols only, so they work with one tap
+ * without expanding the notification: the microphone (or, while recording, stop) goes to the
+ * capture service; the pen opens [WriteNoteActivity] directly. Tapping elsewhere opens the app.
  */
 class CaptureNotificationFactory(private val context: Context) {
 
@@ -27,6 +29,7 @@ class CaptureNotificationFactory(private val context: Context) {
         private const val REQUEST_OPEN_APP = 0
         private const val REQUEST_START_CAPTURE = 1
         private const val REQUEST_STOP_CAPTURE = 2
+        private const val REQUEST_WRITE_NOTE = 3
     }
 
     fun createChannel() {
@@ -50,27 +53,49 @@ class CaptureNotificationFactory(private val context: Context) {
         }
     }
 
-    /** One status line and one button: record or stop with a single tap, without expanding. */
-    private fun bodyView(content: CaptureNotificationContent, action: PendingIntent): RemoteViews {
+    /**
+     * Idle: the microphone and the pen side by side. Recording: the running timer and the stop
+     * button. Nothing else, so the notification looks the same collapsed and expanded.
+     */
+    private fun bodyView(
+        content: CaptureNotificationContent,
+        action: PendingIntent,
+        writeNote: PendingIntent,
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.capture_notification)
         val startedAtMs = content.whenMs
-        if (content.usesChronometer && startedAtMs != null) {
-            val elapsed = (System.currentTimeMillis() - startedAtMs).coerceAtLeast(0)
+        if (content.isRecording) {
+            val elapsed = if (content.usesChronometer && startedAtMs != null) {
+                (System.currentTimeMillis() - startedAtMs).coerceAtLeast(0)
+            } else {
+                0L
+            }
             views.setChronometer(
                 R.id.capture_notification_chronometer,
                 SystemClock.elapsedRealtime() - elapsed,
                 content.chronometerFormat,
-                true
+                content.usesChronometer && startedAtMs != null
             )
             views.setViewVisibility(R.id.capture_notification_chronometer, View.VISIBLE)
-            views.setViewVisibility(R.id.capture_notification_status, View.GONE)
+            views.setViewVisibility(R.id.capture_notification_stop, View.VISIBLE)
+            views.setViewVisibility(R.id.capture_notification_record, View.GONE)
+            views.setViewVisibility(R.id.capture_notification_write, View.GONE)
+            views.setContentDescription(R.id.capture_notification_stop, content.primaryDescription)
+            views.setOnClickPendingIntent(R.id.capture_notification_stop, action)
         } else {
             views.setViewVisibility(R.id.capture_notification_chronometer, View.GONE)
-            views.setViewVisibility(R.id.capture_notification_status, View.VISIBLE)
-            views.setTextViewText(R.id.capture_notification_status, content.text ?: content.title)
+            views.setViewVisibility(R.id.capture_notification_stop, View.GONE)
+            views.setViewVisibility(R.id.capture_notification_record, View.VISIBLE)
+            views.setContentDescription(R.id.capture_notification_record, content.primaryDescription)
+            views.setOnClickPendingIntent(R.id.capture_notification_record, action)
+            if (content.showsWriteButton) {
+                views.setViewVisibility(R.id.capture_notification_write, View.VISIBLE)
+                views.setContentDescription(R.id.capture_notification_write, content.writeDescription)
+                views.setOnClickPendingIntent(R.id.capture_notification_write, writeNote)
+            } else {
+                views.setViewVisibility(R.id.capture_notification_write, View.GONE)
+            }
         }
-        views.setTextViewText(R.id.capture_notification_button, content.buttonLabel)
-        views.setOnClickPendingIntent(R.id.capture_notification_button, action)
         return views
     }
 
@@ -88,9 +113,12 @@ class CaptureNotificationFactory(private val context: Context) {
             content.action,
             if (state.isRecording) REQUEST_STOP_CAPTURE else REQUEST_START_CAPTURE
         )
+        // An activity PendingIntent: no service or receiver ever starts an activity (AGENTS.md 4.B).
+        val writeNote = WriteNoteActivity.pendingIntent(context, REQUEST_WRITE_NOTE)
 
         val builder = NotificationCompat.Builder(context, EudemoniaForegroundService.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_capture)
+            .setColor(ContextCompat.getColor(context, R.color.capture_accent))
             .setContentTitle(content.title)
             .setContentIntent(openApp)
             .setOngoing(true)
@@ -100,8 +128,8 @@ class CaptureNotificationFactory(private val context: Context) {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(bodyView(content, actionIntent))
-            .setCustomBigContentView(bodyView(content, actionIntent))
+            .setCustomContentView(bodyView(content, actionIntent, writeNote))
+            .setCustomBigContentView(bodyView(content, actionIntent, writeNote))
 
         content.text?.let { builder.setContentText(it) }
         val whenMs = content.whenMs

@@ -13,13 +13,24 @@ class CaptureNotificationContentTest {
         val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
 
         assertEquals("Eudemonia", content.title)
-        assertEquals("Tap Record to capture a thought", content.text)
+        // Round 6, decision 13: the idle notification shows two symbols and no sentence
+        // (was "Tap Record to capture a thought" and a "Record" text button).
+        assertNull(content.text)
         assertEquals("Record Thought", content.actionLabel)
-        assertEquals("Record", content.buttonLabel)
+        assertEquals("Record a thought", content.primaryDescription)
         assertEquals(ForegroundServiceCoordinator.ACTION_START_CAPTURE, content.action)
         assertFalse(content.usesChronometer)
         assertNull(content.whenMs)
         assertNull(content.chronometerFormat)
+    }
+
+    @Test
+    fun idleOffersThePenBesideTheMicrophone() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+
+        assertTrue(content.showsWriteButton)
+        assertEquals("Write a thought", content.writeDescription)
+        assertFalse(content.isRecording)
     }
 
     @Test
@@ -28,10 +39,20 @@ class CaptureNotificationContentTest {
 
         assertEquals("Recording thought", content.title)
         assertEquals("Stop & Save", content.actionLabel)
-        assertEquals("Stop & Save", content.buttonLabel)
+        // Round 6, decision 13: the stop button is a symbol; its label is now its content description.
+        assertEquals("Stop and save the recording", content.primaryDescription)
         assertEquals(ForegroundServiceCoordinator.ACTION_STOP_CAPTURE, content.action)
         assertTrue(content.usesChronometer)
         assertEquals(1234L, content.whenMs)
+    }
+
+    @Test
+    fun recordingShowsNoPen() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
+
+        assertFalse(content.showsWriteButton)
+        assertNull(content.writeDescription)
+        assertTrue(content.isRecording)
     }
 
     @Test
@@ -47,7 +68,7 @@ class CaptureNotificationContentTest {
         val all = listOf(
             CaptureNotificationContent.from(CaptureState(false, null)),
             CaptureNotificationContent.from(CaptureState(true, 1L)),
-        ).flatMap { listOf(it.title, it.text, it.actionLabel, it.buttonLabel) } +
+        ).flatMap { listOf(it.title, it.text, it.actionLabel, it.primaryDescription, it.writeDescription) } +
             listOf(CaptureNotificationFactory.CHANNEL_NAME, CaptureNotificationFactory.CHANNEL_DESCRIPTION)
 
         for (text in all.filterNotNull()) {

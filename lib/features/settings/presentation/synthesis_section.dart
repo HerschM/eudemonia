@@ -261,7 +261,7 @@ class AutomaticSynthesisSection extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white70,
+                                color: AppColors.accentAI,
                               ),
                             )
                           : const Text(
@@ -269,7 +269,7 @@ class AutomaticSynthesisSection extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: AppColors.onAccent,
                               ),
                             ),
                     ),

@@ -59,6 +59,7 @@ class PendingCapture {
 
 typedef NativeStateListener = void Function(NativeCaptureState state);
 typedef NativeCaptureSavedListener = void Function(PendingCapture capture);
+typedef NativeWrittenNoteListener = void Function();
 
 /// Typed wrapper over the `com.eudemonia/capture` channel. Native code owns the microphone and
 /// is the single source of truth for "is recording"; Dart only issues commands and listens.
@@ -70,26 +71,54 @@ class NativeCaptureChannel {
 
   final MethodChannel _channel;
 
+  NativeStateListener? _onStateChanged;
+  NativeCaptureSavedListener? _onCaptureSaved;
+  NativeWrittenNoteListener? _onWrittenNoteSaved;
+
   NativeCaptureChannel({MethodChannel? channel}) : _channel = channel ?? _defaultChannel;
 
-  /// Starts delivering native events. Replaces any previous listener.
+  /// Starts delivering native capture events. Replaces any previous capture listeners.
   void setListeners({
     required NativeStateListener onStateChanged,
     required NativeCaptureSavedListener onCaptureSaved,
   }) {
-    _channel.setMethodCallHandler((call) async {
-      switch (call.method) {
-        case 'onStateChanged':
-          onStateChanged(NativeCaptureState.fromMap(call.arguments));
-        case 'onCaptureSaved':
-          final capture = PendingCapture.tryParse(call.arguments);
-          if (capture != null) onCaptureSaved(capture);
-      }
-      return null;
-    });
+    _onStateChanged = onStateChanged;
+    _onCaptureSaved = onCaptureSaved;
+    _updateHandler();
   }
 
-  void clearListeners() => _channel.setMethodCallHandler(null);
+  /// Stops delivering native capture events; the written-note listener is kept.
+  void clearListeners() {
+    _onStateChanged = null;
+    _onCaptureSaved = null;
+    _updateHandler();
+  }
+
+  /// Told each time the native compose window (the notification's or the widget's pen) has put a
+  /// note in the written-note inbox. The event carries nothing: the inbox itself is the record.
+  /// Replaces any previous listener; `null` removes it.
+  void setWrittenNoteListener(NativeWrittenNoteListener? onWrittenNoteSaved) {
+    _onWrittenNoteSaved = onWrittenNoteSaved;
+    _updateHandler();
+  }
+
+  void _updateHandler() {
+    final listening = _onStateChanged != null || _onCaptureSaved != null || _onWrittenNoteSaved != null;
+    _channel.setMethodCallHandler(listening ? _handleNativeCall : null);
+  }
+
+  Future<Object?> _handleNativeCall(MethodCall call) async {
+    switch (call.method) {
+      case 'onStateChanged':
+        _onStateChanged?.call(NativeCaptureState.fromMap(call.arguments));
+      case 'onCaptureSaved':
+        final capture = PendingCapture.tryParse(call.arguments);
+        if (capture != null) _onCaptureSaved?.call(capture);
+      case 'onWrittenNoteSaved':
+        _onWrittenNoteSaved?.call();
+    }
+    return null;
+  }
 
   Future<NativeCaptureState> getState() => _stateCall('getState');
 

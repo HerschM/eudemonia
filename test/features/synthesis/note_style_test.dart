@@ -267,4 +267,51 @@ void main() {
       expect(appendAddedLater('Mine.', '**Call Ana**'), 'Mine.\n\n**Added later**\n\n**Call Ana**');
     });
   });
+
+  group('Original words, a note made without the model (TASK-113, Round 6, decision 10)', () {
+    test('has its own id, label and description, is not a style with a prompt and cannot be a folder default', () {
+      expect(originalWordsStyleId, 'original');
+      expect(noteStyleLabel(originalWordsStyleId), 'Original words');
+      expect(originalWordsDescription,
+          'Your thoughts exactly as you said or wrote them, in order. Nothing is rewritten.');
+      expect(noteStyles.map((s) => s.id), isNot(contains(originalWordsStyleId)));
+      expect(isKnownNoteStyle(originalWordsStyleId), isFalse);
+    });
+
+    test('the note is its title line, then every thought as captured, separated by blank lines', () {
+      expect(originalWordsNote('**Flat visit**\n\n- I liked the flat.', ['I liked the flat.', '  Call the agent.  ']),
+          '**Flat visit**\n\nI liked the flat.\n\nCall the agent.');
+      expect(originalWordsNote('# Trip\nbody', ['One.']), '# Trip\n\nOne.');
+    });
+
+    test('a note without a title line gets none; empty thoughts are left out', () {
+      expect(originalWordsNote('Plain words.', ['One.', '  ', 'Two.']), 'One.\n\nTwo.');
+      expect(originalWordsNote('', ['One.']), 'One.');
+    });
+
+    test('only Original words is made without the model', () {
+      expect(noteWithoutModel(originalWordsStyleId, currentNote: '**T**', thoughtTexts: ['a']), '**T**\n\na');
+      for (final id in [...noteStyles.map((s) => s.id), manualStyleId]) {
+        expect(noteWithoutModel(id, currentNote: '**T**', thoughtTexts: ['a']), isNull, reason: id);
+      }
+    });
+  });
+
+  group('appending a merged note (TASK-113, Round 6, decision 10)', () {
+    test('the source goes under the target after a blank line, its title kept as a heading', () {
+      expect(appendMergedNote('**Big note**\n\n- a\n', '**Small note**\n\n- b'),
+          '**Big note**\n\n- a\n\n**Small note**\n\n- b');
+    });
+
+    test('a source that is only a title leaves no empty heading: the title becomes plain text', () {
+      expect(appendMergedNote('**Big note**\n\n- a', '**Call Ana**'), '**Big note**\n\n- a\n\nCall Ana');
+      expect(appendMergedNote('**Big note**', '# Call Ana:'), '**Big note**\n\nCall Ana:');
+    });
+
+    test('a source without a title is appended as it is; an empty side leaves the other', () {
+      expect(appendMergedNote('**Big note**', 'Just words.'), '**Big note**\n\nJust words.');
+      expect(appendMergedNote('  ', '**Small**\n\n- b'), '**Small**\n\n- b');
+      expect(appendMergedNote('**Big note**', '  '), '**Big note**');
+    });
+  });
 }

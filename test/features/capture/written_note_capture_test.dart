@@ -94,6 +94,17 @@ void main() {
       expect(note!.dailySequenceNumber, 1);
     });
 
+    test('a note typed earlier (in the native window) keeps the time it was typed, and its day\'s number', () async {
+      final typedAt = DateTime(2026, 11, 27, 23, 50);
+      await repo.saveNote(Note(correctedText: 'Late spoken.', createdAt: DateTime(2026, 11, 27, 22), dailySequenceNumber: 3));
+
+      final note = await capture(now: DateTime(2026, 11, 28, 8)).save('Typed before midnight.', createdAt: typedAt);
+
+      expect(note!.createdAt, typedAt);
+      expect(note.dailySequenceNumber, 4);
+      expect((await repo.getAllNotes()).firstWhere((n) => n.isWritten).createdAt, typedAt);
+    });
+
     test('uses the number source it is given (the one voice thoughts use)', () async {
       final note = await capture(next: (_) async => 42).save('Numbered elsewhere.');
 

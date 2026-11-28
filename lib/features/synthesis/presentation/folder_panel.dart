@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 
@@ -6,7 +7,8 @@ import 'package:eudemonia/features/theme/app_colors.dart';
 /// notes` with its counts, one row per folder with its note count and a badge with its unread
 /// count, and the footer: the link `Manage folders` and a `+` that adds a folder. Pure presentational widget. Keys: `folder_panel`,
 /// `folder_panel_all_notes`, `folder_panel_row_<name>`, `triage_chip_<all|unread|read>`,
-/// `manage_folders_link` and `folder_panel_add`.
+/// `manage_folders_link` and `folder_panel_add`. The footer is lifted by [shellActionBarClearanceOf]
+/// so the shell's floating row of bubbles never covers it.
 class FolderPanel extends StatelessWidget {
   final SynthesisTriage triage;
   final ValueChanged<SynthesisTriage> onTriageChanged;
@@ -43,8 +45,10 @@ class FolderPanel extends StatelessWidget {
       key: const Key('folder_panel'),
       color: AppColors.surface,
       elevation: 8,
+      // The bottom is cleared by the space of the bubble row (system inset included), not by the SafeArea.
       child: SafeArea(
         right: false,
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -139,6 +143,7 @@ class FolderPanel extends StatelessWidget {
                 ),
               ],
             ),
+            SizedBox(height: shellActionBarClearanceOf(context)),
           ],
         ),
       ),
@@ -204,7 +209,7 @@ class _PanelRow extends StatelessWidget {
                     ),
                     child: Text(
                       '$unread',
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Colors.white),
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.onAccent),
                     ),
                   ),
                 Text(
@@ -294,7 +299,7 @@ class _FolderPanelOverlayState extends State<FolderPanelOverlay> with SingleTick
                               key: const Key('folder_panel_scrim'),
                               behavior: HitTestBehavior.opaque,
                               onTap: widget.onDismiss,
-                              child: const ColoredBox(color: Color(0x99000000)),
+                              child: const ColoredBox(color: AppColors.scrim),
                             ),
                           ),
                         ),

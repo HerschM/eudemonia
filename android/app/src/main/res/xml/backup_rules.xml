@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7 to 8.1. These versions cannot tell a device-to-device transfer from a cloud backup
+     (requireFlags arrived in Android 9), so only what fits the cloud is included: the database and
+     the settings. Android 9 to 11 use xml-v28/backup_rules.xml, Android 12+ data_extraction_rules.xml.
+     Pinned by BackupRulesTest. -->
+<full-backup-content>
+    <include domain="root" path="app_flutter/default.isar" />
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

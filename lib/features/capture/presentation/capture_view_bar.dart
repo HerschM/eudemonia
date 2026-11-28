@@ -3,15 +3,13 @@ import 'package:eudemonia/features/theme/app_colors.dart';
 
 /// The bar at the top of the Capture tab, the counterpart of the Synthesis bar: one button whose
 /// text names the current view (`All thoughts`, `Unread · Failed`, ...) and that opens the view
-/// panel. Pure presentational widget. Keys: `capture_view_button`, `capture_view_title`.
+/// panel. The text alone tells a filter is on (Round 6, decision 2: no dot). Pure presentational
+/// widget. Keys: `capture_view_button`, `capture_view_title`.
 class CaptureViewBar extends StatelessWidget {
   final String title;
-
-  /// A filter other than the default is on; the button shows a small badge.
-  final bool filterActive;
   final VoidCallback onTap;
 
-  const CaptureViewBar({super.key, required this.title, required this.filterActive, required this.onTap});
+  const CaptureViewBar({super.key, required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -48,14 +46,6 @@ class CaptureViewBar extends StatelessWidget {
                       ),
                     ),
                     const Icon(Icons.arrow_drop_down, size: 20, color: AppColors.accentAction),
-                    if (filterActive)
-                      Container(
-                        key: const Key('capture_view_filter_badge'),
-                        width: 8,
-                        height: 8,
-                        margin: const EdgeInsets.only(left: 2),
-                        decoration: const BoxDecoration(color: AppColors.accentAction, shape: BoxShape.circle),
-                      ),
                   ],
                 ),
               ),

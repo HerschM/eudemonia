@@ -6,11 +6,17 @@ import 'package:eudemonia/features/synthesis/presentation/manual_synthesis.dart'
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
 
-/// Widest the chip is drawn; a longer text scales down to fit instead of pushing the tabs.
-const double pipelineChipMaxWidth = 124.0;
+/// The visible circle of the shell's top-row controls (the pipeline chip and the Settings gear).
+const double shellTopCircleSize = 44.0;
 
-/// The pipeline status chip of the shell's top row: `Synthesizing…` while a run is on,
-/// `N in Pipeline ▾` while thoughts wait, else `In Sync ▾`. Tapping it opens the status sheet.
+/// The touch box around each top-row circle: at least 48 x 48 whatever the circle's size.
+const double shellTopTapSize = 48.0;
+
+/// The pipeline status chip of the shell's top row, symbols only and one fixed size
+/// ([shellTopCircleSize]) in every state: a check while everything is in sync, a bolt with the
+/// number of waiting thoughts as a badge in its top-right corner while thoughts wait, and the
+/// turning spark while a synthesis run is on. The words (`In sync`, `N in pipeline`,
+/// `Synthesizing`) are its tooltip and its semantic label. Tapping it opens the status sheet.
 /// Drawn from [pipelineStatusProvider], the same picture the sheet shows.
 class PipelineStatusChip extends ConsumerWidget {
   const PipelineStatusChip({super.key});
@@ -21,61 +27,94 @@ class PipelineStatusChip extends ConsumerWidget {
     final synthesisBusy = status.synthesizing;
     final hasActivePipeline = status.pending > 0;
     final active = synthesisBusy || hasActivePipeline;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: pipelineChipMaxWidth),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
+    final description = synthesisBusy
+        ? 'Synthesizing'
+        : hasActivePipeline
+            ? '${status.pending} in pipeline'
+            : 'In sync';
+    final Widget symbol = synthesisBusy
+        ? const ThinkingIndicator.iconOnly(semanticLabel: 'Synthesizing', iconSize: 22)
+        : Icon(
+            hasActivePipeline ? Icons.bolt : Icons.check_circle_outline,
+            size: 22.0,
+            color: hasActivePipeline ? AppColors.accentAI : AppColors.accentCapture,
+          );
+    return Tooltip(
+      message: description,
+      excludeFromSemantics: true,
+      child: Semantics(
+        button: true,
+        label: description,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             key: const Key('top_ai_pipeline_pill'),
-            borderRadius: BorderRadius.circular(AppColors.pillRadius),
+            customBorder: const CircleBorder(),
             onTap: () => PipelineHudModal.show(
               context,
               onSynthesizeNow: () => startManualSynthesis(context),
             ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.5),
-              decoration: BoxDecoration(
-                color: active
-                    ? AppColors.accentAI.withValues(alpha: 0.18)
-                    : AppColors.accentCapture.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(AppColors.pillRadius),
-                border: Border.all(
-                  color: active
-                      ? AppColors.accentAI.withValues(alpha: 0.35)
-                      : AppColors.accentCapture.withValues(alpha: 0.3),
-                  width: 1.0,
-                ),
-              ),
-              // While a synthesis run is on, the chip says so and shows the AI thinking.
-              child: synthesisBusy
-                  ? const ThinkingIndicator(
-                      label: 'Synthesizing…',
-                      style: TextStyle(fontSize: 11.0, fontWeight: FontWeight.w600),
-                    )
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
+            child: SizedBox(
+              width: shellTopTapSize,
+              height: shellTopTapSize,
+              child: Center(
+                child: ExcludeSemantics(
+                  child: Container(
+                    key: const Key('top_ai_pipeline_circle'),
+                    width: shellTopCircleSize,
+                    height: shellTopCircleSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: active
+                          ? AppColors.accentAI.withValues(alpha: 0.18)
+                          : AppColors.accentCapture.withValues(alpha: 0.15),
+                      border: Border.all(
+                        color: active
+                            ? AppColors.accentAI.withValues(alpha: 0.35)
+                            : AppColors.accentCapture.withValues(alpha: 0.3),
+                        width: 1.0,
+                      ),
+                    ),
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        Icon(
-                          hasActivePipeline ? Icons.bolt : Icons.check_circle_outline,
-                          size: 13.0,
-                          color: hasActivePipeline ? AppColors.accentAI : AppColors.accentCapture,
-                        ),
-                        const SizedBox(width: 4.0),
-                        Text(
-                          hasActivePipeline ? '${status.pending} in Pipeline ▾' : 'In Sync ▾',
-                          style: TextStyle(
-                            color: hasActivePipeline ? AppColors.accentAI : AppColors.accentCapture,
-                            fontSize: 11.0,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        symbol,
+                        if (!synthesisBusy && hasActivePipeline)
+                          Positioned(top: 1.0, right: 1.0, child: _CountBadge(status.pending)),
                       ],
                     ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The small count at the top-right corner of the chip's circle; `99+` beyond two digits.
+class _CountBadge extends StatelessWidget {
+  final int count;
+
+  const _CountBadge(this.count);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 16.0, minHeight: 16.0),
+      padding: const EdgeInsets.symmetric(horizontal: 3.5),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.accentAI,
+        borderRadius: BorderRadius.circular(8.0),
+        border: Border.all(color: AppColors.background, width: 1.0),
+      ),
+      child: Text(
+        count > 99 ? '99+' : '$count',
+        maxLines: 1,
+        style: const TextStyle(fontSize: 10.0, height: 1.1, fontWeight: FontWeight.w700, color: AppColors.onAccent),
       ),
     );
   }

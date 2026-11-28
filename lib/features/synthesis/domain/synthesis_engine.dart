@@ -54,6 +54,7 @@ class SessionPlan {
 
   /// The style the note is written in (see [noteStyles]): the session's, its folder's default for a
   /// new one. [manualStyleId] for a note edited by hand: only the new thoughts are written.
+  /// [originalWordsStyleId]: the note is made from the thoughts without the model.
   final String styleId;
 
   const SessionPlan({
@@ -273,8 +274,12 @@ class SynthesisEngine {
   /// the write limit is written in pieces that are joined into one note of the style (see
   /// [NoteStyleSpec.join]); with an existing note only the new thoughts are written and appended.
   /// A note edited by hand is never rewritten: its new thoughts alone are written organised and
-  /// appended to it (see [appendAddedLater]).
+  /// appended to it (see [appendAddedLater]). A style that needs no model (Original words, see
+  /// [noteWithoutModel]) is made from the thoughts at once, with no model call.
   Future<String?> write(SessionPlan plan) async {
+    final direct = noteWithoutModel(plan.styleId,
+        currentNote: plan.currentNote ?? '', thoughtTexts: [for (final t in plan.thoughts) t.text]);
+    if (direct != null) return direct;
     if (plan.styleId == manualStyleId) {
       final added = await _writePieces(plan.newThoughts, noteStyleById(defaultNoteStyleId));
       return added == null ? null : appendAddedLater(plan.currentNote ?? '', added);

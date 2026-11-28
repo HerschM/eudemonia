@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/notes/data/note_model.dart';
 import 'package:eudemonia/features/notes/presentation/thought_card.dart';
 
@@ -13,14 +15,20 @@ void main() {
         state: ThoughtState.processed,
       );
 
+      // Round 6, decision 3: Save / Cancel moved from the card to the shell's bar; the card is
+      // hosted with that bar here (the assertions are unchanged).
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: ThoughtCard(
-              note: note,
-              onEdit: (newText) {
-                savedText = newText;
-              },
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: EditCommitFrame(
+                child: ThoughtCard(
+                  note: note,
+                  onEdit: (newText) {
+                    savedText = newText;
+                  },
+                ),
+              ),
             ),
           ),
         ),
@@ -43,7 +51,7 @@ void main() {
       await tester.enterText(textField, 'Updated edited text.');
       await tester.pump();
 
-      final saveButton = find.byKey(const Key('save_edit_button'));
+      final saveButton = find.byKey(const Key('edit_commit_save'));
       expect(saveButton, findsOneWidget);
       await tester.tap(saveButton);
       await tester.pump();

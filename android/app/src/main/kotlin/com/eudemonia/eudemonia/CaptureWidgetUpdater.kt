@@ -19,10 +19,11 @@ import androidx.annotation.RequiresApi
 class CaptureWidgetUpdater(private val context: Context) : CaptureListener {
 
     companion object {
-        // Distinct from the notification's request codes (0-2).
+        // Distinct from the notification's request codes (0-3).
         private const val REQUEST_START_CAPTURE = 101
         private const val REQUEST_STOP_CAPTURE = 102
         private const val REQUEST_OPEN_APP = 103
+        private const val REQUEST_WRITE_NOTE = 104
 
         fun renderAll(context: Context, state: CaptureState) {
             try {
@@ -90,8 +91,8 @@ class CaptureWidgetUpdater(private val context: Context) : CaptureListener {
             views.setImageViewResource(
                 R.id.capture_widget_icon,
                 when (render.icon) {
-                    CaptureWidgetRenderState.Icon.MIC -> R.drawable.ic_widget_mic
-                    CaptureWidgetRenderState.Icon.STOP -> R.drawable.ic_widget_stop
+                    CaptureWidgetRenderState.Icon.MIC -> R.drawable.ic_capture_mic
+                    CaptureWidgetRenderState.Icon.STOP -> R.drawable.ic_capture_stop
                 }
             )
             views.setContentDescription(android.R.id.background, render.contentDescription)
@@ -111,6 +112,23 @@ class CaptureWidgetUpdater(private val context: Context) : CaptureListener {
             }
 
             views.setOnClickPendingIntent(android.R.id.background, clickIntent(context, render.clickTarget))
+            // Only the full layout has the pen; the compact one has no such view.
+            if (full) {
+                if (render.showsWriteButton(size)) {
+                    views.setViewVisibility(R.id.capture_widget_write, View.VISIBLE)
+                    views.setContentDescription(
+                        R.id.capture_widget_write,
+                        CaptureWidgetRenderState.WRITE_CONTENT_DESCRIPTION
+                    )
+                    // An activity PendingIntent straight from the tap (AGENTS.md 4.B).
+                    views.setOnClickPendingIntent(
+                        R.id.capture_widget_write,
+                        WriteNoteActivity.pendingIntent(context, REQUEST_WRITE_NOTE)
+                    )
+                } else {
+                    views.setViewVisibility(R.id.capture_widget_write, View.GONE)
+                }
+            }
             return views
         }
 

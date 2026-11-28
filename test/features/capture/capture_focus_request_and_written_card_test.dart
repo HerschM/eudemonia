@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
@@ -104,7 +105,9 @@ void main() {
     if (requestBefore != null) {
       container.read(captureFocusRequestProvider.notifier).request(stored[requestBefore].id);
     }
-    await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const MaterialApp(home: CaptureScreen())));
+    // Round 6, decision 3: Save / Cancel are the shell's bar; the screen is hosted with it.
+    await tester.pumpWidget(UncontrolledProviderScope(
+        container: container, child: const MaterialApp(home: EditCommitFrame(child: CaptureScreen()))));
     await tester.pumpAndSettle();
   }
 
@@ -293,7 +296,7 @@ void main() {
       await tester.tap(find.text('Typed thought.'));
       await tester.pump();
       await tester.enterText(find.byKey(const Key('inline_edit_textfield')), 'Typed, then changed.');
-      await tester.tap(find.byKey(const Key('save_edit_button')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       final stored = (await tester.runAsync(container.read(notesRepositoryProvider).getAllNotes))!.single;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Capture widget, compact (two cells wide): round button and one short line (Record / the timer).
-     Same ids as capture_widget.xml minus the subtitle, so CaptureWidgetUpdater drives both. -->
+     Too narrow for a second touch target, so no pen. Same ids as capture_widget.xml minus the subtitle
+     and the pen, so CaptureWidgetUpdater drives both. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -27,7 +28,7 @@
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_widget_mic" />
+            android:src="@drawable/ic_capture_mic" />
     </FrameLayout>
 
     <TextView
@@ -52,7 +53,7 @@
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
         android:maxLines="1"
-        android:textColor="@color/capture_widget_text_recording"
+        android:textColor="@color/capture_recording"
         android:textSize="14sp"
         android:visibility="gone" />
 </LinearLayout>

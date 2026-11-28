@@ -279,15 +279,16 @@ void main() {
         await pumpPreview(tester, scenario: 2);
 
         // User decision 2026-11-28 (TASK-108 A): the text is edited in place; keys renamed to note_edit_*.
+        // Round 6, decision 3: Save is the shell's bar (edit_commit_save); the assertions are unchanged.
         await tester.tap(find.byKey(const Key('edit_text_button_n24')));
         await tester.pumpAndSettle();
         await tester.enterText(find.byKey(const Key('note_edit_field')), '   ');
-        await tester.tap(find.byKey(const Key('note_edit_save')));
+        await tester.tap(find.byKey(const Key('edit_commit_save')));
         await tester.pumpAndSettle();
         expect(find.text('A note cannot be empty.'), findsOneWidget);
 
         await tester.enterText(find.byKey(const Key('note_edit_field')), '**My own title**\n\nMy own words.');
-        await tester.tap(find.byKey(const Key('note_edit_save')));
+        await tester.tap(find.byKey(const Key('edit_commit_save')));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('note_edit_field')), findsNothing);
         expect(find.text('My own words.'), findsOneWidget);
@@ -518,6 +519,10 @@ void main() {
       // Back in GalleryShell - switch to Synthesis (unread count was incremented to 2 after HUD synthesis)
       await tester.tap(find.text('Synthesis (2)'));
       await tester.pumpAndSettle();
+      // Round 6, decision 7: closed notes show their whole title, so the rows are taller and #S-02
+      // may sit below the fold.
+      await tester.scrollUntilVisible(find.text('#S-02'), 200,
+          scrollable: find.descendant(of: find.byType(SynthesisScreenPreview), matching: find.byType(Scrollable)).first);
       expect(find.text('#S-02'), findsOneWidget);
 
       // Switch to Insights

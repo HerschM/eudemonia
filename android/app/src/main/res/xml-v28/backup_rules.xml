@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 to 11. A whitelist: a file not named here never leaves the phone. A cloud backup carries
+     the database and the settings; a device-to-device transfer also carries the rest of the documents
+     directory (recordings, inboxes, audio queue), less what makes no sense on another phone. Model
+     files and download records are never included. Android 12+ uses data_extraction_rules.xml.
+     Pinned by BackupRulesTest. -->
+<full-backup-content>
+    <include domain="root" path="app_flutter/default.isar" />
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    <include domain="root" path="app_flutter/" requireFlags="deviceToDeviceTransfer" />
+    <exclude domain="root" path="app_flutter/logs/" />
+    <exclude domain="root" path="app_flutter/model_load_in_progress" />
+    <exclude domain="root" path="app_flutter/default.isar.lock" />
+</full-backup-content>

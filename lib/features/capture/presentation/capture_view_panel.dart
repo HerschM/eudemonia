@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:eudemonia/features/capture/presentation/capture_view_filter.dart';
+import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 
 /// The content of the Capture view panel, opened from the bar: two groups of choices, `Show`
@@ -7,7 +8,8 @@ import 'package:eudemonia/features/theme/app_colors.dart';
 /// / Failed), each row with how many thoughts it lists. It is laid over the list by
 /// `FolderPanelOverlay`, the sliding panel Synthesis uses for its folders. Pure presentational
 /// widget. Keys: `capture_view_panel`, `capture_view_show_<name>`, `capture_view_status_<name>`
-/// (with `_count` appended for the count).
+/// (with `_count` appended for the count). The list ends [shellActionBarClearanceOf] above the
+/// bottom, so scrolled to its end the last row is clear of the shell's floating row of bubbles.
 class CaptureViewPanel extends StatelessWidget {
   final CaptureTriageFilter triage;
   final CaptureStatusFilter status;
@@ -52,10 +54,12 @@ class CaptureViewPanel extends StatelessWidget {
       key: const Key('capture_view_panel'),
       color: AppColors.surface,
       elevation: 8,
+      // The bottom is cleared by the space of the bubble row (system inset included), not by the SafeArea.
       child: SafeArea(
         right: false,
+        bottom: false,
         child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 6),
+          padding: EdgeInsets.only(top: 6, bottom: 6 + shellActionBarClearanceOf(context)),
           children: [
             const _GroupHeader('Show'),
             for (final f in CaptureTriageFilter.values)

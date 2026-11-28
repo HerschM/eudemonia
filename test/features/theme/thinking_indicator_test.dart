@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
@@ -52,6 +54,48 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.hasRunningAnimations, isFalse);
       expect(tester.binding.hasScheduledFrame, isFalse);
+    });
+
+    // Round 6, decision 9: the spark makes one full, continuous turn per 2 s loop.
+    double sparkAngle(WidgetTester tester) {
+      final t = tester.widget<Transform>(find.byKey(const Key('thinking_spark_rotation')));
+      return math.atan2(t.transform.storage[1], t.transform.storage[0]);
+    }
+
+    testWidgets('the spark turns a full circle per loop: a quarter of the loop is a quarter turn', (tester) async {
+      await pumpAt360(tester, const ThinkingIndicator(label: 'Synthesizing…'));
+
+      expect(sparkAngle(tester), closeTo(0, 1e-6));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester), closeTo(math.pi / 2, 1e-3));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester).abs(), closeTo(math.pi, 1e-3));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester), closeTo(-math.pi / 2, 1e-3));
+    });
+
+    testWidgets('the spark does not turn when animations are off or animate is false', (tester) async {
+      await pumpAt360(tester, const ThinkingIndicator(label: 'Synthesizing…'), disableAnimations: true);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester), 0);
+
+      await pumpAt360(tester, const ThinkingIndicator(label: 'Synthesizing…', animate: false));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester), 0);
+    });
+
+    testWidgets('the icon-only form draws no text and no gap, and still has its semantic label', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpAt360(tester, const ThinkingIndicator.iconOnly(semanticLabel: 'Synthesizing', iconSize: 22));
+
+      expect(find.byType(Text), findsNothing);
+      expect(find.byKey(const Key('thinking_sweep')), findsNothing);
+      expect(find.byKey(const Key('thinking_spark')), findsOneWidget);
+      expect(tester.getSize(find.byType(ThinkingIndicator)), const Size(22, 22), reason: 'just the icon');
+      expect(find.bySemanticsLabel('Synthesizing'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(sparkAngle(tester), closeTo(math.pi / 2, 1e-3), reason: 'it turns too');
+      semantics.dispose();
     });
 
     testWidgets('can be drawn without motion', (tester) async {

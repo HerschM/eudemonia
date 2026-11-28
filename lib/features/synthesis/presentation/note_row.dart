@@ -31,6 +31,10 @@ class NoteRow extends StatelessWidget {
 
   /// Whether the thinking indicator moves (a run is on) or stands still (the rewrite waits).
   final bool animateRewriting;
+
+  /// A small `Stop` beside the indicator of a [rewriting] note stops its rewrite (key
+  /// `note_rewrite_stop`); null shows none.
+  final VoidCallback? onStopRewrite;
   final NoteRowTone tone;
   final bool open;
 
@@ -57,6 +61,7 @@ class NoteRow extends StatelessWidget {
     this.folderLabel,
     this.rewriting = false,
     this.animateRewriting = false,
+    this.onStopRewrite,
     this.tone = NoteRowTone.synthesized,
     this.highlighted = false,
     this.body,
@@ -64,6 +69,9 @@ class NoteRow extends StatelessWidget {
 
   static const Duration openDuration = Duration(milliseconds: 200);
   static const double minHeight = 56;
+
+  /// The most the `Rewriting…` indicator and its Stop take of the row.
+  static const double maxRewritingWidth = 140;
 
   @override
   Widget build(BuildContext context) {
@@ -127,9 +135,9 @@ class NoteRow extends StatelessWidget {
                             children: [
                               Text(
                                 title,
-                                // An open note shows its whole title: its body does not repeat it.
-                                maxLines: open ? null : 1,
-                                overflow: open ? TextOverflow.visible : TextOverflow.ellipsis,
+                                // The whole title, open or closed (Round 6, decision 7); the body of an
+                                // open note does not repeat it.
+                                softWrap: true,
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
@@ -154,7 +162,32 @@ class NoteRow extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         if (rewriting)
-                          ThinkingIndicator(label: 'Rewriting…', animate: animateRewriting)
+                          // Scaled down rather than overflowing when the text is large; the title wraps.
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: maxRewritingWidth),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ThinkingIndicator(label: 'Rewriting…', animate: animateRewriting),
+                                  if (onStopRewrite != null)
+                                    TextButton(
+                                      key: const Key('note_rewrite_stop'),
+                                      onPressed: onStopRewrite,
+                                      style: TextButton.styleFrom(
+                                        minimumSize: const Size(44, 40),
+                                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                        visualDensity: VisualDensity.compact,
+                                        foregroundColor: AppColors.accentAction,
+                                      ),
+                                      child: const Text('Stop', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          )
                         else
                           Text(
                             timeLabel,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:eudemonia/features/home/presentation/in_place_text_editor.dart';
 import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_action_row.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_copy.dart';
+import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_markdown_view.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_text_editor.dart';
 import 'package:eudemonia/features/synthesis/presentation/raw_thoughts_list.dart';
@@ -17,9 +19,10 @@ import 'package:eudemonia/features/theme/app_colors.dart';
 /// the note copy it as plain text; the note's text has the full width. The note's title is not repeated here: its row shows it.
 /// A tap on the note's text (a tick box takes its own tap) asks to edit it ([onEditText], as the
 /// `Edit text` action does); while [editing] the text is a [NoteTextEditor] in its place (and a
-/// long press no longer copies). With [onOpenThought] a thought in the list opens in Capture.
+/// long press no longer copies), with the caret about where the text was tapped (at the end after
+/// `Edit text`). With [onOpenThought] a thought in the list opens in Capture.
 /// Pure presentational widget.
-class NoteBody extends StatelessWidget {
+class NoteBody extends StatefulWidget {
   final SynthesisCluster note;
   final bool editMode;
   final List<String> folderNames;
@@ -68,15 +71,59 @@ class NoteBody extends StatelessWidget {
   }) : assert(!editing || (onSaveText != null && onCancelEdit != null), 'an editing note needs onSaveText and onCancelEdit');
 
   @override
+  State<NoteBody> createState() => _NoteBodyState();
+}
+
+class _NoteBodyState extends State<NoteBody> {
+  /// Where the caret starts when the editing was asked for by a tap on the text.
+  int? _tapCaretOffset;
+
+  @override
+  void didUpdateWidget(covariant NoteBody oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.editing && !widget.editing) _tapCaretOffset = null;
+  }
+
+  void _editFromAction() {
+    _tapCaretOffset = null;
+    widget.onEditText();
+  }
+
+  /// The place in the note's Markdown source under [local], a point in the formatted text [maxWidth]
+  /// wide. Cheap and close, not exact: the source is laid out in the editor's style and width, its
+  /// title line (not shown in the formatted text) taken into account; the Markdown marks and the
+  /// spacing between blocks make the caret land within a line or two of the tap.
+  int _sourceOffsetAt(BuildContext context, Offset local, double maxWidth) {
+    final source = widget.note.synthesizedContent;
+    final painter = TextPainter(
+      text: TextSpan(text: source, style: DefaultTextStyle.of(context).style.merge(NoteMarkdownView.defaultStyle)),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: maxWidth);
+    final blocks = parseNoteMarkdown(source);
+    var shift = 0.0;
+    if (blocks.isNotEmpty && blocks.first.kind == NoteBlockKind.title) {
+      final title = RegExp(r'^\s*[^\n]*\n\s*').firstMatch(source);
+      if (title != null) shift = painter.getOffsetForCaret(TextPosition(offset: title.end), Rect.zero).dy;
+    }
+    final offset = painter.getPositionForOffset(local.translate(0, shift)).offset;
+    painter.dispose();
+    return offset;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
-      onLongPress: editing ? null : () => copyNote(context, note),
+      onLongPress: widget.editing ? null : () => copyNote(context, widget.note),
       child: _content(context),
     );
   }
 
   Widget _content(BuildContext context) {
+    final note = widget.note;
+    final editMode = widget.editMode;
+    final editing = widget.editing;
     final thoughtCount = note.originNotes.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,14 +132,14 @@ class NoteBody extends StatelessWidget {
           NoteActionRow(
             clusterId: note.clusterId,
             folder: note.folder,
-            folderNames: folderNames,
+            folderNames: widget.folderNames,
             styleLabel: noteStyleLabel(note.appliedStyleId),
-            canMerge: canMerge,
-            onFolderChanged: onFolderChanged,
-            onStyle: onStyle,
-            onEditText: onEditText,
-            onMerge: onMerge,
-            onDelete: onDelete,
+            canMerge: widget.canMerge,
+            onFolderChanged: widget.onFolderChanged,
+            onStyle: widget.onStyle,
+            onEditText: _editFromAction,
+            onMerge: widget.onMerge,
+            onDelete: widget.onDelete,
             // The one Copy control of Edit mode sits with the other actions.
             onCopy: () => copyNote(context, note),
           ),
@@ -109,17 +156,25 @@ class NoteBody extends StatelessWidget {
         ],
         if (editing)
           NoteTextEditor(
-            initialText: draftText ?? note.synthesizedContent,
-            onSave: onSaveText!,
-            onCancel: onCancelEdit!,
-            onChanged: onDraftChanged,
+            initialText: widget.draftText ?? note.synthesizedContent,
+            // A kept draft is another text: its caret goes to the end.
+            initialCaretOffset: (widget.draftText ?? note.synthesizedContent) == note.synthesizedContent ? _tapCaretOffset : null,
+            onSave: widget.onSaveText!,
+            onCancel: widget.onCancelEdit!,
+            onChanged: widget.onDraftChanged,
           )
         else
-          GestureDetector(
-            key: Key('note_text_tap_${note.clusterId}'),
-            behavior: HitTestBehavior.opaque,
-            onTap: onEditText,
-            child: NoteMarkdownView(text: note.synthesizedContent, hideTitle: true, onTaskToggled: onTaskToggled),
+          LayoutBuilder(
+            builder: (context, constraints) => GestureDetector(
+              key: Key('note_text_tap_${note.clusterId}'),
+              behavior: HitTestBehavior.opaque,
+              onTapUp: (details) {
+                _tapCaretOffset =
+                    _sourceOffsetAt(context, details.localPosition, constraints.maxWidth - inPlaceCaretMargin);
+                widget.onEditText();
+              },
+              child: NoteMarkdownView(text: note.synthesizedContent, hideTitle: true, onTaskToggled: widget.onTaskToggled),
+            ),
           ),
         const SizedBox(height: 10),
         Row(
@@ -135,7 +190,7 @@ class NoteBody extends StatelessWidget {
                   InkWell(
                     key: Key('expand_raw_notes_${note.clusterId}'),
                     borderRadius: BorderRadius.circular(6),
-                    onTap: onToggleThoughts,
+                    onTap: widget.onToggleThoughts,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Row(
@@ -180,8 +235,8 @@ class NoteBody extends StatelessWidget {
         if (note.isExpanded)
           RawThoughtsList(
             thoughts: note.originNotes,
-            onMoveOut: editMode ? onMoveOut : null,
-            onOpenThought: onOpenThought,
+            onMoveOut: editMode ? widget.onMoveOut : null,
+            onOpenThought: widget.onOpenThought,
           ),
       ],
     );

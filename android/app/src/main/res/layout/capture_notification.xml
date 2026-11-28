@@ -1,11 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Body of the capture notification: one status line and one button, so a thought can be
-     recorded with a single tap without expanding the notification (also on the lock screen). -->
+<!-- Body of the capture notification, the same collapsed and expanded, symbols only (Round 6,
+     decision 13). Idle: two wide buttons side by side filling the row, the microphone (records with
+     one tap, also on the lock screen) and the pen (opens WriteNoteActivity). Recording: the running
+     timer on the left and one stop button. CaptureNotificationFactory shows one set or the other. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <ImageView
+        android:id="@+id/capture_notification_record"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:background="@drawable/capture_notification_record_bg"
+        android:contentDescription="@string/capture_record_description"
+        android:scaleType="center"
+        android:src="@drawable/ic_capture_mic" />
+
+    <ImageView
+        android:id="@+id/capture_notification_write"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/capture_notification_write_bg"
+        android:contentDescription="@string/capture_write_description"
+        android:scaleType="center"
+        android:src="@drawable/ic_capture_pen" />
 
     <Chronometer
         android:id="@+id/capture_notification_chronometer"
@@ -13,31 +38,20 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
         android:maxLines="1"
         android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+        android:textColor="@color/capture_notification_timer"
         android:visibility="gone" />
 
-    <TextView
-        android:id="@+id/capture_notification_status"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAppearance="@style/TextAppearance.Compat.Notification" />
-
-    <TextView
-        android:id="@+id/capture_notification_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <ImageView
+        android:id="@+id/capture_notification_stop"
+        android:layout_width="96dp"
+        android:layout_height="40dp"
         android:layout_marginStart="12dp"
-        android:background="@drawable/capture_notification_button_bg"
-        android:maxLines="1"
-        android:minHeight="36dp"
-        android:gravity="center"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:textColor="@color/capture_on_accent"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:background="@drawable/capture_notification_stop_bg"
+        android:contentDescription="@string/capture_stop_description"
+        android:scaleType="center"
+        android:src="@drawable/ic_capture_stop"
+        android:visibility="gone" />
 </LinearLayout>

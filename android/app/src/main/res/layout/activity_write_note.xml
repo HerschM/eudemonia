@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WriteNoteActivity: a multi-line field that grows to about 8 lines and then scrolls, with Cancel
+     and Save under it. The outer padding keeps the card off the screen edges and the keyboard. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="8dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/write_note_card_bg"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <EditText
+            android:id="@+id/write_note_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/write_note_field_bg"
+            android:gravity="top|start"
+            android:hint="@string/write_note_hint"
+            android:imeOptions="flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapSentences|textAutoCorrect"
+            android:maxLines="8"
+            android:minLines="3"
+            android:paddingStart="14dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="vertical"
+            android:textColor="@color/capture_text_primary"
+            android:textColorHint="@color/capture_text_secondary"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/write_note_cancel"
+                style="@style/WriteNoteButton"
+                android:background="@drawable/write_note_cancel_bg"
+                android:text="@string/write_note_cancel"
+                android:textColor="@color/capture_text_secondary" />
+
+            <Button
+                android:id="@+id/write_note_save"
+                style="@style/WriteNoteButton"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/write_note_save_bg"
+                android:enabled="false"
+                android:text="@string/write_note_save"
+                android:textColor="@color/write_note_save_text" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

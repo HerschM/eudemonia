@@ -28,11 +28,12 @@ class WrittenNoteCapture {
   });
 
   /// Stores [text] (trimmed) as a written thought and returns it, or returns null and stores
-  /// nothing when it is empty.
-  Future<Note?> save(String text) async {
+  /// nothing when it is empty. [createdAt] is when it was typed, for a note typed in the native
+  /// compose window and saved here later (see `WrittenNoteInboxIngestor`); it defaults to now.
+  Future<Note?> save(String text, {DateTime? createdAt}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return null;
-    final createdAt = _now();
+    createdAt ??= _now();
     final note = Note(
       rawText: trimmed,
       correctedText: trimmed,

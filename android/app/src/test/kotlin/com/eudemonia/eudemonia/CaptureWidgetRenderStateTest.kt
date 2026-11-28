@@ -94,6 +94,48 @@ class CaptureWidgetRenderStateTest {
     }
 
     @Test
+    fun idleFullWidgetShowsThePenBesideTheMicrophone() {
+        val render = CaptureWidgetRenderState.from(idle, hasMicPermission = true, nowWallMs = 0, nowElapsedMs = 0)
+
+        assertTrue(render.showsWriteButton(CaptureWidgetRenderState.LayoutSize.FULL))
+        assertEquals("Write a thought", CaptureWidgetRenderState.WRITE_CONTENT_DESCRIPTION)
+    }
+
+    @Test
+    fun penNeedsNoMicrophonePermission() {
+        val render = CaptureWidgetRenderState.from(idle, hasMicPermission = false, nowWallMs = 0, nowElapsedMs = 0)
+
+        assertTrue(render.showsWriteButton(CaptureWidgetRenderState.LayoutSize.FULL))
+    }
+
+    @Test
+    fun smallestWidgetKeepsTheMicrophoneOnly() {
+        val render = CaptureWidgetRenderState.from(idle, hasMicPermission = true, nowWallMs = 0, nowElapsedMs = 0)
+
+        assertFalse(render.showsWriteButton(CaptureWidgetRenderState.LayoutSize.COMPACT))
+        assertFalse(render.showsWriteButton(CaptureWidgetRenderState.layoutSizeFor(110)))
+        assertFalse(render.showsWriteButton(CaptureWidgetRenderState.layoutSizeFor(179)))
+        assertTrue(render.showsWriteButton(CaptureWidgetRenderState.layoutSizeFor(180)))
+        assertTrue(render.showsWriteButton(CaptureWidgetRenderState.layoutSizeFor(250)))
+    }
+
+    @Test
+    fun recordingShowsNoPenAtAnySize() {
+        val recording = CaptureState(isRecording = true, startedAtMs = 1_000L)
+        val render = CaptureWidgetRenderState.from(recording, hasMicPermission = true, nowWallMs = 2_000, nowElapsedMs = 9_000)
+
+        assertFalse(render.showsWriteButton(CaptureWidgetRenderState.LayoutSize.FULL))
+        assertFalse(render.showsWriteButton(CaptureWidgetRenderState.LayoutSize.COMPACT))
+    }
+
+    @Test
+    fun theFullLayoutHasRoomForTwoTouchTargets() {
+        // The full layout's narrowest width fits the 50dp microphone and the 48dp pen with its
+        // padding and margins (7 + 50 + 12 + 9 + 48 + 7 = 133dp) and still leaves room for text.
+        assertTrue(CaptureWidgetRenderState.FULL_MIN_WIDTH_DP >= 133 + 40)
+    }
+
+    @Test
     fun compactThresholdIsTheSmallestResizableWidth() {
         assertEquals(110, CaptureWidgetRenderState.COMPACT_MIN_WIDTH_DP)
         assertTrue(CaptureWidgetRenderState.COMPACT_MIN_WIDTH_DP < CaptureWidgetRenderState.FULL_MIN_WIDTH_DP)

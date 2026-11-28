@@ -8,6 +8,22 @@ import 'package:eudemonia/features/search/presentation/search_page.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'package:eudemonia/features/theme/app_icons.dart';
 
+/// Space the bottom row leaves below its bubbles, keeping them off the system gesture area.
+const double shellActionBarBottomGap = 8.0;
+
+/// Height of the bottom row: the bubbles and the gap below them.
+const double shellActionBarHeight = glassBubbleHeight + shellActionBarBottomGap;
+
+/// How far from the bottom of the shell body the row's top lies without a system inset: its height
+/// and the floating-action-button margin the Scaffold keeps below it.
+const double shellActionBarClearance = shellActionBarHeight + kFloatingActionButtonMargin;
+
+/// What anything sitting at the foot of a shell page must leave free so the floating row of bubbles
+/// does not cover it: [shellActionBarClearance] plus the bottom system inset the Scaffold also keeps.
+/// A panel that uses this must not also pad that inset itself.
+double shellActionBarClearanceOf(BuildContext context) =>
+    shellActionBarClearance + MediaQuery.viewPaddingOf(context).bottom;
+
 /// The bottom row of the navigation shell, shown on every tab: a round pen bubble (write a
 /// thought), an obround search bubble taking the remaining width, and a round microphone bubble
 /// wired to the one [captureControllerProvider]. While recording, the search bubble shows the
@@ -39,7 +55,7 @@ class ShellActionBar extends ConsumerWidget {
     final controller = ref.read(captureControllerProvider.notifier);
     // A little extra room below keeps the bubbles clear of the system gesture area.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, shellActionBarBottomGap),
       child: SizedBox(
         width: double.infinity,
         child: Row(
@@ -79,10 +95,10 @@ class ShellActionBar extends ConsumerWidget {
                     key: const Key('floating_capture_button_active'),
                     label: 'Stop recording',
                     width: glassBubbleHeight,
-                    solidTint: const Color(0xFF0F291E),
-                    borderColor: AppColors.accentCapture,
+                    solidTint: AppColors.recordingBg,
+                    borderColor: AppColors.accentError,
                     onTap: () => _onRecordTap(context, ref),
-                    child: const Icon(Icons.stop_rounded, color: AppColors.accentCapture, size: 26),
+                    child: const Icon(Icons.stop_rounded, color: AppColors.accentError, size: 26),
                   )
                 : GlassBubble(
                     key: const Key('floating_capture_button'),

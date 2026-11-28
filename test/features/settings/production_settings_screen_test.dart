@@ -150,7 +150,7 @@ void main() {
 
     testWidgets('Open-source licences link opens the licence page with the model credits', (tester) async {
       registerModelCredits();
-      await pumpSettingsScreen(tester, height: 3000);
+      await pumpSettingsScreen(tester, height: 3600);
 
       final link = find.byKey(const Key('settings_licences_link'));
       expect(find.text('Open-source licences'), findsOneWidget);

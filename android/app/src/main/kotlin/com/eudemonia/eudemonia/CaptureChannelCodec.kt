@@ -5,6 +5,9 @@ object CaptureChannelCodec {
     const val METHOD_ON_STATE_CHANGED = "onStateChanged"
     const val METHOD_ON_CAPTURE_SAVED = "onCaptureSaved"
 
+    /** A note typed in [WriteNoteActivity] is waiting in the [WrittenNoteInbox]; no arguments. */
+    const val METHOD_ON_WRITTEN_NOTE_SAVED = "onWrittenNoteSaved"
+
     /** Every state carries the recording length limit, so Dart can show it next to its timer. */
     fun encodeState(state: CaptureState): Map<String, Any?> =
         mapOf(

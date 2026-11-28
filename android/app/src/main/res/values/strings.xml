@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="capture_widget_label">Capture thought</string>
-    <string name="capture_widget_description">One tap to record a thought from your home screen. Tap again to stop and save it.</string>
+    <string name="capture_widget_description">One tap to record a thought from your home screen, or the pen to write one. Tap again to stop and save a recording.</string>
     <string name="capture_widget_record">Record</string>
     <!-- Idle texts of the widget layouts (previews and first render); the live texts come from CaptureWidgetRenderState. -->
     <string name="capture_widget_title">Capture a thought</string>
     <string name="capture_widget_subtitle">Tap to record</string>
     <string name="capture_widget_content_description">Record a thought</string>
     <string name="capture_tile_label">Record</string>
+    <!-- Content descriptions of the notification's and the widget's symbol buttons (also in
+         CaptureNotificationContent and CaptureWidgetRenderState, which set them at runtime). -->
+    <string name="capture_record_description">Record a thought</string>
+    <string name="capture_write_description">Write a thought</string>
+    <string name="capture_stop_description">Stop and save the recording</string>
+    <!-- WriteNoteActivity. -->
+    <string name="write_note_label">Write a thought</string>
+    <string name="write_note_hint">Write a thought</string>
+    <string name="write_note_cancel">Cancel</string>
+    <string name="write_note_save">Save</string>
+    <string name="write_note_discard_question">Discard this note?</string>
+    <string name="write_note_keep_writing">Keep writing</string>
+    <string name="write_note_discard">Discard</string>
+    <string name="write_note_save_failed">The note could not be saved. Try again.</string>
 </resources>

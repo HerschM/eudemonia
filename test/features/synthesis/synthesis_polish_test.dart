@@ -88,7 +88,9 @@ void main() {
       expect(find.text('Flat visit'), findsOneWidget, reason: 'off by default');
     });
 
-    testWidgets('an open row wraps its whole title; a closed row keeps one line with an ellipsis', (tester) async {
+    // Round 6, decision 7: a note's whole title is shown, also when the note is closed (a closed row
+    // used to keep one line with an ellipsis).
+    testWidgets('an open row and a closed row both wrap the whole title', (tester) async {
       Widget row(bool open) => NoteRow(
             clusterId: 'a',
             number: '#S-01',
@@ -101,8 +103,9 @@ void main() {
       Text title() => tester.widget<Text>(find.textContaining('A long title'));
 
       await _pump(tester, row(false));
-      expect(title().maxLines, 1);
-      expect(title().overflow, TextOverflow.ellipsis);
+      expect(title().maxLines, isNull);
+      expect(title().overflow, isNot(TextOverflow.ellipsis));
+      expect(tester.getSize(find.textContaining('A long title')).height, greaterThan(20), reason: 'more than one line');
 
       await _pump(tester, row(true));
       expect(title().maxLines, isNull);

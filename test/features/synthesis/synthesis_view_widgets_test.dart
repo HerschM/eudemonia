@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudemonia/features/synthesis/presentation/folder_panel.dart';
@@ -108,6 +109,7 @@ void main() {
       String? folderLabel,
       String title = 'Flat visit',
       VoidCallback? onTap,
+      VoidCallback? onStopRewrite,
       Widget? body,
     }) =>
         NoteRow(
@@ -120,14 +122,45 @@ void main() {
           rewriting: rewriting,
           folderLabel: folderLabel,
           onTap: onTap ?? () {},
+          onStopRewrite: onStopRewrite,
           body: body,
         );
 
+    // TASK-113 (Round 6, decision 10): a rewrite can be stopped from the row.
+    testWidgets('a note being rewritten has a Stop button beside the indicator, in the same row', (tester) async {
+      var stops = 0;
+      var taps = 0;
+      await _pump(tester, row(title: 'A', rewriting: true, onStopRewrite: () => stops++, onTap: () => taps++));
+
+      final stop = find.byKey(const Key('note_rewrite_stop'));
+      expect(stop, findsOneWidget);
+      expect(find.descendant(of: stop, matching: find.text('Stop')), findsOneWidget);
+      expect((tester.getCenter(stop).dy - tester.getCenter(find.text('Rewriting…')).dy).abs(), lessThan(4),
+          reason: 'beside the indicator, no extra row');
+      expect(tester.getSize(find.byKey(const Key('note_row_a'))).height, inInclusiveRange(56, 64));
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(stop);
+      expect(stops, 1);
+      expect(taps, 0, reason: 'Stop takes its own tap');
+    });
+
+    testWidgets('no Stop without a rewrite, or when the rewrite cannot be stopped', (tester) async {
+      await _pump(tester, row(onStopRewrite: () {}));
+      expect(find.byKey(const Key('note_rewrite_stop')), findsNothing);
+
+      await _pump(tester, row(rewriting: true));
+      expect(find.text('Rewriting…'), findsOneWidget);
+      expect(find.byKey(const Key('note_rewrite_stop')), findsNothing);
+    });
+
     testWidgets('shows number, title, time, unread dot and chevron in one compact row', (tester) async {
-      await _pump(tester, row(folderLabel: 'Work'));
+      // Round 6, decision 7: the title is no longer cut to one line, and 'Flat visit' takes two lines
+      // in the wide test font; a title that fits keeps the row compact.
+      await _pump(tester, row(folderLabel: 'Work', title: 'Flat'));
 
       expect(find.text('#S-02'), findsOneWidget);
-      expect(find.text('Flat visit'), findsOneWidget);
+      expect(find.text('Flat'), findsOneWidget);
       expect(find.text('02:35 PM'), findsOneWidget);
       expect(find.text('Work'), findsOneWidget);
       expect(find.byKey(const Key('unread_dot_a')), findsOneWidget);
@@ -136,7 +169,8 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a long title ends in an ellipsis instead of overflowing 360 dp', (tester) async {
+    // Round 6, decision 7: a title is never cut, so a long one wraps instead of ending in an ellipsis.
+    testWidgets('a long title wraps instead of overflowing 360 dp', (tester) async {
       await _pump(tester, row(title: 'An extraordinarily long title that cannot possibly fit on a single narrow row', folderLabel: 'Uncategorized'));
       expect(tester.takeException(), isNull);
     });
@@ -166,7 +200,6 @@ void main() {
   group('SynthesisBar', () {
     Widget bar({
       String folderLabel = 'All notes',
-      bool filterActive = false,
       bool readMode = true,
       bool allOpen = false,
       VoidCallback? onFolderTap,
@@ -175,7 +208,6 @@ void main() {
     }) =>
         SynthesisBar(
           folderLabel: folderLabel,
-          filterActive: filterActive,
           readMode: readMode,
           allOpen: allOpen,
           onFolderTap: onFolderTap ?? () {},
@@ -183,11 +215,15 @@ void main() {
           onReadModeChanged: onReadModeChanged ?? (_) {},
         );
 
-    testWidgets('fits one row at 360 dp, also with a long folder name and the filter badge', (tester) async {
-      await _pump(tester, bar(folderLabel: 'Home improvement and gardening', filterActive: true));
+    // Round 6, decision 2: the view button shows no dot; its text names the filter instead.
+    testWidgets('fits one row at 360 dp, also with a long view name, which ends in an ellipsis', (tester) async {
+      await _pump(tester, bar(folderLabel: 'Unread · Home improvement and gardening'));
 
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const Key('synthesis_filter_badge')), findsOneWidget);
+      expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
+      final label = tester.widget<Text>(find.text('Unread · Home improvement and gardening'));
+      expect(label.maxLines, 1);
+      expect(label.overflow, TextOverflow.ellipsis);
       final folder = tester.getRect(find.byKey(const Key('synthesis_folder_button')));
       final mode = tester.getRect(find.byKey(const Key('synthesis_mode_toggle')));
       expect(folder.right, lessThanOrEqualTo(mode.left));
@@ -197,10 +233,20 @@ void main() {
       expect(mode.right, lessThanOrEqualTo(360));
     });
 
-    testWidgets('the folder button names the selection and the badge shows only while a filter is on', (tester) async {
+    testWidgets('the folder button names the selection and never shows a badge', (tester) async {
       await _pump(tester, bar());
       expect(find.text('All notes'), findsOneWidget);
       expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
+    });
+
+    // Round 6, decision 2: the text names the view, in the wording of Capture's title.
+    test('the view title names the folder and, when one is on, the read filter', () {
+      expect(synthesisViewTitle(null, SynthesisTriage.all), 'All notes');
+      expect(synthesisViewTitle('Work', SynthesisTriage.all), 'Work');
+      expect(synthesisViewTitle(null, SynthesisTriage.unread), 'Unread · All notes');
+      expect(synthesisViewTitle(null, SynthesisTriage.read), 'Read · All notes');
+      expect(synthesisViewTitle('Work', SynthesisTriage.unread), 'Unread · Work');
+      expect(synthesisViewTitle('Work', SynthesisTriage.read), 'Read · Work');
     });
 
     testWidgets('Read | Edit has book and pencil icons, semantic labels, and reports the chosen mode', (tester) async {
@@ -552,19 +598,28 @@ void main() {
   // full-height sheet. What the sheet's tests asserted about outcomes moved here (the text handed
   // over on Save, nothing on Cancel, the refusal of an empty text and its message clearing as the
   // user types); the sheet's title and full-height assertions went with the sheet.
+  // Round 6, decision 3: the editor has the full height of the text (no maximum) and Save / Cancel
+  // are the shell's bar (keys edit_commit_save / edit_commit_cancel), so the editor is hosted with
+  // that bar here; what Save and Cancel do is asserted as before.
   group('NoteTextEditor', () {
     Future<void> open(WidgetTester tester, Future<bool> Function(String) onSave, {List<String>? events}) async {
-      await _pump(
-        tester,
-        SingleChildScrollView(
-          child: NoteTextEditor(
-            initialText: '**Flat**\n- one',
-            onSave: onSave,
-            onCancel: () => events?.add('cancel'),
-            onChanged: (text) => events?.add('changed $text'),
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: EditCommitFrame(
+              child: SingleChildScrollView(
+                child: NoteTextEditor(
+                  initialText: '**Flat**\n- one',
+                  onSave: onSave,
+                  onCancel: () => events?.add('cancel'),
+                  onChanged: (text) => events?.add('changed $text'),
+                ),
+              ),
+            ),
           ),
         ),
-      );
+      ));
+      await tester.pump();
       await tester.pump();
     }
 
@@ -574,10 +629,10 @@ void main() {
       final field = tester.widget<TextField>(find.byKey(const Key('note_edit_field')));
       expect(field.controller!.text, '**Flat**\n- one');
       expect(field.controller!.selection, const TextSelection.collapsed(offset: 14));
-      expect(field.maxLines, greaterThan(1));
+      expect(field.maxLines, isNull, reason: 'Round 6, decision 3: as many lines as the text has');
       expect(field.focusNode?.hasFocus ?? true, isTrue);
-      expect(find.byKey(const Key('note_edit_save')), findsOneWidget);
-      expect(find.byKey(const Key('note_edit_cancel')), findsOneWidget);
+      expect(find.byKey(const Key('edit_commit_save')), findsOneWidget);
+      expect(find.byKey(const Key('edit_commit_cancel')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -588,13 +643,13 @@ void main() {
         saved.add(text);
         return true;
       }, events: events);
-      await tester.tap(find.byKey(const Key('note_edit_cancel')));
+      await tester.tap(find.byKey(const Key('edit_commit_cancel')));
       await tester.pump();
       expect(events, ['cancel']);
       expect(saved, isEmpty);
 
       await tester.enterText(find.byKey(const Key('note_edit_field')), 'My text');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pump();
       expect(saved, ['My text']);
       expect(events, contains('changed My text'));
@@ -606,14 +661,18 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: ListView(
-              children: [
-                const SizedBox(height: 300),
-                NoteTextEditor(initialText: 'text', onSave: (_) async => true, onCancel: () {}),
-                const SizedBox(height: 900),
-              ],
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: EditCommitFrame(
+                child: ListView(
+                  children: [
+                    const SizedBox(height: 300),
+                    NoteTextEditor(initialText: 'text', onSave: (_) async => true, onCancel: () {}),
+                    const SizedBox(height: 900),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -621,7 +680,7 @@ void main() {
       await tester.pumpAndSettle();
 
       void expectOnScreen(double bottom) {
-        for (final key in ['note_edit_field', 'note_edit_cancel', 'note_edit_save']) {
+        for (final key in ['note_edit_field', 'edit_commit_cancel', 'edit_commit_save']) {
           final rect = tester.getRect(find.byKey(Key(key)));
           expect(rect.top, greaterThanOrEqualTo(0), reason: key);
           expect(rect.bottom, lessThanOrEqualTo(bottom), reason: key);
@@ -640,7 +699,7 @@ void main() {
       await open(tester, (_) async => false);
 
       await tester.enterText(find.byKey(const Key('note_edit_field')), '');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
       expect(find.text('A note cannot be empty.'), findsOneWidget);
       expect(find.byKey(const Key('note_edit_field')), findsOneWidget);

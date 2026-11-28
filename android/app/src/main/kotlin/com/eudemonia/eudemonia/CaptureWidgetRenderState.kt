@@ -23,11 +23,24 @@ data class CaptureWidgetRenderState(
 
     enum class ClickTarget { START_CAPTURE, STOP_CAPTURE, OPEN_APP }
 
+    /**
+     * Whether the pen that opens the native compose window sits beside the microphone. Only the
+     * full layout has room for two touch targets; nothing is written while recording, and the pen
+     * needs no microphone permission.
+     */
+    fun showsWriteButton(size: LayoutSize): Boolean = !isRecording && size == LayoutSize.FULL
+
     companion object {
+        /** Content description of the pen. */
+        const val WRITE_CONTENT_DESCRIPTION = "Write a thought"
+
         /** Narrowest width the widget can be resized to (two launcher cells). */
         const val COMPACT_MIN_WIDTH_DP = 110
 
-        /** From this width the title and subtitle fit next to the button; below it only one short line does. */
+        /**
+         * From this width the title and subtitle fit between the microphone and the pen; below it
+         * only the microphone and one short line do.
+         */
         const val FULL_MIN_WIDTH_DP = 180
 
         /** Which layout fits a widget [widthDp] wide; an unknown width gets the full layout. */

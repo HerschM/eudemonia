@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/home/application/shell_state.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/models/application/model_library_controller.dart';
 import 'package:eudemonia/features/models/domain/model_catalogue.dart';
 import 'package:eudemonia/features/notes/data/notes_repository.dart';
@@ -28,6 +29,12 @@ import 'notes_view_test_support.dart';
 /// Counts the runs a style choice or a folder move starts; they never finish.
 class _Runner implements SynthesisRunner {
   int runs = 0;
+
+  /// The sessions whose rewrite the user stopped (TASK-113).
+  final List<String> stops = [];
+
+  @override
+  Future<void> stopRewrite(String clusterId) async => stops.add(clusterId);
 
   @override
   Future<SynthesisRunResult> run({required bool manual}) async {
@@ -125,7 +132,10 @@ void main() {
           synthesisRunnerProvider.overrideWithValue(runner),
           if (shellTab != null) selectedShellTabProvider.overrideWith(() => _FixedTab(shellTab)),
         ],
-        child: const MaterialApp(home: Scaffold(body: SynthesisScreen())),
+        // Round 6, decision 3: Save / Cancel moved from the note to the shell's bar; the screen is
+        // hosted with that bar (keys note_edit_save / note_edit_cancel became edit_commit_save /
+        // edit_commit_cancel; the assertions are unchanged).
+        child: const MaterialApp(home: Scaffold(body: EditCommitFrame(child: SynthesisScreen()))),
       ),
     );
     container = ProviderScope.containerOf(tester.element(find.byType(SynthesisScreen)));
@@ -406,7 +416,7 @@ void main() {
       expect(tester.widget<TextField>(find.byKey(const Key('note_edit_field'))).controller!.text, '**Flat visit**\n\n- I liked the flat.');
 
       await tester.enterText(find.byKey(const Key('note_edit_field')), '**My title**\n\nMy own words.');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('note_edit_field')), findsNothing);
@@ -425,7 +435,7 @@ void main() {
       // User decision 2026-11-28 (TASK-108 A): in-place editor; keys renamed, assertions unchanged.
       await tapAndSettle(tester, find.byKey(const Key('edit_text_button_a')));
       await tester.enterText(find.byKey(const Key('note_edit_field')), '  \n ');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(find.text('A note cannot be empty.'), findsOneWidget);
@@ -433,7 +443,7 @@ void main() {
       expect(stored('a').synthesizedContent, '**Flat visit**\n\n- I liked the flat.');
       expect(stored('a').isHandEdited, isFalse);
 
-      await tester.tap(find.byKey(const Key('note_edit_cancel')));
+      await tester.tap(find.byKey(const Key('edit_commit_cancel')));
       await tester.pumpAndSettle();
       await unmount(tester);
     });
@@ -617,15 +627,19 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('the triage chips filter, the folder button shows a badge while one is on, and the panel stays open',
+    // Round 6, decision 2: the folder button shows no dot while a filter is on; its text names it.
+    testWidgets('the triage chips filter, the folder button names the filter while one is on, and the panel stays open',
         (tester) async {
       await pumpScreen(tester, notes);
       await tapAndSettle(tester, find.byKey(const Key('synthesis_folder_button')));
+      Finder button(String text) =>
+          find.descendant(of: find.byKey(const Key('synthesis_folder_button')), matching: find.text(text));
 
       await tester.tap(find.byKey(const Key('triage_chip_unread')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('folder_panel')), findsOneWidget);
-      expect(find.byKey(const Key('synthesis_filter_badge')), findsOneWidget);
+      expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
+      expect(button('Unread · All notes'), findsOneWidget);
       expect(find.byKey(const Key('note_row_w1')), findsOneWidget);
       expect(find.byKey(const Key('note_row_w2')), findsNothing);
       expect(find.byKey(const Key('note_row_g1')), findsOneWidget);
@@ -634,10 +648,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('note_row_w1')), findsNothing);
       expect(find.byKey(const Key('note_row_w2')), findsOneWidget);
+      expect(button('Read · All notes'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('triage_chip_all')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
+      expect(button('All notes'), findsOneWidget);
       expect(find.byKey(const Key('note_row_w1')), findsOneWidget);
       await unmount(tester);
     });
@@ -996,12 +1012,12 @@ void main() {
       expect(tester.widget<TextField>(field()).controller!.text, original);
       final editable = tester.widget<EditableText>(find.descendant(of: field(), matching: find.byType(EditableText)));
       expect(editable.focusNode.hasFocus, isTrue, reason: 'focused at once');
-      expect(find.byKey(const Key('note_edit_save')), findsOneWidget);
-      expect(find.byKey(const Key('note_edit_cancel')), findsOneWidget);
+      expect(find.byKey(const Key('edit_commit_save')), findsOneWidget);
+      expect(find.byKey(const Key('edit_commit_cancel')), findsOneWidget);
       expect(find.byKey(const Key('edit_text_button_a')), findsNothing, reason: 'Read mode has no action row');
 
       await tester.enterText(field(), '**My title**\n\nMy own words.');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(field(), findsNothing);
@@ -1019,7 +1035,7 @@ void main() {
       await tapAndSettle(tester, textOf('a'));
       expect(field(), findsOneWidget);
       expect(tester.widget<TextField>(field()).controller!.text, original);
-      await tapAndSettle(tester, find.byKey(const Key('note_edit_cancel')));
+      await tapAndSettle(tester, find.byKey(const Key('edit_commit_cancel')));
       expect(field(), findsNothing);
 
       await tapAndSettle(tester, find.byKey(const Key('edit_text_button_a')));
@@ -1032,7 +1048,7 @@ void main() {
       await pumpScreen(tester, [_note('a', '#S-01', _at(0), unread: false)], prefs: openReadPrefs, height: 800);
 
       await tapAndSettle(tester, textOf('a'));
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(field(), findsNothing);
@@ -1044,7 +1060,7 @@ void main() {
       // Only trailing whitespace added: still unchanged.
       await tapAndSettle(tester, textOf('a'));
       await tester.enterText(field(), '$original\n\n');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
       expect(stored('a').isHandEdited, isFalse);
       await unmount(tester);
@@ -1055,7 +1071,7 @@ void main() {
 
       await tapAndSettle(tester, textOf('a'));
       await tester.enterText(field(), 'something else');
-      await tester.tap(find.byKey(const Key('note_edit_cancel')));
+      await tester.tap(find.byKey(const Key('edit_commit_cancel')));
       await tester.pumpAndSettle();
 
       expect(field(), findsNothing);
@@ -1072,7 +1088,7 @@ void main() {
 
       await tapAndSettle(tester, textOf('a'));
       await tester.enterText(field(), ' \n ');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(find.text('A note cannot be empty.'), findsOneWidget);
@@ -1105,14 +1121,14 @@ void main() {
 
       await tapAndSettle(tester, textOf('a'));
       expect(field(), findsOneWidget);
-      await tapAndSettle(tester, find.byKey(const Key('note_edit_cancel')));
+      await tapAndSettle(tester, find.byKey(const Key('edit_commit_cancel')));
       expect(field(), findsNothing);
 
       await editMode(tester);
       await tapAndSettle(tester, find.byKey(const Key('edit_text_button_a')));
       expect(field(), findsOneWidget);
       await tester.enterText(field(), '**Mine**\n\nMy own words.');
-      await tester.tap(find.byKey(const Key('note_edit_save')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pumpAndSettle();
 
       expect(field(), findsNothing);
@@ -1170,7 +1186,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      for (final key in ['note_edit_field', 'note_edit_cancel', 'note_edit_save']) {
+      for (final key in ['note_edit_field', 'edit_commit_cancel', 'edit_commit_save']) {
         final rect = tester.getRect(find.byKey(Key(key)));
         expect(rect.left, greaterThanOrEqualTo(0), reason: key);
         expect(rect.right, lessThanOrEqualTo(360), reason: key);
@@ -1216,6 +1232,126 @@ void main() {
 
       await tapAndSettle(tester, find.byKey(Key('raw_thought_open_${a.originNotes.first.id}')));
       expect(container.read(captureFocusRequestProvider), a.originNotes.first.id);
+      await unmount(tester);
+    });
+  });
+
+  // TASK-113, Round 6, decisions 2 and 10.
+  group('merge appends, Write again, Stop and Original words (TASK-113)', () {
+    Future<void> openStyleSheet(WidgetTester tester, String id) async {
+      await tapAndSettle(tester, find.byKey(Key('style_button_$id')));
+      if (find.byKey(const Key('rewrite_confirm_button')).evaluate().isNotEmpty) {
+        await tapAndSettle(tester, find.byKey(const Key('rewrite_confirm_button')));
+      }
+      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+    }
+
+    testWidgets('Merge appends the note under the chosen one at once: no flag, no run, the title kept as a heading',
+        (tester) async {
+      await pumpScreen(tester, [
+        _note('a', '#S-01', _at(0, 9), content: '**Small note**\n\n- Call Ana.'),
+        _note('b', '#S-02', _at(0, 11), content: '**Big note**\n\n- Plan the release.', style: manualStyleId),
+      ], prefs: openEditPrefs);
+
+      await tapAndSettle(tester, find.byKey(const Key('merge_button_a')));
+      expect(find.textContaining('nothing is rewritten'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('merge_target_b')));
+      await tester.pumpAndSettle();
+
+      final merged = container.read(synthesisRepositoryProvider).single;
+      expect(merged.synthesizedContent, '**Big note**\n\n- Plan the release.\n\n**Small note**\n\n- Call Ana.');
+      expect(merged.isReprocessing, isFalse);
+      expect(merged.isHandEdited, isTrue);
+      expect(runner.runs, 0);
+      expect(find.text('Rewriting…'), findsNothing);
+      expect(find.text('Small note'), findsOneWidget, reason: 'drawn as a heading of the merged note');
+      expect(find.text('Merged [#S-01] into #S-02'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await unmount(tester);
+    });
+
+    testWidgets('Write again flags the note in its current style and starts a run', (tester) async {
+      await pumpScreen(tester, [_note('a', '#S-01', _at(0), style: 'journal')], prefs: openEditPrefs);
+
+      await openStyleSheet(tester, 'a');
+      expect(find.text("From this note's thoughts, in the current style (Journal entry)."), findsOneWidget);
+      await tester.tap(find.byKey(const Key('style_write_again')));
+      await tester.pumpAndSettle();
+
+      expect(stored('a').appliedStyleId, 'journal');
+      expect(stored('a').isReprocessing, isTrue);
+      expect(runner.runs, 1);
+      expect(find.text('Writing #S-01 again as "Journal entry"...'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await unmount(tester);
+    });
+
+    testWidgets('Write again is not offered for a note edited by hand or in Original words', (tester) async {
+      await pumpScreen(tester, [
+        _note('h', '#S-01', _at(0, 9), style: manualStyleId),
+        _note('o', '#S-02', _at(0, 11), style: originalWordsStyleId),
+      ], prefs: openEditPrefs);
+
+      await openStyleSheet(tester, 'h');
+      expect(find.byKey(const Key('style_write_again')), findsNothing);
+      await tester.tapAt(const Offset(180, 20));
+      await tester.pumpAndSettle();
+
+      await openStyleSheet(tester, 'o');
+      expect(find.byKey(const Key('style_write_again')), findsNothing);
+      await tester.tapAt(const Offset(180, 20));
+      await tester.pumpAndSettle();
+      expect(runner.runs, 0);
+      await unmount(tester);
+    });
+
+    testWidgets('Original words makes the note its thoughts exactly, at once and without a run', (tester) async {
+      await pumpScreen(tester, [_note('a', '#S-01', _at(0))], prefs: openEditPrefs);
+
+      await openStyleSheet(tester, 'a');
+      await tester.scrollUntilVisible(find.byKey(const Key('style_original_words')), 50,
+          scrollable: find.byType(Scrollable).last);
+      await tester.tap(find.byKey(const Key('style_original_words')));
+      await tester.pumpAndSettle();
+
+      expect(stored('a').synthesizedContent, '**Flat visit**\n\nThought one of a\n\nThought two of a');
+      expect(stored('a').appliedStyleId, originalWordsStyleId);
+      expect(stored('a').isReprocessing, isFalse);
+      expect(stored('a').isUnread, isFalse);
+      expect(runner.runs, 0);
+      expect(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.text('Original words')),
+          findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await unmount(tester);
+    });
+
+    testWidgets('Stop beside Rewriting… clears the flag and tells the runner; the note is kept', (tester) async {
+      await pumpScreen(tester, [_note('a', '#S-01', _at(0), reprocessing: true)]);
+
+      final stop = find.descendant(of: find.byKey(const Key('note_row_a')), matching: find.byKey(const Key('note_rewrite_stop')));
+      expect(stop, findsOneWidget);
+      await tapAndSettle(tester, stop);
+
+      expect(stored('a').isReprocessing, isFalse);
+      expect(stored('a').synthesizedContent, '**Flat visit**\n\n- I liked the flat.');
+      expect(runner.stops, ['a']);
+      expect(find.text('Rewriting…'), findsNothing);
+      expect(find.byKey(const Key('note_rewrite_stop')), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('the view button names the folder and the read filter, with no dot', (tester) async {
+      await pumpScreen(tester, [_note('w', '#S-01', _at(0), unread: true), _note('g', '#S-02', _at(0, 11), folder: 'Garden')]);
+      Finder button(String text) =>
+          find.descendant(of: find.byKey(const Key('synthesis_folder_button')), matching: find.text(text));
+
+      expect(button('All notes'), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(const Key('synthesis_folder_button')));
+      await tapAndSettle(tester, find.byKey(const Key('triage_chip_read')));
+      await tapAndSettle(tester, find.byKey(const Key('folder_panel_row_Work')));
+
+      expect(button('Read · Work'), findsOneWidget);
+      expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
       await unmount(tester);
     });
   });

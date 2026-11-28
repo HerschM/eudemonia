@@ -314,7 +314,11 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('triage_chip_unread')));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('synthesis_filter_badge')), findsOneWidget);
+        // Round 6, decision 2: no dot on the view button; its text names the filter instead.
+        expect(find.byKey(const Key('synthesis_filter_badge')), findsNothing);
+        expect(
+            find.descendant(of: find.byKey(const Key('synthesis_folder_button')), matching: find.text('Unread · All notes')),
+            findsOneWidget);
 
         // Only #S-01 is unread
         expect(find.byKey(const Key('synthesis_cluster_card_cluster_work')),
@@ -327,6 +331,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('synthesis_cluster_card_cluster_work')), findsNothing);
         expect(find.byKey(const Key('synthesis_cluster_card_cluster_personal')), findsNothing);
+        expect(find.text('Unread · Personal'), findsOneWidget);
       },
     );
 

@@ -1,10 +1,23 @@
 import 'package:eudemonia/core/formatting/thought_timestamp.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
 
 /// The one wording for how many thoughts are waiting for Synthesis, with correct singular and plural.
 /// Shared by the Synthesis banner, the Pipeline HUD and Settings.
 String describeThoughtsReadyForSynthesis(int count) =>
     '$count ${count == 1 ? 'thought' : 'thoughts'} ready for Synthesis';
+
+/// The text of the Synthesis view button: names what is listed, `All notes` or the folder, with
+/// the read filter in front while one is on (`Unread · All notes`, `Read · Work`), in the
+/// wording of Capture's title (Round 6, decision 2).
+String synthesisViewTitle(String? folder, SynthesisTriage triage) {
+  final where = folder ?? 'All notes';
+  return switch (triage) {
+    SynthesisTriage.all => where,
+    SynthesisTriage.unread => 'Unread · $where',
+    SynthesisTriage.read => 'Read · $where',
+  };
+}
 
 /// The quiet line under the actions of a hand-edited note.
 const String handEditedNotice =

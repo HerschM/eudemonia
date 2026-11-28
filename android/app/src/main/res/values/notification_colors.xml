@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The notification's running timer sits on the system's notification background, which is light
+         in light mode: there the recording colour family is taken darker so the timer stays readable.
+         values-night/notification_colors.xml uses the recording colour itself. -->
+    <color name="capture_notification_timer">#FF9E4A41</color>
+</resources>

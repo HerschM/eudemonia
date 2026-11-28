@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
 import 'package:eudemonia/features/notes/data/note_model.dart';
 import 'package:eudemonia/features/notes/presentation/thought_card.dart';
+import 'package:eudemonia/features/theme/app_colors.dart';
 
 void main() {
   group('TASK-032 Widget Tests: Optimistic Thought Card & Audio Playback', () {
@@ -26,7 +27,8 @@ void main() {
       final containerFinder = find.byType(Container).first;
       final Container container = tester.widget(containerFinder);
       final BoxDecoration decoration = container.decoration as BoxDecoration;
-      expect(decoration.color, const Color(0xFFFEF3C7)); // Light pastel yellow
+      // Round 6, decision 5: one card colour for every state; the chip tells the state.
+      expect(decoration.color, AppColors.surface);
       expect(find.text('⏳ Enqueued'), findsOneWidget);
     });
 

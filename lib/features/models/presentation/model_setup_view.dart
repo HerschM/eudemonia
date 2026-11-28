@@ -343,7 +343,7 @@ class ModelCard extends StatelessWidget {
     return TextButton(
       key: key,
       style: TextButton.styleFrom(
-        foregroundColor: primary ? Colors.white : AppColors.textSecondary,
+        foregroundColor: primary ? AppColors.onAccent : AppColors.textSecondary,
         backgroundColor: primary ? AppColors.accentAction : Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         minimumSize: const Size(48, 36),

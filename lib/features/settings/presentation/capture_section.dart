@@ -72,7 +72,7 @@ class CaptureSection extends ConsumerWidget {
                 data: (status) => SwitchListTile(
                   secondary: Icon(
                     status.isForegroundServiceRunning ? Icons.cloud_done : Icons.cloud_off,
-                    color: status.isForegroundServiceRunning ? Colors.green : Colors.amber.shade700,
+                    color: status.isForegroundServiceRunning ? AppColors.accentCapture : AppColors.accentWarning,
                   ),
                   title: const Text('Keep capture ready in the background',
                       style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),

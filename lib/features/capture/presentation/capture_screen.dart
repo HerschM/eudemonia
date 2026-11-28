@@ -9,7 +9,9 @@ import 'package:eudemonia/features/capture/presentation/capture_view_filter.dart
 import 'package:eudemonia/features/capture/presentation/capture_view_panel.dart';
 import 'package:eudemonia/features/capture/presentation/thought_delete_wording.dart';
 import 'package:eudemonia/features/capture/thought_actions.dart';
+import 'package:eudemonia/features/capture/thought_recording_player.dart';
 import 'package:eudemonia/features/home/application/shell_state.dart';
+import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/models/application/model_library_controller.dart';
 import 'package:eudemonia/features/models/presentation/model_setup_screen.dart';
 import 'package:eudemonia/features/models/presentation/model_setup_texts.dart';
@@ -33,6 +35,9 @@ import 'package:eudemonia/features/theme/widgets/read_on_dwell.dart';
 /// Thoughts carry no folder here (folders belong to Synthesis). Machine
 /// pipeline status lives in the navigation shell's Pipeline HUD, not on this screen. The record
 /// capsule belongs to the shell, so it is on every tab.
+/// What a tap on the text of a synthesized thought says (Round 6, decision 14).
+const String synthesizedThoughtEditNotice = 'This thought is part of a note. Edit the note in Synthesis.';
+
 class CaptureScreen extends ConsumerStatefulWidget {
   const CaptureScreen({super.key});
 
@@ -247,7 +252,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
       // While a thought is scrolled to, all cards exist so it can be found wherever it is.
       scrollCacheExtent: _buildAllCards ? const ScrollCacheExtent.pixels(1e7) : null,
       // Bottom padding keeps the last card clear of the floating capsule.
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+      padding: EdgeInsets.fromLTRB(16, 12, 16, shellActionBarClearanceOf(context) + 20),
       itemCount: rows.length + 2,
       itemBuilder: (context, index) {
         if (index == 0) return _buildHeader();
@@ -264,7 +269,6 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
       children: [
         CaptureViewBar(
           title: captureViewTitle(_triageFilter, _statusFilter),
-          filterActive: _triageFilter != CaptureTriageFilter.all || _statusFilter != CaptureStatusFilter.all,
           onTap: () => setState(() => _panelOpen = !_panelOpen),
         ),
         Expanded(
@@ -322,19 +326,19 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.amber.shade100,
+            color: AppColors.accentWarning.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.amber.shade400),
+            border: Border.all(color: AppColors.accentWarning.withValues(alpha: 0.5)),
           ),
           child: Row(
             children: [
-              Icon(Icons.warning_amber_rounded, color: Colors.amber.shade900),
+              const Icon(Icons.warning_amber_rounded, color: AppColors.accentWarning),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   message,
-                  style: TextStyle(
-                    color: Colors.amber.shade900,
+                  style: const TextStyle(
+                    color: AppColors.accentWarning,
                     fontWeight: FontWeight.w600,
                     fontSize: 12,
                   ),
@@ -343,7 +347,8 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
               TextButton(
                 style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
-                  backgroundColor: Colors.amber.shade300,
+                  backgroundColor: AppColors.accentWarning.withValues(alpha: 0.18),
+                  foregroundColor: AppColors.accentWarning,
                 ),
                 child: Text(action, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                 onPressed: () async {
@@ -426,6 +431,25 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     );
   }
 
+  /// Plays or pauses a recording. A stored, transcribed thought whose file is no longer on the
+  /// phone (e.g. after a restore from a backup) says so and shows the "no longer kept" marker from
+  /// then on; a recording the queue still holds is played directly.
+  Future<void> _playRecording(Note note, String audioPath, {required bool isPersisted}) async {
+    final transcribed = note.state == ThoughtState.processed || note.state == ThoughtState.synthesized;
+    if (!isPersisted || !transcribed) {
+      await ref.read(audioPlaybackControllerProvider.notifier).togglePlayback(audioPath);
+      return;
+    }
+    final played = await ref.read(thoughtRecordingPlayerProvider).toggle(note);
+    if (played || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        behavior: SnackBarBehavior.floating,
+        content: Text('This recording is no longer on this phone.'),
+      ),
+    );
+  }
+
   Widget _buildCard(Note note) {
     final playbackState = ref.watch(audioPlaybackControllerProvider);
     final audioPath = note.originalAudioPath;
@@ -452,10 +476,9 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
       sequenceNumber: note.dailySequenceNumber,
       synthesizedSessionLabel: sessionLabel,
       onOpenSession: note.state == ThoughtState.synthesized ? () => _openSession(note) : null,
+      onTapSynthesizedText: note.state == ThoughtState.synthesized ? () => _explainSynthesizedEdit(note) : null,
       isPlaying: playbackState.isPlaying && playbackState.currentlyPlayingPath == audioPath,
-      onPlayAudio: hasAudio
-          ? () => ref.read(audioPlaybackControllerProvider.notifier).togglePlayback(audioPath)
-          : null,
+      onPlayAudio: hasAudio ? () => _playRecording(note, audioPath, isPersisted: isPersisted) : null,
       onEdit: (newText) async {
         if (!isPersisted) return;
         await ref.read(thoughtActionsProvider).editText(note, newText);
@@ -493,6 +516,28 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
         active: ref.watch(shellTabActiveProvider(ShellTab.capture)),
         onRead: markRead,
         child: card,
+      ),
+    );
+  }
+
+  /// A synthesized thought is edited in its note (Round 6, decision 14): a tap on its text says so,
+  /// floating clear of the bottom bubbles, and offers to open the note.
+  void _explainSynthesizedEdit(Note note) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        key: const Key('synthesized_edit_notice'),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.surfaceElevated,
+        duration: const Duration(seconds: 4),
+        content: const Text(synthesizedThoughtEditNotice, style: TextStyle(color: AppColors.textPrimary)),
+        action: SnackBarAction(
+          key: const Key('synthesized_edit_open_note'),
+          label: 'Open note',
+          textColor: AppColors.accentAction,
+          onPressed: () => _openSession(note),
+        ),
       ),
     );
   }

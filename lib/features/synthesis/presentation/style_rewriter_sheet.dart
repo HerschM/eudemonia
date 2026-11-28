@@ -31,18 +31,33 @@ class StylePreset {
     for (final s in noteStyles)
       StylePreset(id: s.id, name: s.label, icon: _icons[s.id] ?? Icons.draw_outlined, description: s.description),
   ];
+
+  /// The note as its thoughts were captured, without the model; the sheet's last row.
+  static const StylePreset originalWords = StylePreset(
+    id: originalWordsStyleId,
+    name: originalWordsLabel,
+    icon: Icons.format_quote,
+    description: originalWordsDescription,
+  );
 }
 
+/// The style sheet: `Write again` first (key `style_write_again`, only with [onWriteAgain]), then
+/// every style, then `Original words` (key `style_original_words`). Choosing a row closes it.
 class StyleRewriterModal extends StatelessWidget {
   final String sequenceLabel;
   final String selectedPresetId;
   final ValueChanged<StylePreset>? onSelectPreset;
+
+  /// Writes the note again from its thoughts in [selectedPresetId]; null hides the row (a note
+  /// edited by hand or in Original words has no model style to repeat).
+  final VoidCallback? onWriteAgain;
 
   const StyleRewriterModal({
     super.key,
     required this.sequenceLabel,
     this.selectedPresetId = defaultNoteStyleId,
     this.onSelectPreset,
+    this.onWriteAgain,
   });
 
   static Future<void> show(
@@ -50,6 +65,7 @@ class StyleRewriterModal extends StatelessWidget {
     required String sequenceLabel,
     String selectedPresetId = defaultNoteStyleId,
     ValueChanged<StylePreset>? onSelectPreset,
+    VoidCallback? onWriteAgain,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -64,12 +80,40 @@ class StyleRewriterModal extends StatelessWidget {
         sequenceLabel: sequenceLabel,
         selectedPresetId: selectedPresetId,
         onSelectPreset: onSelectPreset,
+        onWriteAgain: onWriteAgain,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final writeAgain = onWriteAgain;
+    final rows = <Widget>[
+      if (writeAgain != null)
+        _StyleRow(
+          key: const Key('style_write_again'),
+          icon: Icons.refresh,
+          name: 'Write again',
+          description: "From this note's thoughts, in the current style (${noteStyleLabel(selectedPresetId)}).",
+          selected: false,
+          onTap: () {
+            Navigator.pop(context);
+            writeAgain();
+          },
+        ),
+      for (final preset in [...StylePreset.defaultPresets, StylePreset.originalWords])
+        _StyleRow(
+          key: preset.id == originalWordsStyleId ? const Key('style_original_words') : null,
+          icon: preset.icon,
+          name: preset.name,
+          description: preset.description,
+          selected: preset.id == selectedPresetId,
+          onTap: () {
+            Navigator.pop(context);
+            onSelectPreset?.call(preset);
+          },
+        ),
+    ];
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
@@ -133,110 +177,9 @@ class StyleRewriterModal extends StatelessWidget {
             Flexible(
               child: ListView.separated(
                 shrinkWrap: true,
-                itemCount: StylePreset.defaultPresets.length,
+                itemCount: rows.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, index) {
-                  final preset = StylePreset.defaultPresets[index];
-                  final isSelected = preset.id == selectedPresetId;
-                  return Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(AppColors.buttonRadius),
-                      onTap: () {
-                        Navigator.pop(context);
-                        onSelectPreset?.call(preset);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: isSelected ? AppColors.surfaceElevated : AppColors.surface,
-                          borderRadius: BorderRadius.circular(AppColors.buttonRadius),
-                          border: Border.all(
-                            color: isSelected
-                                ? AppColors.borderFocus
-                                : AppColors.borderSubtle,
-                            width: isSelected ? 1.5 : 1.0,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                color: AppColors.textPrimary
-                                    .withValues(alpha: isSelected ? 0.12 : 0.06),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: Icon(preset.icon,
-                                  color: isSelected
-                                      ? AppColors.textPrimary
-                                      : AppColors.textSecondary,
-                                  size: 18),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          preset.name,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: isSelected
-                                                ? FontWeight.bold
-                                                : FontWeight.w600,
-                                            color: AppColors.textPrimary,
-                                          ),
-                                        ),
-                                      ),
-                                      if (isSelected) ...[
-                                        const SizedBox(width: 6),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 2),
-                                          decoration: BoxDecoration(
-                                            color: AppColors.textPrimary
-                                                .withValues(alpha: 0.12),
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          child: const Text(
-                                            'Active',
-                                            style: TextStyle(
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.bold,
-                                              color: AppColors.textPrimary,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    preset.description,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: AppColors.textSecondary
-                                          .withValues(alpha: 0.8),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (isSelected)
-                              const Icon(Icons.check,
-                                  color: AppColors.textPrimary, size: 20),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
+                itemBuilder: (context, index) => rows[index],
               ),
             ),
           ],
@@ -246,3 +189,120 @@ class StyleRewriterModal extends StatelessWidget {
   }
 }
 
+/// One row of the sheet: icon, name (with `Active` and a check when [selected]) and one line.
+class _StyleRow extends StatelessWidget {
+  final IconData icon;
+  final String name;
+  final String description;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _StyleRow({
+    super.key,
+    required this.icon,
+    required this.name,
+    required this.description,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isSelected = selected;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.surfaceElevated : AppColors.surface,
+            borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+            border: Border.all(
+              color: isSelected
+                  ? AppColors.borderFocus
+                  : AppColors.borderSubtle,
+              width: isSelected ? 1.5 : 1.0,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.textPrimary
+                      .withValues(alpha: isSelected ? 0.12 : 0.06),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(icon,
+                    color: isSelected
+                        ? AppColors.textPrimary
+                        : AppColors.textSecondary,
+                    size: 18),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            name,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                        if (isSelected) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: AppColors.textPrimary
+                                  .withValues(alpha: 0.12),
+                              borderRadius:
+                                  BorderRadius.circular(4),
+                            ),
+                            child: const Text(
+                              'Active',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      description,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary
+                            .withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (isSelected)
+                const Icon(Icons.check,
+                    color: AppColors.textPrimary, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

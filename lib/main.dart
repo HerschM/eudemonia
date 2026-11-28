@@ -5,6 +5,8 @@ import 'features/ai_processing/audio_queue_service.dart';
 import 'features/capture/capture_controller.dart';
 import 'features/capture/capture_inbox_ingestor.dart';
 import 'features/capture/capture_resume_scanner.dart';
+import 'features/capture/native_capture_channel.dart';
+import 'features/capture/written_note_inbox_ingestor.dart';
 import 'features/capture/recording_retention.dart';
 import 'features/capture/recording_retention_settings.dart';
 import 'features/home/main_navigation_shell.dart';
@@ -35,6 +37,15 @@ void main() async {
   CaptureResumeScanner(
     onResumed: () => container.read(captureInboxIngestorProvider).ingestPending(),
   ).start();
+
+  // Notes typed in the native compose window (the notification's and the widget's pen) wait in their
+  // own inbox. They are saved after the capture sync (so the queue's numbering is loaded), at startup,
+  // on every return to the foreground and when native says one was just saved; runs never overlap.
+  final writtenNotes = container.read(writtenNoteInboxIngestorProvider);
+  Future<void> ingestWrittenNotes() => captureSync.then((_) => writtenNotes.ingestPending());
+  unawaited(ingestWrittenNotes());
+  CaptureResumeScanner(onResumed: ingestWrittenNotes).start();
+  container.read(nativeCaptureChannelProvider).setWrittenNoteListener(() => unawaited(ingestWrittenNotes()));
 
   // Model downloads go on while the app is away; read their state again on return (FR16.1).
   container.read(modelLibraryControllerProvider);

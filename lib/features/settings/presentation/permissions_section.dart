@@ -23,12 +23,12 @@ class PermissionsSection extends ConsumerWidget {
               key: const Key('settings_permissions_attention_badge'),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: Colors.amber.shade300,
+                color: AppColors.accentWarning,
                 borderRadius: BorderRadius.circular(AppColors.badgeRadius),
               ),
               child: const Text(
                 'Needs attention',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.black87),
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.onAccent),
               ),
             )
           : null,
@@ -106,7 +106,7 @@ class _PermissionRow extends StatelessWidget {
     return ListTile(
       leading: Icon(
         granted ? grantedIcon : missingIcon,
-        color: granted ? Colors.green : Colors.amber.shade700,
+        color: granted ? AppColors.accentCapture : AppColors.accentWarning,
       ),
       title: Text(title,
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
@@ -120,10 +120,11 @@ class _PermissionRow extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.bold,
-            color: granted ? Colors.green.shade900 : Colors.black87,
+            color: granted ? AppColors.accentCapture : AppColors.accentWarning,
           ),
         ),
-        backgroundColor: granted ? Colors.green.shade100 : Colors.amber.shade300,
+        backgroundColor: (granted ? AppColors.accentCapture : AppColors.accentWarning).withValues(alpha: 0.18),
+        side: BorderSide.none,
       ),
       onTap: onTap,
     );

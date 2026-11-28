@@ -57,6 +57,9 @@ bool isSynthesisCandidate(Note note, {required bool manual, int maxAttempts = ma
 /// Every thought of a run is counted as one attempt when the run starts, so a run that dies
 /// mid-way (process killed) still counts; a thought that gets synthesized has its count reset,
 /// and a run preempted by capture takes the count back from the thoughts it did not write.
+///
+/// The user may stop the rewrite of a flagged session ([stopRewrite]); only that interrupts a
+/// write turn. The note stays as it was and the run goes on with its other work.
 class SynthesisRunner {
   /// How long the CPU is kept awake per hold; renewed before the model load and every model
   /// call, so it only has to outlast one turn including its stop timeout.
@@ -91,6 +94,10 @@ class SynthesisRunner {
 
   /// True while a write or rewrite turn is generating: a preemption then waits for the turn.
   bool _writing = false;
+
+  /// The session whose rewrite is being written now, and whether the user stopped it.
+  String? _rewritingId;
+  bool _rewriteStopped = false;
 
   /// Completes once a run holding the language model has unloaded and released it.
   Completer<void>? _released;
@@ -204,6 +211,17 @@ class SynthesisRunner {
     if (_preempted) throw const LlmCancelledException();
   }
 
+  /// The user stopped the rewrite of [clusterId] (`SessionActions.stopRewrite` has already cleared
+  /// its flag). When this run is writing that rewrite now, the model call in progress is cancelled
+  /// and its result dropped, a later piece of it is not started, and the run goes on with its
+  /// remaining work; a capture preemption that arrived meanwhile is still honoured after it.
+  /// Otherwise nothing happens: the run skips a session that is no longer flagged.
+  Future<void> stopRewrite(String clusterId) async {
+    if (_rewritingId != clusterId) return;
+    _rewriteStopped = true;
+    await _llm.cancelActiveGeneration();
+  }
+
   Future<void> _work(
     List<Note> candidates,
     Set<int> failedIds,
@@ -226,9 +244,17 @@ class SynthesisRunner {
     final engine = SynthesisEngine(
       generate: (prompt, maxTokens, {grammar}) async {
         await _wakeLock?.hold(wakeLockWindow);
+        // A rewrite the user stopped between two of its model calls starts no further call.
+        if (_rewriteStopped) throw const _RewriteStopped();
         // A write turn in progress is finished, also when it takes more than one model call.
         if (!_writing) _checkPreempted();
-        final g = await _llm.generate(prompt, maxOutputTokens: maxTokens, grammar: grammar);
+        final LlmGeneration g;
+        try {
+          g = await _llm.generate(prompt, maxOutputTokens: maxTokens, grammar: grammar);
+        } on LlmCancelledException {
+          if (_rewriteStopped) throw const _RewriteStopped();
+          rethrow;
+        }
         _logger?.info('[Synthesis] Turn: ${g.promptTokens} prompt tokens (${g.reusedPromptTokens} reused) read in '
             '${_seconds(g.readMs)}s; ${g.outputTokens} output tokens written in ${_seconds(g.writeMs)}s; '
             'threads ${g.readingThreads} reading / ${g.writingThreads} writing on cores ${g.allowedCores}.');
@@ -344,6 +370,8 @@ class SynthesisRunner {
           continue;
         }
         _checkPreempted();
+        // Stopped by the user since this pass began: there is nothing to write.
+        if (!(_sessionById(s.clusterId)?.isReprocessing ?? false)) continue;
         final all = _thoughtsOf(s);
         final plan = SessionPlan(
           existingSessionId: s.clusterId,
@@ -354,7 +382,14 @@ class SynthesisRunner {
           styleId: s.appliedStyleId,
         );
         _logger?.info('[Synthesis] Rewriting session ${s.sequenceNumber} in the ${s.appliedStyleId} style.');
-        final note = await _writeTurn(engine, plan);
+        final turn = await _rewriteTurn(engine, plan, s.clusterId);
+        if (turn.stopped) {
+          // No fallback text (FR5.5): the note stays as it was. Written again only when flagged again.
+          writtenFrom.remove(s.clusterId);
+          _logger?.info('[Synthesis] Rewrite of session ${s.sequenceNumber} stopped by the user; its note is kept.');
+          continue;
+        }
+        final note = turn.note;
         final current = _sessionById(s.clusterId);
         // Deleted, or its thoughts or style changed while the note was written: the next pass handles it.
         if (current == null || _writtenKey(current.appliedStyleId, current) != key) continue;
@@ -382,13 +417,32 @@ class SynthesisRunner {
     }
   }
 
+  /// A rewrite turn of flagged session [clusterId] that the user can stop ([stopRewrite]).
+  Future<({String? note, bool stopped})> _rewriteTurn(SynthesisEngine engine, SessionPlan plan, String clusterId) async {
+    _rewritingId = clusterId;
+    _rewriteStopped = false;
+    try {
+      final note = await _writeTurn(engine, plan);
+      return (note: note, stopped: _rewriteStopped);
+    } on _RewriteStopped {
+      return (note: null, stopped: true);
+    } finally {
+      _rewritingId = null;
+      _rewriteStopped = false;
+    }
+  }
+
   SynthesisCluster? _sessionById(String id) => _readSessions().where((s) => s.clusterId == id).firstOrNull;
 
-  /// A note edited by hand is never rewritten automatically: a flag on it (a merge, an ejected
-  /// thought) is cleared and its note kept. One without thoughts is still flagged, to be removed.
+  /// Flags that never need the model are settled before any work. A note edited by hand is never
+  /// rewritten automatically: a flag on it (an ejected thought) is cleared and its note kept. A
+  /// note in Original words is rebuilt from its thoughts at once (see
+  /// `SynthesisRepository.markForRewrite`). One without thoughts is still flagged, to be removed.
   void _clearHandEditedFlags() {
     for (final s in _readSessions()) {
-      if (s.isReprocessing && s.isHandEdited && s.originNotes.isNotEmpty) _sessions.clearReprocessing(s.clusterId);
+      if (!s.isReprocessing || s.originNotes.isEmpty) continue;
+      if (s.isHandEdited) _sessions.clearReprocessing(s.clusterId);
+      if (s.isOriginalWords) _sessions.markForRewrite(s.clusterId);
     }
   }
 
@@ -444,6 +498,11 @@ class SynthesisRunner {
     await _llm.dispose();
     _arbiter.releaseLanguage();
   }
+}
+
+/// Thrown inside a rewrite turn the user stopped; caught by `_rewriteTurn`, never leaves the run.
+class _RewriteStopped implements Exception {
+  const _RewriteStopped();
 }
 
 /// True while a synthesis run holds the language model, for the UI.

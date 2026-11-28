@@ -52,7 +52,7 @@ class _RecordingTimerBubbleState extends State<RecordingTimerBubble> {
     final text = formatRecordingTimer(DateTime.now().difference(_since), widget.maxDuration);
     return GlassBubble(
       label: 'Recording $text',
-      borderColor: AppColors.accentCapture.withValues(alpha: 0.45),
+      borderColor: AppColors.accentError.withValues(alpha: 0.45),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -60,11 +60,11 @@ class _RecordingTimerBubbleState extends State<RecordingTimerBubble> {
             key: const Key('recording_dot'),
             width: 9,
             height: 9,
-            decoration: const BoxDecoration(color: AppColors.accentCapture, shape: BoxShape.circle),
+            decoration: const BoxDecoration(color: AppColors.accentError, shape: BoxShape.circle),
           ),
           const SizedBox(width: 10),
           // The moving wave the record capsule always showed while listening.
-          const VoiceWaveIndicator(),
+          const VoiceWaveIndicator(color: AppColors.accentError),
           const SizedBox(width: 10),
           Flexible(
             child: FittedBox(
@@ -73,7 +73,7 @@ class _RecordingTimerBubbleState extends State<RecordingTimerBubble> {
                 text,
                 key: const Key('recording_timer_text'),
                 style: const TextStyle(
-                  color: AppColors.accentCapture,
+                  color: AppColors.accentError,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   fontFeatures: [FontFeature.tabularFigures()],

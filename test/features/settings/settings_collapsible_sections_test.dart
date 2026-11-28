@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:eudemonia/features/settings/presentation/phone_memory_section.dart';
+import 'package:eudemonia/features/theme/app_colors.dart';
 
 import 'fake_permission_gateway.dart';
 import 'settings_test_harness.dart';
@@ -116,7 +117,8 @@ void main() {
       expect(find.descendant(of: find.byKey(const Key(permissionsHeader)), matching: badge), findsOneWidget);
       expect(find.text('Needs attention'), findsOneWidget);
       final decoration = tester.widget<Container>(badge).decoration! as BoxDecoration;
-      expect(decoration.color, Colors.amber.shade300);
+      // Round 6, decision 5: the warning colour of the one palette.
+      expect(decoration.color, AppColors.accentWarning);
     });
 
     testWidgets('a missing notification permission shows the badge too, and it goes once granted', (tester) async {

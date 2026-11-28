@@ -41,9 +41,10 @@ enum NoteTextEdit {
 }
 
 /// What the user does to a whole session in Synthesis that decides how its note is written:
-/// choosing its style, moving it to a folder (which writes it in the folder's default style),
-/// moving one of its thoughts out into a note of its own (written in the folder's default style)
-/// and editing it by hand (after which it is never rewritten automatically).
+/// choosing its style (also writing it again in the same one, or Original words, which needs no
+/// model), moving it to a folder (which writes it in the folder's default style), moving one of
+/// its thoughts out into a note of its own (written in the folder's default style), editing it
+/// by hand (after which it is never rewritten automatically) and stopping its rewrite.
 ///
 /// The previous style is remembered only in memory, so nothing new is persisted: after a restart
 /// a pending restyle that fails falls back to organised.
@@ -58,6 +59,9 @@ class SessionActions {
   /// The user's folders, for their default styles.
   final Future<List<FolderDefinition>> Function() _folders;
 
+  /// Tells the runner that the rewrite of a session was stopped (`SynthesisRunner.stopRewrite`).
+  final Future<void> Function(String clusterId) _stopRun;
+
   /// Restyles not yet written: the style the note is still written in and the one asked for.
   final Map<String, ({String previous, String requested})> _pending = {};
 
@@ -69,12 +73,17 @@ class SessionActions {
     required this._startRun,
     required this._notify,
     this._folders = _defaultFolderList,
+    this._stopRun = _noRun,
   });
 
   static Future<List<FolderDefinition>> _defaultFolderList() async => defaultFolders;
 
-  /// Flags the session to be rewritten in [styleId] and starts a run without waiting for it.
-  /// A note edited by hand is regenerated from its thoughts like any other.
+  static Future<void> _noRun(String clusterId) async {}
+
+  /// Flags the session to be rewritten in [styleId] and starts a run without waiting for it; the
+  /// style already applied writes it again from its thoughts. A note edited by hand is
+  /// regenerated from its thoughts like any other. Original words needs no model: the note is
+  /// rebuilt at once, nothing is flagged or run, and a rewrite of it in progress is stopped.
   Future<void> applyStyle(String clusterId, String styleId) async {
     await _sessions.hydrated;
     final session = _sessions.sessionById(clusterId);
@@ -91,7 +100,8 @@ class SessionActions {
     final session = _sessions.sessionById(clusterId);
     if (session == null) return;
     _sessions.reassignFolder(clusterId, folderName);
-    if (session.isHandEdited || !folders.any((f) => f.name == folderName)) return;
+    // A note edited by hand or in Original words keeps the form the user chose for it.
+    if (session.isHandEdited || session.isOriginalWords || !folders.any((f) => f.name == folderName)) return;
     final styleId = folderDefaultStyle(folders, folderName);
     if (styleId != session.appliedStyleId) _restyle(clusterId, session.appliedStyleId, styleId);
   }
@@ -122,12 +132,44 @@ class SessionActions {
     return NoteTextEdit.saved;
   }
 
+  /// Stops the rewrite the session waits for or is in: its flag is cleared, the style its note is
+  /// still written in is put back when a restyle was pending (as after a failed restyle, without
+  /// a notice), and the runner drops the rewrite if it is writing it now. The note stays exactly
+  /// as it was, and nothing resumes later. A session that is not flagged changes nothing.
+  Future<void> stopRewrite(String clusterId) async {
+    await _sessions.hydrated;
+    final session = _sessions.sessionById(clusterId);
+    if (session == null || !session.isReprocessing) return;
+    _sessions.clearReprocessing(clusterId);
+    _restorePrevious(clusterId, session.appliedStyleId);
+    await _stopRun(clusterId);
+  }
+
   void _restyle(String clusterId, String current, String styleId) {
     // A second choice before the first was written: the note is still in the earlier style.
     final previous = _pending[clusterId]?.previous ?? current;
-    _pending[clusterId] = (previous: previous, requested: styleId);
+    final wasFlagged = _sessions.sessionById(clusterId)?.isReprocessing ?? false;
     _sessions.applyStyle(clusterId, styleId);
+    if (!(_sessions.sessionById(clusterId)?.isReprocessing ?? false)) {
+      // Written at once without the model (Original words): there is nothing to wait for.
+      _pending.remove(clusterId);
+      if (wasFlagged) unawaited(_stopRun(clusterId));
+      return;
+    }
+    _pending[clusterId] = (previous: previous, requested: styleId);
     unawaited(_startRun());
+  }
+
+  /// Puts back the style the note of [clusterId] is still written in when [styleId] was a restyle
+  /// not yet written. True when it did.
+  bool _restorePrevious(String clusterId, String styleId) {
+    final pending = _pending[clusterId];
+    if (pending != null && pending.requested != styleId) return false;
+    // A rewrite after a thought change of a note already written in this style: nothing to undo.
+    if (pending == null && (_written[clusterId] == styleId || styleId == defaultNoteStyleId)) return false;
+    _pending.remove(clusterId);
+    _sessions.restoreStyle(clusterId, pending?.previous ?? defaultNoteStyleId);
+    return true;
   }
 
   /// Called by the runner (see [RewriteFinished]). A failed restyle puts the previous style back
@@ -139,16 +181,12 @@ class SessionActions {
       if (pending?.requested == styleId) _pending.remove(clusterId);
       return;
     }
-    if (pending != null && pending.requested != styleId) return;
-    // A rewrite after a thought change of a note already written in this style: nothing to undo.
-    if (pending == null && (_written[clusterId] == styleId || styleId == defaultNoteStyleId)) return;
-    _pending.remove(clusterId);
-    _sessions.restoreStyle(clusterId, pending?.previous ?? defaultNoteStyleId);
+    if (!_restorePrevious(clusterId, styleId)) return;
     _notify(RestyleNotice(
       clusterId: clusterId,
       message: failure == tooLongForShortSummary
           ? 'This note is too long for a short summary. It is unchanged.'
-          : 'Could not rewrite this note as "${noteStyleById(styleId).label}". It is unchanged.',
+          : 'Could not rewrite this note as "${noteStyleLabel(styleId)}". It is unchanged.',
     ));
   }
 }
@@ -159,6 +197,7 @@ final Provider<SessionActions> sessionActionsProvider = Provider<SessionActions>
     // Read only when a style is chosen, so Synthesis does not build the runner up front.
     startRun: () => ref.read(synthesisRunnerProvider).run(manual: true),
     notify: (notice) => ref.read(restyleNoticeProvider.notifier).publish(notice),
+    stopRun: (clusterId) => ref.read(synthesisRunnerProvider).stopRewrite(clusterId),
     folders: () async {
       await ref.read(foldersProvider.notifier).loaded;
       return ref.read(foldersProvider);

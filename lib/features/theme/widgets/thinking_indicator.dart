@@ -2,26 +2,49 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 
-/// "The AI is thinking" indicator: a small spark that gently pulses, followed by [label] with a
-/// soft band of light sweeping across it. One animation controller, repainted in its own layer.
-/// Replaces the round spinner. Still (no pulse, no sweep) when the system asks for no animation
-/// or when [animate] is false. Pure presentational widget.
+/// "The AI is thinking" indicator: a small spark that turns one full circle per loop (with a slight
+/// pulse), followed by [label] with a soft band of light sweeping across it. [ThinkingIndicator.iconOnly]
+/// draws the turning spark alone. One animation controller, repainted in its own layer. Replaces
+/// the round spinner. Still (no turn, no pulse, no sweep) when the system asks for no animation or
+/// when [animate] is false. Pure presentational widget.
 class ThinkingIndicator extends StatefulWidget {
-  final String label;
+  /// The text drawn beside the spark; null for the icon-only form.
+  final String? label;
+
+  /// What a screen reader says; the label itself when there is one.
+  final String semanticLabel;
   final TextStyle? style;
   final Color? color;
+  final double iconSize;
 
   /// False draws the indicator without motion, e.g. for work that is queued but not running.
   final bool animate;
 
-  const ThinkingIndicator({super.key, required this.label, this.style, this.color, this.animate = true});
+  const ThinkingIndicator({
+    super.key,
+    required String this.label,
+    this.style,
+    this.color,
+    this.iconSize = 13,
+    this.animate = true,
+  }) : semanticLabel = label;
+
+  /// The spark alone, with no text and no gap; [semanticLabel] says what it stands for.
+  const ThinkingIndicator.iconOnly({
+    super.key,
+    required this.semanticLabel,
+    this.color,
+    this.iconSize = 13,
+    this.animate = true,
+  })  : label = null,
+        style = null;
 
   @override
   State<ThinkingIndicator> createState() => _ThinkingIndicatorState();
 }
 
 class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTickerProviderStateMixin {
-  static const _loop = Duration(milliseconds: 1600);
+  static const _loop = Duration(milliseconds: 2000);
 
   late final AnimationController _controller = AnimationController(vsync: this, duration: _loop);
   bool _systemAllowsMotion = true;
@@ -59,29 +82,33 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
   Widget build(BuildContext context) {
     final color = widget.color ?? AppColors.accentAI;
     final style = (widget.style ?? const TextStyle(fontSize: 11, fontWeight: FontWeight.w700))
-        .copyWith(color: Colors.white);
+        .copyWith(color: AppColors.textPrimary);
     return RepaintBoundary(
       child: Semantics(
-        label: widget.label,
+        label: widget.semanticLabel,
         excludeSemantics: true,
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
             final t = _moving ? _controller.value : 0.0;
-            // One breath per loop: 0.85 .. 1.1 of the icon size, and a small sway.
+            // One breath per loop (0.85 .. 1.1 of the icon size) while the spark makes one full turn.
             final breath = _moving ? math.sin(t * 2 * math.pi) : 0.0;
+            final label = widget.label;
             return Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Transform.rotate(
-                  angle: breath * 0.25,
+                  key: const Key('thinking_spark_rotation'),
+                  angle: t * 2 * math.pi,
                   child: Transform.scale(
                     scale: 0.975 + breath * 0.125,
-                    child: Icon(Icons.hub_outlined, key: const Key('thinking_spark'), size: 13, color: color),
+                    child: Icon(Icons.hub_outlined, key: const Key('thinking_spark'), size: widget.iconSize, color: color),
                   ),
                 ),
-                const SizedBox(width: 6),
-                _moving ? _sweptLabel(style, color, t) : Text(widget.label, style: style.copyWith(color: color)),
+                if (label != null) ...[
+                  const SizedBox(width: 6),
+                  _moving ? _sweptLabel(label, style, color, t) : Text(label, style: style.copyWith(color: color)),
+                ],
               ],
             );
           },
@@ -91,8 +118,8 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
   }
 
   /// The label in [color], with a lighter band travelling from left to right.
-  Widget _sweptLabel(TextStyle style, Color color, double t) {
-    final highlight = Color.lerp(color, Colors.white, 0.75)!;
+  Widget _sweptLabel(String label, TextStyle style, Color color, double t) {
+    final highlight = Color.lerp(color, AppColors.textPrimary, 0.75)!;
     return ShaderMask(
       key: const Key('thinking_sweep'),
       blendMode: BlendMode.srcIn,
@@ -102,7 +129,7 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
         // Sliding the gradient from one label width left to one right moves the band across, with a rest at both ends.
         transform: _SlideGradient(t),
       ).createShader(bounds),
-      child: Text(widget.label, style: style),
+      child: Text(label, style: style),
     );
   }
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification's stop button while recording: a pill in the recording colour. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/capture_recording" />
+    <corners android:radius="20dp" />
+</shape>

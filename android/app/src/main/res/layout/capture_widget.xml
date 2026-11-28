@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Capture widget, full size: round button on the left, title and subtitle on the right.
-     RemoteViews-only views; the root id lets launchers clip the card to the system corner radius on
-     Android 12+. The whole card is one tap target. See capture_widget_compact.xml for narrow sizes. -->
+<!-- Capture widget, full size: round record button on the left, title and subtitle, and the round pen
+     on the right (idle only). RemoteViews-only views; the root id lets launchers clip the card to the
+     system corner radius on Android 12+. The card is the record / stop tap target; the pen is its own
+     target and opens WriteNoteActivity. See capture_widget_compact.xml for narrow sizes. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -13,7 +14,7 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingStart="7dp"
-    android:paddingEnd="16dp">
+    android:paddingEnd="7dp">
 
     <FrameLayout
         android:id="@+id/capture_widget_button"
@@ -28,13 +29,14 @@
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_widget_mic" />
+            android:src="@drawable/ic_capture_mic" />
     </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
+        android:layout_marginEnd="9dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -56,7 +58,7 @@
             android:ellipsize="end"
             android:fontFamily="sans-serif-medium"
             android:maxLines="1"
-            android:textColor="@color/capture_widget_text_recording"
+            android:textColor="@color/capture_recording"
             android:textSize="15sp"
             android:visibility="gone" />
 
@@ -71,4 +73,22 @@
             android:textColor="@color/capture_text_secondary"
             android:textSize="12sp" />
     </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/capture_widget_write"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/capture_widget_write_button"
+        android:clickable="true"
+        android:contentDescription="@string/capture_write_description"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_capture_pen" />
+    </FrameLayout>
 </LinearLayout>

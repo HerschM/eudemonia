@@ -30,7 +30,11 @@ void main() {
     native = NativeCaptureChannel();
   });
 
-  tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+  tearDown(() {
+    messenger.setMockMethodCallHandler(channel, null);
+    native.setWrittenNoteListener(null);
+    native.clearListeners();
+  });
 
   group('commands', () {
     test('getState, start and stop parse the state map', () async {
@@ -128,6 +132,39 @@ void main() {
           {'isRecording': true, 'startedAtMs': 1700000000000, 'maxDurationMs': 300000});
 
       expect(states.single.maxDurationMs, 300000);
+    });
+
+    test('onWrittenNoteSaved reaches the written-note listener', () async {
+      var written = 0;
+      native.setListeners(onStateChanged: (_) {}, onCaptureSaved: (_) {});
+      native.setWrittenNoteListener(() => written++);
+
+      await sendFromNative('onWrittenNoteSaved', null);
+
+      expect(written, 1);
+    });
+
+    test('the written-note listener is told even when no capture listeners are set', () async {
+      var written = 0;
+      native.setWrittenNoteListener(() => written++);
+
+      await sendFromNative('onWrittenNoteSaved', null);
+      native.setListeners(onStateChanged: (_) {}, onCaptureSaved: (_) {});
+      native.clearListeners();
+      await sendFromNative('onWrittenNoteSaved', null);
+
+      expect(written, 2);
+    });
+
+    test('a written-note event does not reach the capture listeners', () async {
+      final states = <NativeCaptureState>[];
+      final saved = <PendingCapture>[];
+      native.setListeners(onStateChanged: states.add, onCaptureSaved: saved.add);
+
+      await sendFromNative('onWrittenNoteSaved', null);
+
+      expect(states, isEmpty);
+      expect(saved, isEmpty);
     });
 
     test('clearListeners stops delivery', () async {

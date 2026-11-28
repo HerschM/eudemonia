@@ -13,6 +13,7 @@ import 'package:eudemonia/features/settings/settings_screen.dart';
 import 'package:eudemonia/features/capture/capture_controller.dart';
 import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudemonia/features/synthesis/presentation/synthesis_screen.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/home/presentation/shell_top_bar.dart';
 
@@ -136,40 +137,49 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
 
     final keyboardUp = MediaQuery.viewInsetsOf(context).bottom > 0;
     final isRecording = ref.watch(captureControllerProvider);
+    final editing = ref.watch(activeInPlaceEditProvider) != null;
     return Scaffold(
       backgroundColor: AppColors.background,
       // The bottom row (write, search, record) belongs to the shell, so it shows on both tabs; being
       // the floating action button, a SnackBar is laid out above it and never covers it.
-      // While the keyboard is up the row would sit on the text being edited (the in-place editors
-      // of both screens) and on their Save / Cancel; it steps aside, except during a recording,
-      // whose stop button must stay within reach.
-      floatingActionButton: keyboardUp && !isRecording ? null : const ShellActionBar(),
+      // While the keyboard is up or a text is edited in place (Round 6, decision 3) the row would sit
+      // on the text; it steps aside, except during a recording, whose stop button must stay within
+      // reach: while editing it then goes under the Save / Cancel bar.
+      floatingActionButton: editing || (keyboardUp && !isRecording) ? null : const ShellActionBar(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      body: Column(
-        children: [
-          ShellTopBar(
-            controller: _tabController,
-            captureLabel: _formatTabTitle('Capture', totalCaptureUnread),
-            synthesisLabel: _formatTabTitle('Synthesis', totalSynthesisUnread),
-            onOpenSettings: _openSettings,
-          ),
-          Expanded(
-            // The top row already sits below the status bar: the pages must not leave that room
-            // a second time (a page's own SafeArea would).
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              // Swiping the body moves between the stages like the bar does; each page keeps its state.
-              child: TabBarView(
-                controller: _tabController,
-                children: const [
-                  CaptureScreen(),
-                  SynthesisScreen(),
-                ],
+      // An in-place edit's Save / Cancel bar sits under the pages, on the keyboard.
+      body: EditCommitFrame(
+        below: editing && isRecording ? const ShellActionBar() : null,
+        child: Column(
+          children: [
+            ShellTopBar(
+              controller: _tabController,
+              captureLabel: _formatTabTitle('Capture', totalCaptureUnread),
+              synthesisLabel: _formatTabTitle('Synthesis', totalSynthesisUnread),
+              onOpenSettings: _openSettings,
+            ),
+            Expanded(
+              // The top row already sits below the status bar: the pages must not leave that room
+              // a second time (a page's own SafeArea would). Read inside the Scaffold's body, whose
+              // metrics no longer hold the keyboard: the body already ends on it, and a page's own
+              // Scaffold must not make room for it a second time (the empty band above the keyboard).
+              child: Builder(
+                builder: (context) => MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  // Swiping the body moves between the stages like the bar does; each page keeps its state.
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: const [
+                      CaptureScreen(),
+                      SynthesisScreen(),
+                    ],
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

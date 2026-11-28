@@ -43,7 +43,7 @@ class SynthesisCluster {
   final List<SynthesisOriginNote> originNotes;
   final bool isExpanded;
   final bool isReprocessing; // True when marked yellow for re-synthesis
-  final String appliedStyleId; // The style its note is written in, an id of [noteStyles] or [manualStyleId].
+  final String appliedStyleId; // An id of [noteStyles], [manualStyleId] or [originalWordsStyleId].
   final bool isUnread; // Toggles electric blue unread indicator dot
   final bool isActionExtracted; // True when action extraction pass completed (Green)
 
@@ -69,6 +69,9 @@ class SynthesisCluster {
 
   /// The user edited the note by hand ([manualStyleId]): it is never rewritten automatically.
   bool get isHandEdited => appliedStyleId == manualStyleId;
+
+  /// The note is its thoughts exactly as captured ([originalWordsStyleId]): it never needs the model.
+  bool get isOriginalWords => appliedStyleId == originalWordsStyleId;
 
   SynthesisCluster copyWith({
     String? clusterId,

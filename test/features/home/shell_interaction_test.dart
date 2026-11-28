@@ -201,7 +201,8 @@ void main() {
         clusters: [_session('s0', '#S-01', DateTime.now())],
       );
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.textContaining('in Pipeline'), findsOneWidget);
+      // Round 6, decision 6: the chip is symbols only; its words are its tooltip.
+      expect(find.byTooltip('1 in pipeline'), findsOneWidget);
 
       // Start from the Pipeline HUD.
       await tester.tap(find.byKey(const Key('top_ai_pipeline_pill')));
@@ -212,15 +213,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
 
       expect(runner.runs, 1);
-      expect(find.text('Synthesizing…'), findsOneWidget, reason: 'the pill');
-      expect(find.textContaining('in Pipeline'), findsNothing);
+      // Round 6, decision 6: the pill shows the turning spark and the tooltip `Synthesizing`, no text.
+      expect(find.byTooltip('Synthesizing'), findsOneWidget, reason: 'the pill');
+      expect(find.byTooltip('1 in pipeline'), findsNothing);
+      expect(find.text('Synthesizing…'), findsNothing, reason: 'no words in the pill');
 
       // On the Synthesis screen the banner shows it too.
       await tester.tap(find.text('Synthesis'));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byKey(const Key('synthesize_now_banner_button')), findsOneWidget);
-      expect(find.text('Synthesizing…'), findsNWidgets(2), reason: 'pill and banner');
+      expect(find.text('Synthesizing…'), findsOneWidget, reason: 'the banner (the pill has no text now, Round 6, decision 6)');
       final banner = find.byKey(const Key('synthesize_now_banner_button'));
       expect(tester.widget<InkWell>(find.descendant(of: banner, matching: find.byType(InkWell))).onTap, isNull);
 
@@ -228,7 +231,7 @@ void main() {
       await tester.tap(find.byKey(const Key('top_ai_pipeline_pill')));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Synthesizing…'), findsNWidgets(3), reason: 'pill, banner and HUD');
+      expect(find.text('Synthesizing…'), findsNWidgets(2), reason: 'banner and HUD (the pill has no text now, Round 6, decision 6)');
       await tester.tap(find.byKey(const Key('close_pipeline_hud_button')));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));

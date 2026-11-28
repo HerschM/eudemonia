@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/notes/data/note_model.dart';
 import 'package:eudemonia/features/notes/presentation/thought_card.dart';
 
@@ -12,23 +14,30 @@ void main() {
     ValueChanged<String>? onCopy,
     VoidCallback? onTap,
     VoidCallback? onPlay,
+    VoidCallback? onTapSynthesizedText,
     bool highlighted = false,
   }) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: ThoughtCard(
-          note: note,
-          sequenceNumber: 12,
-          onEdit: onEdit,
-          onCopy: onCopy,
-          onTap: onTap,
-          onPlayAudio: onPlay,
-          onDelete: () {},
-          highlighted: highlighted,
+    // Round 6, decision 3: Save / Cancel are the shell's bar; the card is hosted with it.
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        home: Scaffold(
+          body: EditCommitFrame(
+            child: ThoughtCard(
+              note: note,
+              sequenceNumber: 12,
+              onEdit: onEdit,
+              onCopy: onCopy,
+              onTap: onTap,
+              onPlayAudio: onPlay,
+              onDelete: () {},
+              highlighted: highlighted,
+              onTapSynthesizedText: onTapSynthesizedText,
+            ),
+          ),
         ),
       ),
     ));
@@ -47,7 +56,7 @@ void main() {
       expect(find.byKey(const Key('inline_edit_textfield')), findsOneWidget);
       expect(tester.widget<TextField>(find.byKey(const Key('inline_edit_textfield'))).controller!.text, 'Water the plants.');
       await tester.enterText(find.byKey(const Key('inline_edit_textfield')), 'Water the ferns.');
-      await tester.tap(find.byKey(const Key('save_edit_button')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pump();
       expect(edits, ['Water the ferns.'], reason: 'saved through the same onEdit path as the Edit button');
       expect(find.text('Water the ferns.'), findsOneWidget);
@@ -155,7 +164,7 @@ void main() {
       await tester.tap(find.text('Typed.'));
       await tester.pump();
       await tester.enterText(find.byKey(const Key('inline_edit_textfield')), 'Typed, edited.');
-      await tester.tap(find.byKey(const Key('save_edit_button')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pump();
       expect(edits, ['Typed, edited.']);
       expect(find.byKey(const Key('delete_note_button')), findsOneWidget);
@@ -175,6 +184,57 @@ void main() {
           lessThanOrEqualTo(tester.getRect(find.byKey(const Key('written_note_marker'))).left));
       expect(tester.getRect(find.byKey(const Key('written_note_marker'))).right,
           lessThanOrEqualTo(tester.getRect(find.byKey(const Key('unread_dot'))).left));
+    });
+  });
+
+  // Round 6, decision 8: the marker is a plain pen in exactly the play button's box.
+  group('written note marker, aligned like the play button (Round 6, decision 8)', () {
+    testWidgets('the pen is a plain pen and fills exactly the box of the play button of an identical voice card', (tester) async {
+      final createdAt = DateTime(2026, 11, 28, 9, 5);
+      await pumpCard(tester, Note(correctedText: 'Same text.', isWritten: true, isRead: true, createdAt: createdAt),
+          onCopy: (_) {}, onEdit: (_) {});
+      final pen = tester.getRect(find.byKey(const Key('written_note_marker')));
+      expect(find.descendant(of: find.byKey(const Key('written_note_marker')), matching: find.byIcon(Icons.edit_outlined)),
+          findsOneWidget);
+      expect(find.byIcon(Icons.edit_note), findsNothing);
+
+      await pumpCard(tester, Note(correctedText: 'Same text.', originalAudioPath: '/a.wav', isRead: true, createdAt: createdAt),
+          onCopy: (_) {}, onEdit: (_) {}, onPlay: () {});
+      final play = tester.getRect(find.byKey(const Key('play_audio_button')));
+
+      expect(pen, play, reason: 'same size, same place in the row, same vertical alignment');
+    });
+  });
+
+  // Round 6, decision 14: a synthesized thought is edited in its note; a tap on its text says so.
+  group('a tap on the text of a synthesized thought (Round 6, decision 14)', () {
+    testWidgets('calls onTapSynthesizedText and counts as a card tap; no editor opens', (tester) async {
+      var told = 0;
+      var taps = 0;
+      await pumpCard(tester, Note(correctedText: 'In a note.', state: ThoughtState.synthesized),
+          onEdit: (_) {}, onTap: () => taps++, onTapSynthesizedText: () => told++);
+      await tester.tap(find.text('In a note.'));
+      await tester.pump();
+      expect(told, 1);
+      expect(taps, 1, reason: 'it still marks the thought read');
+      expect(find.byKey(const Key('inline_edit_textfield')), findsNothing);
+    });
+
+    testWidgets('a long press on it still copies; a waiting thought still edits and never calls it', (tester) async {
+      var told = 0;
+      final copied = <String>[];
+      await pumpCard(tester, Note(correctedText: 'In a note.', state: ThoughtState.synthesized),
+          onCopy: copied.add, onTapSynthesizedText: () => told++);
+      await tester.longPress(find.text('In a note.'));
+      await tester.pump();
+      expect(copied, ['In a note.']);
+      expect(told, 0);
+
+      await pumpCard(tester, Note(correctedText: 'Waiting.'), onEdit: (_) {}, onTapSynthesizedText: () => told++);
+      await tester.tap(find.text('Waiting.'));
+      await tester.pump();
+      expect(told, 0);
+      expect(find.byKey(const Key('inline_edit_textfield')), findsOneWidget);
     });
   });
 

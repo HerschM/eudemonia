@@ -62,6 +62,17 @@ void main() {
       );
     });
 
+    test('a note in Original words loses the words of this thought, without the model', () {
+      expect(
+        describeThoughtDeleteConsequence(
+          session: _session(thoughts: [1, 2], style: originalWordsStyleId),
+          noteId: 1,
+          thoughtCreatedAt: created,
+        ),
+        'Note #S-02 "Garden plans" will lose the words of this thought.',
+      );
+    });
+
     test('a note edited by hand keeps its text: only the list of its thoughts shrinks', () {
       expect(
         describeThoughtDeleteConsequence(

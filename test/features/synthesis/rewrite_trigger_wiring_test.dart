@@ -132,7 +132,9 @@ void main() {
     expect(runner.runs, 0);
   });
 
-  test('a merge starts a run that rewrites the merged note', () async {
+  // Round 6, decision 10: merging appends and is finished at once, so a merge no longer flags the
+  // merged note or starts a run (it used to flag it and start one).
+  test('a merge flags nothing and starts no run', () async {
     await store.put(_session('a', 1));
     await store.put(_session('b', 2));
     final repo = await launch();
@@ -140,8 +142,8 @@ void main() {
     repo.mergeClusters('b', 'a');
     await pumpEventQueue();
 
-    expect(container.read(synthesisRepositoryProvider).single.isReprocessing, isTrue);
-    expect(runner.runs, 1);
+    expect(container.read(synthesisRepositoryProvider).single.isReprocessing, isFalse);
+    expect(runner.runs, 0);
   });
 
   test('a thought moved to another note starts a run', () async {
@@ -198,7 +200,8 @@ void main() {
     final repo = await launch();
     container.read(pendingQueueCountProvider.notifier).setCount(1);
 
-    repo.mergeClusters('b', 'a');
+    // Round 6, decision 10: a merge no longer sets a flag, so the flag comes from a style choice.
+    repo.applyStyle('a', 'journal');
     await pumpEventQueue();
     expect(runner.runs, 0);
 
@@ -214,7 +217,8 @@ void main() {
     final capture = container.read(captureControllerProvider.notifier) as _Capture;
     capture.setRecording(true);
 
-    repo.mergeClusters('b', 'a');
+    // Round 6, decision 10: a merge no longer sets a flag, so the flag comes from a style choice.
+    repo.applyStyle('a', 'journal');
     await pumpEventQueue();
     expect(runner.runs, 0);
 

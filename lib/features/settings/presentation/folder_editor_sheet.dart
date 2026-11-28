@@ -326,7 +326,7 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
                 ),
                 onPressed: _busy ? null : _save,
                 child: const Text('Save',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white)),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.onAccent)),
               ),
               if (!_isNew) ...[
                 const SizedBox(height: 8),

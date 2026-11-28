@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The two stages of the navigation shell, in tab order.
@@ -50,3 +51,37 @@ class CaptureFocusRequestNotifier extends Notifier<int?> {
 
 final captureFocusRequestProvider =
     NotifierProvider<CaptureFocusRequestNotifier, int?>(CaptureFocusRequestNotifier.new);
+
+/// A text being edited in place (a thought on Capture, a note's text on Synthesis), as the shell's
+/// Save / Cancel bar sees it: [save] and [cancel] do what that editor's owner does on Save and Cancel.
+class InPlaceEdit {
+  final VoidCallback save;
+  final VoidCallback cancel;
+
+  InPlaceEdit({required this.save, required this.cancel});
+}
+
+/// The in-place edit that is open, if any. Transient UI state: an editor registers itself when it
+/// opens and is cleared when it closes or goes away. One at a time: while one is active, another
+/// is refused.
+class ActiveInPlaceEditNotifier extends Notifier<InPlaceEdit?> {
+  @override
+  InPlaceEdit? build() => null;
+
+  /// Makes [edit] the active one. False, and nothing changes, while another edit is active.
+  bool begin(InPlaceEdit edit) {
+    if (state != null && !identical(state, edit)) return false;
+    state = edit;
+    return true;
+  }
+
+  /// Clears [edit] if it is the active one (a later edit is left alone). Safe after the container
+  /// went away: an editor disposed with the app has nothing left to clear.
+  void end(InPlaceEdit edit) {
+    if (!ref.mounted || !identical(state, edit)) return;
+    state = null;
+  }
+}
+
+final activeInPlaceEditProvider =
+    NotifierProvider<ActiveInPlaceEditNotifier, InPlaceEdit?>(ActiveInPlaceEditNotifier.new);

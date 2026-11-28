@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudemonia/features/notes/data/note_model.dart';
 import 'package:eudemonia/features/notes/presentation/thought_card.dart';
 
@@ -11,15 +13,20 @@ void main() {
     ValueChanged<String>? onCopy,
     VoidCallback? onLongPress,
   }) async {
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: ThoughtCard(
-          note: note,
-          sequenceNumber: 4,
-          onCopy: onCopy,
-          onLongPress: onLongPress,
-          onDelete: () {},
-          onEdit: (_) {},
+    // Round 6, decision 3: Save / Cancel are the shell's bar; the card is hosted with it.
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        home: Scaffold(
+          body: EditCommitFrame(
+            child: ThoughtCard(
+              note: note,
+              sequenceNumber: 4,
+              onCopy: onCopy,
+              onLongPress: onLongPress,
+              onDelete: () {},
+              onEdit: (_) {},
+            ),
+          ),
         ),
       ),
     ));
@@ -56,7 +63,7 @@ void main() {
       await tester.tap(find.byKey(const Key('edit_text_button')));
       await tester.pump();
       await tester.enterText(find.byKey(const Key('inline_edit_textfield')), 'After.');
-      await tester.tap(find.byKey(const Key('save_edit_button')));
+      await tester.tap(find.byKey(const Key('edit_commit_save')));
       await tester.pump();
 
       await tester.tap(find.byKey(const Key('thought_copy_button')));

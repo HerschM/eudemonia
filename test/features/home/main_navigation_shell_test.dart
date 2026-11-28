@@ -133,7 +133,8 @@ void main() {
         // 3. Pipeline HUD Pill shows active pending count
         expect(find.byKey(const Key('top_ai_pipeline_pill')), findsOneWidget);
         // Total pending = 1 (queue) + 2 (processed notes ready to cluster) = 3
-        expect(find.textContaining('in Pipeline ▾'), findsOneWidget);
+        // Round 6, decision 6: symbols only; the words are the chip's tooltip.
+        expect(find.byTooltip('3 in pipeline'), findsOneWidget);
 
         // 4. Tab Zero-Suppression Rules
         // Capture has 2 unread notes + 1 queue item = 3

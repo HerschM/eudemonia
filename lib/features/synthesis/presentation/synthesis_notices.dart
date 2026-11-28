@@ -35,7 +35,7 @@ class ChooseWritingModelCard extends StatelessWidget {
             key: const Key('choose_writing_model_button'),
             style: TextButton.styleFrom(
               backgroundColor: AppColors.accentAction,
-              foregroundColor: Colors.white,
+              foregroundColor: AppColors.onAccent,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               minimumSize: const Size(48, 32),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),

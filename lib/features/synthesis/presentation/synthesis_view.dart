@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudemonia/features/synthesis/presentation/folder_panel.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_copy.dart';
@@ -83,6 +84,9 @@ class SynthesisView extends StatelessWidget {
   /// A thought of a note was tapped: go to it in Capture (by its id).
   final ValueChanged<int>? onOpenThought;
 
+  /// The Stop beside a note's `Rewriting…`: stop the rewrite it waits for or is in. Null shows no Stop.
+  final ValueChanged<SynthesisCluster>? onStopRewrite;
+
   const SynthesisView({
     super.key,
     required this.notes,
@@ -123,6 +127,7 @@ class SynthesisView extends StatelessWidget {
     this.onCancelEdit,
     this.onDraftChanged,
     this.onOpenThought,
+    this.onStopRewrite,
     this.keptIds = const {},
     this.highlightedId,
     this.buildAll = false,
@@ -165,7 +170,7 @@ class SynthesisView extends StatelessWidget {
       // While a note is scrolled to, all of them exist so it can be found wherever it is.
       scrollCacheExtent: buildAll ? const ScrollCacheExtent.pixels(1e7) : null,
       // The bottom padding keeps the last note clear of the floating record capsule (as on Capture).
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, shellActionBarClearanceOf(context) + 20),
       itemCount: leading.length + entries.length,
       itemBuilder: (context, index) {
         if (index < leading.length) return leading[index];
@@ -180,8 +185,7 @@ class SynthesisView extends StatelessWidget {
       child: Column(
         children: [
           SynthesisBar(
-            folderLabel: folder ?? 'All notes',
-            filterActive: triage != SynthesisTriage.all,
+            folderLabel: synthesisViewTitle(folder, triage),
             readMode: readMode,
             allOpen: allOpen,
             onFolderTap: onFolderButton,
@@ -236,6 +240,7 @@ class SynthesisView extends StatelessWidget {
           folderLabel: folder == null ? note.folder : null,
           rewriting: note.isReprocessing,
           animateRewriting: synthesisBusy,
+          onStopRewrite: note.isReprocessing && onStopRewrite != null ? () => onStopRewrite!(note) : null,
           tone: tone,
           open: open,
           highlighted: highlightedId == id,

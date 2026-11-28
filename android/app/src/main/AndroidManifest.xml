@@ -13,7 +13,12 @@
     <application
         android:label="Eudemonia"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:backupAgent=".EudemoniaBackupAgent"
+        android:fullBackupOnly="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -41,6 +46,21 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+        <!-- The compose window the notification's and the widget's pen open. Its own task affinity,
+             launched with NEW_TASK, puts it in a task of its own, so it never brings MainActivity's
+             task to the front; excludeFromRecents and finishAndRemoveTask leave no trace of that task.
+             No showWhenLocked: it is never shown over the lock screen. Rotation does not recreate it. -->
+        <activity
+            android:name=".WriteNoteActivity"
+            android:exported="false"
+            android:label="@string/write_note_label"
+            android:taskAffinity="com.eudemonia.eudemonia.write_note"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@style/WriteNoteTheme"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
+            android:windowSoftInputMode="stateAlwaysVisible|adjustResize" />
 
         <service
             android:name=".EudemoniaForegroundService"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- On the dark notification background the timer has the recording colour itself. -->
+    <color name="capture_notification_timer">@color/capture_recording</color>
+</resources>

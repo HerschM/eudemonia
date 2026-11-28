@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Save's label: on-accent while enabled, the secondary text colour while there is nothing to save. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/capture_text_secondary" android:state_enabled="false" />
+    <item android:color="@color/capture_on_accent" />
+</selector>

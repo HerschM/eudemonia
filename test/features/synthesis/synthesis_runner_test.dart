@@ -1950,4 +1950,499 @@ void main() {
       expect(wake.holds, isEmpty);
     });
   });
+
+  // TASK-113, Round 6, decision 10: merging appends at once, a rewrite can be stopped, and a note
+  // in Original words never needs the model.
+  group('merging, stopping a rewrite and Original words (TASK-113)', () {
+    late List<RestyleNotice> notices;
+    late List<Future<SynthesisRunResult>> runs;
+    late SynthesisRunner r;
+    late SessionActions acts;
+
+    setUp(() {
+      notices = [];
+      runs = [];
+    });
+
+    /// One runner and the actions wired to it as in the app: the runner reports rewrites to the
+    /// actions, and the actions tell the runner of a stop.
+    SessionActions wire({CpuWakeLock? wakeLock, List<FolderDefinition> folders = defaultFolders}) {
+      final c = app();
+      r = SynthesisRunner(
+        folders: () async => folders,
+        notes: notes,
+        sessions: c.read(synthesisRepositoryProvider.notifier),
+        readSessions: () => c.read(synthesisRepositoryProvider),
+        llm: llm,
+        lifecycle: lifecycle,
+        arbiter: arbiter,
+        profile: () => activeProfile,
+        isCaptureActive: () => captureActive,
+        modelsDir: () async => '/models',
+        wakeLock: wakeLock,
+        onRunningChanged: runningChanges.add,
+        onRewriteFinished: (id, style, f) => acts.rewriteFinished(id, style, f),
+      );
+      return acts = SessionActions(
+        sessions: c.read(synthesisRepositoryProvider.notifier),
+        startRun: () {
+          final run = r.run(manual: true);
+          runs.add(run);
+          return run;
+        },
+        notify: notices.add,
+        folders: () async => folders,
+        stopRun: r.stopRewrite,
+      );
+    }
+
+    ThoughtActions thoughtActions() => ThoughtActions(
+          notes: notes,
+          sessions: app().read(synthesisRepositoryProvider.notifier),
+          startRewrite: () {
+            final run = r.run(manual: true);
+            runs.add(run);
+            return run;
+          },
+        );
+
+    SynthesisCluster byId(String id) => sessions().firstWhere((s) => s.clusterId == id);
+
+    group('a merge', () {
+      test('appends the source under the target with its title as a heading, flags nothing and starts no run',
+          () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 600, state: ThoughtState.synthesized);
+        await storeSession(session('big', 'Work', '**Release plan**\n\n- Plan the release.', [x]));
+        await storeSession(session('small', 'Work', '**Venue**\n\n- Book the venue.', [y]).copyWith(isUnread: true));
+        app().read(synthesisRepositoryProvider);
+        wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        app().read(synthesisRepositoryProvider.notifier).mergeClusters('small', 'big');
+
+        final merged = sessions().single;
+        expect(merged.clusterId, 'big');
+        expect(merged.synthesizedContent, '**Release plan**\n\n- Plan the release.\n\n**Venue**\n\n- Book the venue.');
+        expect(merged.isReprocessing, isFalse);
+        expect(merged.isUnread, isFalse, reason: 'the user\'s own action');
+        expect(merged.appliedStyleId, defaultNoteStyleId);
+        expect(merged.originNotes.map((o) => o.id), [x.id, y.id]);
+        expect(merged.sessionStart, x.createdAt);
+        expect(merged.sessionEnd, y.createdAt);
+        expect(merged.sessionDuration, const Duration(minutes: 600));
+        expect(runs, isEmpty);
+        expect(engine.prompts, isEmpty);
+      });
+
+      test('a hand-edited target stays edited by hand; a flag it already had stays', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 10, state: ThoughtState.synthesized);
+        final z = await thought('Call Ana.', 20, state: ThoughtState.synthesized);
+        await storeSession(session('mine', 'Work', '**Mine**\n\nMy words.', [x], style: manualStyleId));
+        await storeSession(session('flagged', 'Work', '**Old**', [y], reprocessing: true, style: 'journal'));
+        await storeSession(session('src', 'Work', '**Ana**\n\n- Call Ana.', [z]));
+        final repo = app().read(synthesisRepositoryProvider.notifier);
+        await repo.hydrated;
+
+        repo.mergeClusters('src', 'mine');
+        expect(byId('mine').synthesizedContent, '**Mine**\n\nMy words.\n\n**Ana**\n\n- Call Ana.');
+        expect(byId('mine').isHandEdited, isTrue);
+        expect(byId('mine').isReprocessing, isFalse);
+
+        repo.mergeClusters('mine', 'flagged');
+        expect(byId('flagged').isReprocessing, isTrue);
+        expect(byId('flagged').appliedStyleId, 'journal');
+      });
+
+      test('into a note in Original words rebuilds it from all its thoughts, without the model', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('orig', 'Work', '**Release**\n\nPlan the release.', [x], style: originalWordsStyleId));
+        await storeSession(session('src', 'Work', '**Venue**\n\n- Book the venue.', [y]));
+        final repo = app().read(synthesisRepositoryProvider.notifier);
+        await repo.hydrated;
+
+        repo.mergeClusters('src', 'orig');
+
+        final s = sessions().single;
+        expect(s.synthesizedContent, '**Release**\n\nPlan the release.\n\nBook the venue.');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.isReprocessing, isFalse);
+      });
+    });
+
+    group('Stop', () {
+      test('during a rewrite keeps the note, clears the flag, and the run goes on to the next flagged note', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 300, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale one.', [x], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale two.', [y], reprocessing: true));
+        final held = Completer<void>();
+        engine.responder = (p) {
+          if (!promptThoughts(p).contains('Plan the release.')) return defaultReply(p);
+          if (!held.isCompleted) held.complete();
+          return null; // holds until the generation is stopped
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final run = r.run(manual: false);
+        await held.future;
+        await a.stopRewrite('s1');
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(byId('s1').synthesizedContent, 'Stale one.');
+        expect(byId('s1').isReprocessing, isFalse);
+        expect(byId('s2').synthesizedContent, 'Book the venue.');
+        expect(byId('s2').isReprocessing, isFalse);
+        expect(engine.prompts.where((p) => promptThoughts(p).contains('Plan the release.')), hasLength(1),
+            reason: 'the stopped rewrite is not tried again in the same run');
+        expect(notices, isEmpty, reason: 'a stop is not a failure');
+        expectModelReleased();
+
+        // Nothing resumes later: the flag is gone.
+        await app().read(synthesisRepositoryProvider.notifier).pendingWrites;
+        expect((await store.loadAll()).firstWhere((s) => s.clusterId == 's1').isReprocessing, isFalse);
+        expect(await r.run(manual: false), SynthesisRunResult.nothingToDo);
+      });
+
+      test('of a pending restyle puts back the style the note is still written in', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Organised text.', [x]));
+        final held = Completer<void>();
+        engine.responder = (p) {
+          if (!held.isCompleted) held.complete();
+          return null;
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.applyStyle('s1', 'journal');
+        expect(byId('s1').appliedStyleId, 'journal');
+        await held.future;
+        await a.stopRewrite('s1');
+
+        expect(await runs.single, SynthesisRunResult.completed);
+        final s = byId('s1');
+        expect(s.appliedStyleId, defaultNoteStyleId);
+        expect(s.synthesizedContent, 'Organised text.');
+        expect(s.isReprocessing, isFalse);
+        expect(notices, isEmpty);
+      });
+
+      test('of a note waiting for its turn clears its flag; the run never writes it', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 300, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale one.', [x], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale two.', [y], reprocessing: true));
+        final held = Completer<void>();
+        final release = Completer<void>();
+        String? first;
+        engine.responder = (p) {
+          if (held.isCompleted) return defaultReply(p);
+          first = promptThoughts(p).single;
+          held.complete();
+          return release.future.then((_) => defaultReply(p));
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final run = r.run(manual: false);
+        await held.future;
+        final waiting = first == 'Plan the release.' ? 's2' : 's1';
+        await a.stopRewrite(waiting);
+        release.complete();
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(engine.prompts, hasLength(1));
+        expect(byId(waiting).synthesizedContent, startsWith('Stale'));
+        expect(byId(waiting).isReprocessing, isFalse);
+      });
+
+      test('between the pieces of a long rewrite prevents the next piece', () async {
+        String words(String w) => List.filled(300, w).join(' ');
+        final x = await thought('${words('alpha')}.', 0, state: ThoughtState.synthesized);
+        final y = await thought('${words('beta')}.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale long.', [x, y], reprocessing: true));
+        final wake = _HookedWakeLock();
+        final a = wire(wakeLock: wake);
+        // The hold before the second piece's model call: the first piece has been answered.
+        wake.onHold = () async {
+          if (engine.prompts.length == 1) await a.stopRewrite('s1');
+        };
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        expect(await r.run(manual: false), SynthesisRunResult.completed);
+
+        expect(engine.prompts, hasLength(1));
+        expect(byId('s1').synthesizedContent, 'Stale long.');
+        expect(byId('s1').isReprocessing, isFalse);
+      });
+
+      test('a recording that asked for speech during the stopped rewrite still preempts the run afterwards', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 300, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale one.', [x], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale two.', [y], reprocessing: true));
+        final held = Completer<void>();
+        String? first;
+        engine.responder = (p) {
+          if (held.isCompleted) return defaultReply(p);
+          first = promptThoughts(p).single;
+          held.complete();
+          return null;
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final run = r.run(manual: false);
+        await held.future;
+        final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        expect(arbiter.holder, HeavyModel.language, reason: 'a write turn is not interrupted by capture');
+        final stopped = first == 'Plan the release.' ? 's1' : 's2';
+        await a.stopRewrite(stopped);
+
+        expect(await run, SynthesisRunResult.preempted);
+        await speech;
+        expect(engine.prompts, hasLength(1), reason: 'no turn starts once the speech model is asked for');
+        expect(byId(stopped).synthesizedContent, startsWith('Stale'));
+        expect(byId(stopped).isReprocessing, isFalse);
+        final other = stopped == 's1' ? 's2' : 's1';
+        expect(byId(other).isReprocessing, isTrue, reason: 'left for the next run');
+        expect(log.indexOf('llm-dispose'), lessThan(log.indexOf('stt-load')));
+        expect(arbiter.holder, HeavyModel.speech);
+      });
+
+      test('a stop followed by a recording during the next rewrite still preempts the run', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 300, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale one.', [x], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale two.', [y], reprocessing: true));
+        final firstHeld = Completer<void>();
+        final secondHeld = Completer<void>();
+        final release = Completer<void>();
+        String? first;
+        engine.responder = (p) {
+          if (!firstHeld.isCompleted) {
+            first = promptThoughts(p).single;
+            firstHeld.complete();
+            return null;
+          }
+          secondHeld.complete();
+          return release.future.then((_) => defaultReply(p));
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final run = r.run(manual: false);
+        await firstHeld.future;
+        await a.stopRewrite(first == 'Plan the release.' ? 's1' : 's2');
+        await secondHeld.future;
+        final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        release.complete();
+
+        // The last write turn is finished and committed, the run completes, then speech loads.
+        expect(await run, SynthesisRunResult.completed);
+        await speech;
+        expect(sessions().every((s) => !s.isReprocessing), isTrue);
+        expect(log.indexOf('llm-dispose'), lessThan(log.indexOf('stt-load')));
+        expect(arbiter.holder, HeavyModel.speech);
+      });
+
+      test('the first writing of new thoughts cannot be stopped', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Plan the release.', [x]));
+        final b = await thought('Book the venue.', 10);
+        final held = Completer<void>();
+        final release = Completer<void>();
+        engine.responder = (p) {
+          if (isOrganise(p)) return defaultReply(p);
+          held.complete();
+          return release.future.then((_) => defaultReply(p));
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final run = r.run(manual: false);
+        await held.future;
+        await a.stopRewrite('s1');
+        release.complete();
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(byId('s1').synthesizedContent, 'Plan the release. Book the venue.');
+        expect((await reload(b)).state, ThoughtState.synthesized);
+      });
+
+      test('a stop with no rewrite going changes nothing; an unknown note is ignored', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Note.', [x], style: 'journal'));
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.stopRewrite('s1');
+        await a.stopRewrite('nope');
+
+        expect(byId('s1').appliedStyleId, 'journal');
+        expect(byId('s1').isReprocessing, isFalse);
+        expect(runs, isEmpty);
+      });
+    });
+
+    group('Original words', () {
+      test('choosing it makes the note its title and its thoughts in time order; no flag, no run, still read',
+          () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release plan**\n\n- Plan the release on Monday.', [y, x]));
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.applyStyle('s1', originalWordsStyleId);
+
+        final s = sessions().single;
+        expect(s.synthesizedContent, '**Release plan**\n\nPlan the release.\n\nMove it to Monday.');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.isReprocessing, isFalse);
+        expect(s.isUnread, isFalse);
+        expect(runs, isEmpty);
+        expect(engine.prompts, isEmpty);
+      });
+
+      test('chosen while a rewrite of the note is going stops that rewrite', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nOld.', [x]));
+        final held = Completer<void>();
+        engine.responder = (p) {
+          if (!held.isCompleted) held.complete();
+          return null;
+        };
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.applyStyle('s1', 'journal');
+        await held.future;
+        await a.applyStyle('s1', originalWordsStyleId);
+
+        expect(await runs.single, SynthesisRunResult.completed);
+        final s = sessions().single;
+        expect(s.synthesizedContent, '**Release**\n\nPlan the release.');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.isReprocessing, isFalse);
+        expect(notices, isEmpty);
+      });
+
+      test('survives a store round trip: the style is not reset to organised after a restart', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nOld.', [x]));
+        final a = wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+        await a.applyStyle('s1', originalWordsStyleId);
+        await app().read(synthesisRepositoryProvider.notifier).pendingWrites;
+
+        final next = ProviderContainer(overrides: [
+          notesRepositoryProvider.overrideWithValue(notes),
+          synthesisSessionStoreProvider.overrideWithValue(store),
+          folderStoreProvider.overrideWithValue(MemoryFolderStore()),
+        ]);
+        addTearDown(next.dispose);
+        next.read(synthesisRepositoryProvider);
+        await next.read(synthesisRepositoryProvider.notifier).hydrated;
+
+        final restored = next.read(synthesisRepositoryProvider).single;
+        expect(restored.appliedStyleId, originalWordsStyleId);
+        expect(restored.isOriginalWords, isTrue);
+        expect(restored.synthesizedContent, '**Release**\n\nPlan the release.');
+        expect(noteStyleLabel(restored.appliedStyleId), 'Original words');
+      });
+
+      test('a thought edited or deleted rebuilds the text at once, without a flag or a run', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nPlan the release.\n\nMove it to Monday.', [x, y],
+            style: originalWordsStyleId));
+        wire();
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await thoughtActions().editText(x, 'Plan the big release.');
+        expect(sessions().single.synthesizedContent, '**Release**\n\nPlan the big release.\n\nMove it to Monday.');
+        expect(sessions().single.isReprocessing, isFalse);
+
+        await thoughtActions().delete(y);
+        expect(sessions().single.synthesizedContent, '**Release**\n\nPlan the big release.');
+        expect(sessions().single.isReprocessing, isFalse);
+        expect(sessions().single.appliedStyleId, originalWordsStyleId);
+        expect(runs, isEmpty);
+      });
+
+      test('a thought moved in or out rebuilds both notes in Original words at once', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        final z = await thought('Book the venue.', 20, state: ThoughtState.synthesized);
+        await storeSession(session('o1', 'Work', '**One**\n\nPlan the release.\n\nMove it to Monday.', [x, y],
+            style: originalWordsStyleId));
+        await storeSession(session('o2', 'Work', '**Two**\n\nBook the venue.', [z], style: originalWordsStyleId));
+        final repo = app().read(synthesisRepositoryProvider.notifier);
+        await repo.hydrated;
+
+        repo.ejectRawNoteToTarget('o1', 'o2', y.id);
+
+        expect(byId('o1').synthesizedContent, '**One**\n\nPlan the release.');
+        expect(byId('o2').synthesizedContent, '**Two**\n\nMove it to Monday.\n\nBook the venue.');
+        expect(sessions().every((s) => !s.isReprocessing), isTrue);
+
+        repo.ejectRawNoteToIndependent('o2', z.id);
+        expect(byId('o2').synthesizedContent, '**Two**\n\nMove it to Monday.');
+        expect(byId('o2').isReprocessing, isFalse);
+      });
+
+      test('a new thought filed into it is appended by the run itself, with no write turn', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nPlan the release.', [x], style: originalWordsStyleId));
+        final b = await thought('Move it to Monday.', 10);
+        wire();
+
+        expect(await r.run(manual: false), SynthesisRunResult.completed);
+
+        expect(engine.prompts.where((p) => !isOrganise(p)), isEmpty);
+        final s = sessions().single;
+        expect(s.synthesizedContent, '**Release**\n\nPlan the release.\n\nMove it to Monday.');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.originNotes.map((o) => o.id), [x.id, b.id]);
+        expect((await reload(b)).state, ThoughtState.synthesized);
+      });
+
+      test('moving it to a folder with another default style keeps Original words', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nPlan the release.', [x], style: originalWordsStyleId));
+        final a = wire(folders: const [
+          FolderDefinition(name: 'Work', description: 'w'),
+          FolderDefinition(name: 'Personal', description: 'p', defaultStyleId: 'journal'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ]);
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.moveToFolder('s1', 'Personal');
+
+        final s = sessions().single;
+        expect(s.folder, 'Personal');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.isReprocessing, isFalse);
+        expect(runs, isEmpty);
+      });
+    });
+  });
+}
+
+/// A wake lock whose every hold first awaits [onHold], to act between two model calls.
+class _HookedWakeLock implements CpuWakeLock {
+  Future<void> Function()? onHold;
+
+  @override
+  Future<void> hold(Duration timeout) async => onHold?.call();
+
+  @override
+  Future<void> release() async {}
 }

@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 
 /// The bar at the top of the Synthesis tab, one row that fits 360 dp: on the left the folder
-/// button (the current selection, `All notes ▾` or a folder's name, with a small badge while a
-/// triage filter is on), on the right the open-all / collapse-all toggle and the Read | Edit
-/// switch. Pure presentational widget.
+/// button (the current view, `All notes ▾`, a folder's name or `Unread · Work`; no dot, its text
+/// names the filter, Round 6 decision 2), on the right the open-all / collapse-all toggle and
+/// the Read | Edit switch. Pure presentational widget.
 class SynthesisBar extends StatelessWidget {
-  /// `All notes` or the name of the selected folder.
+  /// What is listed (see `synthesisViewTitle`); a long text ends in an ellipsis on one line.
   final String folderLabel;
-
-  /// A triage filter other than All is on; the folder button shows a badge.
-  final bool filterActive;
   final bool readMode;
 
   /// Every listed note is open: the toggle then collapses them, otherwise it opens them.
@@ -22,7 +19,6 @@ class SynthesisBar extends StatelessWidget {
   const SynthesisBar({
     super.key,
     required this.folderLabel,
-    required this.filterActive,
     required this.readMode,
     required this.allOpen,
     required this.onFolderTap,
@@ -39,7 +35,7 @@ class SynthesisBar extends StatelessWidget {
           Expanded(
             child: Align(
               alignment: Alignment.centerLeft,
-              child: _FolderButton(label: folderLabel, filterActive: filterActive, onTap: onFolderTap),
+              child: _FolderButton(label: folderLabel, onTap: onFolderTap),
             ),
           ),
           const SizedBox(width: 4),
@@ -62,10 +58,9 @@ class SynthesisBar extends StatelessWidget {
 
 class _FolderButton extends StatelessWidget {
   final String label;
-  final bool filterActive;
   final VoidCallback onTap;
 
-  const _FolderButton({required this.label, required this.filterActive, required this.onTap});
+  const _FolderButton({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -97,14 +92,6 @@ class _FolderButton extends StatelessWidget {
                   ),
                 ),
                 const Icon(Icons.arrow_drop_down, size: 20, color: AppColors.accentAction),
-                if (filterActive)
-                  Container(
-                    key: const Key('synthesis_filter_badge'),
-                    width: 8,
-                    height: 8,
-                    margin: const EdgeInsets.only(left: 2),
-                    decoration: const BoxDecoration(color: AppColors.accentAction, shape: BoxShape.circle),
-                  ),
               ],
             ),
           ),
@@ -174,7 +161,7 @@ class _Segment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? Colors.white : AppColors.textSecondary;
+    final color = selected ? AppColors.onAccent : AppColors.textSecondary;
     return Semantics(
       label: semanticLabel,
       button: true,

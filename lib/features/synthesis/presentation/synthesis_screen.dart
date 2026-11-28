@@ -11,6 +11,7 @@ import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudemonia/features/synthesis/application/unwritten_thoughts.dart';
 import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudemonia/features/synthesis/presentation/manual_synthesis.dart';
@@ -188,6 +189,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
   }
 
+  /// Opens the style sheet. `Write again` writes the note from its thoughts in its current style
+  /// (as choosing that style does); a note edited by hand or in Original words has no model style
+  /// to repeat, so it gets no such row.
   Future<void> _chooseStyle(SynthesisCluster note) async {
     if (note.isHandEdited && !await confirmRewriteOfHandEditedNote(context)) return;
     if (!mounted) return;
@@ -195,6 +199,12 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       context,
       sequenceLabel: note.sequenceNumber,
       selectedPresetId: note.appliedStyleId,
+      onWriteAgain: note.isHandEdited || note.isOriginalWords
+          ? null
+          : () {
+              unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, note.appliedStyleId));
+              _showMessage('Writing ${note.sequenceNumber} again as "${noteStyleLabel(note.appliedStyleId)}"...');
+            },
       onSelectPreset: (preset) {
         unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, preset.id));
         _showMessage('Applying style "${preset.name}" to ${note.sequenceNumber}...');
@@ -238,6 +248,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     return true;
   }
 
+  /// Merges [note] into the chosen one at once (Round 6, decision 10): no run is started.
   void _merge(SynthesisCluster note, List<SynthesisCluster> notes) {
     NoteMergeModal.show(
       context,
@@ -366,6 +377,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         onMerge: (note) => _merge(note, notes),
         onDelete: (note) => unawaited(_delete(note)),
         onMoveOut: (note, thought) => _moveOut(note, thought, notes),
+        onStopRewrite: (note) => unawaited(ref.read(sessionActionsProvider).stopRewrite(note.clusterId)),
       ),
     );
   }

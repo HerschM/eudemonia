@@ -128,7 +128,8 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Consolidate all raw notes from ${sourceCluster.sequenceNumber} into another session. The target session will turn Yellow and re-synthesize a combined narrative.',
+              // Round 6, decision 10: a merge appends and is finished at once.
+              'Move every thought of ${sourceCluster.sequenceNumber} into another note. Its text is added underneath that note\'s text; nothing is rewritten.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.4,

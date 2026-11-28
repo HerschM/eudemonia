@@ -2,14 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:eudemonia/features/home/presentation/pipeline_status_chip.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 
-/// The one row under the status bar: the pipeline status chip on the left, the Capture | Synthesis
-/// tabs taking the remaining width, and the Settings gear on the right. There is no app title:
-/// the space goes to the notes. The chip scales its text down before the tabs give way.
+/// The one row under the status bar, laid out evenly: the pipeline status chip on the left, the
+/// Capture | Synthesis tab pill taking the remaining width, and the Settings gear on the right.
+/// Chip and gear are the same 44 dp circle, 12 dp from their screen edges, with the same gap to
+/// the 44 dp tab pill, all on one centre line; each has a 48 dp touch box. There is no app title:
+/// the space goes to the notes.
 class ShellTopBar extends StatelessWidget {
   final TabController controller;
   final String captureLabel;
   final String synthesisLabel;
   final VoidCallback onOpenSettings;
+
+  /// Screen edge to a touch box: the 12 dp to the visible circle less the 2 dp the box reaches out.
+  static const double _edgeInset = 12.0 - (shellTopTapSize - shellTopCircleSize) / 2;
+
+  /// Touch box to the tab pill: 8 dp between the visible circle and the pill, less that same 2 dp.
+  static const double _tapBoxToPill = 8.0 - (shellTopTapSize - shellTopCircleSize) / 2;
 
   const ShellTopBar({
     super.key,
@@ -24,14 +32,15 @@ class ShellTopBar extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: Padding(
-        padding: const EdgeInsets.only(left: 12.0, top: 4.0, bottom: 4.0),
+        // 12 dp from the edge to each visible circle: its touch box reaches 2 dp further out.
+        padding: const EdgeInsets.fromLTRB(_edgeInset, 4.0, _edgeInset, 4.0),
         child: Row(
           children: [
             const PipelineStatusChip(),
-            const SizedBox(width: 8.0),
+            const SizedBox(width: _tapBoxToPill),
             Expanded(
               child: Container(
-                height: 44.0,
+                height: shellTopCircleSize,
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(AppColors.pillRadius),
@@ -63,10 +72,24 @@ class ShellTopBar extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(width: _tapBoxToPill),
             IconButton(
               key: const Key('settings_gear_button'),
               tooltip: 'Settings',
-              icon: const Icon(Icons.settings_outlined, color: AppColors.textSecondary, size: 22.0),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: shellTopTapSize, height: shellTopTapSize),
+              icon: Container(
+                key: const Key('settings_gear_circle'),
+                width: shellTopCircleSize,
+                height: shellTopCircleSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.surface,
+                  border: Border.all(color: AppColors.borderSubtle, width: 1.0),
+                ),
+                child: const Icon(Icons.settings_outlined, color: AppColors.textSecondary, size: 22.0),
+              ),
               onPressed: onOpenSettings,
             ),
           ],

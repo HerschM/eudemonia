@@ -47,7 +47,9 @@ void main() {
         (tester) async {
       await pumpShell(tester, 3);
 
-      expect(find.text('3 in Pipeline ▾'), findsOneWidget);
+      // Round 6, decision 6: the chip is symbols only; the count is its badge and its tooltip.
+      expect(find.byTooltip('3 in pipeline'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('top_ai_pipeline_circle')), matching: find.text('3')), findsOneWidget);
       expect(find.text('Capture (3)'), findsOneWidget);
     });
 
@@ -55,7 +57,8 @@ void main() {
         (tester) async {
       await pumpShell(tester, 0);
 
-      expect(find.text('In Sync ▾'), findsOneWidget);
+      // Round 6, decision 6: the chip is symbols only; `In sync` is its tooltip.
+      expect(find.byTooltip('In sync'), findsOneWidget);
       expect(find.text('Capture'), findsOneWidget);
     });
 

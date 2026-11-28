@@ -19,14 +19,23 @@ void main() {
   List<Note> unreadThoughts() => [for (var i = 0; i < 12; i++) Note(correctedText: 'Thought $i', state: ThoughtState.processed)];
   final unreadNotes = [for (var i = 1; i <= 12; i++) shellTestCluster(i, unread: true)];
 
+  // Round 6, decision 6: the chip is symbols only; its states are told apart by tooltip and
+  // semantic label (`In sync`, `N in pipeline`, `Synthesizing`), no longer by the texts
+  // `In Sync ▾`, `N in Pipeline ▾` and `Synthesizing…`.
   const states = <String, PipelineStatus>{
-    'In Sync ▾': PipelineStatus(),
-    '12 in Pipeline ▾': PipelineStatus(readyThoughts: 12),
-    'Synthesizing…': PipelineStatus(synthesizing: true),
+    'In sync': PipelineStatus(),
+    '12 in pipeline': PipelineStatus(readyThoughts: 12),
+    'Synthesizing': PipelineStatus(synthesizing: true),
   };
 
+  final chipFinder = find.byKey(const Key('top_ai_pipeline_pill'));
+  final chipCircle = find.byKey(const Key('top_ai_pipeline_circle'));
+  final gearFinder = find.byKey(const Key('settings_gear_button'));
+  final gearCircle = find.byKey(const Key('settings_gear_circle'));
+
   for (final entry in states.entries) {
-    testWidgets('the top row fits 360 dp with "${entry.key}" on the chip and two-digit counts', (tester) async {
+    testWidgets('the top row fits 360 dp with the chip "${entry.key}" and two-digit counts, evenly laid out',
+        (tester) async {
       final realFont = await loadRealFonts();
       await shell.pump(tester, notes: unreadThoughts(), clusters: unreadNotes, status: entry.value, initialIndex: 0);
 
@@ -34,29 +43,44 @@ void main() {
       expect(find.byType(AppBar), findsNothing);
       expect(find.text('Capture (12)'), findsOneWidget);
       expect(find.text('Synthesis (12)'), findsOneWidget);
-      if (entry.key != 'Synthesizing…') expect(find.text(entry.key), findsOneWidget);
-      if (entry.key == 'Synthesizing…') expect(find.textContaining('Synthesizing'), findsOneWidget);
+      expect(find.byTooltip(entry.key), findsOneWidget);
+      // No words in the chip.
+      expect(find.descendant(of: chipFinder, matching: find.textContaining(RegExp('[A-Za-z]'))), findsNothing);
 
-      final chip = tester.getRect(find.byKey(const Key('top_ai_pipeline_pill')));
+      final chip = tester.getRect(chipFinder);
+      final circle = tester.getRect(chipCircle);
       final tabs = tester.getRect(find.byType(TabBar));
-      final gear = tester.getRect(find.byKey(const Key('settings_gear_button')));
-      debugPrint('top row "${entry.key}": chip ${chip.left.toStringAsFixed(1)}..${chip.right.toStringAsFixed(1)} '
-          '(w ${chip.width.toStringAsFixed(1)}), tabs ${tabs.left.toStringAsFixed(1)}..${tabs.right.toStringAsFixed(1)} '
-          '(w ${tabs.width.toStringAsFixed(1)}), gear ${gear.left.toStringAsFixed(1)}..${gear.right.toStringAsFixed(1)} '
-          '(w ${gear.width.toStringAsFixed(1)})');
+      final gear = tester.getRect(gearFinder);
+      final gearDisc = tester.getRect(gearCircle);
 
       // Left to right, in the screen, not touching each other.
       expect(chip.left, greaterThanOrEqualTo(0));
       expect(chip.right, lessThanOrEqualTo(tabs.left));
       expect(tabs.right, lessThanOrEqualTo(gear.left));
       expect(gear.right, lessThanOrEqualTo(360));
-      // One row under the status bar: all three vertically inside the same band.
+      // One row under the status bar, on one centre line.
       expect(tabs.top, lessThan(60));
-      expect(chip.center.dy, closeTo(tabs.center.dy, 1));
-      expect(gear.center.dy, closeTo(tabs.center.dy, 1));
+      expect(circle.center.dy, closeTo(tabs.center.dy, 0.5));
+      expect(gearDisc.center.dy, closeTo(tabs.center.dy, 0.5));
+      expect(chip.center.dy, closeTo(tabs.center.dy, 0.5));
+      expect(gear.center.dy, closeTo(tabs.center.dy, 0.5));
 
-      // The tab labels sit inside their tab; set in the phone's font they keep their full size
-      // (the chip gives way first, and these texts fit it unscaled).
+      // Symmetric: chip and gear are the same 44 dp circle, 12 dp from their screen edges, and the
+      // gaps either side of the 44 dp tab pill are equal.
+      expect(circle.size, const Size(44, 44));
+      expect(gearDisc.size, const Size(44, 44));
+      expect(tester.getSize(find.ancestor(of: find.byType(TabBar), matching: find.byType(Container)).first).height, 44);
+      expect(circle.left, closeTo(12, 0.01));
+      expect(360 - gearDisc.right, closeTo(12, 0.01));
+      expect(tabs.left - circle.right, closeTo(gearDisc.left - tabs.right, 0.01));
+
+      // Tap targets of at least 48 x 48.
+      for (final target in [chip, gear]) {
+        expect(target.width, greaterThanOrEqualTo(48));
+        expect(target.height, greaterThanOrEqualTo(48));
+      }
+
+      // The tab labels sit inside their tab and, set in the phone's font, keep their full size.
       for (final label in ['Capture (12)', 'Synthesis (12)']) {
         final text = find.text(label);
         final drawn = tester.getRect(text);
@@ -67,21 +91,48 @@ void main() {
           expect(drawn.width / tester.getSize(text).width, greaterThan(0.99), reason: '$label is not scaled down');
         }
       }
-      if (realFont) {
-        final chipText = find.descendant(of: find.byKey(const Key('top_ai_pipeline_pill')), matching: find.byType(Text)).first;
-        expect(tester.getRect(chipText).width / tester.getSize(chipText).width, greaterThan(0.99),
-            reason: 'the chip text fits its width without scaling');
-      }
       expect(tester.takeException(), isNull);
     });
   }
 
-  testWidgets('the chip text is never wider than the chip it is drawn in', (tester) async {
-    await shell.pump(tester, status: const PipelineStatus(readyThoughts: 12));
-    final chip = tester.getRect(find.byKey(const Key('top_ai_pipeline_pill')));
-    final text = tester.getRect(find.text('12 in Pipeline ▾'));
-    expect(text.left, greaterThanOrEqualTo(chip.left));
-    expect(text.right, lessThanOrEqualTo(chip.right));
+  testWidgets('the chip is the same size at the same place in all three states', (tester) async {
+    final rects = <String, (Rect, Rect)>{};
+    for (final entry in states.entries) {
+      await shell.pump(tester, status: entry.value);
+      rects[entry.key] = (tester.getRect(chipFinder), tester.getRect(chipCircle));
+    }
+    expect(rects['12 in pipeline'], rects['In sync']);
+    expect(rects['Synthesizing'], rects['In sync']);
+  });
+
+  testWidgets('the chip shows a check, a bolt with the count badge in its box, or the turning spark', (tester) async {
+    await shell.pump(tester, status: const PipelineStatus());
+    expect(find.descendant(of: chipCircle, matching: find.byIcon(Icons.check_circle_outline)), findsOneWidget);
+    expect(find.descendant(of: chipCircle, matching: find.byType(Text)), findsNothing);
+
+    for (final count in [3, 42]) {
+      await shell.pump(tester, status: PipelineStatus(readyThoughts: count));
+      final circle = tester.getRect(chipCircle);
+      expect(find.descendant(of: chipCircle, matching: find.byIcon(Icons.bolt)), findsOneWidget);
+      final badge = tester.getRect(find.descendant(of: chipCircle, matching: find.text('$count')));
+      expect(circle.contains(badge.topLeft) && circle.contains(badge.bottomRight), isTrue, reason: 'badge inside the box');
+      expect(badge.center.dx, greaterThan(circle.center.dx), reason: 'at the right');
+      expect(badge.center.dy, lessThan(circle.center.dy), reason: 'at the top');
+      expect(circle.size, const Size(44, 44), reason: 'the badge does not grow the chip');
+    }
+
+    await shell.pump(tester, status: const PipelineStatus(synthesizing: true));
+    expect(find.descendant(of: chipCircle, matching: find.byKey(const Key('thinking_spark'))), findsOneWidget);
+    expect(find.descendant(of: chipCircle, matching: find.byType(Text)), findsNothing);
+  });
+
+  testWidgets('the chip says its state to a screen reader', (tester) async {
+    final semantics = tester.ensureSemantics();
+    for (final entry in states.entries) {
+      await shell.pump(tester, status: entry.value);
+      expect(find.bySemanticsLabel(entry.key), findsOneWidget, reason: entry.key);
+    }
+    semantics.dispose();
   });
 
   testWidgets('the chip still opens the status sheet and the gear still opens Settings', (tester) async {

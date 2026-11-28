@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Stop glyph: a white rounded square on the coral button. -->
+<!-- Stop glyph: a rounded square on the recording-coloured stop buttons of the notification and the widget. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="@color/capture_widget_glyph"
+        android:fillColor="@color/capture_on_recording"
         android:pathData="M8.5,6h7c1.38,0 2.5,1.12 2.5,2.5v7c0,1.38 -1.12,2.5 -2.5,2.5h-7C7.12,18 6,16.88 6,15.5v-7C6,7.12 7.12,6 8.5,6z" />
 </vector>

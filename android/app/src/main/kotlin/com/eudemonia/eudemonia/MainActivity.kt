@@ -36,6 +36,7 @@ class MainActivity: FlutterActivity() {
     private val captureCore: CaptureControl by lazy { CaptureCore.get(applicationContext) }
     private var captureChannel: MethodChannel? = null
     private var captureListener: CaptureListener? = null
+    private var writtenNoteListener: (() -> Unit)? = null
     private var modelFilesChannel: ModelFilesChannel? = null
 
     /** Receives Back at the root under predictive back; see [onCreate]. Null before Android 13. */
@@ -195,8 +196,9 @@ class MainActivity: FlutterActivity() {
 
     /**
      * `com.eudemonia/capture`: Dart starts and stops captures and lists the inbox; native
-     * pushes every state change and saved file, whatever triggered it, while this engine is
-     * attached. With no engine nothing is sent and finished files wait in the inbox.
+     * pushes every state change and saved file, whatever triggered it, and every note saved in
+     * [WriteNoteActivity], while this engine is attached. With no engine nothing is sent and
+     * finished files wait in their inboxes.
      */
     private fun configureCaptureChannel(flutterEngine: FlutterEngine) {
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CAPTURE_CHANNEL)
@@ -221,6 +223,14 @@ class MainActivity: FlutterActivity() {
         }
         captureCore.addListener(listener)
         captureListener = listener
+
+        // A note saved in WriteNoteActivity while this engine is attached; Dart reads the inbox itself.
+        writtenNoteListener?.let { WrittenNoteEvents.removeListener(it) }
+        val onWrittenNote: () -> Unit = {
+            captureChannel?.invokeMethod(CaptureChannelCodec.METHOD_ON_WRITTEN_NOTE_SAVED, null)
+        }
+        WrittenNoteEvents.addListener(onWrittenNote)
+        writtenNoteListener = onWrittenNote
     }
 
     private fun handleCaptureCall(
@@ -409,6 +419,8 @@ class MainActivity: FlutterActivity() {
         } catch (_: Exception) {}
         captureListener?.let { captureCore.removeListener(it) }
         captureListener = null
+        writtenNoteListener?.let { WrittenNoteEvents.removeListener(it) }
+        writtenNoteListener = null
         captureChannel?.setMethodCallHandler(null)
         captureChannel = null
         modelFilesChannel?.dispose()

@@ -11,7 +11,8 @@ String deleteThoughtQuestion(int? sequenceNumber) =>
 /// Mirrors what `SynthesisRepository.removeThought` really does with the [session] holding the
 /// thought: a session left without thoughts is deleted; otherwise its note is rewritten from the
 /// thoughts that remain, except a note edited by hand, which is never rewritten automatically and
-/// only loses the thought from the list it was written from.
+/// only loses the thought from the list it was written from, and a note in Original words, which
+/// is rebuilt from the remaining thoughts without the model.
 String? describeThoughtDeleteConsequence({
   required SynthesisCluster? session,
   required int noteId,
@@ -25,5 +26,7 @@ String? describeThoughtDeleteConsequence({
   if (session.isHandEdited) {
     return '$note was edited by hand, so its text stays as it is; this thought is only removed from its source thoughts.';
   }
+  // Original words (Round 6, decision 10): rebuilt at once from the thoughts that remain, no model.
+  if (session.isOriginalWords) return '$note will lose the words of this thought.';
   return '$note will be rewritten without this thought.';
 }
