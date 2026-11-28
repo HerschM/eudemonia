@@ -529,6 +529,30 @@ void main() {
           ['s1 Work bullets', 'null Personal organised', 'null Work journal']);
     });
 
+    test('a new session in a folder whose default is Original words is its thoughts as captured, with no write turn '
+        '(TASK-122, Round 7, decision 7)', () async {
+      final model = FakeModel((p, _) => labelAll(p, (_) => 'Diary'));
+      final rejected = <String>[];
+      const folders = [
+        FolderDefinition(name: 'Diary', description: 'd', defaultStyleId: originalWordsStyleId),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      // Over the write limit, too: Original words is never written in pieces nor refused for its length.
+      final long = th(2, 1, '${words(800)}.');
+      final engine = SynthesisEngine(
+          generate: model.call, profile: structured, folders: folders, onRejected: (k, ids, r) => rejected.add(r));
+      final out = await engine.organise([th(1, 0, '  I slept badly.  '), long], const []);
+      final plan = out.plans.single;
+      expect(plan.existingSessionId, isNull);
+      expect(plan.styleId, originalWordsStyleId);
+      expect(engine.unwritableReason(plan), isNull);
+      final organiseTurns = model.prompts.length;
+      expect(organiseTurns, 1);
+      expect(await engine.write(plan), 'I slept badly.\n\n${words(800)}.');
+      expect(model.prompts, hasLength(organiseTurns));
+      expect(rejected, isEmpty);
+    });
+
     test('new thoughts of a hand-edited note are written alone, organised, and appended under Added later', () async {
       final model = FakeModel((p, _) => ok('**New bits**\n\n- I need to move the release to Monday.'));
       final all = [th(1, 0, 'plan the release'), th(2, 5, 'move the release to Monday')];

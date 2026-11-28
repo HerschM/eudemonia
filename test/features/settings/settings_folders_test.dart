@@ -385,6 +385,22 @@ void main() {
     });
   });
 
+  group('Original words as a folder default (TASK-122, Round 7, decision 7)', () {
+    testWidgets('the folder row names it on the 360 dp screen', (tester) async {
+      store = InMemoryFolderStore(const [
+        FolderDefinition(name: 'Diary', description: 'days.', defaultStyleId: originalWordsStyleId),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ]);
+      await pumpFolders(tester);
+
+      final line = find.byKey(const Key('settings_folder_style_Diary'));
+      expect(tester.widget<Text>(line).data, 'Style: Original words');
+      expect(folderStyleLine(originalWordsStyleId), 'Style: Original words');
+      expect(tester.getRect(line).right, lessThanOrEqualTo(360));
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   group('folder editor guidance (TASK-093, user review 2026-11-27)', () {
     testWidgets('the description field says Synthesis reads it to place notes and asks for the user\'s own words',
         (tester) async {

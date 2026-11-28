@@ -13,9 +13,9 @@ const double shellTopCircleSize = 44.0;
 const double shellTopTapSize = 48.0;
 
 /// The pipeline status chip of the shell's top row, symbols only and one fixed size
-/// ([shellTopCircleSize]) in every state: a check while everything is in sync, a bolt with the
-/// number of waiting thoughts as a badge in its top-right corner while thoughts wait, and the
-/// turning spark while a synthesis run is on. The words (`In sync`, `N in pipeline`,
+/// ([shellTopCircleSize]) in every state: the spark standing still while everything is in sync
+/// (Round 7, decision 4), a bolt with the number of waiting thoughts as a badge in its top-right
+/// corner while thoughts wait, and the same spark turning while a synthesis run is on. The words (`In sync`, `N in pipeline`,
 /// `Synthesizing`) are its tooltip and its semantic label. Tapping it opens the status sheet.
 /// Drawn from [pipelineStatusProvider], the same picture the sheet shows.
 class PipelineStatusChip extends ConsumerWidget {
@@ -34,11 +34,15 @@ class PipelineStatusChip extends ConsumerWidget {
             : 'In sync';
     final Widget symbol = synthesisBusy
         ? const ThinkingIndicator.iconOnly(semanticLabel: 'Synthesizing', iconSize: 22)
-        : Icon(
-            hasActivePipeline ? Icons.bolt : Icons.check_circle_outline,
-            size: 22.0,
-            color: hasActivePipeline ? AppColors.accentAI : AppColors.accentCapture,
-          );
+        : hasActivePipeline
+            ? const Icon(Icons.bolt, size: 22.0, color: AppColors.accentAI)
+            : const ThinkingIndicator.iconOnly(
+                key: Key('top_ai_pipeline_idle_spark'),
+                semanticLabel: 'In sync',
+                iconSize: 22,
+                color: AppColors.accentCapture,
+                animate: false,
+              );
     return Tooltip(
       message: description,
       excludeFromSemantics: true,

@@ -91,6 +91,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Saves a thought typed into the capture notification's inline field. Reached only through
+             the notification's explicit PendingIntent; it never starts an activity or a service. -->
+        <receiver
+            android:name=".WrittenNoteReplyReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".CaptureWidgetProvider"
             android:label="@string/capture_widget_label"

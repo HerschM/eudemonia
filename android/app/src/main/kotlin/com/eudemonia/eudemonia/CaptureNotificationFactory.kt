@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
 
 /**
@@ -18,6 +19,10 @@ import androidx.core.content.ContextCompat
  * can be recorded without unlocking. Its body holds symbols only, so they work with one tap
  * without expanding the notification: the microphone (or, while recording, stop) goes to the
  * capture service; the pen opens [WriteNoteActivity] directly. Tapping elsewhere opens the app.
+ *
+ * While idle it also carries one action that opens Android's inline field (Round 7, decision 3);
+ * a reply goes to [WrittenNoteReplyReceiver]. Actions show only when expanded, so the expanded
+ * body then shows the microphone alone and the pen is the action underneath.
  */
 class CaptureNotificationFactory(private val context: Context) {
 
@@ -30,6 +35,7 @@ class CaptureNotificationFactory(private val context: Context) {
         private const val REQUEST_START_CAPTURE = 1
         private const val REQUEST_STOP_CAPTURE = 2
         private const val REQUEST_WRITE_NOTE = 3
+        private const val REQUEST_WRITE_REPLY = 4
     }
 
     fun createChannel() {
@@ -54,13 +60,14 @@ class CaptureNotificationFactory(private val context: Context) {
     }
 
     /**
-     * Idle: the microphone and the pen side by side. Recording: the running timer and the stop
-     * button. Nothing else, so the notification looks the same collapsed and expanded.
+     * Idle: the microphone, and the pen beside it when [showsWriteButton]. Recording: the running
+     * timer and the stop button.
      */
     private fun bodyView(
         content: CaptureNotificationContent,
         action: PendingIntent,
         writeNote: PendingIntent,
+        showsWriteButton: Boolean,
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.capture_notification)
         val startedAtMs = content.whenMs
@@ -88,7 +95,7 @@ class CaptureNotificationFactory(private val context: Context) {
             views.setViewVisibility(R.id.capture_notification_record, View.VISIBLE)
             views.setContentDescription(R.id.capture_notification_record, content.primaryDescription)
             views.setOnClickPendingIntent(R.id.capture_notification_record, action)
-            if (content.showsWriteButton) {
+            if (showsWriteButton) {
                 views.setViewVisibility(R.id.capture_notification_write, View.VISIBLE)
                 views.setContentDescription(R.id.capture_notification_write, content.writeDescription)
                 views.setOnClickPendingIntent(R.id.capture_notification_write, writeNote)
@@ -97,6 +104,26 @@ class CaptureNotificationFactory(private val context: Context) {
             }
         }
         return views
+    }
+
+    /**
+     * The action that opens the inline write field. Its title is a symbol from a resource that may
+     * be changed freely; the field's hint is the compose window's.
+     */
+    private fun writeAction(): NotificationCompat.Action {
+        val field = RemoteInput.Builder(WrittenNoteReplyReceiver.KEY_TEXT)
+            .setLabel(context.getString(R.string.write_note_hint))
+            .build()
+        return NotificationCompat.Action.Builder(
+            R.drawable.ic_capture_pen,
+            context.getString(R.string.capture_notification_write_action),
+            WrittenNoteReplyReceiver.pendingIntent(context, REQUEST_WRITE_REPLY)
+        )
+            .addRemoteInput(field)
+            .setAllowGeneratedReplies(false)
+            .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_REPLY)
+            .setShowsUserInterface(false)
+            .build()
     }
 
     fun build(state: CaptureState): Notification {
@@ -128,8 +155,10 @@ class CaptureNotificationFactory(private val context: Context) {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(bodyView(content, actionIntent, writeNote))
-            .setCustomBigContentView(bodyView(content, actionIntent, writeNote))
+            .setCustomContentView(bodyView(content, actionIntent, writeNote, content.collapsedShowsWriteButton))
+            .setCustomBigContentView(bodyView(content, actionIntent, writeNote, content.expandedShowsWriteButton))
+
+        if (content.carriesWriteAction) builder.addAction(writeAction())
 
         content.text?.let { builder.setContentText(it) }
         val whenMs = content.whenMs

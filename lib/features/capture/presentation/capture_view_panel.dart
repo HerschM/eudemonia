@@ -5,7 +5,7 @@ import 'package:eudemonia/features/theme/app_colors.dart';
 
 /// The content of the Capture view panel, opened from the bar: two groups of choices, `Show`
 /// (All thoughts / Unread / Read) and `Status` (Any status / Processing / Processed / Synthesized
-/// / Failed), each row with how many thoughts it lists. It is laid over the list by
+/// / Failed / Empty), each row with how many thoughts it lists. It is laid over the list by
 /// `FolderPanelOverlay`, the sliding panel Synthesis uses for its folders. Pure presentational
 /// widget. Keys: `capture_view_panel`, `capture_view_show_<name>`, `capture_view_status_<name>`
 /// (with `_count` appended for the count). The list ends [shellActionBarClearanceOf] above the
@@ -38,6 +38,7 @@ class CaptureViewPanel extends StatelessWidget {
         CaptureStatusFilter.processed => Icons.chat_bubble_outline,
         CaptureStatusFilter.synthesized => Icons.hub_outlined,
         CaptureStatusFilter.failed => Icons.error_outline,
+        CaptureStatusFilter.empty => Icons.mic_off_outlined,
       };
 
   static Color _statusColor(CaptureStatusFilter f) => switch (f) {
@@ -46,6 +47,7 @@ class CaptureViewPanel extends StatelessWidget {
         CaptureStatusFilter.processed => AppColors.accentAction,
         CaptureStatusFilter.synthesized => AppColors.accentCapture,
         CaptureStatusFilter.failed => AppColors.accentError,
+        CaptureStatusFilter.empty => AppColors.textSecondary,
       };
 
   @override

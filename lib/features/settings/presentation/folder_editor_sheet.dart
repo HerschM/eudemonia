@@ -193,7 +193,8 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
   /// The chosen style as a tappable field: its name, its description under it and a chevron.
   /// Tapping opens [FolderStyleSheet].
   Widget _styleField() {
-    final style = noteStyleById(_style);
+    final description =
+        _style == originalWordsStyleId ? originalWordsDescription : noteStyleById(_style).description;
     return Material(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
@@ -213,11 +214,11 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      style.label,
+                      noteStyleLabel(_style),
                       style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                     ),
                     const SizedBox(height: 2),
-                    Text(style.description, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(description, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                   ],
                 ),
               ),

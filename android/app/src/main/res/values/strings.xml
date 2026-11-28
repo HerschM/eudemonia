@@ -13,6 +13,9 @@
     <string name="capture_record_description">Record a thought</string>
     <string name="capture_write_description">Write a thought</string>
     <string name="capture_stop_description">Stop and save the recording</string>
+    <!-- Title of the notification's inline write action (Round 7, decision 3). A symbol, no words;
+         nothing depends on its value, so it may be swapped (for example for the app's name). -->
+    <string name="capture_notification_write_action">✎</string>
     <!-- WriteNoteActivity. -->
     <string name="write_note_label">Write a thought</string>
     <string name="write_note_hint">Write a thought</string>

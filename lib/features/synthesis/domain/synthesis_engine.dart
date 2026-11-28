@@ -54,7 +54,8 @@ class SessionPlan {
 
   /// The style the note is written in (see [noteStyles]): the session's, its folder's default for a
   /// new one. [manualStyleId] for a note edited by hand: only the new thoughts are written.
-  /// [originalWordsStyleId]: the note is made from the thoughts without the model.
+  /// [originalWordsStyleId] (also a folder's default): the note is made from the thoughts without
+  /// the model.
   final String styleId;
 
   const SessionPlan({
@@ -263,7 +264,9 @@ class SynthesisEngine {
 
   /// Why [plan] cannot be written in its style at all, before any model call; null when it can.
   /// A short summary is never written in pieces, so a session over one write turn cannot have one.
+  /// A style that needs no model (Original words) has no write limit.
   String? unwritableReason(SessionPlan plan) {
+    if (plan.styleId == originalWordsStyleId) return null;
     final style = noteStyleById(plan.styleId);
     if (style.splittable) return null;
     final total = plan.thoughts.fold<int>(0, (n, t) => n + _words(t.text));

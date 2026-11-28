@@ -2,6 +2,7 @@ import 'package:eudemonia/features/models/domain/model_availability.dart';
 import 'package:eudemonia/features/models/domain/model_catalogue.dart';
 import 'package:eudemonia/features/models/presentation/model_setup_view.dart';
 import 'package:eudemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudemonia/features/theme/app_theme.dart';
 import 'package:eudemonia/features/theme/widgets/pulse_dots_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +36,7 @@ void main() {
     String? selectedSpeech,
     bool loading = false,
     bool wifiOnly = true,
+    ThemeData? theme,
   }) async {
     tester.view.physicalSize = const Size(360 * 2, 1800 * 2);
     tester.view.devicePixelRatio = 2.0;
@@ -48,6 +50,7 @@ void main() {
       wifiOnly: wifiOnly,
     );
     await tester.pumpWidget(MaterialApp(
+      theme: theme,
       home: Scaffold(
         body: ModelSetupView(
           data: data,
@@ -248,4 +251,26 @@ void main() {
     await tester.tap(find.byKey(const Key('model_wifi_only_switch')));
     expect(wifiOnlyChange, isFalse);
   });
+  // Round 7, decision 1: "Download over wifi slider is not showing correctly. the button is not visible."
+  // The switch had its own selected-thumb colour, equal to the theme's selected track.
+  for (final on in [true, false]) {
+    testWidgets('the Wi-Fi switch ${on ? 'on' : 'off'} draws its thumb in another colour than its track', (tester) async {
+      await pump(tester, wifiOnly: on, theme: AppTheme.darkTheme);
+
+      final tile = find.byKey(const Key('model_wifi_only_switch'));
+      final sw = tester.widget<Switch>(find.descendant(of: tile, matching: find.byType(Switch)));
+      expect(sw.activeThumbColor, isNull, reason: 'no thumb colour of its own: the theme draws it');
+      expect(sw.inactiveThumbColor, isNull);
+      expect(sw.thumbColor, isNull);
+      expect(sw.activeTrackColor, isNull);
+      expect(sw.inactiveTrackColor, isNull);
+      expect(sw.trackColor, isNull);
+
+      final states = {if (on) WidgetState.selected};
+      final switchTheme = Theme.of(tester.element(tile)).switchTheme;
+      final thumb = switchTheme.thumbColor!.resolve(states)!;
+      final track = switchTheme.trackColor!.resolve(states)!;
+      expect(thumb, isNot(track));
+    });
+  }
 }

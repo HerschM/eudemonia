@@ -4,8 +4,10 @@ import 'package:eudemonia/features/notes/data/note_model.dart';
 /// Which thoughts the Capture view shows by whether they were seen: all, only unread or only read.
 enum CaptureTriageFilter { all, unread, read }
 
-/// Which thoughts the Capture view shows by where they are in the pipeline.
-enum CaptureStatusFilter { all, processing, processed, synthesized, failed }
+/// Which thoughts the Capture view shows by where they are in the pipeline. Every thought matches
+/// exactly one status other than `all`, so their counts add up to the `all` count: `empty` is a
+/// recording in which nothing was heard (Round 7, decision 6).
+enum CaptureStatusFilter { all, processing, processed, synthesized, failed, empty }
 
 bool matchesCaptureTriage(Note n, CaptureTriageFilter filter) => switch (filter) {
       CaptureTriageFilter.all => true,
@@ -13,13 +15,15 @@ bool matchesCaptureTriage(Note n, CaptureTriageFilter filter) => switch (filter)
       CaptureTriageFilter.read => n.isRead,
     };
 
-/// A recording with no speech in it is not a failure, so the Failed status leaves it out.
+/// A recording with no speech in it is not a failure, so the Failed status leaves it out; it has
+/// its own status, Empty.
 bool matchesCaptureStatus(Note n, CaptureStatusFilter filter) => switch (filter) {
       CaptureStatusFilter.all => true,
       CaptureStatusFilter.processing => n.state == ThoughtState.enqueued,
       CaptureStatusFilter.processed => n.state == ThoughtState.processed,
       CaptureStatusFilter.synthesized => n.state == ThoughtState.synthesized,
       CaptureStatusFilter.failed => n.state == ThoughtState.failed && !isSilentRecordingMessage(n.failureReason),
+      CaptureStatusFilter.empty => n.state == ThoughtState.failed && isSilentRecordingMessage(n.failureReason),
     };
 
 /// The word the view panel shows for [filter].
@@ -35,10 +39,11 @@ String captureStatusLabel(CaptureStatusFilter filter) => switch (filter) {
       CaptureStatusFilter.processed => 'Processed',
       CaptureStatusFilter.synthesized => 'Synthesized',
       CaptureStatusFilter.failed => 'Failed',
+      CaptureStatusFilter.empty => 'Empty',
     };
 
 /// The title of the Capture bar: names what the two filters show together, `All thoughts`,
-/// `Unread`, `Failed`, `Unread · Failed`, and so on.
+/// `Unread`, `Failed`, `Empty`, `Unread · Failed`, and so on.
 String captureViewTitle(CaptureTriageFilter triage, CaptureStatusFilter status) {
   final seen = triage == CaptureTriageFilter.all ? null : captureTriageLabel(triage);
   final where = status == CaptureStatusFilter.all ? null : captureStatusLabel(status);

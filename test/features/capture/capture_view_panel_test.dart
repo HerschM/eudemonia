@@ -226,6 +226,38 @@ void main() {
       await unmount(tester);
     });
 
+    // Round 7, decision 6: "there should also be a field called empty. because the math needs to add up."
+    testWidgets('Empty is the last Status row: it counts and lists only the recordings with nothing heard', (tester) async {
+      await pumpCapture(tester, mixed());
+      await openPanel(tester);
+
+      final panel = find.byKey(const Key('capture_view_panel'));
+      expect(find.descendant(of: panel, matching: find.text('Empty')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('capture_view_status_empty')), matching: find.byIcon(Icons.mic_off_outlined)),
+          findsOneWidget);
+      expect(tester.getRect(find.byKey(const Key('capture_view_status_empty'))).top,
+          greaterThan(tester.getRect(find.byKey(const Key('capture_view_status_failed'))).top), reason: 'the last row');
+      expect(count(tester, 'capture_view_status_empty'), '1');
+      final sum = [
+        for (final s in ['processing', 'processed', 'synthesized', 'failed', 'empty'])
+          int.parse(count(tester, 'capture_view_status_$s')),
+      ].fold<int>(0, (a, b) => a + b);
+      expect(sum.toString(), count(tester, 'capture_view_status_all'), reason: 'the math adds up');
+
+      await tapRow(tester, 'capture_view_status_empty');
+      expect(title(tester), 'Empty');
+      await tester.tapAt(const Offset(345, 400));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text(silentRecordingMessage), findsOneWidget);
+      expect(find.text('Model crashed.'), findsNothing);
+      expect(find.text('Unread one.'), findsNothing);
+      expect(find.text('Read one.'), findsNothing);
+      expect(find.text('Clubbed one.'), findsNothing);
+      expect(tester.takeException(), isNull, reason: 'no overflow at 360 dp');
+      await unmount(tester);
+    });
+
     testWidgets('a transcribing recording is listed under Processing', (tester) async {
       final item = AudioQueueItem(id: '1', audioFilePath: '/q.wav', recordedAt: DateTime.now());
       await pumpCapture(tester, [Note(correctedText: 'Stored one.')], queue: [item], settle: false, width: 600);

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Body of the capture notification, the same collapsed and expanded, symbols only (Round 6,
-     decision 13). Idle: two wide buttons side by side filling the row, the microphone (records with
-     one tap, also on the lock screen) and the pen (opens WriteNoteActivity). Recording: the running
-     timer on the left and one stop button. CaptureNotificationFactory shows one set or the other. -->
+<!-- Body of the capture notification, symbols only (Round 6, decision 13). Idle: two wide buttons
+     side by side filling the row, the microphone (records with one tap, also on the lock screen) and
+     the pen (opens WriteNoteActivity). Expanded and idle, the pen is hidden: the inline write action
+     underneath takes its place (Round 7, decision 3). Recording: the running timer on the left and
+     one stop button. CaptureNotificationFactory shows one set or the other. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"

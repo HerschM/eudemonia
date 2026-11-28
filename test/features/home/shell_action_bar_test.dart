@@ -6,6 +6,7 @@ import 'package:eudemonia/features/notes/data/note_model.dart';
 import 'package:eudemonia/features/notes/presentation/thought_card.dart';
 import 'package:eudemonia/features/search/presentation/search_page.dart';
 import 'package:eudemonia/features/synthesis/presentation/note_row.dart';
+import 'package:eudemonia/features/theme/app_colors.dart';
 
 import 'shell_test_harness.dart';
 
@@ -93,16 +94,29 @@ void main() {
       }
     });
 
-    testWidgets('the bubbles are translucent: the surface colour is about 55 percent opaque', (tester) async {
+    // Round 7, decision 2 (user, 2026-11-29): the bubbles are a thin wash of light instead of the
+    // card colour at 55 percent, so they stand out from the notes behind them and show more through.
+    testWidgets('the bubbles are light glass: a thin wash of the light text colour, far from opaque', (tester) async {
       await shell.pump(tester);
 
-      final decoration = tester
+      final decorations = tester
           .widgetList<DecoratedBox>(find.descendant(of: search, matching: find.byType(DecoratedBox)))
           .map((d) => d.decoration)
           .whereType<BoxDecoration>()
-          .firstWhere((d) => d.border != null);
-      expect(decoration.color!.a, closeTo(0.55, 0.01));
-      expect((decoration.border as Border).top.width, 1.0);
+          .toList();
+      final glass = decorations.firstWhere((d) => d.border != null);
+      expect(glass.color, isNull);
+      final wash = (glass.gradient! as LinearGradient).colors;
+      expect(wash.map((c) => c.a), [closeTo(glassBubbleTopAlpha, 0.001), closeTo(glassBubbleBottomAlpha, 0.001)]);
+      for (final c in wash) {
+        expect(c.a, lessThan(0.3), reason: 'more see-through than the 55 percent it replaces');
+        expect(c.withValues(alpha: 1.0), AppColors.textPrimary, reason: 'light, not the card colour');
+      }
+      expect((glass.border as Border).top.width, 1.0);
+      expect((glass.border as Border).top.color.a, greaterThan(0.25), reason: 'a light rim');
+
+      final halo = decorations.firstWhere((d) => d.boxShadow != null).boxShadow!.single;
+      expect(halo.blurStyle, BlurStyle.outer, reason: 'the halo is never drawn under the glass');
     });
 
     testWidgets('the pen opens the written-note sheet', (tester) async {

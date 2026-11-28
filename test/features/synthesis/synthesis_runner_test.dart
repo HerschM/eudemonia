@@ -2433,6 +2433,92 @@ void main() {
         expect(runs, isEmpty);
       });
     });
+
+    group('a folder whose default is Original words (TASK-122, Round 7, decision 7)', () {
+      const diaryFolders = [
+        FolderDefinition(name: 'Work', description: 'w'),
+        FolderDefinition(name: 'Personal', description: 'p', defaultStyleId: originalWordsStyleId),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+
+      test('a run files a new note there as its thoughts as captured: organised by the model, never written',
+          () async {
+        final a = await thought('Tidy the home office.', 0);
+        final b = await thought('Water the plants at home.', 5);
+        wire(folders: diaryFolders);
+
+        expect(await r.run(manual: false), SynthesisRunResult.completed);
+
+        expect(engine.prompts.where(isOrganise), isNotEmpty);
+        expect(engine.prompts.where((p) => !isOrganise(p)), isEmpty);
+        final s = sessions().single;
+        expect(s.folder, 'Personal');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.synthesizedContent, 'Tidy the home office.\n\nWater the plants at home.');
+        expect(s.isReprocessing, isFalse);
+        expect((await reload(a)).state, ThoughtState.synthesized);
+        expect((await reload(b)).state, ThoughtState.synthesized);
+      });
+
+      test('moving a note there makes it Original words at once, as the restyle sheet does: no flag, no run',
+          () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release plan**\n\n- Plan the release on Monday.', [x, y],
+            style: 'journal', reprocessing: true));
+        final a = wire(folders: diaryFolders);
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.moveToFolder('s1', 'Personal');
+
+        final s = sessions().single;
+        expect(s.folder, 'Personal');
+        expect(s.appliedStyleId, originalWordsStyleId);
+        expect(s.synthesizedContent, '**Release plan**\n\nPlan the release.\n\nMove it to Monday.');
+        expect(s.isReprocessing, isFalse);
+        expect(runs, isEmpty);
+        expect(engine.prompts, isEmpty);
+        expect(notices, isEmpty);
+      });
+
+      test('moving a note edited by hand there keeps its text and its style', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'My own words.', [x], style: manualStyleId));
+        final a = wire(folders: diaryFolders);
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.moveToFolder('s1', 'Personal');
+
+        final s = sessions().single;
+        expect(s.folder, 'Personal');
+        expect(s.appliedStyleId, manualStyleId);
+        expect(s.synthesizedContent, 'My own words.');
+        expect(runs, isEmpty);
+      });
+
+      test('a thought moved out there becomes a note in Original words, made without the model', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Personal', '**Release**\n\n- Plan it.\n- Monday.', [x, y]));
+        final a = wire(folders: diaryFolders);
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+
+        await a.moveThoughtOut('s1', y.id);
+
+        final out = sessions().firstWhere((s) => s.clusterId != 's1');
+        expect(out.folder, 'Personal');
+        expect(out.appliedStyleId, originalWordsStyleId);
+        expect(out.synthesizedContent, 'Move it to Monday.');
+        expect(out.isReprocessing, isFalse);
+        // The note it left keeps its own style and is rewritten without it by the run.
+        for (final run in runs) {
+          expect(await run, SynthesisRunResult.completed);
+        }
+        expect(engine.prompts.where((p) => p.contains('Move it to Monday.')), isEmpty);
+        expect(byId('s1').appliedStyleId, defaultNoteStyleId);
+        expect(byId(out.clusterId).synthesizedContent, 'Move it to Monday.');
+      });
+    });
   });
 }
 

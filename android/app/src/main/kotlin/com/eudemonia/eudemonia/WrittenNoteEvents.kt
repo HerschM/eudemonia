@@ -4,7 +4,8 @@ import android.util.Log
 import java.util.concurrent.CopyOnWriteArraySet
 
 /**
- * Process-wide signal that [WriteNoteActivity] has committed a note to the [WrittenNoteInbox].
+ * Process-wide signal that a note typed in [WriteNoteActivity] or the notification's inline field
+ * has been committed to the [WrittenNoteInbox] (sent by [WrittenNoteSaver]).
  * [MainActivity] listens while its Flutter engine is attached and forwards it to Dart; with no
  * engine nobody listens and the note waits in the inbox until Dart's next scan.
  */

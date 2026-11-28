@@ -6,7 +6,7 @@ class FolderDefinition {
   final String description;
 
   /// The style a new note in this folder is written in, and a note moved here is rewritten in
-  /// (see [noteStyles]).
+  /// (see [isFolderDefaultStyle]).
   final String defaultStyleId;
 
   const FolderDefinition({required this.name, required this.description, this.defaultStyleId = defaultNoteStyleId});
@@ -19,10 +19,10 @@ class FolderDefinition {
 }
 
 /// The default style of folder [name] in [folders]: organised when the folder is not listed or
-/// its default is not a style that can be chosen.
+/// its default is not one a folder can have (see [isFolderDefaultStyle]).
 String folderDefaultStyle(List<FolderDefinition> folders, String name) {
   final id = folders.where((f) => f.name == name).firstOrNull?.defaultStyleId ?? defaultNoteStyleId;
-  return isKnownNoteStyle(id) ? id : defaultNoteStyleId;
+  return isFolderDefaultStyle(id) ? id : defaultNoteStyleId;
 }
 
 /// The folder that always exists, always last, for text that fits no other folder.

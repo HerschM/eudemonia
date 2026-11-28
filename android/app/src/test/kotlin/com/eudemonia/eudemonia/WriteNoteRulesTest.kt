@@ -1,6 +1,8 @@
 package com.eudemonia.eudemonia
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -22,6 +24,20 @@ class WriteNoteRulesTest {
     @Test
     fun closingWithTextAsksFirst() {
         assertTrue(WriteNoteRules.asksBeforeClosing("Half a thought"))
+    }
+
+    @Test
+    fun aReplyFromTheNotificationIsSavedAsTyped() {
+        // Same treatment as the compose window: the text as typed, not trimmed.
+        assertEquals("  Buy a lamp  ", WriteNoteRules.noteFromReply("  Buy a lamp  "))
+        assertEquals("a", WriteNoteRules.noteFromReply("a"))
+    }
+
+    @Test
+    fun aBlankOrMissingReplyIsNotSaved() {
+        assertNull(WriteNoteRules.noteFromReply(null))
+        assertNull(WriteNoteRules.noteFromReply(""))
+        assertNull(WriteNoteRules.noteFromReply(" \n\t "))
     }
 
     @Test

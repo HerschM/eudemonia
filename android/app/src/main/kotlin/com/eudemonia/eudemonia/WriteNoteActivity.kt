@@ -30,9 +30,9 @@ import androidx.annotation.RequiresApi
  * and Cancel ask before discarding text, rotation keeps the window as it is, and text left behind
  * when the window goes to the background is kept as a draft for the next time it opens.
  *
- * Save commits the text to the [WrittenNoteInbox], confirms it with the native haptic and tells a
- * live Flutter engine through [WrittenNoteEvents]; without an engine Dart picks the note up at its
- * next start or return to the foreground.
+ * Save goes through [WrittenNoteSaver]: it commits the text to the [WrittenNoteInbox], confirms it
+ * with the native haptic and tells a live Flutter engine through [WrittenNoteEvents]; without an
+ * engine Dart picks the note up at its next start or return to the foreground.
  */
 class WriteNoteActivity : Activity() {
 
@@ -152,21 +152,12 @@ class WriteNoteActivity : Activity() {
     private fun save() {
         val text = textField.text.toString()
         if (!WriteNoteRules.canSave(text)) return
-        val saved = try {
-            // A few bytes, written before the window closes so a saved note is never lost.
-            WrittenNoteInbox(WrittenNoteInbox.directory(applicationContext)).save(text, System.currentTimeMillis())
-        } catch (e: Exception) {
-            Log.e(TAG, "Unable to save the written note: ${e.message}")
-            null
-        }
-        if (saved == null) {
+        // A few bytes, written before the window closes so a saved note is never lost.
+        if (!WrittenNoteSaver.forContext(applicationContext).save(text)) {
             // The window stays open with the text, so nothing is lost.
             Toast.makeText(this, R.string.write_note_save_failed, Toast.LENGTH_LONG).show()
             return
         }
-        // The same "saved" double tick a finished recording gives, fired natively (AGENTS.md 4.B).
-        VibratorCaptureHaptics(applicationContext).onCaptureStopped()
-        WrittenNoteEvents.notifySaved()
         close()
     }
 

@@ -149,6 +149,35 @@ void main() {
       expect(names(c.read(foldersProvider)), isNot(contains('Ideas')));
     });
 
+    test('Original words can be a folder default: add, update and the next launch keep it (Round 7, decision 7)',
+        () async {
+      final first = launch();
+      final n = await loaded(first);
+      expect(await n.add('Diary', 'days.', defaultStyleId: 'original'), FolderChange.done);
+      expect(await n.updateDefaultStyle('Work', 'original'), FolderChange.done);
+      expect(await n.updateDefaultStyle('Uncategorized', 'original'), FolderChange.done);
+      expect(store.stored!.firstWhere((f) => f.name == 'Diary').defaultStyleId, 'original');
+
+      final second = launch();
+      await loaded(second);
+      expect({for (final f in second.read(foldersProvider)) f.name: f.defaultStyleId},
+          {'Work': 'original', 'Personal': 'organised', 'Journal': 'organised', 'Diary': 'original', 'Uncategorized': 'original'});
+      // A note edited by hand is still never a default.
+      expect(await second.read(foldersProvider.notifier).updateDefaultStyle('Work', 'manual'), FolderChange.styleUnknown);
+      expect(await second.read(foldersProvider.notifier).add('Hand', 'h.', defaultStyleId: 'manual'),
+          FolderChange.styleUnknown);
+    });
+
+    test('the shared-preferences store round-trips Original words and still reads manual as organised', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = SharedPreferencesFolderStore();
+      await prefs.save(const [
+        FolderDefinition(name: 'Diary', description: 'd', defaultStyleId: 'original'),
+        FolderDefinition(name: 'Hand', description: 'h', defaultStyleId: 'manual'),
+      ]);
+      expect((await prefs.load())!.map((f) => f.defaultStyleId), ['original', 'organised']);
+    });
+
     test('rename and a new description keep the default style', () async {
       final c = launch();
       final n = await loaded(c);

@@ -22,7 +22,7 @@ enum FolderChange {
   /// [uncategorizedFolderName] cannot be renamed, have its description edited or be removed.
   protectedFolder,
 
-  /// The id is not a style that can be chosen (see [noteStyles]).
+  /// The id is not a style a folder can default to (see [isFolderDefaultStyle]).
   styleUnknown,
 }
 
@@ -50,7 +50,7 @@ class SharedPreferencesFolderStore implements FolderStore {
             name: entry['name'] as String,
             description: entry['description'] is String ? entry['description'] as String : '',
             // Missing in folders saved before default styles; an unknown id reads as organised.
-            defaultStyleId: entry['defaultStyleId'] is String && isKnownNoteStyle(entry['defaultStyleId'] as String)
+            defaultStyleId: entry['defaultStyleId'] is String && isFolderDefaultStyle(entry['defaultStyleId'] as String)
                 ? entry['defaultStyleId'] as String
                 : defaultNoteStyleId,
           ),
@@ -111,14 +111,14 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
     return [...out, uncategorized];
   }
 
-  static String _knownStyle(String id) => isKnownNoteStyle(id) ? id : defaultNoteStyleId;
+  static String _knownStyle(String id) => isFolderDefaultStyle(id) ? id : defaultNoteStyleId;
 
   Future<FolderChange> add(String name, String description, {String defaultStyleId = defaultNoteStyleId}) async {
     await _loaded;
     final clean = _cleanName(name);
     final problem = _nameProblem(clean) ?? _descriptionProblem(description);
     if (problem != null) return problem;
-    if (!isKnownNoteStyle(defaultStyleId)) return FolderChange.styleUnknown;
+    if (!isFolderDefaultStyle(defaultStyleId)) return FolderChange.styleUnknown;
     if (_isTaken(state, clean)) return FolderChange.nameTaken;
     if (state.length >= maxFolderCount) return FolderChange.tooManyFolders;
     final added =
@@ -139,11 +139,12 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
   }
 
   /// Sets the style new notes in folder [name] are written in, and notes moved into it are
-  /// rewritten in. Allowed for every folder, [uncategorizedFolderName] included. Notes already in
-  /// the folder keep their style.
+  /// rewritten in: a style of [noteStyles] or Original words (see [isFolderDefaultStyle]). Allowed
+  /// for every folder, [uncategorizedFolderName] included. Notes already in the folder keep their
+  /// style.
   Future<FolderChange> updateDefaultStyle(String name, String styleId) async {
     await _loaded;
-    if (!isKnownNoteStyle(styleId)) return FolderChange.styleUnknown;
+    if (!isFolderDefaultStyle(styleId)) return FolderChange.styleUnknown;
     if (!state.any((f) => f.name == name)) return FolderChange.notFound;
     await _save([
       for (final f in state)

@@ -91,7 +91,6 @@ class ModelSetupView extends StatelessWidget {
             key: const Key('model_wifi_only_switch'),
             value: data.wifiOnly,
             onChanged: onWifiOnlyChanged,
-            activeThumbColor: AppColors.accentAction,
             title: const Text(
               'Download on Wi-Fi only',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary),

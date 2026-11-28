@@ -56,6 +56,54 @@ class CaptureNotificationContentTest {
     }
 
     @Test
+    fun idleCarriesTheInlineWriteAction() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+
+        // Round 7, decision 3: writing from the notification uses Android's inline field.
+        assertTrue(content.carriesWriteAction)
+    }
+
+    @Test
+    fun recordingCarriesNoWriteAction() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
+
+        assertFalse(content.carriesWriteAction)
+    }
+
+    @Test
+    fun collapsedViewKeepsThePenWhileIdle() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+
+        // A collapsed notification shows no actions, so its pen still opens the compose window.
+        assertTrue(content.collapsedShowsWriteButton)
+    }
+
+    @Test
+    fun expandedViewShowsOnlyTheMicrophoneWhenTheWriteActionIsPresent() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+
+        // Round 7, decision 3: the pen is the action underneath, so the expanded body never shows a second one.
+        assertFalse(content.expandedShowsWriteButton)
+    }
+
+    @Test
+    fun expandedViewKeepsThePenWhenTheWriteActionIsAbsent() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+            .copy(carriesWriteAction = false)
+
+        assertTrue(content.expandedShowsWriteButton)
+        assertTrue(content.collapsedShowsWriteButton)
+    }
+
+    @Test
+    fun recordingShowsNoPenInEitherView() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
+
+        assertFalse(content.collapsedShowsWriteButton)
+        assertFalse(content.expandedShowsWriteButton)
+    }
+
+    @Test
     fun recordingTimerShowsTheLimit() {
         val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
 

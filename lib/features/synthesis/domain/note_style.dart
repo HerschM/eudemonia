@@ -23,7 +23,8 @@ const String manualStyleLabel = 'Edited by hand';
 const String addedLaterHeading = '**Added later**';
 
 /// The style id of a note that is its thoughts exactly as captured (see [originalWordsNote]). Not
-/// one of [noteStyles]: it has no prompt, is never a folder's default and never needs the model.
+/// one of [noteStyles]: it has no prompt and never needs the model. It can be a folder's default
+/// (see [isFolderDefaultStyle]).
 const String originalWordsStyleId = 'original';
 
 const String originalWordsLabel = 'Original words';
@@ -47,15 +48,22 @@ String? noteWithoutModel(String id, {required String currentNote, required List<
 
 /// A note in [originalWordsStyleId]: the title line of [currentNote] (its first line, when that is
 /// a heading), then every text of [thoughtTexts] as it was captured, separated by blank lines.
-/// A note without a title line gets none, and a blank thought is left out.
+/// A note without a title line gets none, and a blank thought is left out. A first line that is
+/// the first line of the first thought is that thought's own words, not a title: it is not put
+/// above the thoughts a second time (a note made in a folder whose default is Original words has
+/// no title, and a written thought may begin with a heading).
 String originalWordsNote(String currentNote, List<String> thoughtTexts) {
-  final first = currentNote.split(RegExp(r'\r\n|\r|\n')).map((l) => l.trim()).where((l) => l.isNotEmpty).firstOrNull;
-  return [
-    if (first != null && _isHeading(first)) first,
+  final texts = [
     for (final t in thoughtTexts)
       if (t.trim().isNotEmpty) t.trim(),
-  ].join('\n\n');
+  ];
+  final first = _firstLine(currentNote);
+  final isTitle = first != null && _isHeading(first) && (texts.isEmpty || first != _firstLine(texts.first));
+  return [if (isTitle) first, ...texts].join('\n\n');
 }
+
+String? _firstLine(String text) =>
+    text.split(RegExp(r'\r\n|\r|\n')).map((l) => l.trim()).where((l) => l.isNotEmpty).firstOrNull;
 
 /// [target] with [source] (a note merged into it) underneath after a blank line. The source's
 /// title stays as it is and reads as a heading there; a source that is only a title gets it as
@@ -176,8 +184,13 @@ class NoteStyleSpec {
 /// The style [id] names; an unknown id (an old or damaged value) reads as organised.
 NoteStyleSpec noteStyleById(String id) => noteStyles.firstWhere((s) => s.id == id, orElse: () => noteStyles.first);
 
-/// Whether [id] is a style that can be chosen (one of [noteStyles]; not [manualStyleId]).
+/// Whether [id] is a style with a prompt (one of [noteStyles]; not [manualStyleId] or
+/// [originalWordsStyleId]).
 bool isKnownNoteStyle(String id) => noteStyles.any((s) => s.id == id);
+
+/// Whether [id] can be a folder's default style: one of [noteStyles] or [originalWordsStyleId],
+/// never [manualStyleId].
+bool isFolderDefaultStyle(String id) => id == originalWordsStyleId || isKnownNoteStyle(id);
 
 /// The styles that can be chosen, in picker order; the first is [defaultNoteStyleId].
 const List<NoteStyleSpec> noteStyles = [

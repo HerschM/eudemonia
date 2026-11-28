@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudemonia/features/settings/presentation/folder_style_sheet.dart';
 import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 
 import 'settings_test_harness.dart';
@@ -204,6 +205,76 @@ void main() {
       expect(find.descendant(of: find.byKey(const Key('folder_style_field')), matching: find.text(noteStyleById('bullets').label)),
           findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('Original words as a folder default (TASK-122, Round 7, decision 7)', () {
+    const original = Key('folder_style_option_original');
+
+    testWidgets('the sheet lists it last, with its name and description, on the 360 x 800 screen', (tester) async {
+      await pump(tester);
+      await openAdd(tester);
+      await tester.tap(find.byKey(const Key('folder_style_field')));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.byKey(original));
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: find.byKey(original), matching: find.text(originalWordsLabel)), findsOneWidget);
+      final description = find.descendant(of: find.byKey(original), matching: find.text(originalWordsDescription));
+      expect(description, findsOneWidget);
+      expect(tester.getTopLeft(description).dy,
+          greaterThan(tester.getTopLeft(find.descendant(of: find.byKey(original), matching: find.text(originalWordsLabel))).dy));
+      final r = tester.getRect(find.byKey(original));
+      expect(r.left, greaterThanOrEqualTo(0));
+      expect(r.right, lessThanOrEqualTo(360));
+      expect(r.bottom, lessThanOrEqualTo(800));
+      expect(r.top, greaterThan(tester.getRect(find.byKey(Key('folder_style_option_${noteStyles.last.id}'))).top),
+          reason: 'after every style with a prompt');
+      expect(find.byKey(const Key('folder_style_option_manual')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('choosing it closes the sheet, the field names it and Save stores it', (tester) async {
+      await pump(tester);
+      await openAdd(tester);
+      await tester.enterText(find.byKey(const Key('folder_name_field')), 'Diary');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('folder_style_field')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(original));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(original));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(original), findsNothing, reason: 'the style sheet closed');
+      final field = find.byKey(const Key('folder_style_field'));
+      expect(find.descendant(of: field, matching: find.text(originalWordsLabel)), findsOneWidget);
+      expect(find.descendant(of: field, matching: find.text(originalWordsDescription)), findsOneWidget);
+      expect(tester.getRect(field).right, lessThanOrEqualTo(360));
+
+      await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
+      await tester.tap(find.byKey(const Key('folder_save_button')));
+      await tester.pumpAndSettle();
+      expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Diary').defaultStyleId, originalWordsStyleId);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a folder whose default it is opens with it in the field and checked in the sheet', (tester) async {
+      store = InMemoryFolderStore(const [
+        FolderDefinition(name: 'Diary', description: 'days.', defaultStyleId: originalWordsStyleId),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ]);
+      await pump(tester);
+      await openRow(tester, 'Diary');
+
+      final field = find.byKey(const Key('folder_style_field'));
+      expect(find.descendant(of: field, matching: find.text(originalWordsLabel)), findsOneWidget);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(original));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.check), findsOneWidget);
+      expect(find.descendant(of: find.byKey(original), matching: find.byIcon(Icons.check)), findsOneWidget);
     });
   });
 }

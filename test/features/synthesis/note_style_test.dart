@@ -1,3 +1,4 @@
+import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -269,7 +270,9 @@ void main() {
   });
 
   group('Original words, a note made without the model (TASK-113, Round 6, decision 10)', () {
-    test('has its own id, label and description, is not a style with a prompt and cannot be a folder default', () {
+    // Round 7, decision 7: Original words can now be a folder's default (see the group below); the
+    // assertions are unchanged, only the title no longer says it cannot be.
+    test('has its own id, label and description and is not a style with a prompt', () {
       expect(originalWordsStyleId, 'original');
       expect(noteStyleLabel(originalWordsStyleId), 'Original words');
       expect(originalWordsDescription,
@@ -287,6 +290,17 @@ void main() {
     test('a note without a title line gets none; empty thoughts are left out', () {
       expect(originalWordsNote('Plain words.', ['One.', '  ', 'Two.']), 'One.\n\nTwo.');
       expect(originalWordsNote('', ['One.']), 'One.');
+    });
+
+    // A note made in a folder whose default is Original words has no title; a thought that begins
+    // with a heading must not gain a copy of that line each time the note is rebuilt (TASK-122).
+    test('a first line that is the first thought\'s own heading is not repeated as a title', () {
+      const thoughts = ['**Shopping**\nMilk and eggs.', 'Bread.'];
+      final made = originalWordsNote('', thoughts);
+      expect(made, '**Shopping**\nMilk and eggs.\n\nBread.');
+      expect(originalWordsNote(made, thoughts), made, reason: 'rebuilding changes nothing');
+      expect(originalWordsNote(made, [...thoughts, 'Tea.']), '$made\n\nTea.');
+      expect(originalWordsNote('**Shopping**\n\n- organised', const []), '**Shopping**', reason: 'a title alone stays');
     });
 
     test('only Original words is made without the model', () {
@@ -312,6 +326,33 @@ void main() {
       expect(appendMergedNote('**Big note**', 'Just words.'), '**Big note**\n\nJust words.');
       expect(appendMergedNote('  ', '**Small**\n\n- b'), '**Small**\n\n- b');
       expect(appendMergedNote('**Big note**', '  '), '**Big note**');
+    });
+  });
+
+  group('the styles a folder can default to (TASK-122, Round 7, decision 7)', () {
+    test('every style with a prompt and Original words; never a note edited by hand or an unknown id', () {
+      for (final s in noteStyles) {
+        expect(isFolderDefaultStyle(s.id), isTrue, reason: s.id);
+      }
+      expect(isFolderDefaultStyle(originalWordsStyleId), isTrue);
+      expect(isFolderDefaultStyle(manualStyleId), isFalse);
+      expect(isFolderDefaultStyle('no-such-style'), isFalse);
+      // A style with a prompt is still only one of [noteStyles].
+      expect(isKnownNoteStyle(originalWordsStyleId), isFalse);
+    });
+
+    test('folderDefaultStyle keeps Original words and reads a hand-edit or unknown default as organised', () {
+      const folders = [
+        FolderDefinition(name: 'Diary', description: 'd', defaultStyleId: originalWordsStyleId),
+        FolderDefinition(name: 'Hand', description: 'h', defaultStyleId: manualStyleId),
+        FolderDefinition(name: 'Odd', description: 'o', defaultStyleId: 'no-such-style'),
+        FolderDefinition(name: 'Work', description: 'w', defaultStyleId: 'journal'),
+      ];
+      expect(folderDefaultStyle(folders, 'Diary'), originalWordsStyleId);
+      expect(folderDefaultStyle(folders, 'Hand'), defaultNoteStyleId);
+      expect(folderDefaultStyle(folders, 'Odd'), defaultNoteStyleId);
+      expect(folderDefaultStyle(folders, 'Work'), 'journal');
+      expect(folderDefaultStyle(folders, 'Missing'), defaultNoteStyleId);
     });
   });
 }

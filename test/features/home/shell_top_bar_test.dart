@@ -105,10 +105,15 @@ void main() {
     expect(rects['Synthesizing'], rects['In sync']);
   });
 
-  testWidgets('the chip shows a check, a bolt with the count badge in its box, or the turning spark', (tester) async {
+  testWidgets('the chip shows the still spark, a bolt with the count badge in its box, or the turning spark', (tester) async {
     await shell.pump(tester, status: const PipelineStatus());
-    expect(find.descendant(of: chipCircle, matching: find.byIcon(Icons.check_circle_outline)), findsOneWidget);
+    // Round 7, decision 4: in sync, the chip shows the pipeline spark standing still, not a tick.
+    expect(find.descendant(of: chipCircle, matching: find.byKey(const Key('top_ai_pipeline_idle_spark'))), findsOneWidget);
+    expect(find.descendant(of: chipCircle, matching: find.byKey(const Key('thinking_spark'))), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle_outline), findsNothing);
     expect(find.descendant(of: chipCircle, matching: find.byType(Text)), findsNothing);
+    expect(tester.hasRunningAnimations, isFalse, reason: 'the spark is still while everything is in sync');
+    expect(tester.widget<Transform>(find.byKey(const Key('thinking_spark_rotation'))).transform, Matrix4.identity());
 
     for (final count in [3, 42]) {
       await shell.pump(tester, status: PipelineStatus(readyThoughts: count));
@@ -123,6 +128,11 @@ void main() {
 
     await shell.pump(tester, status: const PipelineStatus(synthesizing: true));
     expect(find.descendant(of: chipCircle, matching: find.byKey(const Key('thinking_spark'))), findsOneWidget);
+    expect(find.byKey(const Key('top_ai_pipeline_idle_spark')), findsNothing);
+    expect(tester.hasRunningAnimations, isTrue, reason: 'the spark turns while synthesizing');
+    final turning = tester.widget<Transform>(find.byKey(const Key('thinking_spark_rotation'))).transform;
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.widget<Transform>(find.byKey(const Key('thinking_spark_rotation'))).transform, isNot(turning));
     expect(find.descendant(of: chipCircle, matching: find.byType(Text)), findsNothing);
   });
 

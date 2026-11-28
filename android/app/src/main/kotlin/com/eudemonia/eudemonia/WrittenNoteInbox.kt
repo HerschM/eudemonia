@@ -9,8 +9,9 @@ import java.io.IOException
 data class CommittedWrittenNote(val file: File, val createdAtMs: Long)
 
 /**
- * The directory notes typed in [WriteNoteActivity] are handed over through, beside the audio
- * inbox ([CaptureCore.inboxDirectory]) in the Flutter documents directory.
+ * The directory notes typed in [WriteNoteActivity] or the notification's inline field are handed
+ * over through (see [WrittenNoteSaver]), beside the audio inbox ([CaptureCore.inboxDirectory]) in
+ * the Flutter documents directory.
  *
  * A note is written to `<createdAtMs>.txt.part` (UTF-8) and renamed to `<createdAtMs>.txt` once
  * complete, so a `.txt` file is always whole. Exactly one writer per file: after [commit] native

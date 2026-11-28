@@ -385,8 +385,9 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
 
   /// Moves thought [rawNoteId] out into a session of its own in the same folder. Its note is
   /// written by the next run in [styleId] (the folder's default style, chosen by
-  /// `SessionActions.moveThoughtOut`); until then it shows the thought's text. The session it
-  /// left is flagged so its note is rewritten without it.
+  /// `SessionActions.moveThoughtOut`); until then it shows the thought's text. A style that needs
+  /// no model (Original words) makes it at once, without a title, and it is not flagged. The
+  /// session it left is flagged so its note is rewritten without it.
   void ejectRawNoteToIndependent(String sourceClusterId, int rawNoteId, {String styleId = defaultNoteStyleId}) {
     final sourceCluster =
         state.where((c) => c.clusterId == sourceClusterId).firstOrNull;
@@ -400,18 +401,19 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
         sourceCluster.originNotes.where((n) => n.id != rawNoteId).toList();
     final updatedSource = _rewrittenFromThoughts(sourceCluster.copyWith(originNotes: updatedSourceNotes));
 
+    final direct = noteWithoutModel(styleId, currentNote: '', thoughtTexts: [noteToMove.cleanedText]);
     final allocated = _allocateSession(noteToMove.timestamp);
     final newCluster = SynthesisCluster(
       clusterId: allocated.clusterId,
       sequenceNumber: allocated.label,
       folder: sourceCluster.folder,
-      synthesizedContent: noteToMove.cleanedText,
+      synthesizedContent: direct ?? noteToMove.cleanedText,
       sessionStart: noteToMove.timestamp,
       sessionEnd: noteToMove.timestamp.add(const Duration(minutes: 5)),
       sessionDuration: const Duration(minutes: 5),
       originNotes: [noteToMove],
       isExpanded: false,
-      isReprocessing: true,
+      isReprocessing: direct == null,
       appliedStyleId: styleId,
       isUnread: true,
       isActionExtracted: true,

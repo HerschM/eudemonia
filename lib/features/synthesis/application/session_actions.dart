@@ -91,8 +91,9 @@ class SessionActions {
     _restyle(session.clusterId, session.appliedStyleId, styleId);
   }
 
-  /// Files the session under [folderName]. Unless its note was edited by hand, a note whose style
-  /// differs from the folder's default style is then rewritten in it, as [applyStyle] does; a
+  /// Files the session under [folderName]. Unless its note was edited by hand or is in Original
+  /// words, a note whose style differs from the folder's default style is then rewritten in it, as
+  /// [applyStyle] does; a default of Original words is applied at once, without the model. A
   /// folder that is not in the list restyles nothing.
   Future<void> moveToFolder(String clusterId, String folderName) async {
     await _sessions.hydrated;
@@ -108,7 +109,8 @@ class SessionActions {
 
   /// Moves thought [noteId] out of the session into a note of its own, filed in the same folder
   /// and written in that folder's default style (organised for a folder that is not in the
-  /// list). Both notes are flagged and a run is started without waiting for it.
+  /// list). Both notes are flagged, except a new note in Original words, which is made at once,
+  /// and a run is started without waiting for it.
   Future<void> moveThoughtOut(String clusterId, int noteId) async {
     await _sessions.hydrated;
     final folders = await _folders();
