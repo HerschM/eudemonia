@@ -48,7 +48,7 @@ SynthesisCluster _session() => SynthesisCluster(
     );
 
 void main() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

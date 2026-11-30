@@ -164,7 +164,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(LicensePage), findsOneWidget);
-      expect(find.text('Eudemonia'), findsWidgets);
+      expect(find.text('Eudae'), findsWidgets);
       for (final credit in modelCredits) {
         expect(find.textContaining(credit.package), findsWidgets);
       }

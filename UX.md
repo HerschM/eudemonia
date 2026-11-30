@@ -121,6 +121,8 @@ $$\mathbf{Capture} \longrightarrow \mathbf{Synthesis} \longrightarrow \mathbf{In
 
 ### C. Top Persistent Navigation Bar & Mind Pipeline Architecture
 
+> **The name (user, 2026-11-30)**: the app is called **Eudae** wherever a person reads its name: launcher label, notification title, the widget picker hint (`Long-press your home screen, choose Widgets, then Eudae.`), the model-setup text (`Eudae runs on this phone. …`) and the licence page. The screens themselves still show no app name.
+>
 > **The mark (user, 2026-11-30)**: the app's logo — a hub, an open ring and six linked dots, gold `#E5C98A` on `#151310` — is the launcher icon and the symbol of the pipeline in the app (top-row circle, the turning indicator, the pipeline sheet, everything synthesized). Where earlier text says "spark", it is this mark.
 >
 > **Round 7 (user, 2026-11-29) — supersedes the round-6 block where they differ**: (1) **Bubbles**: light glass — a vertical wash of the text colour (`#F0EBE0` at 24 % → 12 %) over a 16 px blur, a 1 dp rim of the same colour at 32 %, a 14 px dark halo drawn outside the shape only; the microphone bubble keeps its accent rim, the stop bubble its solid tint. (2) **Top row, in sync**: the spark, still, in the place of the check: `( spark | ⚡n | turning spark )`. (3) **Notification**: collapsed `[ 🎙 ] [ ✎ ]` (pen → compose window); expanded: a wide `[ 🎙 ]` and under it the action `✎` (a text symbol, no words) that opens Android's inline field with the hint `Write a thought`. (4) **Capture view panel**: the Status group ends with `Empty` (microphone-off icon, secondary colour). (5) **Folder default style**: the sheet's last row is `Original words`. (6) **Switches**: every switch takes the theme — accent track with a dark thumb when on, a line-coloured track with a grey thumb and outline when off; no per-switch colours.
@@ -825,7 +827,7 @@ Enables instant zero-friction thought recording directly from the lock screen, A
 
 ### Component Contract & Sandbox
 - **Sandbox File**: [`previews/screens/notification_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/notification_preview.dart)
-- **Production Target**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundService.kt`
+- **Production Target**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/EudemoniaForegroundService.kt`
 - **Key Parameters**:
   - `bool isRecording`: Toggles between standby capture button and active timer/stop button.
   - `String elapsedDuration`: Active recording timer string (`00:07.4`).

@@ -533,7 +533,7 @@ class _SettingsPreviewState extends State<SettingsPreview> {
             child: TextButton(
               key: const Key('settings_licences_link'),
               style: TextButton.styleFrom(foregroundColor: PreviewTheme.textSecondary),
-              onPressed: () => showLicensePage(context: context, applicationName: 'Eudemonia'),
+              onPressed: () => showLicensePage(context: context, applicationName: 'Eudae'),
               child: const Text('Open-source licences', style: TextStyle(fontSize: 12.5)),
             ),
           ),

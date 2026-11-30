@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 import android.accessibilityservice.AccessibilityService
 import android.content.BroadcastReceiver
@@ -193,7 +193,7 @@ class ButtonInterceptorService : AccessibilityService(), VolumeActionHandler {
         val keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? android.app.KeyguardManager
         val isLocked = keyguardManager?.isKeyguardLocked ?: false
 
-        val intent = Intent("com.eudemonia.eudemonia.HARDWARE_TRIGGER").apply {
+        val intent = Intent("org.hashilabs.eudaemonia.HARDWARE_TRIGGER").apply {
             putExtra("isLocked", isLocked)
             setPackage(packageName)
         }

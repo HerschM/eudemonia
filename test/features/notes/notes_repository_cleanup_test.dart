@@ -59,7 +59,7 @@ void main() {
   });
 
   group('AudioPlaybackController native failure handling', () {
-    const channel = MethodChannel('com.eudemonia/audio_playback');
+    const channel = MethodChannel('org.hashilabs.eudaemonia/audio_playback');
 
     tearDown(() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

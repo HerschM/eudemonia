@@ -11,7 +11,7 @@ import 'settings_test_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const telemetryChannel = MethodChannel('com.eudemonia/system_telemetry');
+  const telemetryChannel = MethodChannel('org.hashilabs.eudaemonia/system_telemetry');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   var telemetryReads = 0;
 

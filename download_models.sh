@@ -9,7 +9,7 @@ set -euo pipefail
 # checksum matches, so an interrupted or mismatched download can never be
 # mistaken for (or spliced onto) a good model file.
 
-DEST_DIR="/sdcard/Android/data/com.eudemonia.eudemonia/files"
+DEST_DIR="/sdcard/Android/data/org.hashilabs.eudaemonia/files"
 
 QWEN_REPO="Qwen/Qwen2.5-1.5B-Instruct-GGUF"
 QWEN_REV="91cad51170dc346986eccefdc2dd33a9da36ead9"

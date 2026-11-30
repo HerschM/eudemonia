@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     
     <application
-        android:label="Eudemonia"
+        android:label="Eudae"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
@@ -55,7 +55,7 @@
             android:name=".WriteNoteActivity"
             android:exported="false"
             android:label="@string/write_note_label"
-            android:taskAffinity="com.eudemonia.eudemonia.write_note"
+            android:taskAffinity="org.hashilabs.eudaemonia.write_note"
             android:launchMode="singleTask"
             android:excludeFromRecents="true"
             android:theme="@style/WriteNoteTheme"

@@ -69,7 +69,7 @@ class BackgroundPermissionService {
   final RuntimePermissionGateway permissions;
 
   const BackgroundPermissionService({
-    this.channel = const MethodChannel('com.eudemonia/hardware_buttons'),
+    this.channel = const MethodChannel('org.hashilabs.eudaemonia/hardware_buttons'),
     this.permissions = const RuntimePermissionGateway(),
   });
 

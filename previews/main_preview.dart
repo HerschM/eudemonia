@@ -15,7 +15,7 @@ class EudemoniaPreviewApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Eudemonia — 4-Stage Architecture Preview',
+      title: 'Eudae — 4-Stage Architecture Preview',
       debugShowCheckedModeBanner: false,
       theme: PreviewTheme.darkTheme,
       home: const GalleryShell(),

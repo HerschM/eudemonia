@@ -34,7 +34,7 @@ class ModelSetupView extends StatelessWidget {
         const Padding(
           padding: EdgeInsets.fromLTRB(4, 0, 4, 16),
           child: Text(
-            'Eudemonia runs on this phone. It needs two model files, downloaded once.',
+            'Eudae runs on this phone. It needs two model files, downloaded once.',
             style: TextStyle(fontSize: 13, height: 1.4, color: AppColors.textSecondary),
           ),
         ),

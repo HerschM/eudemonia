@@ -174,7 +174,7 @@ void main() {
 
     testWidgets('3. FR9.2: Tapping play audio button triggers audio playback controller', (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('com.eudemonia/audio_playback'),
+        const MethodChannel('org.hashilabs.eudaemonia/audio_playback'),
         (call) async => true,
       );
 

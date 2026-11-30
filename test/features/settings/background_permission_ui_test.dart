@@ -15,7 +15,7 @@ import 'settings_test_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
 
   group('Settings capture-readiness rows', () {
     late List<MethodCall> methodCalls;
@@ -152,7 +152,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Long-press your home screen, choose Widgets, then Eudemonia.'), findsOneWidget);
+      expect(find.text('Long-press your home screen, choose Widgets, then Eudae.'), findsOneWidget);
     });
 
     testWidgets('Add Record tile asks the system to offer the Quick Settings tile and stays quiet on success',

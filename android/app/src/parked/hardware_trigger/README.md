@@ -18,8 +18,8 @@ The files are the last working version (commit `63aaec4`):
 
 ## Reviving it
 
-1. Move `kotlin/*` back to `app/src/main/kotlin/com/eudemonia/eudemonia/`, `test/*` to
-   `app/src/test/kotlin/com/eudemonia/eudemonia/` and `res/xml/` to `app/src/main/res/xml/`.
+1. Move `kotlin/*` back to `app/src/main/kotlin/org/hashilabs/eudaemonia/`, `test/*` to
+   `app/src/test/kotlin/org/hashilabs/eudaemonia/` and `res/xml/` to `app/src/main/res/xml/`.
 2. Restore the manifest snippet inside `<application>` and the string in
    `res/values/strings.xml`.
 3. Change the interceptor's trigger: instead of the old `HARDWARE_TRIGGER` broadcast, start

@@ -22,7 +22,7 @@ class FakePendingQueueCountNotifier extends PendingQueueCountNotifier {
 }
 
 void main() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -125,7 +125,7 @@ void main() {
 
         // 1. App Branding
         // User decision 16 (2026-11-28): the app name at the top is removed to give the notes the space.
-        expect(find.text('Eudemonia'), findsNothing);
+        expect(find.text('Eudae'), findsNothing);
 
         // 2. Settings button
         expect(find.byKey(const Key('settings_gear_button')), findsOneWidget);

@@ -61,13 +61,13 @@ typedef NativeStateListener = void Function(NativeCaptureState state);
 typedef NativeCaptureSavedListener = void Function(PendingCapture capture);
 typedef NativeWrittenNoteListener = void Function();
 
-/// Typed wrapper over the `com.eudemonia/capture` channel. Native code owns the microphone and
+/// Typed wrapper over the `org.hashilabs.eudaemonia/capture` channel. Native code owns the microphone and
 /// is the single source of truth for "is recording"; Dart only issues commands and listens.
 ///
 /// A missing platform implementation (tests, non-Android hosts) behaves as idle / nothing
 /// pending, never as an error, so callers need no platform guards.
 class NativeCaptureChannel {
-  static const MethodChannel _defaultChannel = MethodChannel('com.eudemonia/capture');
+  static const MethodChannel _defaultChannel = MethodChannel('org.hashilabs.eudaemonia/capture');
 
   final MethodChannel _channel;
 

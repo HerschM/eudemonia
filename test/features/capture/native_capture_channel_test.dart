@@ -5,7 +5,7 @@ import 'package:eudemonia/features/capture/native_capture_channel.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('com.eudemonia/capture');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/capture');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<MethodCall> calls;
   late NativeCaptureChannel native;

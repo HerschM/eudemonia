@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 class TriggerDebouncer(
     private val cooldownMs: Long = 500L,

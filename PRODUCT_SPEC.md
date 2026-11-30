@@ -4,6 +4,7 @@
 > **Target Platform**: Android (API 26+, optimized for modern Android 14/15/16)  
 > **Classification**: Core Product Requirements Document (PRD) & Specification  
 > **Authors**: Eudemonia Core Team  
+> **Name (user decision 2026-11-30)**: the app's name, as people see it, is **Eudae**; its Android application id is `org.hashilabs.eudaemonia`. "Eudemonia" in this document and in the code (repository, Dart package, class names) is the project's working name and means the same product.  
 
 ---
 
@@ -439,11 +440,11 @@ All visual prototypes and UI design iterations are built in `previews/screens/` 
 [ ButtonInterceptorService.kt (Accessibility Service) ]
    ├── Single click/hold ──► AudioManager.adjustSuggestedStreamVolume(..., FLAG_SHOW_UI)
    └── Dual-press ─────────► Native Haptic (Vibrator)
-                           │ Explicit Intent: 'com.eudemonia.eudemonia.HARDWARE_TRIGGER'
+                           │ Explicit Intent: 'org.hashilabs.eudaemonia.HARDWARE_TRIGGER'
                            ▼
 [ Broadcast Receivers: MainActivity.kt & EudemoniaForegroundService.kt ]
    ├── TriggerDebouncer.kt (500ms cooldown)
-   └── MethodChannel: 'com.eudemonia/hardware_buttons' -> onHardwareTrigger
+   └── MethodChannel: 'org.hashilabs.eudaemonia/hardware_buttons' -> onHardwareTrigger
                            │
                            ▼
 [ Capture Layer: CaptureScreen.dart & AudioRecordingService.dart ]

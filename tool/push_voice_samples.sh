@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SAMPLES="$ROOT/integration_test/voice_samples"
-DEST="/sdcard/Android/data/com.eudemonia.eudemonia/files/voice_samples"
+DEST="/sdcard/Android/data/org.hashilabs.eudaemonia/files/voice_samples"
 
 adb shell mkdir -p "$DEST/real" "$DEST/synthetic"
 adb push "$SAMPLES/manifest.json" "$DEST/manifest.json"

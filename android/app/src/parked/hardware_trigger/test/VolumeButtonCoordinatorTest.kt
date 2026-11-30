@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

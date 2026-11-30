@@ -16,7 +16,7 @@ abstract class CpuWakeLock {
 ///
 /// Never throws: processing must continue even when the lock cannot be taken.
 class MethodChannelCpuWakeLock implements CpuWakeLock {
-  static const MethodChannel _channel = MethodChannel('com.eudemonia.eudemonia/processing_wake_lock');
+  static const MethodChannel _channel = MethodChannel('org.hashilabs.eudaemonia/processing_wake_lock');
 
   final String owner;
   final AppLogger? _logger;

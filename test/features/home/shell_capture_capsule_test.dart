@@ -19,7 +19,7 @@ import '../settings/fake_permission_gateway.dart';
 
 /// The record bubble lives in the shell's bottom row: on both tabs, and never under a SnackBar.
 void main() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

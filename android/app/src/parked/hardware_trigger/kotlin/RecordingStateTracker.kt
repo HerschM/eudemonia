@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 /**
  * Tracks whether a thought recording is in progress, as seen from the isolated
@@ -12,7 +12,7 @@ package com.eudemonia.eudemonia
  */
 class RecordingStateTracker {
     companion object {
-        const val ACTION_RECORDING_STATE_CHANGED = "com.eudemonia.eudemonia.RECORDING_STATE_CHANGED"
+        const val ACTION_RECORDING_STATE_CHANGED = "org.hashilabs.eudaemonia.RECORDING_STATE_CHANGED"
         const val EXTRA_IS_RECORDING = "isRecording"
     }
 

@@ -77,14 +77,14 @@ void main() {
   group('SharedPreferencesAndroidBackupStore', () {
     test('uses the documented key, which the native backup agent reads as flutter.<key>', () {
       expect(SharedPreferencesAndroidBackupStore.key, 'backup.androidBackupEnabled');
-      final kotlin = File('android/app/src/main/kotlin/com/eudemonia/eudemonia/BackupPolicy.kt').readAsStringSync();
+      final kotlin = File('android/app/src/main/kotlin/org/hashilabs/eudaemonia/BackupPolicy.kt').readAsStringSync();
       expect(kotlin, contains('"flutter.${SharedPreferencesAndroidBackupStore.key}"'));
     });
 
     test('the model-setup mark the backup agent removes after a restore is the key the app stores', () {
       final dart = File('lib/features/models/application/model_settings.dart').readAsStringSync();
       expect(dart, contains("'models.setupShown'"));
-      final kotlin = File('android/app/src/main/kotlin/com/eudemonia/eudemonia/BackupPolicy.kt').readAsStringSync();
+      final kotlin = File('android/app/src/main/kotlin/org/hashilabs/eudaemonia/BackupPolicy.kt').readAsStringSync();
       expect(kotlin, contains('"flutter.models.setupShown"'));
     });
 

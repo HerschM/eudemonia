@@ -92,13 +92,13 @@ class DeviceInfo {
   int get hashCode => Object.hash(totalRamMb, freeStorageBytes);
 }
 
-/// Typed wrapper over the `com.eudemonia/model_files` channel. Native code downloads, verifies
+/// Typed wrapper over the `org.hashilabs.eudaemonia/model_files` channel. Native code downloads, verifies
 /// and stores the model files; Dart only asks for state and issues commands.
 ///
 /// A missing platform implementation (tests, non-Android hosts) behaves as: device unknown,
 /// every file absent, commands do nothing. Callers never see an exception.
 class ModelFilesChannel {
-  static const MethodChannel _defaultChannel = MethodChannel('com.eudemonia/model_files');
+  static const MethodChannel _defaultChannel = MethodChannel('org.hashilabs.eudaemonia/model_files');
 
   final MethodChannel _channel;
 

@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 interface VolumeActionHandler {
     fun adjustVolume(direction: Int)

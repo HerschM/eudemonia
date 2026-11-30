@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.eudemonia.eudemonia"
+    namespace = "org.hashilabs.eudaemonia"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.eudemonia.eudemonia"
+        applicationId = "org.hashilabs.eudaemonia"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

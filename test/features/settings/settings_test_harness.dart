@@ -32,7 +32,7 @@ class InMemoryFolderStore implements FolderStore {
 
 /// The hardware-button channel answers "running" so the background switch reads as on.
 void mockHardwareChannel() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (call) async => call.method.startsWith('is') ? true : null);
   addTearDown(() => messenger.setMockMethodCallHandler(channel, null));

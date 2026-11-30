@@ -24,7 +24,7 @@ class AudioPlaybackState {
 }
 
 class AudioPlaybackController extends Notifier<AudioPlaybackState> {
-  static const MethodChannel defaultChannel = MethodChannel('com.eudemonia/audio_playback');
+  static const MethodChannel defaultChannel = MethodChannel('org.hashilabs.eudaemonia/audio_playback');
   final MethodChannel _channel;
 
   AudioPlaybackController({MethodChannel? channel})

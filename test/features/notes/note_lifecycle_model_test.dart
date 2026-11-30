@@ -8,14 +8,14 @@ void main() {
   group('TASK-032 Unit Tests: Note Model Lifecycle & Audio Playback Controller', () {
     test('1. Note model instantiation supports ThoughtState.enqueued with audioFilePath', () {
       final note = Note(
-        originalAudioPath: '/data/user/0/com.eudemonia/queue/thought_123.wav',
+        originalAudioPath: '/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav',
         rawText: '',
         correctedText: '',
         state: ThoughtState.enqueued,
       );
 
       expect(note.state, ThoughtState.enqueued);
-      expect(note.originalAudioPath, '/data/user/0/com.eudemonia/queue/thought_123.wav');
+      expect(note.originalAudioPath, '/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav');
       expect(note.createdAt, isNotNull);
       expect(note.isRead, isFalse);
     });
@@ -29,16 +29,16 @@ void main() {
       expect(controller.currentAudioPath, isNull);
 
       // Play audio path
-      await controller.play('/data/user/0/com.eudemonia/queue/thought_123.wav');
+      await controller.play('/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav');
       expect(controller.isPlaying, isTrue);
-      expect(controller.currentAudioPath, '/data/user/0/com.eudemonia/queue/thought_123.wav');
+      expect(controller.currentAudioPath, '/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav');
 
       // Toggling play on the same path pauses it
-      await controller.play('/data/user/0/com.eudemonia/queue/thought_123.wav');
+      await controller.play('/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav');
       expect(controller.isPlaying, isFalse);
 
       // Calling play again resumes it
-      await controller.play('/data/user/0/com.eudemonia/queue/thought_123.wav');
+      await controller.play('/data/user/0/org.hashilabs.eudaemonia/queue/thought_123.wav');
       expect(controller.isPlaying, isTrue);
 
       // Explicit pause

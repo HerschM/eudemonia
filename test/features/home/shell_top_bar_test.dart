@@ -39,7 +39,7 @@ void main() {
       final realFont = await loadRealFonts();
       await shell.pump(tester, notes: unreadThoughts(), clusters: unreadNotes, status: entry.value, initialIndex: 0);
 
-      expect(find.text('Eudemonia'), findsNothing);
+      expect(find.text('Eudae'), findsNothing);
       expect(find.byType(AppBar), findsNothing);
       expect(find.text('Capture (12)'), findsOneWidget);
       expect(find.text('Synthesis (12)'), findsOneWidget);

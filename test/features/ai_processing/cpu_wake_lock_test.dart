@@ -17,7 +17,7 @@ class RecordingLogger implements AppLogger {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('com.eudemonia.eudemonia/processing_wake_lock');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/processing_wake_lock');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<MethodCall> calls;
 

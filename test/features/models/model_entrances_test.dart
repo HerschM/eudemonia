@@ -47,7 +47,7 @@ class _CountingRunner implements SynthesisRunner {
 }
 
 void main() {
-  const hardwareChannel = MethodChannel('com.eudemonia/hardware_buttons');
+  const hardwareChannel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
   const speech = ModelCatalogue.parakeetV2;
   const big = ModelCatalogue.qwen3_4b;
 

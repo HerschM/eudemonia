@@ -17,7 +17,7 @@ class CaptureSection extends ConsumerWidget {
     if (pinned || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Long-press your home screen, choose Widgets, then Eudemonia.'),
+        content: Text('Long-press your home screen, choose Widgets, then Eudae.'),
       ),
     );
   }

@@ -69,7 +69,7 @@ void main() {
   testWidgets('nothing downloaded: every model offers Download with its size', (tester) async {
     await pump(tester);
 
-    expect(find.text('Eudemonia runs on this phone. It needs two model files, downloaded once.'), findsOneWidget);
+    expect(find.text('Eudae runs on this phone. It needs two model files, downloaded once.'), findsOneWidget);
     expect(find.text('Speech model'), findsOneWidget);
     // User, 2026-11-28: "let's have parakeet v2 itself as default STT ... remove the option of parakeet
     // v3" — one speech model is offered, so the line no longer says `Choose one.`

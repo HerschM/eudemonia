@@ -145,7 +145,7 @@ class _GalleryShellState extends State<GalleryShell>
             children: [
               // App Branding
               const Text(
-                'Eudemonia',
+                'Eudae',
                 style: TextStyle(
                   color: PreviewTheme.textPrimary,
                   fontSize: 18.0,

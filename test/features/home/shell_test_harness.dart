@@ -20,7 +20,7 @@ import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import '../capture/capture_test_doubles.dart';
 import '../settings/fake_permission_gateway.dart';
 
-const _channel = MethodChannel('com.eudemonia/hardware_buttons');
+const _channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
 
 /// Mocks the platform channels the shell talks to; call from `setUp`, undo with [unmockShellChannels].
 void mockShellChannels() {

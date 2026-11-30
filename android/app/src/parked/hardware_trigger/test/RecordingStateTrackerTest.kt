@@ -1,4 +1,4 @@
-package com.eudemonia.eudemonia
+package org.hashilabs.eudaemonia
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -47,7 +47,7 @@ class RecordingStateTrackerTest {
     @Test
     fun testBroadcastContractConstants() {
         assertEquals(
-            "com.eudemonia.eudemonia.RECORDING_STATE_CHANGED",
+            "org.hashilabs.eudaemonia.RECORDING_STATE_CHANGED",
             RecordingStateTracker.ACTION_RECORDING_STATE_CHANGED
         )
         assertEquals("isRecording", RecordingStateTracker.EXTRA_IS_RECORDING)

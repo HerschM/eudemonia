@@ -9,7 +9,7 @@ import 'shell_test_harness.dart';
 /// (2026-11-28): opening on Synthesis never built the Capture screen, which used to start it, so a
 /// Synthesis run had no service behind it and the process was killed when the app was left.
 void main() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
   final shell = ShellHarness();
   late List<String> calls;
 

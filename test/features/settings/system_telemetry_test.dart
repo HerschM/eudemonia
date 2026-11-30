@@ -17,8 +17,8 @@ import 'settings_test_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const telemetryChannel = MethodChannel('com.eudemonia/system_telemetry');
-  const hardwareChannel = MethodChannel('com.eudemonia/hardware_buttons');
+  const telemetryChannel = MethodChannel('org.hashilabs.eudaemonia/system_telemetry');
+  const hardwareChannel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
   const gb = 1024 * 1024 * 1024;

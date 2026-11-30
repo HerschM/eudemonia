@@ -26,7 +26,7 @@ class _Queue extends QueueItemsNotifier {
 }
 
 void main() {
-  const channel = MethodChannel('com.eudemonia/hardware_buttons');
+  const channel = MethodChannel('org.hashilabs.eudaemonia/hardware_buttons');
   late ProviderContainer container;
 
   setUp(() {

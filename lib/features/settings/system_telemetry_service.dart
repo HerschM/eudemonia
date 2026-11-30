@@ -95,7 +95,7 @@ class SystemTelemetry {
 
 /// Reads [SystemTelemetry] from the native platform.
 class SystemTelemetryService {
-  static const MethodChannel defaultChannel = MethodChannel('com.eudemonia/system_telemetry');
+  static const MethodChannel defaultChannel = MethodChannel('org.hashilabs.eudaemonia/system_telemetry');
   final MethodChannel _channel;
 
   const SystemTelemetryService({this._channel = defaultChannel});
