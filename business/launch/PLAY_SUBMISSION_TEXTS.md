@@ -43,6 +43,8 @@ Tip: record on Android 14 or later, since the review may use it. Say in the Play
 
 ## (b) Privacy policy draft
 
+**Superseded on 2026-12-01 by [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) (draft v0.2), which is the text to publish. The draft below is kept only as history.**
+
 **DRAFT — the founder must review; not legal advice.**
 
 Add this to a public web page and link it in Play Console. Also link it from inside the app (Settings) and from the landing page.

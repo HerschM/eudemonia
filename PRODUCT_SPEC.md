@@ -375,6 +375,7 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 - **FR17.2**: `Phone memory and temperature` is second to last and `Permissions` is last; both are collapsed until opened.
 - **FR17.3**: The in-app log viewer is not part of the first release (parked for later; the app still writes its rotating log file for support). Open-source and model credits are required by their licences (the speech model's licence demands attribution) but stay out of the way: one small `Open-source licences` link at the very bottom.
 - **FR17.4 (Google Backup Is the User's Choice, user 2026-11-29)**: Settings has a `Google backup` switch, off by default. Off: nothing of the app is included in the phone's Google backup. On: the thoughts, notes and settings are included when Android can encrypt the backup end to end; recordings and model files never are. Copying the phone directly to a new phone always brings thoughts, notes, settings and recordings along; models are downloaded again.
+- **FR17.5 (Privacy Policy Link, user 2026-12-01)**: Settings has a small `Privacy policy` link directly above the `Open-source licences` link. It opens `https://hashilabs.org/eudae/privacy` in the phone's browser; the app carries no copy of the text, so a change to the policy needs no new version of the app. When no browser opens it, the app shows the address so it can be typed.
 
 ---
 

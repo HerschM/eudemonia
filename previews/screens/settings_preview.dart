@@ -528,7 +528,17 @@ class _SettingsPreviewState extends State<SettingsPreview> {
           ),
           const SizedBox(height: 12),
 
-          // 7. Licences: a small link, not a card
+          // 7. Privacy policy and licences: small links, not cards. The policy opens on the website.
+          Center(
+            child: TextButton(
+              key: const Key('settings_privacy_policy_link'),
+              style: TextButton.styleFrom(foregroundColor: PreviewTheme.textSecondary),
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Opens hashilabs.org/eudae/privacy in the browser.')),
+              ),
+              child: const Text('Privacy policy', style: TextStyle(fontSize: 12.5)),
+            ),
+          ),
           Center(
             child: TextButton(
               key: const Key('settings_licences_link'),

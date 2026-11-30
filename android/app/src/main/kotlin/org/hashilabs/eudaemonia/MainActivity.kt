@@ -125,6 +125,15 @@ class MainActivity: FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ProcessingWakeLock.CHANNEL)
             .setMethodCallHandler { call, result -> handleProcessingWakeLockCall(call, result) }
 
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ExternalLinkOpener.CHANNEL)
+            .setMethodCallHandler { call, result ->
+                if (call.method == ExternalLinkOpener.METHOD_OPEN) {
+                    result.success(ExternalLinkOpener.open(this, call.argument<String>(ExternalLinkOpener.ARGUMENT_URL)))
+                } else {
+                    result.notImplemented()
+                }
+            }
+
         configureCaptureChannel(flutterEngine)
 
         modelFilesChannel?.dispose()

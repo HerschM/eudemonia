@@ -506,9 +506,10 @@ void main() {
       expect(find.text('Free model memory now'), findsOneWidget);
       expect(find.text('1.58 GB'), findsOneWidget);
 
-      // The licences link sits at the very end.
+      // The licences link sits at the very end, under the privacy policy link.
       await tester.scrollUntilVisible(find.byKey(const Key('settings_licences_link')), 300);
       expect(find.text('Open-source licences'), findsOneWidget);
+      expect(find.text('Privacy policy'), findsOneWidget);
 
       // Tap back button from Settings
       await tester.scrollUntilVisible(find.byKey(const Key('settings_back_button')), -300);
