@@ -12,6 +12,7 @@ import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 // TASK-093 (user review of 2026-11-27): title shown once, icons, delete wording, the list's end
 // clear of the record capsule.
@@ -146,8 +147,8 @@ void main() {
       expect(find.byIcon(Icons.auto_awesome), findsNothing);
       expect(find.byIcon(Icons.auto_awesome_outlined), findsNothing);
       expect(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.byIcon(Icons.draw_outlined)), findsOneWidget);
-      expect(find.descendant(of: find.byType(ChooseWritingModelCard), matching: find.byIcon(Icons.hub_outlined)), findsOneWidget);
-      expect(tester.widget<Icon>(find.byKey(const Key('thinking_spark'))).icon, Icons.hub_outlined);
+      expect(find.descendant(of: find.byType(ChooseWritingModelCard), matching: find.byIcon(AppIcons.mark)), findsOneWidget);
+      expect(tester.widget<Icon>(find.byKey(const Key('thinking_spark'))).icon, AppIcons.mark);
       await tester.pumpWidget(const SizedBox());
     });
 

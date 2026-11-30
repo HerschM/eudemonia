@@ -6,6 +6,7 @@ import 'screens/synthesis_screen_preview.dart';
 import 'screens/insights_screen_preview.dart';
 import 'screens/action_screen_preview.dart';
 import 'screens/settings_preview.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 /// Top-level shell presenting the 4-Stage Cognitive Architecture
 /// [ Capture • Synthesis • Insights • Action ]
@@ -327,7 +328,7 @@ class PipelineHudModal extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                const Icon(Icons.hub_outlined,
+                const Icon(AppIcons.mark,
                     color: PreviewTheme.accentAI, size: 20),
                 const SizedBox(width: 8),
                 const Expanded(

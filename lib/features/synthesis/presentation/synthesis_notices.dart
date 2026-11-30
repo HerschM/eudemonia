@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 /// Shown above the list while no writing model is chosen: without one a run cannot start (FR16.5).
 class ChooseWritingModelCard extends StatelessWidget {
@@ -22,7 +23,7 @@ class ChooseWritingModelCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.hub_outlined, size: 16, color: AppColors.accentAI),
+          const Icon(AppIcons.mark, size: 16, color: AppColors.accentAI),
           const SizedBox(width: 8),
           const Expanded(
             child: Text(
@@ -157,7 +158,7 @@ class EmptySynthesisState extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.borderSubtle),
               ),
-              child: const Icon(Icons.hub_outlined, size: 32, color: AppColors.textTertiary),
+              child: const Icon(AppIcons.mark, size: 32, color: AppColors.textTertiary),
             ),
             const SizedBox(height: 16),
             const Text(

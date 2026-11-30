@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's mark (logo "G6", business/launch/logo_final/): gold on the Honey background. Android
+     crops the layers to the phone's own icon shape; the mark is drawn at 68% so it stays inside the
+     part every shape shows. The monochrome layer is what Android 13+ tints for themed icons. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/capture_background"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+</adaptive-icon>

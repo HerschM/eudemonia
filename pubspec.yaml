@@ -70,6 +70,12 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # The app's own mark as a one-glyph icon font (AppIcons.mark, code point U+E900).
+  fonts:
+    - family: AppLogoIcon
+      fonts:
+        - asset: assets/fonts/AppLogoIcon.ttf
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

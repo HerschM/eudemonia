@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 /// "The AI is thinking" indicator: a small spark that turns one full circle per loop (with a slight
 /// pulse), followed by [label] with a soft band of light sweeping across it. [ThinkingIndicator.iconOnly]
@@ -102,7 +103,7 @@ class _ThinkingIndicatorState extends State<ThinkingIndicator> with SingleTicker
                   angle: t * 2 * math.pi,
                   child: Transform.scale(
                     scale: 0.975 + breath * 0.125,
-                    child: Icon(Icons.hub_outlined, key: const Key('thinking_spark'), size: widget.iconSize, color: color),
+                    child: Icon(AppIcons.mark, key: const Key('thinking_spark'), size: widget.iconSize, color: color),
                   ),
                 ),
                 if (label != null) ...[

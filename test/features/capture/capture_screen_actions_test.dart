@@ -22,6 +22,7 @@ import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
 import '../settings/fake_permission_gateway.dart';
 import 'capture_test_doubles.dart';
 import 'capture_view_test_helpers.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 class _NoQueueItems extends QueueItemsNotifier {
   @override
@@ -367,7 +368,7 @@ void main() {
       await tester.tap(find.byKey(const Key('capture_view_button')));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.hub_outlined), findsWidgets);
+      expect(find.byIcon(AppIcons.mark), findsWidgets);
       expect(find.byIcon(Icons.auto_awesome), findsNothing);
       await unmount(tester);
     });

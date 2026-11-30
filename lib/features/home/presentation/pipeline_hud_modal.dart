@@ -8,6 +8,7 @@ import 'package:eudemonia/features/settings/system_telemetry_service.dart';
 import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
 import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 /// How often the memory line is read again while the sheet is open (never while it is closed).
 const Duration pipelineHudRefreshInterval = Duration(seconds: 2);
@@ -96,7 +97,7 @@ class PipelineHudModal extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                const Icon(Icons.hub_outlined,
+                const Icon(AppIcons.mark,
                     color: AppColors.accentAI, size: 20),
                 const SizedBox(width: 8),
                 const Expanded(

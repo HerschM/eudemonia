@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:eudemonia/features/capture/presentation/capture_view_filter.dart';
 import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudemonia/features/theme/app_icons.dart';
 
 /// The content of the Capture view panel, opened from the bar: two groups of choices, `Show`
 /// (All thoughts / Unread / Read) and `Status` (Any status / Processing / Processed / Synthesized
@@ -36,7 +37,7 @@ class CaptureViewPanel extends StatelessWidget {
         CaptureStatusFilter.all => Icons.layers_outlined,
         CaptureStatusFilter.processing => Icons.hourglass_top,
         CaptureStatusFilter.processed => Icons.chat_bubble_outline,
-        CaptureStatusFilter.synthesized => Icons.hub_outlined,
+        CaptureStatusFilter.synthesized => AppIcons.mark,
         CaptureStatusFilter.failed => Icons.error_outline,
         CaptureStatusFilter.empty => Icons.mic_off_outlined,
       };
