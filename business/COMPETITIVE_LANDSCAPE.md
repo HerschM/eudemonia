@@ -345,3 +345,25 @@ Checked directly against Google's pages on 2026-11-25 (no separate raw report).
 - **Target API level**: new apps and updates must target Android 16 (API level 36) **V**.
 - **One-time product**: must be created and activated in Play Console; draft purchase options are not returned to the app **V**.
 - **Billing library**: latest release 9.1.0 (2026-06-18). The deprecation table gives version 7 a deadline of 31 August 2026 (extension to 1 November 2026) and version 8 a deadline of 31 August 2027, so version 8 is the oldest still within its deadline (checker's inference from the table) — partly confirmed.
+
+## 16. App Name Candidates: Same-Name Products & Trademark Filings Found in a Knockout Search (Eudo, Sotto, Natter, Saydo, Eido, Blurt, Mullo, Hark, Utter, Daimon)
+
+Raw report: `research/10_app_name_candidates_conflict_check.md` (2026-11-29). Nine claims re-checked the same day (7 confirmed, 1 partly confirmed, 1 unverifiable). **Limits**: no official trademark register could be opened (USPTO, EUIPO, UK IPO, WIPO, India all "not checked" directly); US filings below come from trademarkia.com only and are **unverified**; Play download counts were not readable. This is not a legal clearance. The name "Eudemonia" itself has **not** been searched.
+
+- **Eudo**: `eudo.app` is a live site for an AI notetaker ("No meeting bot… notes, transcript and recap"), access by request, operator shown only as "© 2026 Eudo"; no mobile app mentioned **V** (partly: platform not stated). Eudonet (French CRM) publishes "Eudo Touch SE" on the App Store **V**. A US filing for EUDO, serial 99127005, class 35, live or pending, owner shown as Eudo Labs, Inc. (index also names PeopleView LLC) — **unverified**; no link between it and `eudo.app` was established. No app named exactly "Eudo" was found on either store **V** (search, not exhaustive).
+- **Saydo**: "Saydo AI" on the App Store (developer Kirubel Tesfaye), voice into tasks and events **V**.
+- **Blurt**: "Blurt - Voice to Tasks" on the App Store (developer Sandeep Mysore) **V**.
+- **Sotto**: "Sotto - Private Voice Journal" on Google Play **V**; a class 42 filing and a reported class 9 and 42 filing — **unverified**.
+- **Mullo**: `mullo.app`, watch-triggered voice note into a note with tasks; iPhone, Android and web **V**.
+- **Daimon**: "Daimon: Honest Advice" (Prospinity Inc, about 95K ratings) **V**; class 9 and 42 filings pending — **unverified**.
+- **Natter, Hark, Eido, Utter**: class 9 or 42 filings or same-name voice apps reported for each — **unverified** (see the raw report).
+
+## 17. Eudemonia-Derived Name Candidates: Same-Name Products & Trademark Filings (Eudemonia, Eudae, Eudai, Eudem, Eudemo, Eudia, Eumo, Eudy, Monia, Eudaimon)
+
+Raw report: `research/11_eudemonia_derived_names_conflict_check.md` (2026-11-30). Seven claims re-checked the same day (4 confirmed, 3 unverifiable). **Limits**: EU, UK, WIPO and India registers not checked for any name; US filings marked **V** were seen on USPTO's status pages, the rest only on trademarkia.com; store search could not be run directly, so "none found" is not proof of absence. Not a legal clearance.
+
+- **Eudemonia**: "Eudemonia - The Art of Living" on the App Store (Lifestyle, personal growth and habits, 4 ratings) **V**; an app titled "Eudemonia" on Google Play with package `com.eudemonia.app` **V** (existence only; developer and downloads unverified). No live exact US filing in class 9 or 42 seen on the index; a dead 2019 class 42 EUDAEMONIA mark and a pending class 41 mark reported — **unverified**.
+- **Eudae**: no app found on either store in four searches (**unverifiable**, not proof). eudae Health is a UK women's supplement brand (`eudaehealth.com`) **V**. An iOS wellbeing app "Euda" (EUDA Pty Ltd) reported — **unverified**. `eudae.com` and `eudae.app` did not load — status unknown. No US filing seen on the index.
+- **Eudia**: Cicero Technologies, Inc. dba Eudia, AI software for in-house legal teams, Series A "up to $105 million" (Feb 2025); EUDIA, serial 99001955, **registered 11 Aug 2026 in classes 9, 42 and 45** **V**. Closest sound-alike to Eudae and Eudai.
+- **Eudai**: EUDAI, serial 99742227, class 9, live, Notice of Allowance 22 Sep 2026, individual owner **V**; goods described as health-information mobile apps (index only).
+- **Eudy**: a planner app of that name on both stores reported — **unverified**. **Eudem, Eudemo, Eumo**: nothing found (index and search only). **Monia, Eudaimon**: near-name apps or companies reported — **unverified**.

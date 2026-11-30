@@ -12,7 +12,11 @@ Eudemonia is a voice note app. The user records a spoken thought, and the app tr
 
 Recording is started by the user, by tapping Record in one of three places: the app's persistent notification (including from the lock screen), the app's home-screen widget, or the record button inside the app. While a recording is in progress, the app shows a notification with a running timer and a Stop and Save button. The user stops the recording by tapping that button or the stop button in the app. The recording is then saved on the device and queued for transcription.
 
-The app never records unless the user has tapped Record. It does not listen in the background, does not record on a schedule, and does not start recording from any event other than the user's tap. It shows the notification for as long as it is recording.
+One foreground service of type `microphone` does two things: it shows the persistent notification that carries the Record button, and it performs the recording. The service runs from the time the user first opens the app and grants the microphone permission until the user switches it off in the app's Settings, so that the Record button is always available on the lock screen and transcription can finish on the device. The microphone itself is opened only between the user's tap on Record and the user's tap on Stop.
+
+The app never records unless the user has tapped Record. It does not listen in the background, does not record on a schedule, and does not start recording from any event other than the user's tap. After the phone restarts, the app only puts the notification back; it does not start the service or open the microphone until the user taps Record.
+
+[Added 2026-11-30 from `BUILD_FACTS_PERMISSIONS_AND_SERVICES.md` Section 3: the build keeps one always-on service. This paragraph states that openly, because a reviewer will see the service running while nothing is recorded. Check the button names in this file against the current notification before recording the video; the build facts file calls them `Record Thought` and `Stop & Save`, while the latest design shows icons only.]
 
 ### Why the service must continue when the app is not in front
 
@@ -74,7 +78,7 @@ The app shows a persistent notification so you can start a recording quickly, in
 
 **Downloads**
 
-The first time you use Synthesis, the app downloads a language model file of about 2.5 GB. This file is the same for everyone and contains none of your information. The download comes from [DOWNLOAD HOST — to be confirmed]. Like any download, the server that provides the file can see that a device requested it, such as the network address of the connection, under its own privacy practices. [Founder: verify what the download host logs, and whether any speech model is also downloaded.]
+The app downloads two kinds of model file, each only when you tap to start it: a speech model of about 640 MB, needed for transcription, and a language model of about 1 to 2.5 GB, needed for Synthesis. These files are the same for everyone and contain none of your information. They are downloaded from Hugging Face (huggingface.co), a third-party file host. The internet permission is used for these downloads and nothing else. [Sizes and host from `BUILD_FACTS_PERMISSIONS_AND_SERVICES.md`, 2026-11-26; confirm against the build.] Like any download, the server that provides the file can see that a device requested it, such as the network address of the connection, under its own privacy practices. [Founder: verify what the download host logs, and whether any speech model is also downloaded.]
 
 **Purchases**
 
