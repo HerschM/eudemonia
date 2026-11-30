@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -29,11 +31,33 @@ android {
         versionName = flutter.versionName
     }
 
+    // The upload key for Google Play lives outside git: `android/key.properties` names the keystore.
+    // Without that file, or with `-PlocalDebugSigning=true`, a release build is signed with the
+    // debug key, so it can replace a debug build on a test phone and keep its data.
+    val keyProperties = Properties().apply {
+        val file = rootProject.file("key.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    val useUploadKey = keyProperties.containsKey("storeFile") && !project.hasProperty("localDebugSigning")
+
+    signingConfigs {
+        if (useUploadKey) {
+            create("upload") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (useUploadKey) "upload" else "debug")
+            // 64-bit ARM only: the language engine is not built for 32-bit ARM, and a store build
+            // that carried other libraries for it would be offered to phones it cannot start on.
+            // Build with `--target-platform android-arm64`.
+            ndk { abiFilters += "arm64-v8a" }
         }
     }
 
