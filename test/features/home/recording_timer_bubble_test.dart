@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/home/presentation/recording_timer_bubble.dart';
-import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
+import 'package:eudaemonia/features/home/presentation/recording_timer_bubble.dart';
+import 'package:eudaemonia/features/theme/widgets/voice_wave_indicator.dart';
 
 /// The timer of the middle bubble while recording. Carries over the checks of the removed
 /// `FloatingCaptureCapsule` timer; user decision 13 (2026-11-28) drops its ` • Tap to Stop` suffix.

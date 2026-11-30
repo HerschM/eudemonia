@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/home/presentation/glass_bubble.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/presentation/thought_card.dart';
-import 'package:eudemonia/features/search/presentation/search_page.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_row.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/presentation/glass_bubble.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
+import 'package:eudaemonia/features/search/presentation/search_page.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_row.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 import 'shell_test_harness.dart';
 

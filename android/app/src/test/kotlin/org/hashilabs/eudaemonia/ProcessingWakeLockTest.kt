@@ -35,14 +35,14 @@ class ProcessingWakeLockTest {
         wakeLock = ProcessingWakeLock { tag -> FakeHandle(tag).also { handles.add(it) } }
     }
 
-    private fun handleFor(owner: String) = handles.single { it.tag == "Eudemonia:$owner" }
+    private fun handleFor(owner: String) = handles.single { it.tag == "Eudae:$owner" }
 
     @Test
     fun testHoldAcquiresTaggedLockWithTimeout() {
         wakeLock.hold("synthesis", 600_000L)
 
         assertEquals(1, handles.size)
-        assertEquals("Eudemonia:synthesis", handles[0].tag)
+        assertEquals("Eudae:synthesis", handles[0].tag)
         assertEquals(listOf(600_000L), handles[0].acquireTimeouts)
         assertTrue(handles[0].isHeld)
     }
@@ -111,7 +111,7 @@ class ProcessingWakeLockTest {
         wakeLock.hold("synthesis", 600_000L)
 
         assertTrue(handles.last().isHeld)
-        assertEquals("Eudemonia:synthesis", handles.last().tag)
+        assertEquals("Eudae:synthesis", handles.last().tag)
     }
 
     @Test

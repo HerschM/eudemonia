@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/synthesis/data/session_numbering_flag_store.dart';
-import 'package:eudemonia/features/synthesis/data/style_reset_flag_store.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_session_store.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart' as markdown;
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/synthesis/data/session_numbering_flag_store.dart';
+import 'package:eudaemonia/features/synthesis/data/style_reset_flag_store.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart' as markdown;
 
 /// Synthesis sessions, held in memory for the UI and written through to
 /// [SynthesisSessionStore] on every change so they survive app restarts.

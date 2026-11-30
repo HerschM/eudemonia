@@ -1,7 +1,7 @@
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/presentation/thought_card.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

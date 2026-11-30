@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The search field at the top of a chooser sheet (folders, notes to merge into): a quiet,
 /// filled box with a search icon and a clear button once something is typed. Pure presentational

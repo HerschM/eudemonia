@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/home/application/pipeline_status.dart';
-import 'package:eudemonia/features/home/presentation/pipeline_hud_modal.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/home/presentation/pipeline_hud_modal.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
 
 import 'shell_test_harness.dart';
 

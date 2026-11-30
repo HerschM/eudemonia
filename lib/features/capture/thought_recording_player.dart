@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/notes/audio_playback_controller.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/notes/audio_playback_controller.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 /// Plays or pauses the recording of a stored thought, and notices when the file is gone.
 ///

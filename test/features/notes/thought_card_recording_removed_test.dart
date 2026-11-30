@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/presentation/thought_card.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
 
 void main() {
   Future<void> pumpCard(WidgetTester tester, Note note) async {

@@ -44,7 +44,7 @@ class CaptureNotificationFactory(private val context: Context) {
             // Default importance keeps the Record button on the lock screen when the user (or the
             // phone's default) hides silent notifications there. It never makes a sound or buzzes.
             val channel = NotificationChannel(
-                EudemoniaForegroundService.CHANNEL_ID,
+                EudaemoniaForegroundService.CHANNEL_ID,
                 CHANNEL_NAME,
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
@@ -55,7 +55,6 @@ class CaptureNotificationFactory(private val context: Context) {
                 setShowBadge(false)
             }
             manager.createNotificationChannel(channel)
-            manager.deleteNotificationChannel(EudemoniaForegroundService.LEGACY_CHANNEL_ID)
         }
     }
 
@@ -143,7 +142,7 @@ class CaptureNotificationFactory(private val context: Context) {
         // An activity PendingIntent: no service or receiver ever starts an activity (AGENTS.md 4.B).
         val writeNote = WriteNoteActivity.pendingIntent(context, REQUEST_WRITE_NOTE)
 
-        val builder = NotificationCompat.Builder(context, EudemoniaForegroundService.CHANNEL_ID)
+        val builder = NotificationCompat.Builder(context, EudaemoniaForegroundService.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_capture)
             .setColor(ContextCompat.getColor(context, R.color.capture_accent))
             .setContentTitle(content.title)
@@ -170,11 +169,11 @@ class CaptureNotificationFactory(private val context: Context) {
 }
 
 /**
- * A PendingIntent that starts [EudemoniaForegroundService] with [action]. Started as a
+ * A PendingIntent that starts [EudaemoniaForegroundService] with [action]. Started as a
  * foreground service because the tap may come while the app process is not running.
  */
 internal fun captureServicePendingIntent(context: Context, action: String, requestCode: Int): PendingIntent {
-    val intent = Intent(context, EudemoniaForegroundService::class.java).apply { this.action = action }
+    val intent = Intent(context, EudaemoniaForegroundService::class.java).apply { this.action = action }
     val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         PendingIntent.getForegroundService(context, requestCode, intent, flags)

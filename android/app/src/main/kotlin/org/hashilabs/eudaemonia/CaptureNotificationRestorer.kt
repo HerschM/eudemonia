@@ -15,7 +15,7 @@ import android.util.Log
  * system restarted the service while the app was not on screen.
  *
  * The notification is posted as a plain one. Tapping Record starts
- * [EudemoniaForegroundService] (allowed from a notification tap), which takes the same
+ * [EudaemoniaForegroundService] (allowed from a notification tap), which takes the same
  * notification over as its foreground notification.
  */
 class CaptureNotificationRestorer : BroadcastReceiver() {
@@ -35,7 +35,7 @@ class CaptureNotificationRestorer : BroadcastReceiver() {
                 val factory = CaptureNotificationFactory(context)
                 factory.createChannel()
                 context.getSystemService(NotificationManager::class.java)
-                    ?.notify(EudemoniaForegroundService.NOTIFICATION_ID, factory.build(CaptureState.IDLE))
+                    ?.notify(EudaemoniaForegroundService.NOTIFICATION_ID, factory.build(CaptureState.IDLE))
             } catch (e: Exception) {
                 Log.w(TAG, "Unable to restore the capture notification: ${e.message}")
             }

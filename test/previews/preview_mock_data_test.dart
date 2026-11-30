@@ -179,7 +179,7 @@ void main() {
       expect(manifestos.length, equals(5));
 
       final names = manifestos.map((m) => m.name).toList();
-      expect(names, containsAll(['Work', 'Ideas', 'Todos', 'Journal', 'Eudemonia']));
+      expect(names, containsAll(['Work', 'Ideas', 'Todos', 'Journal', 'Eudae']));
 
       for (final manifesto in manifestos) {
         expect(manifesto.id.isNotEmpty, isTrue);

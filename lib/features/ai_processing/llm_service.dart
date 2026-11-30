@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'llama_isolate_engine.dart';
 import 'llm_config.dart';
 import 'model_lifecycle_manager.dart';

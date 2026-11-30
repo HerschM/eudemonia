@@ -1,18 +1,18 @@
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_action_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown_view.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/rewrite_confirmation.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_notices.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_view.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_action_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown_view.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/rewrite_confirmation.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_notices.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_view.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
 
 // TASK-093 (user review of 2026-11-27): title shown once, icons, delete wording, the list's end
 // clear of the record capsule.

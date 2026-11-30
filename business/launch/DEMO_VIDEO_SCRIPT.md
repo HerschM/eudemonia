@@ -1,4 +1,4 @@
-# Eudemonia — Demo Video Script
+# Eudae — Demo Video Script
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 
@@ -30,13 +30,13 @@ Check on filming: every detail spoken (amounts, names, days, order of dependency
 
 | Time | Visual | On-screen text | Voice or sound |
 | :-- | :-- | :-- | :-- |
-| 0:00 to 0:03 | Close shot of a person pacing, phone in hand, clearly thinking. Lock screen lit with the Eudemonia notification. | Say it however it comes. | Voice: "Your best thoughts do not arrive in order." |
+| 0:00 to 0:03 | Close shot of a person pacing, phone in hand, clearly thinking. Lock screen lit with the Eudae notification. | Say it however it comes. | Voice: "Your best thoughts do not arrive in order." |
 | 0:03 to 0:07 | Thumb taps Record Thought on the lock-screen notification. Notification shows the timer. | Start from the lock screen | Soft tap sound. Voice stops; the speaker starts the ramble. |
 | 0:07 to 0:14 | Speaker talks, phone at chest height. Cut-in: the phone screen with the timer and waveform. Speaker's real words are heard (the example thought, trimmed for time). | (none, or live captions of the words) | Real speech, with the pause and the change of mind. |
 | 0:14 to 0:17 | Thumb taps Stop and Save. A raw transcript card appears in the Capture feed. | Written down on your phone | Voice: "Tap stop." |
-| 0:17 to 0:24 | Synthesis screen. The transcript and the clean note appear side by side, or the note replaces it with a gentle transition. Linger long enough to read it. | Rambling in. Clean notes out. | Voice: "Eudemonia turns it into a clear, organized note." |
+| 0:17 to 0:24 | Synthesis screen. The transcript and the clean note appear side by side, or the note replaces it with a gentle transition. Linger long enough to read it. | Rambling in. Clean notes out. | Voice: "Eudae turns it into a clear, organized note." |
 | 0:24 to 0:28 | Settings or paywall card with the price. Then a plain card. | Pay once. [PRICE: $39.99, launch offer $29.99]. No subscription. | Voice: "Pay once. No subscription." |
-| 0:28 to 0:30 | End card: app icon and name, Google Play button. | Nothing leaves your phone. · Android · Eudemonia | Voice: "Nothing leaves your phone." |
+| 0:28 to 0:30 | End card: app icon and name, Google Play button. | Nothing leaves your phone. · Android · Eudae | Voice: "Nothing leaves your phone." |
 
 Voice-over total: about 55 words plus the real speech. Check timing in the edit; if over 30 seconds, shorten the spoken ramble to the first two sentences only.
 

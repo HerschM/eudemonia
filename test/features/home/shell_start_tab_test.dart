@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/home/main_navigation_shell.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_screen.dart';
-import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/home/main_navigation_shell.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_screen.dart';
+import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 
 class _NoQueue extends PendingQueueCountNotifier {
   @override

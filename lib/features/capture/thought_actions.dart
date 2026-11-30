@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 
 /// What the user does to a stored thought in Capture, kept consistent with Synthesis: a session
 /// that consumed the thought never keeps a deleted thought or the old text of an edited one.

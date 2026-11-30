@@ -1,6 +1,6 @@
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/app_palettes.dart';
-import 'package:eudemonia/features/theme/app_theme.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_palettes.dart';
+import 'package:eudaemonia/features/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

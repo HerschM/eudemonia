@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
+import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 
 import 'shell_test_harness.dart';
 

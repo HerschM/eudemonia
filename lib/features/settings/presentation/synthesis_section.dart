@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_settings.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/presentation/manual_synthesis.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/presentation/manual_synthesis.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 import 'settings_card.dart';
 

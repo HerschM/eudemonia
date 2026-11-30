@@ -1,7 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Height of every bubble of the shell's bottom row.
 const double glassBubbleHeight = 52.0;

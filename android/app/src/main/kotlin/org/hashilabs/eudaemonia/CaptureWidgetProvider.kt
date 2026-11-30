@@ -7,7 +7,7 @@ import android.os.Bundle
 
 /**
  * Home-screen "Capture thought" card. A tap starts or stops a capture through
- * [EudemoniaForegroundService]; where it is wide enough, its pen opens [WriteNoteActivity].
+ * [EudaemoniaForegroundService]; where it is wide enough, its pen opens [WriteNoteActivity].
  * Later state changes re-render it via [CaptureWidgetUpdater].
  */
 class CaptureWidgetProvider : AppWidgetProvider() {

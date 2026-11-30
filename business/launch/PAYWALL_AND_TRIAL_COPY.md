@@ -1,4 +1,4 @@
-# Eudemonia — Paywall and Trial Copy
+# Eudae — Paywall and Trial Copy
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 

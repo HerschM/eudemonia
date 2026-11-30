@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/read_on_dwell.dart';
+import 'package:eudaemonia/features/theme/widgets/read_on_dwell.dart';
 
 /// A 360x800 viewport with a 200 dp card at [cardTop] in a long list.
 class _Host extends StatefulWidget {

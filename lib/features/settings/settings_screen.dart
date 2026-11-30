@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'background_permission_service.dart';
 import 'presentation/android_backup_section.dart';
 import 'presentation/capture_section.dart';

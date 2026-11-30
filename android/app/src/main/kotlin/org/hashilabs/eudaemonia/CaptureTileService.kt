@@ -12,7 +12,7 @@ import android.util.Log
 
 /**
  * Quick Settings tile "Record": one swipe and one tap from anywhere, including the
- * lock screen. A tap starts or stops a capture through [EudemoniaForegroundService], exactly
+ * lock screen. A tap starts or stops a capture through [EudaemoniaForegroundService], exactly
  * like the notification button and the home-screen widget; the tile never opens the app.
  */
 class CaptureTileService : TileService() {
@@ -54,7 +54,7 @@ class CaptureTileService : TileService() {
             return
         }
         val tileState = CaptureTileState.from(CaptureCore.get(applicationContext).state)
-        val intent = Intent(this, EudemoniaForegroundService::class.java).apply { action = tileState.action }
+        val intent = Intent(this, EudaemoniaForegroundService::class.java).apply { action = tileState.action }
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 startForegroundService(intent)

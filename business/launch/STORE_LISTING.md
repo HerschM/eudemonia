@@ -1,4 +1,4 @@
-# Eudemonia — Google Play Store Listing
+# Eudae — Google Play Store Listing
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 
@@ -8,11 +8,11 @@ Spelling: American. Character counts include spaces and were checked by script. 
 
 | # | Title | Characters |
 | :-- | :-- | :-- |
-| 1 | Eudemonia: Voice Notes | 22 |
-| 2 | Eudemonia: Ramble to Notes | 26 |
-| 3 | Eudemonia: Private Voice Notes | 30 |
+| 1 | Eudae: Voice Notes | 18 |
+| 2 | Eudae: Ramble to Notes | 22 |
+| 3 | Eudae: Private Voice Notes | 26 |
 
-Note for reviewer: "Eudemonia" alone is hard to search for. A descriptive suffix helps a buyer who has never heard of the name.
+Note for reviewer: "Eudae" alone is hard to search for. A descriptive suffix helps a buyer who has never heard of the name.
 
 ## Short description options (max 80 characters)
 
@@ -29,7 +29,7 @@ Character count of the text between the markers: see the line directly below the
 <!-- BEGIN FULL DESCRIPTION -->
 Ramble. Get clean, organized notes. Nothing leaves your phone.
 
-Eudemonia turns spoken thoughts into tidy written notes. Say what is on your mind in whatever order it comes. The app writes down your words, then turns the mess into a clear note, filed in the right folder. Everything happens on your phone. There is no account and no cloud processing.
+Eudae turns spoken thoughts into tidy written notes. Say what is on your mind in whatever order it comes. The app writes down your words, then turns the mess into a clear note, filed in the right folder. Everything happens on your phone. There is no account and no cloud processing.
 
 HOW IT WORKS
 
@@ -45,7 +45,7 @@ Free forever: recording, transcription, audio playback and editing, on any suppo
 
 Synthesis, the step that turns rambling speech into clean, organized notes, is free during a trial: [TRIAL: to be decided — e.g. first N syntheses or N days]. After that it is a single purchase of [PRICE: $39.99, launch offer $29.99]. There is no subscription, ever, for what you buy. Pay once and keep it.
 
-Why a one-time price? Many voice note apps charge $40 to $100 every year, often because every minute you speak costs them money on a server. Eudemonia has no servers, because the work happens on your phone.
+Why a one-time price? Many voice note apps charge $40 to $100 every year, often because every minute you speak costs them money on a server. Eudae has no servers, because the work happens on your phone.
 
 PRIVATE BY DESIGN
 
@@ -57,7 +57,7 @@ Recording and transcription: [MINIMUM ANDROID VERSION AND MEMORY: to be confirme
 
 Synthesis needs a phone with about 8 GB of memory. It also needs a one-time download of about 2.5 GB, so use Wi-Fi and keep enough free storage. After the download, Synthesis works without a connection. If your phone has less memory, you can still record, transcribe, play back and edit for free.
 
-Eudemonia works in English only for now.
+Eudae works in English only for now.
 
 CAPTURE FROM WHERE YOU ARE
 
@@ -65,10 +65,10 @@ The persistent notification has a Record button that works from the lock screen.
 
 ONE PERSON, ONE APP
 
-Eudemonia is made by one person. If something does not work on your phone, write to [SUPPORT EMAIL] and you will get a reply from the person who built it.
+Eudae is made by one person. If something does not work on your phone, write to [SUPPORT EMAIL] and you will get a reply from the person who built it.
 <!-- END FULL DESCRIPTION -->
 
-Full description character count: **2,810** of 4,000.
+Full description character count: **2,825** of 4,000 (recounted 2026-11-30 after the name became Eudae).
 
 Orchestrator review, 2026-11-25:
 - The price comparison is supported by the research on the date above ($39.99 to $99 a year for the nearest rivals; `COMPETITIVE_LANDSCAPE.md` Sections 3 and 14); re-check before any later reuse. The sentence was reworded so that it does not claim every such app is cloud-based.
@@ -88,7 +88,7 @@ Reviewer flags on this text:
 | # | Caption | Characters | What the screenshot should show |
 | :-- | :-- | :-- | :-- |
 | 1 | Tap. Say it. Done. | 18 | Capture screen with the large record button, mid-recording with the timer and waveform. |
-| 2 | Start from the lock screen | 26 | Lock screen with the Eudemonia notification and its Record Thought button (the home-screen widget can sit beside it). |
+| 2 | Start from the lock screen | 26 | Lock screen with the Eudae notification and its Record Thought button (the home-screen widget can sit beside it). |
 | 3 | Every thought, written down | 27 | Capture feed with several transcribed note cards, each with the play button for the original audio. |
 | 4 | Rambling in. Clean notes out. | 29 | Split view: one raw transcript next to the organized note made from it on the Synthesis screen. |
 | 5 | Pick a style. Keep it organized. | 32 | Synthesis screen with the Style picker open (for example Bullet Points) and the folder filter showing Work, Ideas, Todos, Journal. |

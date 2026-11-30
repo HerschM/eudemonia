@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_settings.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_trigger_controller.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_trigger_controller.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeTimer implements Timer {

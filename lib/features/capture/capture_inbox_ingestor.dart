@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 
 /// Turns a finished native recording into a queue item, crash-safely and idempotently.
 ///

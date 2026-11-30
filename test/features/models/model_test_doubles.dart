@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show VoidCallback;
 
-import 'package:eudemonia/features/models/application/model_settings.dart';
-import 'package:eudemonia/features/models/data/model_files_channel.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/data/model_files_channel.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 
 /// In-memory stand-in for the native downloader. Like the real channel it only answers once
 /// the controller has registered its change listener, so use before that throws.

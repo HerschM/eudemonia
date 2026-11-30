@@ -6,11 +6,11 @@ import 'preview_theme.dart';
 /// Run via:
 /// flutter run -t previews/main_preview.dart -d macos (or chrome/emulator)
 void main() {
-  runApp(const EudemoniaPreviewApp());
+  runApp(const EudaemoniaPreviewApp());
 }
 
-class EudemoniaPreviewApp extends StatelessWidget {
-  const EudemoniaPreviewApp({super.key});
+class EudaemoniaPreviewApp extends StatelessWidget {
+  const EudaemoniaPreviewApp({super.key});
 
   @override
   Widget build(BuildContext context) {

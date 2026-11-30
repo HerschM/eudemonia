@@ -1,9 +1,9 @@
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view_data.dart';
-import 'package:eudemonia/features/theme/app_theme.dart';
-import 'package:eudemonia/features/theme/widgets/pulse_dots_loader.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/theme/app_theme.dart';
+import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

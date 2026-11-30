@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 
 /// A restyle that could not be written: the note of [clusterId] is unchanged.
 class RestyleNotice {

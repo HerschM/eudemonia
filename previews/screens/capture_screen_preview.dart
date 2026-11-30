@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/widgets/unread_dot.dart';
+import 'package:eudaemonia/features/theme/widgets/unread_dot.dart';
 import '../mock_data.dart';
 import '../preview_theme.dart';
 

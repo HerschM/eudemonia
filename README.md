@@ -1,4 +1,4 @@
-# eudemonia
+# eudaemonia
 
 A new Flutter project.
 

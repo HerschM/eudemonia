@@ -1,11 +1,11 @@
 ---
-name: eudemonia-quality-gate
+name: eudaemonia-quality-gate
 description: Standard Operating Procedure (SOP) to run the full quality gate, static analysis, 360dp narrow viewport constraint checks, Flutter unit/widget tests, and native Android tests.
 ---
 
-# Eudemonia Quality Gate & Verification Standard
+# Eudae Quality Gate & Verification Standard
 
-This skill defines the non-negotiable verification sequence that any AI agent or human contributor must execute before committing changes, concluding an atomic task, or creating pull requests in the Eudemonia repository.
+This skill defines the non-negotiable verification sequence that any AI agent or human contributor must execute before committing changes, concluding an atomic task, or creating pull requests in the Eudae repository.
 
 ## Quality Gate Standard
 Every contribution must strictly satisfy:

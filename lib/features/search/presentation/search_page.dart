@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/search/domain/search_index.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/search/domain/search_index.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Pushes the search page over the navigation shell.
 Future<void> openSearchPage(BuildContext context) =>

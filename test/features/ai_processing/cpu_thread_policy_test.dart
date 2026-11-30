@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:eudemonia/features/ai_processing/cpu_thread_policy.dart';
+import 'package:eudaemonia/features/ai_processing/cpu_thread_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The Pixel 7a: four small cores, two mid cores, two fast cores.

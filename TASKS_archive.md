@@ -1,6 +1,6 @@
-# TASKS_archive.md — Eudemonia Completed Task History & Archive
+# TASKS_archive.md — Eudae Completed Task History & Archive
 
-> **Purpose**: This archive preserves the completed engineering tasks, verification records, and test breakdowns for Milestones 1 through 7 of the Eudemonia project.
+> **Purpose**: This archive preserves the completed engineering tasks, verification records, and test breakdowns for Milestones 1 through 7 of the Eudae project.
 > 
 > **Active Task Backlog**: For active and pending development tasks, refer to [TASKS.md](./TASKS.md).
 > 
@@ -22,12 +22,12 @@
 ## Milestone 1: Hardware Trigger & Native Android Layer (In-Scope v1.0)
 
 - [x] **TASK-001: Accessibility Service & Volume Key Interception**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/ButtonInterceptorService.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/ButtonInterceptorService.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1.1: The system must intercept VOLUME_UP and VOLUME_DOWN key events via an Android AccessibilityService`)
   - **Details**: Implement an Android `AccessibilityService` running in isolated process `:interceptor` capturing `KEYCODE_VOLUME_UP` and `KEYCODE_VOLUME_DOWN`.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt)
       - Cases:
         1. Verifies interception of volume up key events.
         2. Verifies interception of volume down key events.
@@ -38,12 +38,12 @@
       - `cd android && ./gradlew :app:testDebugUnitTest`
 
 - [x] **TASK-002: Dual-Volume Key Detection & Timing Windows**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinator.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinator.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1.2: If both volume keys are pressed within a 50ms window, trigger thought recording toggle`)
   - **Details**: Implement a state machine detecting simultaneous dual-press within 50ms window (`dualPressWindowMs = 50L`) to toggle thought capture.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt)
       - Cases:
         1. Pressing VolUp then VolDown within 50ms triggers `triggerVoicePipeline()`.
         2. Pressing VolDown then VolUp within 50ms triggers `triggerVoicePipeline()`.
@@ -55,12 +55,12 @@
       - `cd android && ./gradlew :app:testDebugUnitTest`
 
 - [x] **TASK-003: Volume Key Pass-Through & Runaway Prevention**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinator.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinator.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1.4: Single volume clicks and holds must delegate transparently to AudioManager with repeat delays without runaway loops`)
   - **Details**: Route single clicks and long-press holds transparently to `AudioManager.adjustSuggestedStreamVolume(..., FLAG_SHOW_UI)` with 300ms initial delay and 110ms repeat intervals.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt)
       - Cases:
         1. Single VolUp click raises volume once via `adjustVolume(DIRECTION_UP)`.
         2. Single VolDown click lowers volume once via `adjustVolume(DIRECTION_DOWN)`.
@@ -73,12 +73,12 @@
       - `cd android && ./gradlew :app:testDebugUnitTest`
 
 - [x] **TASK-004: Instant Native Haptic Vibration**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/ButtonInterceptorService.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/ButtonInterceptorService.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1.3: Trigger haptic feedback must execute directly in Android native code upon event confirmation without deferring to Flutter`)
   - **Details**: Trigger dual-pulse haptic vibration (`VibrationEffect.createWaveform(longArrayOf(0, 40, 60, 40), -1)`) directly in native code upon dual-key confirmation (<20ms).
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/VolumeButtonCoordinatorTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/VolumeButtonCoordinatorTest.kt)
       - Cases:
         1. Verifies `triggerVoicePipeline()` is called synchronously upon dual-press confirmation.
     - **Widget Tests**:
@@ -87,12 +87,12 @@
       - `cd android && ./gradlew :app:testDebugUnitTest`
 
 - [x] **TASK-005: Native Trigger Debounce Cooldown**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/TriggerDebouncer.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/TriggerDebouncer.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1.5: The system must enforce a 500ms cooldown (TriggerDebouncer) to prevent duplicate trigger cascades across receivers`)
-  - **Details**: Create shared thread-safe 500ms cooldown debouncer across `MainActivity` and `EudemoniaForegroundService` to eliminate duplicate trigger cascades.
+  - **Details**: Create shared thread-safe 500ms cooldown debouncer across `MainActivity` and `EudaemoniaForegroundService` to eliminate duplicate trigger cascades.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/NativeTriggerDebounceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/NativeTriggerDebounceTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/NativeTriggerDebounceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/NativeTriggerDebounceTest.kt)
       - Cases:
         1. First trigger call returns `true`.
         2. Immediate subsequent call within 500ms returns `false` (debounced).
@@ -104,12 +104,12 @@
       - `cd android && ./gradlew :app:testDebugUnitTest`
 
 - [x] **TASK-006: Explicit Broadcast Dispatch without Rogue Activity Launches**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/ButtonInterceptorService.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/ButtonInterceptorService.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety`](./PRODUCT_SPEC.md#fr1-hardware-key-trigger--volume-safety) (`FR1: Hardware Key Trigger & Volume Safety`)
-  - **Details**: Remove `startActivity(launchIntent)` from the interceptor process. Route hardware events strictly via `com.eudemonia.eudemonia.HARDWARE_TRIGGER` broadcast with `isLocked` extra.
+  - **Details**: Remove `startActivity(launchIntent)` from the interceptor process. Route hardware events strictly via `org.hashilabs.eudaemonia.HARDWARE_TRIGGER` broadcast with `isLocked` extra.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundServiceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundServiceTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundServiceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundServiceTest.kt)
       - Cases:
         1. Broadcast receiver unpacks `isLocked: false` and forwards to MethodChannel.
         2. Broadcast receiver unpacks `isLocked: true` and forwards to MethodChannel.
@@ -124,12 +124,12 @@
 ## Milestone 2: Background Reliability & Permissions (In-Scope v1.0)
 
 - [x] **TASK-007: Android Foreground Keep-Alive Service**
-  - **Area**: `android/app/src/main/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundService.kt`
+  - **Area**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundService.kt`
   - **Spec**: [`PRODUCT_SPEC.md#fr8-background-reliability--permissions`](./PRODUCT_SPEC.md#fr8-background-reliability--permissions) (`FR8.1: Provide an Android Foreground Service with an ongoing low-priority notification to protect from OS termination`)
-  - **Details**: Implement foreground service with `foregroundServiceType="microphone"`, low-priority ongoing notification (`eudemonia_background_channel`), and broadcast receiver for triggers.
+  - **Details**: Implement foreground service with `foregroundServiceType="microphone"`, low-priority ongoing notification (`eudaemonia_background_channel`), and broadcast receiver for triggers.
   - **Verification**:
     - **Unit Tests**:
-      - File: [`android/app/src/test/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundServiceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/com/eudemonia/eudemonia/EudemoniaForegroundServiceTest.kt)
+      - File: [`android/app/src/test/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundServiceTest.kt`](file:///Users/harshmavani/Documents/Eudemonia/android/app/src/test/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundServiceTest.kt)
       - Cases:
         1. Verifies notification channel ID and constants.
         2. Coordinator starts foreground and updates `isRunning` flag to true.

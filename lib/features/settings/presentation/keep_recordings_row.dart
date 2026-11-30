@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/capture/recording_retention.dart';
-import 'package:eudemonia/features/capture/recording_retention_settings.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/confirm_delete_dialog.dart';
+import 'package:eudaemonia/features/capture/recording_retention.dart';
+import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/confirm_delete_dialog.dart';
 
 /// How long original recordings are kept, with what that costs: the chosen period (`keep_recordings_row`,
 /// opens the chooser `keep_recordings_option_<always|90|30|7>`), what a minute of recording takes

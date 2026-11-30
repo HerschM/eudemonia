@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'folder_style_sheet.dart';
 import 'folder_texts.dart';
 

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:eudemonia/features/settings/android_backup_settings.dart';
+import 'package:eudaemonia/features/settings/android_backup_settings.dart';
 
 class _InMemoryBackupStore implements AndroidBackupStore {
   bool? stored;

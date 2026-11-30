@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 import '../home/shell_test_harness.dart';
 

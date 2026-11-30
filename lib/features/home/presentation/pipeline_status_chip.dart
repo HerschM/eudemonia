@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/home/application/pipeline_status.dart';
-import 'package:eudemonia/features/home/presentation/pipeline_hud_modal.dart';
-import 'package:eudemonia/features/synthesis/presentation/manual_synthesis.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/home/presentation/pipeline_hud_modal.dart';
+import 'package:eudaemonia/features/synthesis/presentation/manual_synthesis.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 /// The visible circle of the shell's top-row controls (the pipeline chip and the Settings gear).
 const double shellTopCircleSize = 44.0;

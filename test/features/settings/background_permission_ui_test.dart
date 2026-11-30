@@ -3,10 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
-import 'package:eudemonia/features/settings/settings_screen.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 
 import '../capture/capture_test_doubles.dart';
 import 'fake_permission_gateway.dart';

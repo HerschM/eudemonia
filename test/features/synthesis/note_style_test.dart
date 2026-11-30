@@ -1,6 +1,6 @@
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_prompts.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The ground rules every style's prompt keeps from the organised prompt.

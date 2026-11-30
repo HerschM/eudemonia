@@ -74,7 +74,7 @@ class CaptureRecorder : AudioCapture {
             record = newRecord
             writer = newWriter
             running = true
-            thread = Thread({ readLoop(newRecord, newWriter, readBytes) }, "EudemoniaCapture").also { it.start() }
+            thread = Thread({ readLoop(newRecord, newWriter, readBytes) }, "EudaemoniaCapture").also { it.start() }
             return true
         } catch (e: Exception) {
             Log.e(TAG, "Unable to start recording: ${e.message}")

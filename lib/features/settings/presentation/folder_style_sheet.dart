@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Modal bottom sheet that lists every note style a folder can default to (see
 /// [isFolderDefaultStyle]): one row per style (`folder_style_option_<id>`) with its name and its

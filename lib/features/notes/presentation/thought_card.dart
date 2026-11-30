@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/home/presentation/in_place_text_editor.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
-import 'package:eudemonia/features/theme/widgets/unread_dot.dart';
-import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/home/presentation/in_place_text_editor.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/theme/widgets/unread_dot.dart';
+import 'package:eudaemonia/features/theme/widgets/voice_wave_indicator.dart';
 import '../data/note_model.dart';
 
 class ThoughtCard extends StatefulWidget {

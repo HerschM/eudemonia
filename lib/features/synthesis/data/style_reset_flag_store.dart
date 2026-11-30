@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:eudemonia/core/database/app_database.dart';
+import 'package:eudaemonia/core/database/app_database.dart';
 
 /// Whether the stored sessions' styles were already reset to organised. Before styles were
 /// really applied, a chosen style was only stored, never written, and every session carried

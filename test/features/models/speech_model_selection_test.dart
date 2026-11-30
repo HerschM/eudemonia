@@ -1,9 +1,9 @@
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/stt_service.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/models/application/model_settings.dart';
-import 'package:eudemonia/features/models/data/model_files_channel.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/stt_service.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/data/model_files_channel.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

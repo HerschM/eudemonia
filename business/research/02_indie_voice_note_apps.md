@@ -241,7 +241,7 @@ No app found that starts recording from volume buttons with screen off. Related 
 7. **Market drift.** Voicenotes moved up-market (meetings, Business/Enterprise tiers); AudioPen added integrations and keyboard dictation; the solo-capture segment appears to need workflow add-ons (Zapier, MCP/ChatGPT connectors) to defend $99/yr.
 8. **Gaps.** No Android-first commercial app was found with volume-button/screen-off capture. On-device structured-notes on Android has one open-source direct competitor (Offhand); Cleft proves on-device pricing but is Apple-only.
 
-### Implication for Eudemonia (on-device Android thought capture)
+### Implication for Eudae (on-device Android thought capture)
 - Marginal cost per user is near zero, so a lifetime or one-time tier is viable where cloud rivals had to end theirs; price anchor between Cleft ($39.99/yr) and cloud ($99/yr).
 - Free tier should cap something other than capture (e.g., history length, styles, export, sync-free features), since every comparable gates length/styles/integrations and not capture.
 - Expect to need paid acquisition or a public build-in-public loop; thin Android-privacy niche suggests X/Reddit/F-Droid-style distribution (not researched here).

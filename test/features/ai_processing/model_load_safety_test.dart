@@ -1,13 +1,13 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/ai_processing/model_file_validator.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/model_load_guard.dart';
-import 'package:eudemonia/features/ai_processing/stt_service.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/ai_processing/model_file_validator.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/model_load_guard.dart';
+import 'package:eudaemonia/features/ai_processing/stt_service.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 /// Lifecycle-enforcing double. `dieDuringLoad` models the native runtime aborting
 /// the process: the load never returns, so nothing after it runs.

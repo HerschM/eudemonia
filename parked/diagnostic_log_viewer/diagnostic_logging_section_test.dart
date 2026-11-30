@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/settings/presentation/diagnostic_logging_section.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/settings/presentation/diagnostic_logging_section.dart';
 
 // PARKED with the section it tests; see README.md. Restore to
 // test/features/settings/diagnostic_logging_section_test.dart.

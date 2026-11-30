@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/settings/model_credits.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/settings/model_credits.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 import 'settings_test_harness.dart';
 

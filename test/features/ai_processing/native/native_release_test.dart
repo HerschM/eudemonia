@@ -3,7 +3,7 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:eudemonia/features/ai_processing/native/native_release.dart';
+import 'package:eudaemonia/features/ai_processing/native/native_release.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 

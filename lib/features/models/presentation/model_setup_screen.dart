@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/models/application/model_settings.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view_data.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Opens the model setup screen on top of the current route.
 Future<void> openModelSetup(NavigatorState navigator) =>

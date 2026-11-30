@@ -34,7 +34,7 @@ interface ModelDownloadRecordStore {
 class SharedPreferencesModelDownloadRecordStore(context: Context) : ModelDownloadRecordStore {
 
     private val prefs: SharedPreferences =
-        context.getSharedPreferences("eudemonia_model_downloads", Context.MODE_PRIVATE)
+        context.getSharedPreferences("eudaemonia_model_downloads", Context.MODE_PRIVATE)
 
     override fun get(relativePath: String) = ModelDownloadRecord.decode(relativePath, prefs.getString(relativePath, null))
 

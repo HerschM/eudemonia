@@ -1,9 +1,9 @@
 /// What the model setup screen shows, derived from plain values. Pure Dart.
 library;
 
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_texts.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_texts.dart';
 
 class ModelCardData {
   final ModelSpec spec;

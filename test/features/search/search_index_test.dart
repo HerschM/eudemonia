@@ -1,8 +1,8 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/search/domain/search_index.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/search/domain/search_index.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 Note thought(int id, String text, {DateTime? at, int? number, String raw = ''}) => Note(
       correctedText: text,

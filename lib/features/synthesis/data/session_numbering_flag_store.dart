@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:eudemonia/core/database/app_database.dart';
+import 'package:eudaemonia/core/database/app_database.dart';
 
 /// Whether the stored sessions already carry daily `#S-NN` numbers, so the one-time
 /// renumbering of sessions numbered globally (before daily numbers) runs only once.

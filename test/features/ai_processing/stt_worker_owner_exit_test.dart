@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:eudemonia/features/ai_processing/stt_service.dart';
+import 'package:eudaemonia/features/ai_processing/stt_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Records its release in a file inside the folder it was loaded from.

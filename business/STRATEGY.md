@@ -1,4 +1,4 @@
-# STRATEGY.md — Eudemonia Business Strategy (Positioning, One-Time Price, Growth Plan to the Revenue Target, Risks & Tests)
+# STRATEGY.md — Eudae Business Strategy (Positioning, One-Time Price, Growth Plan to the Revenue Target, Risks & Tests)
 
 > **Status**: v0.5, 2026-11-25 (v0.4 plus the user's fourth reply: price and quiet release agreed, paywall not yet built, no existing audience). Clean rewrite after the user's decisions of 2026-11-25 (dated in [`BUSINESS_LOG.md`](BUSINESS_LOG.md)) and research waves 1–3. Facts live in [`COMPETITIVE_LANDSCAPE.md`](COMPETITIVE_LANDSCAPE.md) and are cited as `[CL §n]`, never restated as new facts. Everything here that is not marked **Decided** is the orchestrator's recommendation or hypothesis.
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 2. Strategic Diagnosis (What the Evidence Says About Eudemonia's Position)
+## 2. Strategic Diagnosis (What the Evidence Says About Eudae's Position)
 
 1. **The paying customer for this outcome exists, mostly on cloud products and mostly on iPhone.** "Ramble and get clean notes" sells at $40–100 a year `[CL §3]`. Google Play converts fewer installs into payers than the App Store — by how much is unclear, because the main benchmark contradicts itself (0.9% or 2.6% against 2.6–2.9%) `[CL §13]` — and Android carries about 15% of subscription revenue `[CL §8]`.
 2. **Zero marginal cost is the one structural advantage.** Cloud rivals pay for every minute processed, and those that sold lifetime access withdrew or repriced it `[CL §2, §3]`. A one-time price is something they cannot match without losing money. This is a **position that is expensive for rivals to copy, not a moat**: other on-device apps can match it, and platform owners can give the outcome away `[CL §5]`.

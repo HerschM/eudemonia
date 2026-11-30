@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/clipboard_copy.dart';
-import 'package:eudemonia/features/theme/widgets/confirm_delete_dialog.dart';
+import 'package:eudaemonia/features/theme/widgets/clipboard_copy.dart';
+import 'package:eudaemonia/features/theme/widgets/confirm_delete_dialog.dart';
 
 void main() {
   Future<bool?> openDialog(WidgetTester tester, {String? consequence}) async {

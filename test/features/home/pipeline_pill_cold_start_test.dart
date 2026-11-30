@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/home/main_navigation_shell.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/home/main_navigation_shell.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 class FakePendingQueueCountNotifier extends PendingQueueCountNotifier {
   final int initial;

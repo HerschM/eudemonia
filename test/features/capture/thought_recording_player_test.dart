@@ -1,6 +1,6 @@
-import 'package:eudemonia/features/capture/thought_recording_player.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/capture/thought_recording_player.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A recording can be gone although the thought still names it (a restore from a Google backup

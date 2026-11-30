@@ -91,13 +91,13 @@ void main() async {
   runApp(
     UncontrolledProviderScope(
       container: container,
-      child: const EudemoniaApp(),
+      child: const EudaemoniaApp(),
     ),
   );
 }
 
-class EudemoniaApp extends StatelessWidget {
-  const EudemoniaApp({super.key});
+class EudaemoniaApp extends StatelessWidget {
+  const EudaemoniaApp({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/synthesis/presentation/notes_view_prefs.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'settings_card.dart';
 
 /// How the Synthesis list shows notes: one switch, whether every note is shown opened.

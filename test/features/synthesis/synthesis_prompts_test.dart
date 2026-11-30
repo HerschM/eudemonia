@@ -1,6 +1,6 @@
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_prompts.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

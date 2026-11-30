@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
 
 import 'fake_permission_gateway.dart';
 

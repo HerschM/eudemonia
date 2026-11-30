@@ -23,7 +23,7 @@ The files are the last working version (commit `63aaec4`):
 2. Restore the manifest snippet inside `<application>` and the string in
    `res/values/strings.xml`.
 3. Change the interceptor's trigger: instead of the old `HARDWARE_TRIGGER` broadcast, start
-   `EudemoniaForegroundService` with `ForegroundServiceCoordinator.ACTION_START_CAPTURE` or
+   `EudaemoniaForegroundService` with `ForegroundServiceCoordinator.ACTION_START_CAPTURE` or
    `ACTION_STOP_CAPTURE`. The interceptor runs in its own `:interceptor` process and cannot
    read `CaptureCore` state directly, so it needs that state sent to it or a toggle action
    on the service. Recording, haptics and the

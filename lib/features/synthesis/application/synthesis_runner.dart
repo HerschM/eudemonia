@@ -2,24 +2,24 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/ai_processing/cpu_wake_lock.dart';
-import 'package:eudemonia/features/ai_processing/llm_service.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/model_residency_arbiter.dart';
-import 'package:eudemonia/features/capture/capture_controller.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/application/session_actions.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_engine.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/ai_processing/cpu_wake_lock.dart';
+import 'package:eudaemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/model_residency_arbiter.dart';
+import 'package:eudaemonia/features/capture/capture_controller.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_engine.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 
 /// [noModel]: no language model is downloaded and chosen, so nothing was started.
 enum SynthesisRunResult { completed, nothingToDo, busy, preempted, failed, noModel }

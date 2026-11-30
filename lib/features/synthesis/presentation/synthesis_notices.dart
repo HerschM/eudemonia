@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/busy_action_button.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
 
 /// Shown above the list while no writing model is chosen: without one a run cannot start (FR16.5).
 class ChooseWritingModelCard extends StatelessWidget {

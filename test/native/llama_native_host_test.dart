@@ -1,19 +1,19 @@
 import 'dart:io';
 
-import 'package:eudemonia/features/ai_processing/llama_isolate_engine.dart';
-import 'package:eudemonia/features/ai_processing/llm_service.dart';
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_prompts.dart';
+import 'package:eudaemonia/features/ai_processing/llama_isolate_engine.dart';
+import 'package:eudaemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Drives the real llama.cpp library through the worker isolate, the backend and the loop.
 // Run on the Mac with a host build of the pinned commit and a ChatML model, for example:
-//   EUDEMONIA_LLAMA_LIB=<build>/bin/libllama.dylib EUDEMONIA_LLAMA_MODEL=models/qwen2.5-1.5b.gguf \
+//   EUDAEMONIA_LLAMA_LIB=<build>/bin/libllama.dylib EUDAEMONIA_LLAMA_MODEL=models/qwen2.5-1.5b.gguf \
 //     flutter test test/native/llama_native_host_test.dart
-final String? _library = Platform.environment['EUDEMONIA_LLAMA_LIB'];
-final String? _model = Platform.environment['EUDEMONIA_LLAMA_MODEL'];
+final String? _library = Platform.environment['EUDAEMONIA_LLAMA_LIB'];
+final String? _model = Platform.environment['EUDAEMONIA_LLAMA_MODEL'];
 final String? _skip = _library == null || _model == null
-    ? 'Set EUDEMONIA_LLAMA_LIB (a host build of libllama) and EUDEMONIA_LLAMA_MODEL (a ChatML GGUF) '
+    ? 'Set EUDAEMONIA_LLAMA_LIB (a host build of libllama) and EUDAEMONIA_LLAMA_MODEL (a ChatML GGUF) '
         'to run the native host test.'
     : null;
 

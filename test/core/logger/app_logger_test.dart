@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 
 void main() {
   late Directory tempDir;

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/home/application/pipeline_status.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/models/application/model_settings.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_screen.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
-import 'package:eudemonia/features/settings/settings_screen.dart';
-import 'package:eudemonia/features/capture/capture_controller.dart';
-import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_screen.dart';
-import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
-import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
-import 'package:eudemonia/features/home/presentation/shell_top_bar.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/capture/capture_controller.dart';
+import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_screen.dart';
+import 'package:eudaemonia/features/home/presentation/edit_commit_frame.dart';
+import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
+import 'package:eudaemonia/features/home/presentation/shell_top_bar.dart';
 
 class MainNavigationShell extends ConsumerStatefulWidget {
   /// The tab shown first. When null the shell opens on Synthesis if at least one synthesis note

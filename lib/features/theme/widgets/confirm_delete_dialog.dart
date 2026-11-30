@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Asks before anything is deleted. [question] names what is deleted; [consequence], when given,
 /// says what else changes because of it (a note that is rewritten or deleted too) and is shown

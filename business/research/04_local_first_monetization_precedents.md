@@ -107,7 +107,7 @@ Whisper Notes, Viska, AirTranscript ($1.99), WalkWrite (free core + one IAP): ht
 - Hyprnote (YC S25 per YC profile, team of 4, founded 2023) was renamed Char, then split: the meeting notetaker is now **Anarlog**; the name **Char** now belongs to a different product, an AI todo notepad in private alpha that "will become paid SaaS when it ships". Post dated 2026-05-03, with an August 2026 update saying migration is complete. Anarlog relicensed GPL to MIT. [OFFICIAL] https://anarlog.so/blog/char-is-now-anarlog/ . YC profile (via search): https://www.ycombinator.com/companies/char [PRESS/OFFICIAL, not fetched directly].
 - Anarlog pricing (fetched 2026-11-24): Free: unlimited on-device transcription, local recordings, notes, chat/exports, local API, CLI, MCP, webhooks, manual speaker labels, bring-your-own keys. Pro $14 per person per month or $140 per person per year: hosted transcription and cloud LLM, scheduled auto-record, custom templates, system-wide dictation, better speaker ID, cloud sync (3 devices), E2E encryption, sharing/workspaces/team features, per-seat billing; 30-day Pro trial. Enterprise custom (SSO, SCIM, audit, customer-hosted data plane). [OFFICIAL] https://anarlog.so/pricing
 - Funding amount, revenue: NOT FOUND (no figures in any result).
-- Lesson: the open-core split is local = free, cloud/sync/teams = paid. It monetises the server-side parts and the team seat, which is the opposite of Eudemonia's no-network constraint. Also a cautionary tale: the product was renamed twice and the local one is explicitly deprioritised ("daily focus is now Char").
+- Lesson: the open-core split is local = free, cloud/sync/teams = paid. It monetises the server-side parts and the team seat, which is the opposite of Eudae's no-network constraint. Also a cautionary tale: the product was renamed twice and the local one is explicitly deprioritised ("daily focus is now Char").
 
 ---
 
@@ -163,7 +163,7 @@ Sources: RevenueCat "State of Subscription Apps 2026" (data from 115,000+ apps, 
 - RevenueCat's lifetime guide (2025-11-12): lifetime is usually priced at 5-12x annual (range about 2x to nearly 12x; Calm $79 vs $399, Waking Up $129.99 vs $1,500); lifetime purchases are non-consumables, so free trials do not apply; risks: "life of the product", cannibalising loyal subscribers, investor preference for recurring revenue. https://revenuecat.com/blog/growth/lifetime-subscriptions [OFFICIAL].
 - Adapty-cited growth of one-time/lifetime from 6.4% to 10.3% of monetisation models between 2023 and 2025 is a secondary citation: https://www.airbridge.io/en/blog/should-you-offer-a-lifetime-subscription [ESTIMATE].
 
-**Not found:** an Android-specific one-time-purchase conversion benchmark; any benchmark for paid-upfront or one-time-only apps (RevenueCat/Adapty data are subscription-centric, so they under-describe Eudemonia's likely model); a Productivity download-to-paid number.
+**Not found:** an Android-specific one-time-purchase conversion benchmark; any benchmark for paid-upfront or one-time-only apps (RevenueCat/Adapty data are subscription-centric, so they under-describe Eudae's likely model); a Productivity download-to-paid number.
 
 ---
 
@@ -216,8 +216,8 @@ Sources: RevenueCat "State of Subscription Apps 2026" (data from 115,000+ apps, 
 - Official guidance assumes a backend: "verify the purchase on your server"; send purchaseToken to your backend and check with the Play Developer API; "move sensitive logic to your backend". [OFFICIAL] https://developer.android.com/google/play/billing/integrate and https://developer.android.com/google/play/billing/security . A purely local app cannot follow this recommendation; the security page admits client-side logic is more tamper-prone.
 - Acknowledgement is mandatory: purchases not acknowledged within 3 days are automatically refunded and entitlement revoked. Client-side acknowledgement is allowed (server-side recommended for poor connectivity). [OFFICIAL] same pages. For a no-account app this is a hard requirement to implement even offline.
 - The app should call `queryPurchasesAsync` on launch and foreground to recover purchases across reinstall/other devices ("Multiple devices", "Network issues during the purchase"). [OFFICIAL] https://developer.android.com/google/play/billing/integrate . Whether this works fully offline: NOT CONFIRMED in the docs I fetched (the reference page says it returns owned items and does not document cache behaviour). It has to be tested on a device in airplane mode.
-- Restore-on-new-device works through the user's Google account, so no Eudemonia account is needed. This is a property of Play (inference from the "multiple devices" note).
-- Network traffic: Play Billing talks to the Play Store app, which makes the network calls; the app's own process need not open sockets. This is an architectural inference; I did not find an official statement. If "zero outbound bytes" is meant as a hard invariant (as in Eudemonia's own product principles), check whether the Billing library's manifest merges permissions such as INTERNET or ACCESS_NETWORK_STATE; this was not verified here.
+- Restore-on-new-device works through the user's Google account, so no Eudae account is needed. This is a property of Play (inference from the "multiple devices" note).
+- Network traffic: Play Billing talks to the Play Store app, which makes the network calls; the app's own process need not open sockets. This is an architectural inference; I did not find an official statement. If "zero outbound bytes" is meant as a hard invariant (as in Eudae's own product principles), check whether the Billing library's manifest merges permissions such as INTERNET or ACCESS_NETWORK_STATE; this was not verified here.
 - Legacy Play Licensing (LVL) is "primarily intended for paid applications", server-signed response, "much safer to verify... on a server"; deprecation status NOT CONFIRMED. https://developer.android.com/google/play/licensing [OFFICIAL].
 
 **Honour system (no verification).**
@@ -239,7 +239,7 @@ Sources: RevenueCat "State of Subscription Apps 2026" (data from 115,000+ apps, 
 
 ---
 
-## Decision-Relevant Synthesis (for Eudemonia; evidence only, not a recommendation)
+## Decision-Relevant Synthesis (for Eudae; evidence only, not a recommendation)
 
 1. Every local-first precedent that earns real money charges for something with a marginal cost (Obsidian Sync/Publish, Joplin Cloud, Standard Notes, Anytype storage, Anarlog hosted AI and sync, Enclave cloud models). The pure-local precedents (FUTO, VoiceInk, MacWhisper, PocketPal Plus, Private LLM, Layla) use one-time or honour-system payment. Nobody found sells a recurring subscription for purely local inference without server features, except one-off hybrids.
 2. FUTO is the only Android precedent with a no-server, no-key licence: fixed one-time price, a payment notice at 30 days, and an "I already paid" button; different prices by channel ($6.99 direct, $11.99 Play). Conversion rate: NOT FOUND.

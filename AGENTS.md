@@ -1,12 +1,12 @@
-# AGENTS.md — Eudemonia Guidelines & Developer Contract
+# AGENTS.md — Eudae Guidelines & Developer Contract
 
-> This document defines the operating guidelines, core invariants, architectural guardrails, and context router for AI agents working in the **Eudemonia** codebase. It adheres to open agentic standards (Linux Foundation / AAIF), prioritizing high-level contracts and non-negotiable invariants over brittle implementation details.
+> This document defines the operating guidelines, core invariants, architectural guardrails, and context router for AI agents working in the **Eudae** codebase. It adheres to open agentic standards (Linux Foundation / AAIF), prioritizing high-level contracts and non-negotiable invariants over brittle implementation details.
 
 ---
 
 ## 1. Prime Directive: Critical Thinking & Anti-Regression Discipline
 
-All AI agents working on Eudemonia must operate under strict engineering rigor:
+All AI agents working on Eudae must operate under strict engineering rigor:
 
 ### A. Anti-Regression & Verification Mandate
 - **Never Silently Drop Context or Contracts**: When refactoring code, migrating architectural guidelines, or updating skills/documentation, **never omit, drop, or soften existing rules, historical edge cases, or verification criteria**. A regression or dropped invariant during migration is a major red flag.
@@ -46,7 +46,7 @@ To maintain world-class engineering rigor, every agent must adhere to these stru
 
 ## 2. Project Overview & Tech Stack
 
-Eudemonia is an on-device, zero-friction, voice-first thought capture system for Android. It captures fleeting thoughts instantaneously via physical hardware buttons, enqueues audio without blocking the user, transcribes speech on-device, and categorizes thoughts locally.
+Eudae is an on-device, zero-friction, voice-first thought capture system for Android. It captures fleeting thoughts instantaneously via physical hardware buttons, enqueues audio without blocking the user, transcribes speech on-device, and categorizes thoughts locally.
 
 - **Frontend**: Flutter / Dart (State management: Riverpod)
 - **Native Android**: Kotlin (native capture core that records from the notification, the home-screen widget and the in-app button; Foreground Service for process keep-alive; the Accessibility Service for the volume-button trigger is parked until after the first public release)
@@ -131,7 +131,7 @@ Future agents may evolve algorithms, models, and UI screens, but must **NEVER** 
 - **Update [`IMPLEMENTATION.md`](file:///Users/harshmavani/Documents/Eudemonia/IMPLEMENTATION.md)** whenever you refactor, optimize, or alter any subsystem to keep the living blueprint synchronized.
 
 ### Ask First
-- Adding external cloud/network services (Eudemonia is fundamentally an on-device, local-first system).
+- Adding external cloud/network services (Eudae is fundamentally an on-device, local-first system).
 - Changing database schemas or underlying persistence engines.
 - Introducing large third-party native C++ libraries or framework dependencies.
 
@@ -147,7 +147,7 @@ Future agents may evolve algorithms, models, and UI screens, but must **NEVER** 
 
 ## 6. Tri-Tier Agentic Architecture & Context Router
 
-To maintain context precision and prevent token exhaustion, Eudemonia uses a **Tri-Tier Agentic Architecture**:
+To maintain context precision and prevent token exhaustion, Eudae uses a **Tri-Tier Agentic Architecture**:
 
 ```mermaid
 flowchart TD
@@ -162,10 +162,10 @@ flowchart TD
         F["TASKS_archive.md (Historical Completed Tasks)"]
     end
     subgraph Tier3["Tier 3: Procedural Capabilities (Skills - Executed on Demand)"]
-        G[".agents/skills/eudemonia-quality-gate/SKILL.md"]
-        H[".agents/skills/eudemonia-preview-sandbox/SKILL.md"]
-        I[".agents/skills/eudemonia-task-lifecycle/SKILL.md"]
-        J[".agents/skills/eudemonia-context-reading/SKILL.md"]
+        G[".agents/skills/eudaemonia-quality-gate/SKILL.md"]
+        H[".agents/skills/eudaemonia-preview-sandbox/SKILL.md"]
+        I[".agents/skills/eudaemonia-task-lifecycle/SKILL.md"]
+        J[".agents/skills/eudaemonia-context-reading/SKILL.md"]
     end
     Tier1 --> Tier2
     Tier1 --> Tier3
@@ -184,7 +184,7 @@ When an agent or developer requires domain context, route inquiries to the speci
 
 > [!IMPORTANT]
 > **Mandatory Line-Range Reading & Wildcard Heading Search Rule**:
-> Large documentation files contain 300 to 800+ lines. **Never read whole files in a single tool call.** Agents **must** first run a dynamic wildcard heading search (`grep -E -n "^#{2,4} " <file>`) to generate the real-time outline with line numbers, and then read only the relevant line range using `read_file(StartLine, EndLine)`. Refer to the [`eudemonia-context-reading`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudemonia-context-reading/SKILL.md) skill.
+> Large documentation files contain 300 to 800+ lines. **Never read whole files in a single tool call.** Agents **must** first run a dynamic wildcard heading search (`grep -E -n "^#{2,4} " <file>`) to generate the real-time outline with line numbers, and then read only the relevant line range using `read_file(StartLine, EndLine)`. Refer to the [`eudaemonia-context-reading`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-context-reading/SKILL.md) skill.
 > 
 > **Descriptive Semantic Headings Rule**:
 > When creating or updating any heading (`##`, `###`, `####`), the title **must explicitly describe the domain, capabilities, and concepts covered**. Never use vague single-word headings (e.g. use `### D. AI Model Lifecycle & Memory Management (Sequential Loading, Inactivity Eviction & <60MB Baseline)` instead of `### D. Models`).
@@ -193,20 +193,20 @@ When an agent or developer requires domain context, route inquiries to the speci
 When executing operational engineering procedures, activate the dedicated skill:
 
 1. **Verification & Testing**:
-   - **Skill**: [`.agents/skills/eudemonia-quality-gate/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudemonia-quality-gate/SKILL.md)
+   - **Skill**: [`.agents/skills/eudaemonia-quality-gate/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-quality-gate/SKILL.md)
    - *Use when*: Validating changes, running static analysis, or verifying 360dp narrow viewport constraints before marking tasks complete.
 2. **UI/UX Component Sandbox (Flutter Code-as-Design)**:
-   - **Skill**: [`.agents/skills/eudemonia-preview-sandbox/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudemonia-preview-sandbox/SKILL.md)
+   - **Skill**: [`.agents/skills/eudaemonia-preview-sandbox/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-preview-sandbox/SKILL.md)
    - *Use when*: Designing, modifying, or iterating on any screen, UI component, or modal in `previews/` before promoting to `lib/`.
 3. **Task Lifecycle & TDD Engineering**:
-   - **Skill**: [`.agents/skills/eudemonia-task-lifecycle/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudemonia-task-lifecycle/SKILL.md)
+   - **Skill**: [`.agents/skills/eudaemonia-task-lifecycle/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-task-lifecycle/SKILL.md)
    - *Use when*: Creating new tasks, picking up `[ ]` tasks, enforcing Red-Green-Refactor, writing contract-enforcing test doubles, and updating `IMPLEMENTATION.md`.
 4. **Context Optimization & Targeted Reading**:
-   - **Skill**: [`.agents/skills/eudemonia-context-reading/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudemonia-context-reading/SKILL.md)
+   - **Skill**: [`.agents/skills/eudaemonia-context-reading/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-context-reading/SKILL.md)
    - *Use when*: Querying large documentation files dynamically while preserving the LLM context window.
 
 ### C. Business Strategy Router (`business/`, Separate Contract for Market, Pricing & Distribution Work)
-Business work (competitors, positioning, pricing, distribution, platform risk) is governed by its own contract, [`business/AGENTS.md`](file:///Users/harshmavani/Documents/Eudemonia/business/AGENTS.md), which extends Section 1 of this file. Business agents read only `PRODUCT_SPEC.md`, `UX.md` and `business/`; they never read code or engineering documents and never edit the product specification. A business agent starts with `business/AGENTS.md`, then the **Active Handoff** block in `business/BUSINESS_LOG.md`. Subagents: `eudemonia-market-researcher` (gathers sourced facts) and `eudemonia-fact-checker` (verifies them independently).
+Business work (competitors, positioning, pricing, distribution, platform risk) is governed by its own contract, [`business/AGENTS.md`](file:///Users/harshmavani/Documents/Eudemonia/business/AGENTS.md), which extends Section 1 of this file. Business agents read only `PRODUCT_SPEC.md`, `UX.md` and `business/`; they never read code or engineering documents and never edit the product specification. A business agent starts with `business/AGENTS.md`, then the **Active Handoff** block in `business/BUSINESS_LOG.md`. Subagents: `eudaemonia-market-researcher` (gathers sourced facts) and `eudaemonia-fact-checker` (verifies them independently).
 
 ---
 
@@ -250,7 +250,7 @@ test/                    # Unit, widget, and architecture tests mirroring lib/
 
 When a session orchestrates subagents (definitions in `.claude/agents/`):
 
-- **Roles**: The orchestrator designs each change, writes a narrow brief with decisions already made, reviews the returned diff (never just the summary), and owns documentation, git and all communication with the user. `eudemonia-implementer` writes code and tests. `eudemonia-verifier` runs the gate read-only. Verification must be independent of the agent that wrote the code.
+- **Roles**: The orchestrator designs each change, writes a narrow brief with decisions already made, reviews the returned diff (never just the summary), and owns documentation, git and all communication with the user. `eudaemonia-implementer` writes code and tests. `eudaemonia-verifier` runs the gate read-only. Verification must be independent of the agent that wrote the code.
 - **Escalation**: If a delegated piece is not correct after two attempts, the orchestrator finishes it directly.
 - **Token Economy**: Do not delegate a handful of edits; do not run agents in parallel on overlapping files; measure before optimizing; keep replies short.
 - **Documentation Before Compaction (Zero Knowledge Gap)**: Before any stopping point, and before the conversation is compacted or a new agent is started, the orchestrator must bring these up to date so that no decision, measurement or open question exists only in conversation:

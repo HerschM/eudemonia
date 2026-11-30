@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
 
 class NoteEjectionModal extends StatefulWidget {
   final SynthesisOriginNote rawNote;

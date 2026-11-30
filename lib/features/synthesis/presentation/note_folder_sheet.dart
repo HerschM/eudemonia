@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/presentation/sheet_search_field.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/presentation/sheet_search_field.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Modal bottom sheet that moves a note to another folder: a search field (`folder_search_field`,
 /// hint `Search folders`) that matches the folder names only, and one row per folder

@@ -1,7 +1,7 @@
 # Brief 10 — App Name Candidates: Knockout Conflict Check (Eudo, Sotto, Natter, Saydo, Eido, Blurt, Mullo, Hark, Utter, Daimon)
 
 > Raw research report. Not authoritative until promoted into `COMPETITIVE_LANDSCAPE.md`. Facts only, no recommendations. This is a knockout search, NOT a legal clearance.
-> Researcher: `eudemonia-market-researcher`. Research date: **2026-11-29** (all "fetched" dates are this date).
+> Researcher: `eudaemonia-market-researcher`. Research date: **2026-11-29** (all "fetched" dates are this date).
 > Grades: `[OFFICIAL]` company's own site, store listing or register record. `[PRESS]` news reporting. `[FOUNDER]` developer's own post. `[ESTIMATE]` third-party estimate, aggregator or index (all trademark-index pages below are in this grade because they mirror USPTO data, they are not the register).
 > "NOT FOUND" = searched, not located. "not checked" = register could not be opened. Nothing is filled from memory.
 

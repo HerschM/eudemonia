@@ -2,33 +2,33 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_screen.dart';
-import 'package:eudemonia/features/settings/presentation/folder_editor_sheet.dart';
-import 'package:eudemonia/features/settings/settings_screen.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/application/session_actions.dart';
-import 'package:eudemonia/features/synthesis/application/unwritten_thoughts.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/manual_synthesis.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_ejection_sheet.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_merge_sheet.dart';
-import 'package:eudemonia/features/synthesis/presentation/notes_view_prefs.dart';
-import 'package:eudemonia/features/synthesis/presentation/rewrite_confirmation.dart';
-import 'package:eudemonia/features/synthesis/presentation/style_rewriter_sheet.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_view.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/confirm_delete_dialog.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/settings/presentation/folder_editor_sheet.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/application/unwritten_thoughts.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/manual_synthesis.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_ejection_sheet.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_merge_sheet.dart';
+import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'package:eudaemonia/features/synthesis/presentation/rewrite_confirmation.dart';
+import 'package:eudaemonia/features/synthesis/presentation/style_rewriter_sheet.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_view.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/confirm_delete_dialog.dart';
 
 // The keys of a note's row and card (`synthesis_cluster_card_<id>`, `note_row_<id>`, ...) are
 // documented with `NoteRow`; this file keeps exporting `sessionCardKey` for its users.
-export 'package:eudemonia/features/synthesis/presentation/note_row.dart' show sessionCardKey, noteRowKey;
+export 'package:eudaemonia/features/synthesis/presentation/note_row.dart' show sessionCardKey, noteRowKey;
 
 /// The Synthesis tab: connects the providers (notes, folders, view preferences, runs) to
 /// [SynthesisView] and runs what its controls ask for. Holds only what the user chose in this

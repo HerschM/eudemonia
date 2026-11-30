@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/resident_model.dart';
-import 'package:eudemonia/features/home/application/pipeline_status.dart';
-import 'package:eudemonia/features/home/presentation/pipeline_hud_modal.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/settings/system_telemetry_service.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_session_store.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/resident_model.dart';
+import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/home/presentation/pipeline_hud_modal.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 const _mb = 1024 * 1024;
 

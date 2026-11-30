@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/audio_segmenter.dart';
-import 'package:eudemonia/features/ai_processing/stt_engine.dart';
+import 'package:eudaemonia/features/ai_processing/audio_segmenter.dart';
+import 'package:eudaemonia/features/ai_processing/stt_engine.dart';
 
 /// Records every waveform handed to the recogniser and answers with scripted texts.
 class _ScriptedDecoder {

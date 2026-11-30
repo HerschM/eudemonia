@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/day_header.dart';
+import 'package:eudaemonia/features/theme/widgets/day_header.dart';
 
 void main() {
   final now = DateTime(2026, 11, 26, 14, 30);

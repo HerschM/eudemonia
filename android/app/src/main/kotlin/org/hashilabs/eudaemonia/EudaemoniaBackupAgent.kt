@@ -16,7 +16,7 @@ import android.util.Log
  * The system runs this agent in a restricted process: no Flutter engine, no app [android.app.Application]
  * subclass. It reads one preference and calls `super`; after a restore it removes one preference. It touches nothing else.
  */
-class EudemoniaBackupAgent : BackupAgent() {
+class EudaemoniaBackupAgent : BackupAgent() {
 
     override fun onFullBackup(data: FullBackupDataOutput) {
         val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) data.transportFlags else 0
@@ -62,6 +62,6 @@ class EudemoniaBackupAgent : BackupAgent() {
     }
 
     private companion object {
-        const val TAG = "EudemoniaBackupAgent"
+        const val TAG = "EudaemoniaBackupAgent"
     }
 }

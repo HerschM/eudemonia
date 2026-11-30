@@ -27,7 +27,7 @@ class ProcessingWakeLock(private val newHandle: (tag: String) -> WakeLockHandle)
         const val METHOD_HOLD = "hold"
         const val METHOD_RELEASE = "release"
 
-        private const val TAG_PREFIX = "Eudemonia:"
+        private const val TAG_PREFIX = "Eudae:"
 
         fun create(context: Context): ProcessingWakeLock {
             val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager

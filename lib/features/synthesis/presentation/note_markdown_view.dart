@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Rendering of a synthesized note's light Markdown (see [parseNoteMarkdown]). Tasks are drawn
 /// as checkbox rows; they can be ticked only when [onTaskToggled] is given.

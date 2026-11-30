@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
 
 /// The heavy model in memory right now, for the status sheet. Never both at once: the
 /// [ModelResidencyArbiter] hands over only after one is fully unloaded.

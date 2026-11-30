@@ -1,17 +1,17 @@
 ---
-name: eudemonia-context-reading
+name: eudaemonia-context-reading
 description: Strategies, CLI recipes, and best practices for targeted line-range reading and dynamic wildcard heading searches in large project documentation (PRODUCT_SPEC.md, UX.md, IMPLEMENTATION.md, TASKS.md) to minimize token consumption while ensuring 100% context completeness.
 ---
 
-# Eudemonia Context Optimization & Targeted Reading Standard
+# Eudae Context Optimization & Targeted Reading Standard
 
-This skill establishes best practices for AI agents and human developers when inspecting large specification and architecture documents in the Eudemonia repository.
+This skill establishes best practices for AI agents and human developers when inspecting large specification and architecture documents in the Eudae repository.
 
 ---
 
 ## 1. Why Whole-File Reading Harms Agent Performance
 
-The core markdown documentation files in Eudemonia contain extensive domain knowledge:
+The core markdown documentation files in Eudae contain extensive domain knowledge:
 
 ```
 Document             Lines    Estimated Tokens   Primary Content

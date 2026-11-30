@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/pulse_dots_loader.dart';
-import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
+import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
+import 'package:eudaemonia/features/theme/widgets/voice_wave_indicator.dart';
 
 Future<void> pumpAt360(WidgetTester tester, Widget child, {bool disableAnimations = false}) async {
   tester.view.physicalSize = const Size(360, 800);

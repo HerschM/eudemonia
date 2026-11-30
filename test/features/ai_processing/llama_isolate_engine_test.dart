@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/llama_isolate_engine.dart';
-import 'package:eudemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/ai_processing/llama_isolate_engine.dart';
+import 'package:eudaemonia/features/ai_processing/llm_service.dart';
 
 // The generation behaviour (chunks, reuse, cap, end of generation, stop, failures) is tested on
 // LlmGenerationLoop with a fake backend; the real library in test/native/. These tests cover the

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/presentation/thought_card.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/voice_wave_indicator.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 void main() {
   group('TASK-032 Widget Tests: Optimistic Thought Card & Audio Playback', () {

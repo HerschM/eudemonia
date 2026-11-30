@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The "not yet seen" dot of a card. While [unread] it is a solid dot; when [unread] turns false
 /// it dissolves like smoke (about 700 ms: it grows to twice its size while it blurs and fades).

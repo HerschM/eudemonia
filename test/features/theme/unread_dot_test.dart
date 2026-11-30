@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/unread_dot.dart';
+import 'package:eudaemonia/features/theme/widgets/unread_dot.dart';
 
 class _Host extends StatefulWidget {
   final bool initiallyUnread;

@@ -1,9 +1,9 @@
 import 'package:flutter/painting.dart' show TextRange;
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 
 /// The screen a search result belongs to.
 enum SearchSource { capture, synthesis }

@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
-import 'package:eudemonia/features/capture/capture_inbox_ingestor.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 
 import 'capture_test_doubles.dart';
 

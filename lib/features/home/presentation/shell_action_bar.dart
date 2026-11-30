@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/capture/capture_controller.dart';
-import 'package:eudemonia/features/capture/presentation/written_note_sheet.dart';
-import 'package:eudemonia/features/home/presentation/glass_bubble.dart';
-import 'package:eudemonia/features/home/presentation/recording_timer_bubble.dart';
-import 'package:eudemonia/features/search/presentation/search_page.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/capture/capture_controller.dart';
+import 'package:eudaemonia/features/capture/presentation/written_note_sheet.dart';
+import 'package:eudaemonia/features/home/presentation/glass_bubble.dart';
+import 'package:eudaemonia/features/home/presentation/recording_timer_bubble.dart';
+import 'package:eudaemonia/features/search/presentation/search_page.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
 
 /// Space the bottom row leaves below its bubbles, keeping them off the system gesture area.
 const double shellActionBarBottomGap = 8.0;

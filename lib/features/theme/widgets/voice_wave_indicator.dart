@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Animated voice waveform: [bars] rounded bars rising and falling out of phase with each
 /// other, [height] tall at their peak. Used while listening (capture capsule) and while a

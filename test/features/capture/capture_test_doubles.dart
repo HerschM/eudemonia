@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/stt_service.dart';
-import 'package:eudemonia/features/capture/capture_inbox_ingestor.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/stt_service.dart';
+import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 
 /// In-memory stand-in for the native recorder. Like the real channel it only works once the
 /// controller has registered its listeners, so use before initialisation throws.

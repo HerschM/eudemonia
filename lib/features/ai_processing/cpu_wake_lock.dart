@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 
 /// Keeps the CPU awake while a long on-device job runs with the screen off. Without it Android
 /// suspends an unplugged phone and a model turn freezes mid-way. Every hold is bounded by its

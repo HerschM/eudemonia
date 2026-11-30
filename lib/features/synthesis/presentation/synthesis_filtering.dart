@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 /// Which notes the triage chips show: every note, only unread ones or only read ones.
 enum SynthesisTriage { all, unread, read }

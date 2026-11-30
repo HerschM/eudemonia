@@ -24,7 +24,7 @@
 #   CMAKE             cmake binary (default $ANDROID_HOME/cmake/3.22.1/bin/cmake, else PATH)
 #   ANDROID_PLATFORM  e.g. android-26 (default)
 #   WORK_DIR          scratch dir for the source checkout and build tree
-#                     (default ${TMPDIR:-/tmp}/eudemonia-llama-build)
+#                     (default ${TMPDIR:-/tmp}/eudaemonia-llama-build)
 #   OUT_DIR           destination (default <repo>/android/app/src/main/jniLibs/arm64-v8a)
 set -euo pipefail
 
@@ -36,7 +36,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ANDROID_HOME="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
 ANDROID_NDK_HOME="${ANDROID_NDK_HOME:-$ANDROID_HOME/ndk/28.2.13676358}"
 ANDROID_PLATFORM="${ANDROID_PLATFORM:-android-26}"
-WORK_DIR="${WORK_DIR:-${TMPDIR:-/tmp}/eudemonia-llama-build}"
+WORK_DIR="${WORK_DIR:-${TMPDIR:-/tmp}/eudaemonia-llama-build}"
 OUT_DIR="${OUT_DIR:-$REPO_ROOT/android/app/src/main/jniLibs/arm64-v8a}"
 
 if [[ -z "${CMAKE:-}" ]]; then

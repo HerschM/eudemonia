@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The bar at the top of the Synthesis tab, one row that fits 360 dp: on the left the folder
 /// button (the current view, `All notes ▾`, a folder's name or `Unread · Work`; no dot, its text

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/home/presentation/pipeline_status_chip.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/presentation/pipeline_status_chip.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The one row under the status bar, laid out evenly: the pipeline status chip on the left, the
 /// Capture | Synthesis tab pill taking the remaining width, and the Settings gear on the right.

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/pulse_dots_loader.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
 import 'keep_recordings_row.dart';
 import 'settings_card.dart';
 

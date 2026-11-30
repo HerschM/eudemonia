@@ -1,8 +1,8 @@
 /// The words and numbers of the model setup screen, as pure functions. Pure Dart.
 library;
 
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 
 /// Decimal units: `661 MB`, `2.5 GB`, `1.1 GB`. GB gets one decimal, MB none.
 String formatModelBytes(int bytes) {

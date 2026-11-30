@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
-import 'package:eudemonia/features/theme/widgets/unread_dot.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/theme/widgets/unread_dot.dart';
 
 /// Keys of a note's row and card, all built from the session's `clusterId` (never its `#S-NN`
 /// number, which repeats on every day): `synthesis_cluster_card_<id>` (row and body together),

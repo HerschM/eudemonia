@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_screen.dart';
-import 'package:eudemonia/features/synthesis/application/synthesis_runner.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// True from the tap on "Synthesize Now" until the run holds the model, or ended before it did
 /// (nothing to do, busy, no model). Lets the buttons show the run at once, not after the runner's

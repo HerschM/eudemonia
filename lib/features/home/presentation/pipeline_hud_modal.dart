@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/ai_processing/resident_model.dart';
-import 'package:eudemonia/features/home/application/pipeline_status.dart';
-import 'package:eudemonia/features/settings/system_telemetry_service.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/ai_processing/resident_model.dart';
+import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/busy_action_button.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
 
 /// How often the memory line is read again while the sheet is open (never while it is closed).
 const Duration pipelineHudRefreshInterval = Duration(seconds: 2);

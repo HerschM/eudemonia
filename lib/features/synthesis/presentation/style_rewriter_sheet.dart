@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// One row of the style picker, made from a [NoteStyleSpec]; the style's prompt stays in the domain.
 class StylePreset {

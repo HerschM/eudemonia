@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/capture_resume_scanner.dart';
+import 'package:eudaemonia/features/capture/capture_resume_scanner.dart';
 
 void main() {
   testWidgets('scans the inbox each time the app returns to the foreground, and only then', (tester) async {

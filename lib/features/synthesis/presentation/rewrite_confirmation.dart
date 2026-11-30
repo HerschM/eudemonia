@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Asks whether a style rewrite may replace the user's own edits to a note. Resolves true on
 /// `Rewrite`, false on `Cancel` or a tap outside. Keys: `rewrite_confirm_button`,

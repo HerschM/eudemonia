@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/ai_processing/resident_model.dart';
-import 'package:eudemonia/features/settings/system_telemetry_service.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/resident_model.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'settings_card.dart';
 
 /// How often live thermal and memory readings are refreshed while the section is open.

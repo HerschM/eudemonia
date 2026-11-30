@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:eudemonia/features/ai_processing/llm_generation_loop.dart';
-import 'package:eudemonia/features/ai_processing/native/llama_backend.dart';
+import 'package:eudaemonia/features/ai_processing/llm_generation_loop.dart';
+import 'package:eudaemonia/features/ai_processing/native/llama_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Token id that ends generation in [FakeBackend].

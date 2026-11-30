@@ -6,7 +6,7 @@ import 'screens/synthesis_screen_preview.dart';
 import 'screens/insights_screen_preview.dart';
 import 'screens/action_screen_preview.dart';
 import 'screens/settings_preview.dart';
-import 'package:eudemonia/features/theme/app_icons.dart';
+import 'package:eudaemonia/features/theme/app_icons.dart';
 
 /// Top-level shell presenting the 4-Stage Cognitive Architecture
 /// [ Capture • Synthesis • Insights • Action ]

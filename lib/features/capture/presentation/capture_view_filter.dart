@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
 
 /// Which thoughts the Capture view shows by whether they were seen: all, only unread or only read.
 enum CaptureTriageFilter { all, unread, read }

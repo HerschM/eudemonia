@@ -1,4 +1,4 @@
-import 'package:eudemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
 
 /// [NotesViewPrefsStore] in memory, so Synthesis tests never touch shared preferences.
 class InMemoryNotesViewPrefsStore implements NotesViewPrefsStore {

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Room a text field keeps at the end of every line for its caret (`RenderEditable`: a 1 px gap
 /// plus the caret's width, [inPlaceCaretWidth]). A read text that leaves the same room breaks its

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/capture/written_note_capture.dart';
-import 'package:eudemonia/features/capture/written_note_inbox_ingestor.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/capture/written_note_inbox_ingestor.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 /// Keeps what the ingestor logs, so a skipped file can be seen to be reported.
 class _RecordingLogger extends AppLogger {

@@ -1,6 +1,6 @@
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 
 /// The question asked before a thought is deleted, naming it by the number its card shows.
 String deleteThoughtQuestion(int? sequenceNumber) =>

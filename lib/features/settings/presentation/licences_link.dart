@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Small link at the foot of Settings to the licence page (models and open-source libraries).
 class LicencesLink extends StatelessWidget {

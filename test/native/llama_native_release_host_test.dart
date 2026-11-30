@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:eudemonia/features/ai_processing/native/llama_backend.dart';
+import 'package:eudaemonia/features/ai_processing/native/llama_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'process_memory.dart';
@@ -10,12 +10,12 @@ import 'process_memory.dart';
 // Loads the real llama.cpp library in a worker isolate that ends without dispose, as when the
 // Flutter engine is destroyed, and checks that the process memory returns. Run on the Mac with
 // a host build of the pinned commit and any GGUF model, for example:
-//   EUDEMONIA_LLAMA_LIB=<build>/bin/libllama.dylib EUDEMONIA_LLAMA_MODEL=models/qwen2.5-1.5b.gguf \
+//   EUDAEMONIA_LLAMA_LIB=<build>/bin/libllama.dylib EUDAEMONIA_LLAMA_MODEL=models/qwen2.5-1.5b.gguf \
 //     flutter test test/native/llama_native_release_host_test.dart
-final String? _library = Platform.environment['EUDEMONIA_LLAMA_LIB'];
-final String? _model = Platform.environment['EUDEMONIA_LLAMA_MODEL'];
+final String? _library = Platform.environment['EUDAEMONIA_LLAMA_LIB'];
+final String? _model = Platform.environment['EUDAEMONIA_LLAMA_MODEL'];
 final String? _skip = _library == null || _model == null
-    ? 'Set EUDEMONIA_LLAMA_LIB (a host build of libllama) and EUDEMONIA_LLAMA_MODEL (a GGUF) '
+    ? 'Set EUDAEMONIA_LLAMA_LIB (a host build of libllama) and EUDAEMONIA_LLAMA_MODEL (a GGUF) '
         'to run the native release host test.'
     : null;
 

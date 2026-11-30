@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/home/application/shell_state.dart';
-import 'package:eudemonia/features/home/presentation/edit_commit_bar.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/home/presentation/edit_commit_bar.dart';
 
 /// Lays [child] (the pages) out above the [EditCommitBar] of the active in-place edit
 /// ([activeInPlaceEditProvider]): while an edit is open the pages end where the bar begins, so

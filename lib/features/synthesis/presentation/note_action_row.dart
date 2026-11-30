@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_folder_sheet.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_folder_sheet.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// What the user can do to one note in Edit mode: file it under a folder (a chooser sheet with a
 /// search field, see `NoteFolderSheet`), choose its style, edit its text, merge it into another

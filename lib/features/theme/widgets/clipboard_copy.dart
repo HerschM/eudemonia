@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Puts [text] on the clipboard, confirms with a short haptic and a `Copied` message.
 Future<void> copyToClipboard(BuildContext context, String text) async {

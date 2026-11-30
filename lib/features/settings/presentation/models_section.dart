@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/models/application/model_library_controller.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_screen.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'settings_card.dart';
 
 /// The speech and writing models on the phone (FR16); each row opens the model setup screen.

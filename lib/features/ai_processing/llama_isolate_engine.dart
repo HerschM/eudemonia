@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'cpu_thread_policy.dart';
 import 'llm_generation_loop.dart';
 import 'llm_service.dart';

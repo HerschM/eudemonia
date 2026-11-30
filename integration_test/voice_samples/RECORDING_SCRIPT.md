@@ -4,7 +4,7 @@
 
 ## How to record
 
-1. Open Eudemonia on the phone. Record each item below as **one separate capture, in order**.
+1. Open Eudae on the phone. Record each item below as **one separate capture, in order**.
 2. Use the floating button at the bottom of the Capture tab (tap to start, tap again to stop) unless the item says **volume buttons**.
 3. Wait for `Captured a new note [#NN]` before starting the next item. You do not need to wait for processing to finish.
 4. Read the quoted text naturally, at your normal pace. **Say the filler words that are written** ("um", "uh", "like"); they are part of the test. Do not read the punctuation aloud.

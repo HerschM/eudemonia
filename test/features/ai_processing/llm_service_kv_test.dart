@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/ai_processing/llm_service.dart';
 
 void main() {
   group('LLMService config plumbing', () {

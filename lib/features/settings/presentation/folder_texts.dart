@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 
 const String foldersIntro =
     'Synthesis files each note in one of these folders. The description tells it what belongs there.';

@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 
 import 'shell_test_harness.dart';
 

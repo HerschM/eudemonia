@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_item.dart';
-import 'package:eudemonia/features/ai_processing/model_lifecycle_manager.dart';
-import 'package:eudemonia/features/capture/capture_inbox_ingestor.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 
 /// Mirrors the native recorder: state is `true` while native code is recording.
 ///

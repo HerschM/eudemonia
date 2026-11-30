@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Attributions for the models and runtimes Eudemonia ships with, shown on Flutter's licence page.
+/// Attributions for the models and runtimes Eudae ships with, shown on Flutter's licence page.
 /// Short attribution paragraphs, not full licence texts.
 const List<({String package, String text})> modelCredits = [
   (

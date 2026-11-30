@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/presentation/thought_delete_wording.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/capture/presentation/thought_delete_wording.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 SynthesisOriginNote _origin(int id) => SynthesisOriginNote(
       id: id,

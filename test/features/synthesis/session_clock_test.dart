@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/synthesis/domain/session_clock.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_clock.dart';
 
 void main() {
   final t0 = DateTime(2026, 11, 5, 9, 0);

@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 
 /// Lightweight representation of an origin raw note within a synthesis cluster.
 class SynthesisOriginNote {

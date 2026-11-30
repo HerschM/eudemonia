@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/models/application/model_settings.dart';
-import 'package:eudemonia/features/models/data/model_files_channel.dart';
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/data/model_files_channel.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 
-export 'package:eudemonia/features/models/domain/model_availability.dart';
+export 'package:eudaemonia/features/models/domain/model_availability.dart';
 
 /// Combines the per-file states of [spec] into one. Ready only when every file is ready; failed
 /// when any file failed; otherwise the most active state wins.

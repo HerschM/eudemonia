@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 
 /// How the Synthesis list shows notes: Read mode (only the note) or Edit mode (with its
 /// actions), and whether every note is shown opened or as a title that opens when tapped.

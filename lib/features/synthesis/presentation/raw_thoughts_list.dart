@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The thoughts a note was written from: number, time and text of each. With [onMoveOut] (Edit
 /// mode) every thought of a note with more than one also has a Move Out button; a note of a

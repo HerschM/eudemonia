@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:eudemonia/features/settings/presentation/phone_memory_section.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/settings/presentation/phone_memory_section.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 import 'fake_permission_gateway.dart';
 import 'settings_test_harness.dart';

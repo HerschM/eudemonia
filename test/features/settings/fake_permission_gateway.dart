@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
 
 /// Scripted runtime permissions. `throwOn` simulates a plugin failure for one permission.
 class FakePermissionGateway implements RuntimePermissionGateway {

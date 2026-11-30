@@ -63,7 +63,7 @@ class CaptureCore private constructor(
             val mainPoster = Executor { mainHandler.post(it) }
             val inbox = CaptureInbox(inboxDirectory(appContext))
             val worker = Executors.newSingleThreadScheduledExecutor { runnable ->
-                Thread(runnable, "EudemoniaCaptureCore")
+                Thread(runnable, "EudaemoniaCaptureCore")
             }
             val limitTimer = CaptureLimitTimer { delayMs, task ->
                 val pending = worker.schedule({

@@ -1,6 +1,6 @@
-# UX.md — Eudemonia User Experience & Design Specification
+# UX.md — Eudae User Experience & Design Specification
 
-> **Eudemonia Design System & Interaction Blueprint**  
+> **Eudae Design System & Interaction Blueprint**  
 > This document defines the visual design standards, design tokens, agent instructions, ASCII wireframes, and component contracts for all application screens.  
 > **Rule**: Code implementation belongs in `.dart` files under [`previews/screens/`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens) and [`lib/features/`](file:///Users/harshmavani/Documents/Eudemonia/lib/features). This file serves as the canonical design contract.
 
@@ -8,7 +8,7 @@
 
 ## 1. Design Philosophy & Agent Operating Rules
 
-When designing, modifying, or refactoring any screen in Eudemonia, AI agents and developers **must adhere to these core principles**:
+When designing, modifying, or refactoring any screen in Eudae, AI agents and developers **must adhere to these core principles**:
 
 1. **OLED-First Minimalist Aesthetic**:
    - Use true pure black (`#0A0A0C` / `#000000`) for dark backgrounds to maximize battery efficiency on OLED displays.
@@ -108,7 +108,7 @@ In the previous UX design, category folder pills (`Work`, `Personal`, `Journal`,
 
 ### B. Adopted Screen Naming Architecture
 
-The canonical naming contract for Eudemonia:
+The canonical naming contract for Eudae:
 
 $$\mathbf{Capture} \longrightarrow \mathbf{Synthesis} \longrightarrow \mathbf{Insights} \longrightarrow \mathbf{Action}$$
 
@@ -169,7 +169,7 @@ The global top navigation shell clearly separates **AI Machine Processing** from
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudemonia               [ ⚡ 3 in Pipeline ▾ ]  [ ⚙ ]  │ ◄── Logo + AI Pipeline Pill + Settings
+│  Eudae               [ ⚡ 3 in Pipeline ▾ ]  [ ⚙ ]  │ ◄── Logo + AI Pipeline Pill + Settings
 ├────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────┐  │ ◄── Persistent 4-Stage Segmented Bar
 │  │ [Capture (2)] Synthesis (1) Insights (1) Action(3│  │     (Numbers = Unconsumed Value only;
@@ -245,7 +245,7 @@ The default landing screen. Displays all captured thoughts in reverse-chronologi
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudemonia                    [ ⚡ 1 pending ]  [ ⚙ ]  │ ◄── Header & Live Queue
+│  Eudae                    [ ⚡ 1 pending ]  [ ⚙ ]  │ ◄── Header & Live Queue
 ├────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────┐  │
 │  │  [ Capture (6) ]  Synthesis   Insights   Action  │  │ ◄── Stage Switcher (Capture Active)
@@ -377,7 +377,7 @@ The second screen in the application. Thoughts captured in close proximity or sh
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudemonia               [ ⚡ 3 in Pipeline ▾ ]  [ ⚙ ]  │
+│  Eudae               [ ⚡ 3 in Pipeline ▾ ]  [ ⚙ ]  │
 ├────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────┐  │
 │  │   Capture (2)  [ Synthesis (1) ] Insights Action │  │ ◄── Stage Switcher (Synthesis Active)
@@ -512,7 +512,7 @@ When the user taps `[ ✨ Style ▾ ]` on any synthesis card, a bottom modal app
 ## 7. Screen 3: Insights — Higher-Order Cognitive Dashboards
 
 ### Screen Overview
-The macro-intelligence hub of Eudemonia. Organizes synthesized thoughts across time, emotional valence, topic density, and recurrent behavioral patterns.
+The macro-intelligence hub of Eudae. Organizes synthesized thoughts across time, emotional valence, topic density, and recurrent behavioral patterns.
 - **View Selector (Segmented Chips)**:
   1. **Thematic Synthesis**: Clustered cards grouped by overarching projects or life domains.
   2. **Emotional Climate Heatmap**: Weekly/Monthly emotional valence curve (-1.0 to +1.0) and cognitive energy derived locally from reflective thoughts.
@@ -523,7 +523,7 @@ The macro-intelligence hub of Eudemonia. Organizes synthesized thoughts across t
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudemonia                                      [ ⚙ ]  │
+│  Eudae                                      [ ⚙ ]  │
 ├────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────┐  │
 │  │   Capture (4)  Synthesis  [ Insights ]   Action  │  │ ◄── Stage Switcher (Insights Active)
@@ -587,7 +587,7 @@ Converts passive voice reflections into intentional momentum. Surfaces actionabl
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudemonia                    [ 📅 Synced ]     [ ⚙ ]  │
+│  Eudae                    [ 📅 Synced ]     [ ⚙ ]  │
 ├────────────────────────────────────────────────────────┤
 │  ┌──────────────────────────────────────────────────┐  │
 │  │   Capture (4)  Synthesis   Insights   [ Action ] │  │ ◄── Stage Switcher (Action Active)
@@ -760,7 +760,7 @@ Controls background resilience, physical hardware button listener status, synthe
 ## 11. Screen 7: Background Permissions Dual-Onboarding Sheet
 
 ### Screen Overview
-Explains clearly why Eudemonia requires both **Accessibility Service** (for zero-latency physical hardware key interception when locked) and **Battery Optimization Exemption** (to prevent Android Doze hibernation from killing the background listening loop).
+Explains clearly why Eudae requires both **Accessibility Service** (for zero-latency physical hardware key interception when locked) and **Battery Optimization Exemption** (to prevent Android Doze hibernation from killing the background listening loop).
 
 ### Visual ASCII Wireframe
 
@@ -769,7 +769,7 @@ Explains clearly why Eudemonia requires both **Accessibility Service** (for zero
 │               ••••  DRAG INDICATOR                     │
 │                                                        │
 │  Zero-Friction Voice Setup                             │
-│  Eudemonia operates 100% locally on-device. Two        │
+│  Eudae operates 100% locally on-device. Two        │
 │  permissions allow instantaneous button capture        │
 │  without keeping the screen turned on:                 │
 │                                                        │
@@ -801,7 +801,7 @@ Explains clearly why Eudemonia requires both **Accessibility Service** (for zero
 ## 12. Screen 8: Persistent Lock Screen Notification Capture Controller
 
 ### Screen Overview
-Enables instant zero-friction thought recording directly from the lock screen, Always-On Display (AOD), or status bar shade without unlocking the device. Managed seamlessly by `EudemoniaForegroundService`.
+Enables instant zero-friction thought recording directly from the lock screen, Always-On Display (AOD), or status bar shade without unlocking the device. Managed seamlessly by `EudaemoniaForegroundService`.
 
 ### Visual ASCII Wireframe
 
@@ -809,7 +809,7 @@ Enables instant zero-friction thought recording directly from the lock screen, A
 ┌────────────────────────────────────────────────────────┐
 │  COLLAPSED NOTIFICATION (Lock Screen / Shade)          │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │ 🎙️ Eudemonia • Background Service Ready          │  │
+│  │ 🎙️ Eudae • Background Service Ready          │  │
 │  │ Double-volume keys active • Standby              │  │
 │  │                                                  │  │
 │  │            [ 🎙️ Record Thought ]                 │  │ ◄── 1-Tap Trigger (Zero Unlock)
@@ -827,7 +827,7 @@ Enables instant zero-friction thought recording directly from the lock screen, A
 
 ### Component Contract & Sandbox
 - **Sandbox File**: [`previews/screens/notification_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/notification_preview.dart)
-- **Production Target**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/EudemoniaForegroundService.kt`
+- **Production Target**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundService.kt`
 - **Key Parameters**:
   - `bool isRecording`: Toggles between standby capture button and active timer/stop button.
   - `String elapsedDuration`: Active recording timer string (`00:07.4`).

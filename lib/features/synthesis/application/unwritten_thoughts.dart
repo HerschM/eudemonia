@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 /// How many thoughts waiting for Synthesis have already failed a run (FR11.28): still waiting in
 /// Capture with at least one counted attempt (`SynthesisRunner` counts an attempt for every

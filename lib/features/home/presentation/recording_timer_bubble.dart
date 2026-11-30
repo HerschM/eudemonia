@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:eudemonia/core/formatting/recording_timer.dart';
-import 'package:eudemonia/features/home/presentation/glass_bubble.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/voice_wave_indicator.dart';
+import 'package:eudaemonia/core/formatting/recording_timer.dart';
+import 'package:eudaemonia/features/home/presentation/glass_bubble.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/voice_wave_indicator.dart';
 
 /// The middle bubble while a recording runs: a recording dot, the voice wave and the elapsed time
 /// (`00:07`, or `00:07 / 05:00` when a length limit is known), counted from [startedAt] so a

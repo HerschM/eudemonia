@@ -1,6 +1,6 @@
-# business/AGENTS.md — Eudemonia Business Strategy Agent Contract
+# business/AGENTS.md — Eudae Business Strategy Agent Contract
 
-> Operating contract for AI agents working on the **business side** of Eudemonia (market, positioning, pricing, distribution, risk). It extends the root [`AGENTS.md`](../AGENTS.md): Section 1 of the root file (critical thinking, intellectual honesty, first-principles structure, never silently dropping context) applies here in full. The engineering sections of the root file (commands, code invariants, TDD) do not apply to business work.
+> Operating contract for AI agents working on the **business side** of Eudae (market, positioning, pricing, distribution, risk). It extends the root [`AGENTS.md`](../AGENTS.md): Section 1 of the root file (critical thinking, intellectual honesty, first-principles structure, never silently dropping context) applies here in full. The engineering sections of the root file (commands, code invariants, TDD) do not apply to business work.
 
 ---
 
@@ -29,7 +29,7 @@ A strategy may **challenge** a principle when the evidence shows it costs more t
 
 - **Separate three things, always**: *facts* (sourced), *hypotheses* (our beliefs, each with the cheapest test that could prove it wrong), and *decisions* (made by the user, dated). They live in different files (Section 5) and are never mixed in one paragraph.
 - **Grade every fact**: `[OFFICIAL]` company's own page or store listing · `[PRESS]` news reporting · `[FOUNDER]` founder's own claim · `[ESTIMATE]` third-party estimate. A number without a source and a date is not a fact. Founder revenue claims and third-party estimates are never presented as verified.
-- **Look for the disconfirming case**: for every attractive conclusion, find the company that tried it and failed, or the reason it would not transfer to Eudemonia (Android-only, on-device, solo founder, no telemetry).
+- **Look for the disconfirming case**: for every attractive conclusion, find the company that tried it and failed, or the reason it would not transfer to Eudae (Android-only, on-device, solo founder, no telemetry).
 - **Do not simply agree with the user**: if a proposed price, market or channel looks weak, say so with the evidence, give the trade-offs, and recommend.
 - **First principles before analogy**: decompose every question into customer → problem → current alternative → willingness to pay → channel → cost → risk. "Competitor X does it" is evidence, never a reason.
 - **Numbers carry their assumptions**: give ranges, show the arithmetic, name the assumption the result is most sensitive to.
@@ -72,7 +72,7 @@ Headings in these files follow the root rule: descriptive, never single-word. Re
 
 ## 6. Delegated Research Workflow, Verification & Token Economy
 
-- **Roles**: The orchestrator (top-tier model) frames the question, writes narrow briefs, reviews what comes back, forms the judgement and is the only one who talks to the user. `eudemonia-market-researcher` (Sonnet) gathers facts from the web into a file under `research/`. `eudemonia-fact-checker` (Haiku) re-opens cited sources and confirms or refutes specific claims. Definitions live in `.claude/agents/`.
+- **Roles**: The orchestrator (top-tier model) frames the question, writes narrow briefs, reviews what comes back, forms the judgement and is the only one who talks to the user. `eudaemonia-market-researcher` (Sonnet) gathers facts from the web into a file under `research/`. `eudaemonia-fact-checker` (Haiku) re-opens cited sources and confirms or refutes specific claims. Definitions live in `.claude/agents/`.
 - **Briefs**: one segment per researcher, a fixed list of companies or questions, a fixed record template, the evidence rules of Section 3, an output file path, and a reply limit (≤ 250 words). Researchers return facts; they do not recommend strategy.
 - **Verification is independent of the researcher**: before a claim becomes load-bearing for a recommendation (a price, a revenue figure, a policy rule), it is checked by the fact-checker or by the orchestrator directly against the source. `COMPETITIVE_LANDSCAPE.md` marks each such claim `verified <date>` or `unverified`.
 - **Escalation**: if a researcher's report is thin or wrong after two attempts, the orchestrator researches that piece directly.

@@ -1,4 +1,4 @@
-# Eudemonia — Landing Page Copy
+# Eudae — Landing Page Copy
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 
@@ -12,7 +12,7 @@ One-page site. American spelling. Placeholders in square brackets must be filled
 
 ## Sub-headline
 
-Eudemonia turns the way you really talk into clear, organized notes. Speech-to-text and the language model both run on your Android phone. No account. Pay once.
+Eudae turns the way you really talk into clear, organized notes. Speech-to-text and the language model both run on your Android phone. No account. Pay once.
 
 Primary button: **Get it on Google Play** (link to be added at release)
 Secondary link: **Tell me when it's on iPhone** (jumps to the form at the foot of the page)
@@ -29,7 +29,7 @@ Caption under the video: One rambling thought in. One clean note out. Filmed on 
 
 ### Talk the way you think
 
-You do not have to speak in tidy sentences. Start in the middle, change your mind, say "um". Eudemonia writes down what you said and cleans up the filler.
+You do not have to speak in tidy sentences. Start in the middle, change your mind, say "um". Eudae writes down what you said and cleans up the filler.
 
 ### Get notes you can use
 
@@ -55,7 +55,7 @@ Your recordings, transcripts and notes never leave your phone. There is no accou
 - Free during the trial: [TRIAL: to be decided — e.g. first N syntheses or N days]
 - Then a one-time purchase: [PRICE: $39.99, launch offer $29.99]
 
-Cloud-based voice note apps often charge $40 to $100 every year. Eudemonia is paid once because nothing runs on a server. There is nothing to rent, so there is nothing to renew.
+Cloud-based voice note apps often charge $40 to $100 every year. Eudae is paid once because nothing runs on a server. There is nothing to rent, so there is nothing to renew.
 
 Synthesis needs a phone with about 8 GB of memory and a one-time download of about 2.5 GB. See the questions below.
 
@@ -74,7 +74,7 @@ Read the full [privacy policy] (link to be added).
 
 ### 1. Why is it a one-time price and not a subscription?
 
-Subscriptions pay for servers. Eudemonia has no servers handling your notes, because the work happens on your phone. So there is no running cost to pass on to you. You pay once and keep what you bought.
+Subscriptions pay for servers. Eudae has no servers handling your notes, because the work happens on your phone. So there is no running cost to pass on to you. You pay once and keep what you bought.
 
 ### 2. Which phones does it work on?
 
@@ -88,7 +88,7 @@ Yes, once the one-time download is finished. Recording, transcription and Synthe
 
 ### 4. What happens to my recordings?
 
-They stay on your phone. Eudemonia keeps your audio, transcripts and notes in the app's storage on the device. They are not uploaded, and there is no account to attach them to. If you delete a note or uninstall the app, that data is removed from your phone. [Confirm uninstall behavior and any backup behavior in the build.]
+They stay on your phone. Eudae keeps your audio, transcripts and notes in the app's storage on the device. They are not uploaded, and there is no account to attach them to. If you delete a note or uninstall the app, that data is removed from your phone. [Confirm uninstall behavior and any backup behavior in the build.]
 
 ### 5. Is there an iPhone version?
 
@@ -106,7 +106,7 @@ Purchases go through Google Play, so Google Play's refund process applies. You c
 
 ### 8. Who makes this?
 
-One person. I am [FOUNDER NAME], and I build and support Eudemonia on my own. You can reach me at [SUPPORT EMAIL]. There is no big team, no investors in your notes, and no one else reading them.
+One person. I am [FOUNDER NAME], and I build and support Eudae on my own. You can reach me at [SUPPORT EMAIL]. There is no big team, no investors in your notes, and no one else reading them.
 
 (Reviewer: keep only the claims about investors if they are true.)
 
@@ -126,11 +126,11 @@ One person. I am [FOUNDER NAME], and I build and support Eudemonia on my own. Yo
 
 **Error message:** That did not go through. Please check the address and try again.
 
-**Optional second checkbox (decide before use):** I would also like a note when Eudemonia has a big update for Android.
+**Optional second checkbox (decide before use):** I would also like a note when Eudae has a big update for Android.
 
 Note for reviewer: the form needs somewhere to store emails and a privacy line of its own. That is a separate system from the app, which collects nothing. Say so in the website privacy text so it does not look like a contradiction. [Founder: choose the form service and add it to the policy.]
 
 ## Footer
 
-Eudemonia is made by [COMPANY NAME]. [Privacy policy] · [Contact: SUPPORT EMAIL]
+Eudae is made by [COMPANY NAME]. [Privacy policy] · [Contact: SUPPORT EMAIL]
 iPhone: coming.

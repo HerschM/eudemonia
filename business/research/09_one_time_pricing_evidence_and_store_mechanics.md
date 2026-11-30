@@ -1,7 +1,7 @@
 # Brief 09 — One-Time ("Lifetime") Pricing: Comparable Prices, Conversion Evidence, Trial Design & Store Mechanics (Google Play and Apple App Store)
 
 > Raw research report. Not authoritative until promoted into `COMPETITIVE_LANDSCAPE.md`. Facts only, no recommendations.
-> Researcher: `eudemonia-market-researcher`. Research date: **2026-11-25** (all "fetched" dates are this date unless stated).
+> Researcher: `eudaemonia-market-researcher`. Research date: **2026-11-25** (all "fetched" dates are this date unless stated).
 > Grades: `[OFFICIAL]` company's own site, store listing or platform documentation. `[PRESS]` news or reference-site reporting. `[FOUNDER]` developer's own post, forum post or interview. `[ESTIMATE]` third-party estimate, vendor blog or aggregator.
 > "NOT FOUND" means searched and not located. Nothing here is filled from memory.
 

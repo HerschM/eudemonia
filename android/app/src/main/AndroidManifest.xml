@@ -15,7 +15,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
-        android:backupAgent=".EudemoniaBackupAgent"
+        android:backupAgent=".EudaemoniaBackupAgent"
         android:fullBackupOnly="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules">
@@ -63,7 +63,7 @@
             android:windowSoftInputMode="stateAlwaysVisible|adjustResize" />
 
         <service
-            android:name=".EudemoniaForegroundService"
+            android:name=".EudaemoniaForegroundService"
             android:foregroundServiceType="microphone"
             android:exported="false" />
 

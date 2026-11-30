@@ -1,4 +1,4 @@
-# COMPETITIVE_LANDSCAPE.md — Verified Market Facts for Eudemonia (Competitors, Platforms, Benchmarks)
+# COMPETITIVE_LANDSCAPE.md — Verified Market Facts for Eudae (Competitors, Platforms, Benchmarks)
 
 > **Facts only.** No recommendations here; those live in [`STRATEGY.md`](STRATEGY.md). Sections 2–10 promoted from research wave 1 (2026-11-24); Sections 11–12 from wave 2 (2026-11-25; 22 claims re-checked: 15 confirmed, 5 partly confirmed, 2 unverifiable, none refuted). Sections 13–15 from wave 3 (2026-11-25; 32 claims re-checked: 23 confirmed, 9 partly confirmed, none refuted). Every source URL is in the raw report named at the head of each section, under [`research/`](research/).
 
@@ -107,7 +107,7 @@ Raw report: `research/05_platform_incumbents_policy_risk_market.md`, Part B
 | :--- | :--- | :--- |
 | **Accessibility API on Google Play** | Apps that are not accessibility tools may use it only with: documentation on the store listing, a prominent in-app disclosure, affirmative consent, and a Play Console declaration with a demo video. "Automation tools, assistants" are named as *not* accessibility tools. Apps that "autonomously initiate, plan, and execute actions" are prohibited. Undeclared use can end in suspension or account termination. | **V** |
 | **Android 17 Advanced Protection** | When the user switches it on, Accessibility access is restricted to verified accessibility tools (Google's own blog, 1 Oct 2026). It is opt-in. | **V** |
-| **Background microphone service** | Android's documentation: a microphone foreground service cannot be *created* while the app is in the background, even under the usual exemptions. An accessibility key event is not among the exemptions. *(Engineering question — whether Eudemonia's already-running service satisfies this on every phone — not a business fact.)* | **V** |
+| **Background microphone service** | Android's documentation: a microphone foreground service cannot be *created* while the app is in the background, even under the usual exemptions. An accessibility key event is not among the exemptions. *(Engineering question — whether Eudae's already-running service satisfies this on every phone — not a business fact.)* | **V** |
 | **Per-app memory limits in Android 17** | Introduced on Pixel first; an app over the limit is slowed and may be terminated. No limit values published; treatment of foreground services and memory-mapped files not stated. *(Engineering question.)* | **V** |
 | **Developer verification** | Applies to all apps on certified devices "regardless of download source". Live in Brazil, Indonesia, Singapore, Thailand from 30 Sep 2026; global in 2027. Google Play developers are registered automatically. | **V** |
 | **Google Play fees (US, UK, EEA, Australia, Japan; from 30 Jun 2026)** | Subscriptions: 10% + 5% billing fee = **15%**. One-time and other purchases on new installs: 20% + 5% = **25%**. Elsewhere: 15% on the first $1M a year. | **V** |

@@ -13,14 +13,11 @@ import android.os.IBinder
  * notification. Its start/stop capture actions come from the notification and the
  * home-screen widget and go straight to [CaptureCore]; it never starts an activity.
  */
-class EudemoniaForegroundService : Service() {
+class EudaemoniaForegroundService : Service() {
 
     companion object {
         /** Default importance: a silent-class notification is hidden on many lock screens. */
-        const val CHANNEL_ID = "eudemonia_capture"
-
-        /** The low-importance channel of earlier builds; an existing channel cannot be raised, so it is replaced. */
-        const val LEGACY_CHANNEL_ID = "eudemonia_background_channel"
+        const val CHANNEL_ID = "eudaemonia_capture"
         const val NOTIFICATION_ID = 1001
 
         @Volatile
@@ -112,7 +109,7 @@ class EudemoniaForegroundService : Service() {
             true
         } catch (e: Exception) {
             // For example a missing microphone permission on Android 14+.
-            android.util.Log.e("EudemoniaFgService", "Unable to enter foreground: ${e.message}")
+            android.util.Log.e("EudaemoniaFgService", "Unable to enter foreground: ${e.message}")
             false
         }
 
@@ -122,7 +119,7 @@ class EudemoniaForegroundService : Service() {
             getSystemService(NotificationManager::class.java)
                 ?.notify(NOTIFICATION_ID, notificationFactory.build(state))
         } catch (e: Exception) {
-            android.util.Log.w("EudemoniaFgService", "Unable to update capture notification: ${e.message}")
+            android.util.Log.w("EudaemoniaFgService", "Unable to update capture notification: ${e.message}")
         }
     }
 

@@ -1,22 +1,22 @@
-# PRODUCT_SPEC.md — Eudemonia Product Requirements & Specification
+# PRODUCT_SPEC.md — Eudae Product Requirements & Specification
 
 > **Status**: Approved / Active (v1.1.0)  
 > **Target Platform**: Android (API 26+, optimized for modern Android 14/15/16)  
 > **Classification**: Core Product Requirements Document (PRD) & Specification  
-> **Authors**: Eudemonia Core Team  
-> **Name (user decision 2026-11-30)**: the app's name, as people see it, is **Eudae**; its Android application id is `org.hashilabs.eudaemonia`. "Eudemonia" in this document and in the code (repository, Dart package, class names) is the project's working name and means the same product.  
+> **Authors**: Eudae Core Team  
+> **Name (user decision 2026-11-30)**: the app is called **Eudae**; its Android application id is `org.hashilabs.eudaemonia`.  
 
 ---
 
 ## 1. Executive Summary
 
-**Eudemonia** is an on-device, zero-friction, voice-first thought capture and cognitive maturation system for Android. It enables thinkers, creators, and professionals to record fleeting ideas instantaneously using physical hardware triggers (simultaneous volume buttons), requiring zero screen interaction.
+**Eudae** is an on-device, zero-friction, voice-first thought capture and cognitive maturation system for Android. It enables thinkers, creators, and professionals to record fleeting ideas instantaneously using physical hardware triggers (simultaneous volume buttons), requiring zero screen interaction.
 
-Unlike traditional voice memos or cloud-tethered note applications, Eudemonia captures audio in **<5ms**, queues recordings without blocking the user, transcribes speech entirely on-device, cleans conversational disfluencies, and guides captured thoughts through a four-stage cognitive transformation pipeline:
+Unlike traditional voice memos or cloud-tethered note applications, Eudae captures audio in **<5ms**, queues recordings without blocking the user, transcribes speech entirely on-device, cleans conversational disfluencies, and guides captured thoughts through a four-stage cognitive transformation pipeline:
 
 $$\mathbf{Capture} \longrightarrow \mathbf{Synthesis} \longrightarrow \mathbf{Insights} \longrightarrow \mathbf{Action}$$
 
-By eliminating UI latency, network dependencies, cloud privacy liabilities, and open-ended tag sprawl, Eudemonia ensures that fleeting thoughts are captured cleanly, synthesized into disciplined folders (`Work`, `Personal`, `Journal`, `Uncategorized`), and converted into actionable momentum.
+By eliminating UI latency, network dependencies, cloud privacy liabilities, and open-ended tag sprawl, Eudae ensures that fleeting thoughts are captured cleanly, synthesized into disciplined folders (`Work`, `Personal`, `Journal`, `Uncategorized`), and converted into actionable momentum.
 
 ---
 
@@ -63,14 +63,14 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 - **Outcome**: The audio is saved to the local queue in <5ms. The phone stays in the user's pocket. The background worker loads the on-device models, performs STT (the transcript is shown as spoken), assigns daily sequence `#01`, and renders in the **Capture** stream without premature classification.
 
 #### Scenario 2: Active Interruption Inside Another App
-> **R1 (2026-11-26)**: the trigger is the Record button in the notification shade (or the widget from the home screen); the outcome below is unchanged — Eudemonia never comes to the front (FR10.5).
+> **R1 (2026-11-26)**: the trigger is the Record button in the notification shade (or the widget from the home screen); the outcome below is unchanged — Eudae never comes to the front (FR10.5).
 
 - **Context**: User is reading a document or navigating in Google Maps when an unrelated task comes to mind.
 - **Action**: User triggers dual volume buttons.
-- **Outcome**: Capture starts instantly without launching Eudemonia over the active navigation screen or interrupting foreground tasks. When stopped, normal volume buttons immediately resume transparent audio level control.
+- **Outcome**: Capture starts instantly without launching Eudae over the active navigation screen or interrupting foreground tasks. When stopped, normal volume buttons immediately resume transparent audio level control.
 
 #### Scenario 3: Four-Stage Cognitive Maturation Review
-- **Context**: User opens Eudemonia after a morning walk where they captured 4 disjointed ideas about app architecture and 1 grocery errand.
+- **Context**: User opens Eudae after a morning walk where they captured 4 disjointed ideas about app architecture and 1 grocery errand.
 - **Outcome**:
   - In **Capture**: All 5 raw thoughts appear in chronological order with daily sequence numbers (`#01` to `#05`), immediate audio playback buttons, unread dots, and date-time (`05/11  07:15 AM`).
   - In **Synthesis**: The 4 architecture thoughts are automatically clustered into a single synthesized note (`#S-01`) classified under the **`Work`** folder, while the errand is synthesized into a note under **`Personal`**. The user uses the **Folder Filter Dropdown** in the header (`All Folders`, `Work`, `Personal`, `Journal`, `Uncategorized`) to filter sessions by folder, inspects included raw notes via the expandable count drawer, and can eject or reassign notes as needed.
@@ -83,7 +83,7 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    EUDEMONIA PRINCIPLES                     │
+│                    EUDAEMONIA PRINCIPLES                     │
 ├──────────────────────────────┬──────────────────────────────┤
 │ 1. Zero-Latency Capture      │ Audio enqueues in <5ms;      │
 │                              │ UI never blocks on AI        │
@@ -214,7 +214,7 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 - **FR7.2**: The notes repository must support retrieval sorted by recency and filtered by stage (`capture`, `synthesis`) and by folder (`Work`, `Personal`, `Journal`, `Uncategorized`).
 
 #### FR8: Background Reliability & Permissions
-- **FR8.1**: The app must provide an Android Foreground Service (`EudemoniaForegroundService`) with an ongoing low-priority notification to protect the process from OS termination.
+- **FR8.1**: The app must provide an Android Foreground Service (`EudaemoniaForegroundService`) with an ongoing low-priority notification to protect the process from OS termination.
 - **FR8.2**: The app must detect and request both Accessibility Service and Battery Optimization Exemption (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`) simultaneously through an educational modal. **R1 (2026-11-26)**: the Accessibility Service is not requested (FR1 deferred) and the dual modal is removed; the permissions capture depends on in R1 are the microphone and notifications, each surfaced by a banner on the Capture screen with a one-tap fix when missing. **R1 does not request the battery exemption** (user decision 2026-11-26: Google Play restricts that permission and lists no voice-recording use); the foreground service and a bounded wake lock carry background processing.
 - **FR8.3**: Permission status indicators across settings and alerts must use standardized **Enabled** (Green) and **Disabled** (Amber) badges.
 
@@ -309,9 +309,9 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
   - Tapping opens a merge sheet listing all other available synthesis sessions. Selecting a target session transfers all origin notes of the source cluster into the target cluster, deletes the source cluster, and adds the source note's text underneath the target's with clean SnackBar feedback: `"Merged #S-02 into #S-01"`. *(Amended by the user 2026-11-29, FR11.29: a merge no longer starts a rewrite; the earlier text marked the target for consolidated re-synthesis.)*
 - **FR11.14 (Semantic Folder Manifestos & Custom Folder Management)**:
   - **Semantic Folder Manifesto Model**: Each folder maintains a persistent manifesto: `id`, `name`, `description` (project domain, active apps, key concepts), `autoGeneratedSummary` (AI-maintained digest of recently filed keywords and themes), and `lastUpdated`.
-  - **Custom Folder Management in Settings**: Users can create, view, and edit custom folders (e.g., `Eudemonia`, `Personal Health`, `Client CRM`) in a dedicated Settings section.
+  - **Custom Folder Management in Settings**: Users can create, view, and edit custom folders (e.g., `Eudae`, `Personal Health`, `Client CRM`) in a dedicated Settings section.
   - **Asynchronous Living Manifesto Evolution**: After every 5 notes filed into a folder, a low-priority background task refreshes `autoGeneratedSummary` with dominant keywords and entities.
-  - **Enriched Classification Prompting**: Stage 1 language cleanup and Stage 2 clustering inject folder manifestos into prompts, allowing the local LLM to accurately categorize abrupt, context-dependent voice notes (e.g., *"Need to finish UI/UX"* matches `Eudemonia` because UI/UX is explicitly in its manifesto).
+  - **Enriched Classification Prompting**: Stage 1 language cleanup and Stage 2 clustering inject folder manifestos into prompts, allowing the local LLM to accurately categorize abrupt, context-dependent voice notes (e.g., *"Need to finish UI/UX"* matches `Eudae` because UI/UX is explicitly in its manifesto).
   - **Default Note Style per Folder (proposed by the user 2026-11-22, decision pending)**: Settings may let the user choose, for each folder, the style in which its notes are written by default (for example bullets under headings for `Work`, flowing paragraphs for `Personal` or `Journal`). Not decided and not built; until then every folder uses the same structured style.
   - **Default Note Style per Folder — DECIDED (user 2026-11-27)**: every folder has an editable default style in Settings. A new note takes its folder's default style; moving a note to another folder rewrites it in that folder's default style; a style picked by hand on a note stays when later thoughts join it; changing a folder's default affects new notes only.
   - **Fidelity Before Brevity (user requirement 2026-11-22)**: whatever the style, a synthesized note must not lose details that were spoken — who, what, when, how many, and whether something has already happened or is only planned. A shorter note is never worth a missing or altered fact.
@@ -343,7 +343,7 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 - **FR12.4**: As soon as device thermal headroom returns to safe levels (`THERMAL_STATUS_MODERATE` or lower), the queue worker must automatically resume deferred LLM inference.
 
 #### FR13: System Observability & Telemetry Visualizers
-- **FR13.1**: The Settings screen must render an interactive 24-hour battery consumption curve showing Eudemonia's background energy draw relative to device drain.
+- **FR13.1**: The Settings screen must render an interactive 24-hour battery consumption curve showing Eudae's background energy draw relative to device drain.
 - **FR13.2**: The Settings screen must render a memory lifecycle timeline graph illustrating baseline idle RAM (<60MB), sequential load spikes during inference (~1.6GB), and the sharp reclamation curve following the inactivity eviction (FR6.3).
 - **FR13.3**: The queue service and UI state must hydrate synchronously from disk (`queue.json`) on cold app restart within <50ms.
 
@@ -442,7 +442,7 @@ All visual prototypes and UI design iterations are built in `previews/screens/` 
    └── Dual-press ─────────► Native Haptic (Vibrator)
                            │ Explicit Intent: 'org.hashilabs.eudaemonia.HARDWARE_TRIGGER'
                            ▼
-[ Broadcast Receivers: MainActivity.kt & EudemoniaForegroundService.kt ]
+[ Broadcast Receivers: MainActivity.kt & EudaemoniaForegroundService.kt ]
    ├── TriggerDebouncer.kt (500ms cooldown)
    └── MethodChannel: 'org.hashilabs.eudaemonia/hardware_buttons' -> onHardwareTrigger
                            │
@@ -505,7 +505,7 @@ All visual prototypes and UI design iterations are built in `previews/screens/` 
 - **Local Encrypted Sync (v2.0)**: Optional peer-to-peer sync (via Syncthing or local Wi-Fi) exportable to Markdown vaults (Obsidian, Logseq).
 
 ### B. Explicit Non-Goals & Out-of-Scope Architecture for V1.0
-- **Cloud Synchronization & External LLMs**: Eudemonia remains 100% on-device, private, and local-first.
+- **Cloud Synchronization & External LLMs**: Eudae remains 100% on-device, private, and local-first.
 - **Raw System Prompt Editing & User Persona Box**: Exposing editable system prompts or free-form persona text boxes in Settings is explicitly non-goal for V1. Locking down internal prompts ensures 100% deterministic JSON schemas, prevents mobile token/KV-cache overflow, and eliminates parser regression bugs.
 - **Streaming Live Transcription**: Speech is recorded to local audio files and transcribed after capture confirmation.
 - **iOS & Cross-Platform Native Keys**: Native accessibility service key hooks are strictly targeted at Android.

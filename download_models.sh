@@ -60,7 +60,7 @@ fetch_verified() {
 }
 
 echo "======================================"
-echo " Eudemonia Model Downloader"
+echo " Eudae Model Downloader"
 echo "======================================"
 
 echo "Fetching and verifying models..."

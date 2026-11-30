@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/home/presentation/edit_commit_frame.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/folder_panel.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_action_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_body.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_text_editor.dart';
-import 'package:eudemonia/features/synthesis/presentation/notes_view_prefs.dart';
-import 'package:eudemonia/features/synthesis/presentation/raw_thoughts_list.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_bar.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/home/presentation/edit_commit_frame.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/folder_panel.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_action_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_body.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_text_editor.dart';
+import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'package:eudaemonia/features/synthesis/presentation/raw_thoughts_list.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_bar.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 import 'notes_view_test_support.dart';
 

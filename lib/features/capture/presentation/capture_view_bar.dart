@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The bar at the top of the Capture tab, the counterpart of the Synthesis bar: one button whose
 /// text names the current view (`All thoughts`, `Unread · Failed`, ...) and that opens the view

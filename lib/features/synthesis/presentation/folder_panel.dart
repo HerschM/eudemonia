@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The content of the folder panel: the triage chips (All / Unread / Read) at the top, `All
 /// notes` with its counts, one row per folder with its note count and a badge with its unread

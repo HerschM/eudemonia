@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/capture/presentation/capture_screen.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
-import 'package:eudemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import '../capture/capture_view_test_helpers.dart';
 
 class FakeNotesRepository implements NotesRepository {

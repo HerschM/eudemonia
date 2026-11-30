@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
-import 'package:eudemonia/features/home/presentation/shell_action_bar.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/folder_panel.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_copy.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_body.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_bar.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_notices.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/day_header.dart';
-import 'package:eudemonia/features/theme/widgets/read_on_dwell.dart';
+import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/folder_panel.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_copy.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_body.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_bar.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_notices.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/day_header.dart';
+import 'package:eudaemonia/features/theme/widgets/read_on_dwell.dart';
 
 /// The whole Synthesis tab as plain values and callbacks: the bar, the list of notes grouped by
 /// day (each a [NoteRow] that opens in place to a [NoteBody]), the notices above it and the

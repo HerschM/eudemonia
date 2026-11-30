@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/theme/widgets/busy_action_button.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/theme/widgets/busy_action_button.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 Future<void> pumpAt360(WidgetTester tester, Widget child, {bool disableAnimations = false}) async {
   tester.view.physicalSize = const Size(360, 800);

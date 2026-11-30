@@ -3,19 +3,19 @@
 # tool/build_llama_android.sh, for the host test of the real library:
 #
 #   tool/build_llama_host.sh
-#   EUDEMONIA_LLAMA_LIB=<printed path> EUDEMONIA_LLAMA_MODEL=<a ChatML .gguf> \
+#   EUDAEMONIA_LLAMA_LIB=<printed path> EUDAEMONIA_LLAMA_MODEL=<a ChatML .gguf> \
 #     ~/flutter/bin/flutter test test/native/
 #
 # Environment overrides:
 #   CMAKE     cmake binary (default: PATH)
-#   WORK_DIR  scratch directory (default ${TMPDIR:-/tmp}/eudemonia-llama-host)
+#   WORK_DIR  scratch directory (default ${TMPDIR:-/tmp}/eudaemonia-llama-host)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LLAMA_CPP_COMMIT="$(sed -n 's/^LLAMA_CPP_COMMIT=//p' "$REPO_ROOT/tool/build_llama_android.sh")"
 LLAMA_CPP_REPO=https://github.com/ggml-org/llama.cpp.git
 CMAKE="${CMAKE:-$(command -v cmake)}"
-WORK_DIR="${WORK_DIR:-${TMPDIR:-/tmp}/eudemonia-llama-host}"
+WORK_DIR="${WORK_DIR:-${TMPDIR:-/tmp}/eudaemonia-llama-host}"
 SRC="$WORK_DIR/src"
 BUILD="$WORK_DIR/build"
 

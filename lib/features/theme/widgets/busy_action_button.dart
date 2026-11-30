@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/thinking_indicator.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 /// A filled action button that, while [busy], is disabled and shows a [ThinkingIndicator] with
 /// [busyLabel] in the same place and at the same size, so nothing around it moves. The button is

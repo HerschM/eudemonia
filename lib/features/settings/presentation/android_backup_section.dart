@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/settings/android_backup_settings.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/settings/android_backup_settings.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'settings_card.dart';
 
 /// Whether this phone's Google backup includes the notes and settings: one switch

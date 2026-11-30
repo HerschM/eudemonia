@@ -1,5 +1,5 @@
-import 'package:eudemonia/core/logger/app_logger.dart';
-import 'package:eudemonia/features/ai_processing/cpu_wake_lock.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/cpu_wake_lock.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -1,6 +1,6 @@
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
 
 /// The one wording for how many thoughts are waiting for Synthesis, with correct singular and plural.
 /// Shared by the Synthesis banner, the Pipeline HUD and Settings.

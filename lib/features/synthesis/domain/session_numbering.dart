@@ -2,7 +2,7 @@
 /// `#S-NN` number, and the counter restarts every calendar day. Pure Dart.
 library;
 
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
 
 import 'synthesis_cluster.dart';
 

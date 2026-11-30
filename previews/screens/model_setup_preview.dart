@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
 import '../mock_data.dart';
 import '../preview_theme.dart';
 

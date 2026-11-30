@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/core/formatting/recording_timer.dart';
+import 'package:eudaemonia/core/formatting/recording_timer.dart';
 
 void main() {
   group('formatRecordingTimer', () {

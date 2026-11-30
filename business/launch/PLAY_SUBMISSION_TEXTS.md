@@ -1,4 +1,4 @@
-# Eudemonia — Google Play Console Submission Texts
+# Eudae — Google Play Console Submission Texts
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 
@@ -8,7 +8,7 @@ Everything here describes the first release: Capture and Synthesis only; capture
 
 ### Description of the user-visible feature
 
-Eudemonia is a voice note app. The user records a spoken thought, and the app transcribes it and turns related thoughts into organized notes, all on the phone.
+Eudae is a voice note app. The user records a spoken thought, and the app transcribes it and turns related thoughts into organized notes, all on the phone.
 
 Recording is started by the user, by tapping Record in one of three places: the app's persistent notification (including from the lock screen), the app's home-screen widget, or the record button inside the app. While a recording is in progress, the app shows a notification with a running timer and a Stop and Save button. The user stops the recording by tapping that button or the stop button in the app. The recording is then saved on the device and queued for transcription.
 
@@ -30,12 +30,12 @@ Purpose: show a user starting and stopping a recording, and the foreground servi
 
 | # | Shot | What must be visible |
 | :-- | :-- | :-- |
-| 1 | Phone on the lock screen | Eudemonia's persistent notification with the Record Thought button. |
+| 1 | Phone on the lock screen | Eudae's persistent notification with the Record Thought button. |
 | 2 | User taps Record Thought on the lock screen | The notification changes to show the elapsed timer (for example "Recording 00:06") and a Stop and Save button. The app is not open. |
 | 3 | User speaks a short sentence | Timer counting up. Microphone indicator (Android privacy dot) visible if the device shows it. |
-| 4 | User unlocks and opens another app, then pulls down the notification shade | Recording notification still showing the timer. Proves recording continues when Eudemonia is not in front. |
+| 4 | User unlocks and opens another app, then pulls down the notification shade | Recording notification still showing the timer. Proves recording continues when Eudae is not in front. |
 | 5 | User taps Stop and Save in the notification | The notification returns to its idle state. |
-| 6 | User opens Eudemonia | A new note card appears, queued and then transcribed, with its play button. |
+| 6 | User opens Eudae | A new note card appears, queued and then transcribed, with its play button. |
 | 7 | Repeat start and stop once from the home-screen widget | Widget tap starts the recording; the same notification appears; stop works. |
 | 8 | Repeat start and stop once inside the app | Record button, timer, stop. |
 
@@ -49,19 +49,19 @@ Add this to a public web page and link it in Play Console. Also link it from ins
 
 ---
 
-### Eudemonia Privacy Policy
+### Eudae Privacy Policy
 
 Last updated: [DATE]
 
-Eudemonia is made by [COMPANY NAME] ("I", "we"). This policy explains what the Eudemonia app does with your information. The short version: your recordings, transcripts and notes stay on your phone, and I do not collect them.
+Eudae is made by [COMPANY NAME] ("I", "we"). This policy explains what the Eudae app does with your information. The short version: your recordings, transcripts and notes stay on your phone, and I do not collect them.
 
-**What Eudemonia does not collect**
+**What Eudae does not collect**
 
 I do not collect your name, email address, location, contacts, or any other personal data through the app. There is no account. The app does not upload your recordings, transcripts or notes to me or to anyone else. [Confirm: no analytics, no crash-reporting service, no advertising in the app.]
 
 **What stays on your phone**
 
-When you use Eudemonia, the app stores the following on your phone only:
+When you use Eudae, the app stores the following on your phone only:
 - Audio recordings you make.
 - Text transcripts of those recordings.
 - Notes the app writes from your transcripts, and the folders and settings you choose.
@@ -90,7 +90,7 @@ I do not sell, rent or share your data, because I do not have it.
 
 **Children**
 
-Eudemonia is not made for children under 13 [or the age in your target audience declaration], and I do not knowingly collect data from them.
+Eudae is not made for children under 13 [or the age in your target audience declaration], and I do not knowingly collect data from them.
 
 **Changes to this policy**
 

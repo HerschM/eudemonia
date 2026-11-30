@@ -1,11 +1,11 @@
 ---
-name: eudemonia-task-lifecycle
+name: eudaemonia-task-lifecycle
 description: Standard Operating Procedure (SOP) for creating, executing, and verifying atomic engineering tasks in TASKS.md following Test-Driven Development (TDD), contract-enforcing test doubles, and specification anchor alignment.
 ---
 
-# Eudemonia Task Lifecycle & TDD Engineering Standard
+# Eudae Task Lifecycle & TDD Engineering Standard
 
-This skill defines the development contract for formulating, picking up, implementing, verifying, and completing atomic tasks in the Eudemonia codebase.
+This skill defines the development contract for formulating, picking up, implementing, verifying, and completing atomic tasks in the Eudae codebase.
 
 ---
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ### Stage 5: Refactor & Quality Gate
 - Refactor code cleanly while keeping tests green.
-- Activate the `eudemonia-quality-gate` skill:
+- Activate the `eudaemonia-quality-gate` skill:
   1. `~/flutter/bin/dart analyze` (Assert 0 errors, 0 warnings).
   2. `~/flutter/bin/flutter test <affected_test_file>.dart`
   3. Verify 360dp narrow viewport rendering without `RenderFlex` overflows.

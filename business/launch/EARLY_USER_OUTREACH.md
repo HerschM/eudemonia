@@ -1,4 +1,4 @@
-# Eudemonia — Early User Outreach
+# Eudae — Early User Outreach
 
 Draft v0.1, 2026-11-25 — not published; founder approval required before any use.
 
@@ -8,11 +8,11 @@ Goal: recruit the first 20 to 50 users during a quiet release, by personal messa
 
 ## 1. Two-sentence direct message
 
-Hi [NAME], I have built an Android app called Eudemonia that turns rambling voice notes into clean, organized notes, all on the phone, with no account. Would you try it and tell me what is confusing or broken? [LINK]
+Hi [NAME], I have built an Android app called Eudae that turns rambling voice notes into clean, organized notes, all on the phone, with no account. Would you try it and tell me what is confusing or broken? [LINK]
 
 ## 2. Five-sentence direct message
 
-Hi [NAME], I am a solo developer and I have just released Eudemonia on Google Play. You talk, and it writes your words down and turns them into a clean, organized note. All of it runs on your phone, so your recordings and notes never leave it, and there is no account. Recording and transcription are free; the organizing step (Synthesis) is free for a trial, then a one-time purchase, with no subscription. It needs a phone with about 8 GB of memory and a one-time download of about 2.5 GB for Synthesis, and it works in English only. Would you try it for a week and tell me honestly what works and what does not? [LINK]
+Hi [NAME], I am a solo developer and I have just released Eudae on Google Play. You talk, and it writes your words down and turns them into a clean, organized note. All of it runs on your phone, so your recordings and notes never leave it, and there is no account. Recording and transcription are free; the organizing step (Synthesis) is free for a trial, then a one-time purchase, with no subscription. It needs a phone with about 8 GB of memory and a one-time download of about 2.5 GB for Synthesis, and it works in English only. Would you try it for a week and tell me honestly what works and what does not? [LINK]
 
 ## 3. Short posts for X (first person, solo founder)
 
@@ -24,7 +24,7 @@ Each is within 280 characters. Counts checked by script.
 
 **Variant B**
 
-> I am one person making Eudemonia, a voice notes app for Android. You talk badly, it writes well. Everything runs on your phone. Recording is free; the organizing part is a one-time purchase. Needs about 8 GB of RAM. Looking for 20 blunt testers. [LINK]
+> I am one person making Eudae, a voice notes app for Android. You talk badly, it writes well. Everything runs on your phone. Recording is free; the organizing part is a one-time purchase. Needs about 8 GB of RAM. Looking for 20 blunt testers. [LINK]
 
 **Variant C**
 
@@ -42,7 +42,7 @@ Use only where self-promotion is allowed. Read the rules first, and ask a modera
 
 **Body:**
 
-I am one person, and I have just released an Android app called Eudemonia. I talk to myself a lot when I am thinking, and I wanted those rambles to come out as tidy notes, without sending my voice to anyone's server.
+I am one person, and I have just released an Android app called Eudae. I talk to myself a lot when I am thinking, and I wanted those rambles to come out as tidy notes, without sending my voice to anyone's server.
 
 You record a thought, from a notification, a widget or the app. It is transcribed on your phone. Then a language model on the phone rewrites related thoughts as one organized note. No account, and your recordings and notes never leave the phone.
 

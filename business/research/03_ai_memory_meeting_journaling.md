@@ -82,7 +82,7 @@ Caveat on fetching: plaud.ai product/pricing pages returned HTTP 429/404 repeate
    - Reconciling note: $100M (software only) and $250M (apparently total annualised revenue) are probably different definitions; I could not confirm.
 6. **Growth channel:** Hardware-led: the device is acquisition, free 300 min is the funnel into paid; US/Japan/Europe ~80% of business [PRESS] search summary; named rivals Anker, Viaim, Vibe, Pocket [PRESS, aiweekly link].
 7. **Outcome/pivots:** Expanded to Plaud Teams (2026), new Plaud One earbuds with 4G/agents announced June 2026 [PRESS] https://www.channelinsider.com/ai/news-plaud-one-ai-earbuds-4g-esim/ (headline seen only). Tencent rumored interest [PRESS headline only] https://amp.kr-asia.com/tencents-rumored-plaud-deal-points-to-looming-ai-hardware-contest . No shutdown/privacy scandal found.
-8. **Lesson:** Users will pay ~$160-190 for a physical capture button plus ~$100-240/year for transcription; a ~50% claimed free-to-paid conversion shows the free quota (300 min) is a paywall by design, not generosity. Eudemonia has no marginal cost to justify metering minutes, so the equivalent paid value must be features (insights, sync), not capacity.
+8. **Lesson:** Users will pay ~$160-190 for a physical capture button plus ~$100-240/year for transcription; a ~50% claimed free-to-paid conversion shows the free quota (300 min) is a paywall by design, not generosity. Eudae has no marginal cost to justify metering minutes, so the equivalent paid value must be features (insights, sync), not capacity.
 
 ---
 
@@ -112,7 +112,7 @@ Caveat on fetching: plaud.ai product/pricing pages returned HTTP 429/404 repeate
 5. **Traction:** 10M+ downloads, 500K+ five-star ratings [OFFICIAL] https://dayoneapp.com/about/ . Subscriber count/revenue: NOT FOUND.
 6. **Growth channel:** Longevity, App Store features, Automattic ecosystem (not stated explicitly).
 7. **Outcome:** Moved from one-time purchase to subscription (2021-era; Mayne said subscription would sustain app) [PRESS, TechCrunch link]; now tiered with AI at top tier.
-8. **Lesson:** The strongest data point on journaling willingness to pay: free tier is crippled by **device-sync and voice (audio transcription) gating** at $49.99/year, with AI at $74.99. Voice capture is a paid feature at the category leader, which suggests Eudemonia's core feature has a proven price floor, and sync is the natural cost-free gate for a local app.
+8. **Lesson:** The strongest data point on journaling willingness to pay: free tier is crippled by **device-sync and voice (audio transcription) gating** at $49.99/year, with AI at $74.99. Voice capture is a paid feature at the category leader, which suggests Eudae's core feature has a proven price floor, and sync is the natural cost-free gate for a local app.
 
 ---
 
@@ -183,9 +183,9 @@ Caveat on fetching: plaud.ai product/pricing pages returned HTTP 429/404 repeate
 
 **Patterns**
 
-1. **What users pay for:** Capacity and convenience, not the base capture. Gates are minutes (Otter, Plaud), history length (Otter, Granola, Bee), device sync (Day One), voice/audio transcription (Day One Silver), and AI depth (Rosebud, Day One Gold). Every company in this set runs cloud inference, so each gate maps to a variable cost; Eudemonia's cost structure is different.
+1. **What users pay for:** Capacity and convenience, not the base capture. Gates are minutes (Otter, Plaud), history length (Otter, Granola, Bee), device sync (Day One), voice/audio transcription (Day One Silver), and AI depth (Rosebud, Day One Gold). Every company in this set runs cloud inference, so each gate maps to a variable cost; Eudae's cost structure is different.
 2. **Price points:** Consumer annual price clusters at ~$50-130/year (Day One $49.99-$74.99, Rosebud $107.99, Mindsera $129, Plaud Pro $99.99, Bee ~$99). Lifetime exists at the local-first end (Stoic $299). Meeting tools price per seat ($14-$30/month).
-3. **Hardware bundles:** Hardware is a distribution and trust lever, not just margin: Plaud sells $159-189 devices with a free 300-minute funnel and claims ~50% paid conversion (company claim); Sacra estimates ~25% hardware gross margin. Cheap hardware ($49.99 Bee) with a sub has been absorbed by Amazon. No evidence found that a phone-only (no hardware) capture app has matched those economics; the volume-button trigger is Eudemonia's "free hardware".
+3. **Hardware bundles:** Hardware is a distribution and trust lever, not just margin: Plaud sells $159-189 devices with a free 300-minute funnel and claims ~50% paid conversion (company claim); Sacra estimates ~25% hardware gross margin. Cheap hardware ($49.99 Bee) with a sub has been absorbed by Amazon. No evidence found that a phone-only (no hardware) capture app has matched those economics; the volume-button trigger is Eudae's "free hardware".
 4. **Exit outcomes:** Of the wearables, both small ones (Limitless, Bee) were acquired by big platforms within ~2 years, with users cut off or repriced; Plaud is the independent winner. Mem (pure cloud AI notes) is shutting down. Otter is financing sales with revenue-share debt, not equity. Consumer journaling apps stay small (Rosebud $6M seed, ~7.5K payers) except Day One inside Automattic.
 5. **Privacy as differentiator:** Incumbents run cloud transcription with third-party LLMs (Granola names Deepgram/AssemblyAI/OpenAI/Anthropic), face litigation (Otter), or changed policies after acquisition (Limitless/Meta). No competitor here is fully on-device with zero network traffic; Stoic/Reflect are the nearest (local storage, optional AI).
 6. **Android gap:** Granola only reached Android in Jul 2026 and scoped it to in-person capture; Plaud, Bee, Rosebud, Day One, Mindsera, Stoic have Android apps; Limitless and Reflect: not found.

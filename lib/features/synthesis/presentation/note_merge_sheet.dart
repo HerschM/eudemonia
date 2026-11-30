@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/synthesis/domain/session_numbering.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
-import 'package:eudemonia/features/synthesis/presentation/sheet_search_field.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/synthesis/presentation/sheet_search_field.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 
 /// Modal bottom sheet allowing users to explicitly merge one synthesis session into another.
 /// A search field (`merge_search_field`, hint `Search notes`) narrows the candidates by a

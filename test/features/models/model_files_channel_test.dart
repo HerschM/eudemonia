@@ -1,4 +1,4 @@
-import 'package:eudemonia/features/models/data/model_files_channel.dart';
+import 'package:eudaemonia/features/models/data/model_files_channel.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 /// One state of the Synthesis preview: which notes exist, which are open, the mode and the panel.
 class SynthesisPreviewScenario {

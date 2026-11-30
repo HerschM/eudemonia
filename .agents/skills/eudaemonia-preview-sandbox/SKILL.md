@@ -1,11 +1,11 @@
 ---
-name: eudemonia-preview-sandbox
+name: eudaemonia-preview-sandbox
 description: Standard Operating Procedure (SOP) for the Flutter Code-as-Design UI/UX component sandbox in previews/, maintaining pure presentational widget contracts and isolated interactive iteration before promoting to production in lib/.
 ---
 
-# Eudemonia UI/UX Component Sandbox (Flutter Code-as-Design)
+# Eudae UI/UX Component Sandbox (Flutter Code-as-Design)
 
-This skill governs the UI/UX modification, redesign, and rapid prototyping lifecycle in the Eudemonia codebase. It enforces an architectural separation between exploratory UI iteration and production code.
+This skill governs the UI/UX modification, redesign, and rapid prototyping lifecycle in the Eudae codebase. It enforces an architectural separation between exploratory UI iteration and production code.
 
 ---
 

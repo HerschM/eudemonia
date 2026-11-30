@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/ai_processing/model_file_validator.dart';
-import 'package:eudemonia/features/ai_processing/stt_service.dart';
-import 'package:eudemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/ai_processing/model_file_validator.dart';
+import 'package:eudaemonia/features/ai_processing/stt_service.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';

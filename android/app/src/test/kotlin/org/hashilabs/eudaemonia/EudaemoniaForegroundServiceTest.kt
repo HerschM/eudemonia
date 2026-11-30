@@ -12,7 +12,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
 
-class EudemoniaForegroundServiceTest {
+class EudaemoniaForegroundServiceTest {
 
     /** Stands in for [CaptureCore]; records calls in order with the foreground entries. */
     private class FakeCaptureControl(private val calls: MutableList<String>) : CaptureControl {
@@ -28,16 +28,16 @@ class EudemoniaForegroundServiceTest {
 
     private val calls = mutableListOf<String>()
     private lateinit var capture: FakeCaptureControl
-    private lateinit var service: EudemoniaForegroundService
+    private lateinit var service: EudaemoniaForegroundService
     private var foregroundSucceeds = true
 
     @Before
     fun setUp() {
-        EudemoniaForegroundService.isRunning = false
+        EudaemoniaForegroundService.isRunning = false
         calls.clear()
         foregroundSucceeds = true
         capture = FakeCaptureControl(calls)
-        service = EudemoniaForegroundService()
+        service = EudaemoniaForegroundService()
         service.captureProvider = { capture }
         service.foregroundStarter = { _ ->
             calls.add("foreground")
@@ -48,7 +48,7 @@ class EudemoniaForegroundServiceTest {
 
     @After
     fun tearDown() {
-        EudemoniaForegroundService.isRunning = false
+        EudaemoniaForegroundService.isRunning = false
     }
 
     private fun intentFor(action: String): Intent {
@@ -59,9 +59,8 @@ class EudemoniaForegroundServiceTest {
 
     @Test
     fun testServiceConstants() {
-        assertEquals("eudemonia_capture", EudemoniaForegroundService.CHANNEL_ID)
-        assertEquals("eudemonia_background_channel", EudemoniaForegroundService.LEGACY_CHANNEL_ID)
-        assertEquals(1001, EudemoniaForegroundService.NOTIFICATION_ID)
+        assertEquals("eudaemonia_capture", EudaemoniaForegroundService.CHANNEL_ID)
+        assertEquals(1001, EudaemoniaForegroundService.NOTIFICATION_ID)
     }
 
     @Test
@@ -71,7 +70,7 @@ class EudemoniaForegroundServiceTest {
         service.onDestroy()
 
         assertTrue(capture.listeners.isEmpty())
-        assertFalse(EudemoniaForegroundService.isRunning)
+        assertFalse(EudaemoniaForegroundService.isRunning)
     }
 
     @Test
@@ -80,7 +79,7 @@ class EudemoniaForegroundServiceTest {
 
         assertEquals(Service.START_STICKY, result)
         assertEquals(listOf("foreground"), calls)
-        assertTrue(EudemoniaForegroundService.isRunning)
+        assertTrue(EudaemoniaForegroundService.isRunning)
     }
 
     @Test
@@ -89,7 +88,7 @@ class EudemoniaForegroundServiceTest {
 
         assertEquals(Service.START_STICKY, result)
         assertEquals(listOf("foreground", "start"), calls)
-        assertTrue(EudemoniaForegroundService.isRunning)
+        assertTrue(EudaemoniaForegroundService.isRunning)
     }
 
     @Test
@@ -108,7 +107,7 @@ class EudemoniaForegroundServiceTest {
 
         assertEquals(Service.START_NOT_STICKY, result)
         assertEquals(listOf("foreground"), calls)
-        assertFalse(EudemoniaForegroundService.isRunning)
+        assertFalse(EudaemoniaForegroundService.isRunning)
     }
 
     @Test
@@ -121,7 +120,7 @@ class EudemoniaForegroundServiceTest {
         assertEquals(Service.START_NOT_STICKY, result)
         // No foreground entry; any recording is ended so it cannot outlive the service.
         assertEquals(listOf("stop"), calls)
-        assertFalse(EudemoniaForegroundService.isRunning)
+        assertFalse(EudaemoniaForegroundService.isRunning)
     }
 
     @Test
@@ -140,7 +139,7 @@ class EudemoniaForegroundServiceTest {
 
     @Test
     fun testServiceNeverHoldsCaptureBeforeOnCreate() {
-        val fresh = EudemoniaForegroundService()
+        val fresh = EudaemoniaForegroundService()
         assertNull(fresh.capture)
     }
 }

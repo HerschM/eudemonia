@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/home/presentation/in_place_text_editor.dart';
-import 'package:eudemonia/features/synthesis/domain/note_style.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_cluster.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_action_row.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_copy.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown_view.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_text_editor.dart';
-import 'package:eudemonia/features/synthesis/presentation/raw_thoughts_list.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/presentation/in_place_text_editor.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_action_row.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_copy.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown_view.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_text_editor.dart';
+import 'package:eudaemonia/features/synthesis/presentation/raw_thoughts_list.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// An opened note. Read mode: the formatted note (its checklist can be ticked) and under it the
 /// quiet link `From 3 thoughts ▾` that reveals the thoughts as a plain list. Edit mode: also the

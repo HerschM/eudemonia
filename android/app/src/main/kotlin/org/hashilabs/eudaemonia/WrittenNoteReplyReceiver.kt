@@ -60,7 +60,7 @@ class WrittenNoteReplyReceiver : BroadcastReceiver() {
         try {
             val state = CaptureCore.get(context).state
             context.getSystemService(NotificationManager::class.java)
-                ?.notify(EudemoniaForegroundService.NOTIFICATION_ID, CaptureNotificationFactory(context).build(state))
+                ?.notify(EudaemoniaForegroundService.NOTIFICATION_ID, CaptureNotificationFactory(context).build(state))
         } catch (e: Exception) {
             Log.w(TAG, "Unable to re-post the capture notification: ${e.message}")
         }

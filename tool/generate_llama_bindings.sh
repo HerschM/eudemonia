@@ -8,13 +8,13 @@
 # ffigen needs libclang (Xcode command line tools provide it on macOS).
 #
 # Environment overrides:
-#   LLAMA_CPP_DIR  llama.cpp checkout (default ${TMPDIR:-/tmp}/eudemonia-llama-build/src,
+#   LLAMA_CPP_DIR  llama.cpp checkout (default ${TMPDIR:-/tmp}/eudaemonia-llama-build/src,
 #                  where tool/build_llama_android.sh checks the source out)
 #   DART           dart binary (default: dart on PATH, else $HOME/flutter/bin/dart)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LLAMA_CPP_DIR="${LLAMA_CPP_DIR:-${TMPDIR:-/tmp}/eudemonia-llama-build/src}"
+LLAMA_CPP_DIR="${LLAMA_CPP_DIR:-${TMPDIR:-/tmp}/eudaemonia-llama-build/src}"
 DART="${DART:-$(command -v dart || echo "$HOME/flutter/bin/dart")}"
 
 [[ -f "$LLAMA_CPP_DIR/include/llama.h" ]] || { echo "llama.h not found under $LLAMA_CPP_DIR/include" >&2; exit 1; }

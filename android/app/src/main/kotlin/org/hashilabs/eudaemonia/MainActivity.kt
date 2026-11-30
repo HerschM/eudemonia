@@ -82,14 +82,14 @@ class MainActivity: FlutterActivity() {
                     result.success(startCaptureServiceOrRequestPermissions())
                 }
                 "stopForegroundService" -> {
-                    val serviceIntent = Intent(this, EudemoniaForegroundService::class.java).apply {
+                    val serviceIntent = Intent(this, EudaemoniaForegroundService::class.java).apply {
                         action = ForegroundServiceCoordinator.ACTION_STOP
                     }
                     startService(serviceIntent)
                     result.success(true)
                 }
                 "isForegroundServiceRunning" -> {
-                    result.success(EudemoniaForegroundService.isRunning)
+                    result.success(EudaemoniaForegroundService.isRunning)
                 }
                 "playAudio", "pauseAudio", "stopAudio" -> {
                     handleAudioCall(call, result)
@@ -163,7 +163,7 @@ class MainActivity: FlutterActivity() {
     }
 
     private fun startCaptureService(): Boolean {
-        val serviceIntent = Intent(this, EudemoniaForegroundService::class.java).apply {
+        val serviceIntent = Intent(this, EudaemoniaForegroundService::class.java).apply {
             action = ForegroundServiceCoordinator.ACTION_START
         }
         return try {

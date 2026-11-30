@@ -1,4 +1,4 @@
-# Eudemonia — Final Logo Asset Pack (Mark "G6"): Files, Sizes, Colours & Intended Use of Each File
+# Eudae — Final Logo Asset Pack (Mark "G6"): Files, Sizes, Colours & Intended Use of Each File
 
 Prepared by the business workstream on 2026-11-30, after the founder finalised the logo (concept "G6" in `../logo_concepts/`). This file describes the assets; engineering decides how they are wired into the build. **Nothing here has been tested in a build.** If a file and this description disagree, say so and the file will be regenerated.
 

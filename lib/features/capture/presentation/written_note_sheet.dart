@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:eudemonia/features/capture/written_note_capture.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Opens the compose sheet for a written thought: a bottom sheet that rises with the keyboard,
 /// with a multi-line field (`written_note_field`, hint `Write a thought`), `Save`

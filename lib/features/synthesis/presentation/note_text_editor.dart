@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/home/presentation/in_place_text_editor.dart';
-import 'package:eudemonia/features/synthesis/presentation/note_markdown_view.dart';
-import 'package:eudemonia/features/synthesis/presentation/synthesis_texts.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/home/presentation/in_place_text_editor.dart';
+import 'package:eudaemonia/features/synthesis/presentation/note_markdown_view.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// A note's text edited where it stands: an [InPlaceTextEditor] holding the note's Markdown source
 /// at its full height, in the read text's style, focused at once with the caret at

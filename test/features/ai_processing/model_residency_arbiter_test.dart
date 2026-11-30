@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/ai_processing/model_residency_arbiter.dart';
+import 'package:eudaemonia/features/ai_processing/model_residency_arbiter.dart';
 
 void main() {
   late ModelResidencyArbiter arbiter;

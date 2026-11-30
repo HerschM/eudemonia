@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

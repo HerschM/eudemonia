@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:eudemonia/features/ai_processing/llm_service.dart';
-import 'package:eudemonia/features/settings/system_telemetry_service.dart';
-import 'package:eudemonia/features/synthesis/domain/folder_definition.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_prompts.dart';
+import 'package:eudaemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';

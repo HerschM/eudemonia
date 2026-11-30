@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/presentation/written_note_sheet.dart';
-import 'package:eudemonia/features/capture/written_note_capture.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/capture/presentation/written_note_sheet.dart';
+import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 
 void main() {
   late NotesRepository repo;

@@ -1,5 +1,5 @@
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -1,6 +1,6 @@
 # Brief 08 - User acquisition channels and time to about $10K a month at comparable independent apps
 
-Researcher: eudemonia-market-researcher. Research date: 2026-11-25. No product or code was read. No strategy is recommended here.
+Researcher: eudaemonia-market-researcher. Research date: 2026-11-25. No product or code was read. No strategy is recommended here.
 
 Evidence labels: [OFFICIAL] company or Google page; [PRESS] news or interview write-up; [FOUNDER] founder's own words (including in an interview); [ESTIMATE] third-party estimate, directory, tracker or vendor blog.
 

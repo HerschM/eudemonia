@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 12+. A whitelist: a file not named here never leaves the phone.
-     Whether a cloud backup runs at all is decided by EudemoniaBackupAgent (the user's Google backup
+     Whether a cloud backup runs at all is decided by EudaemoniaBackupAgent (the user's Google backup
      switch); a device-to-device transfer always runs. Paths are under the app's data directory;
      app_flutter/ is Flutter's documents directory. Model files and download records are never
      included: they live in external storage and are downloaded again. Pinned by BackupRulesTest. -->

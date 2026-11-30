@@ -3,7 +3,7 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:eudemonia/features/ai_processing/stt_engine.dart';
+import 'package:eudaemonia/features/ai_processing/stt_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'process_memory.dart';
@@ -12,13 +12,13 @@ import 'process_memory.dart';
 // the Flutter engine is destroyed, and checks that the process memory returns. Under
 // `flutter test` sherpa_onnx looks its symbols up in the process, so the test loads the macOS
 // library from the pub cache first. Run on the Mac with the Parakeet model files, for example:
-//   EUDEMONIA_SHERPA_LIB=~/.pub-cache/hosted/pub.dev/sherpa_onnx_macos-1.13.8/macos/sherpa_onnx_macos/\
+//   EUDAEMONIA_SHERPA_LIB=~/.pub-cache/hosted/pub.dev/sherpa_onnx_macos-1.13.8/macos/sherpa_onnx_macos/\
 //   sherpa-onnx.xcframework/macos-arm64_x86_64/libsherpa-onnx-c-api.dylib \
-//   EUDEMONIA_STT_MODEL_DIR=models/parakeet flutter test test/native/stt_native_release_host_test.dart
-final String? _library = Platform.environment['EUDEMONIA_SHERPA_LIB'];
-final String? _modelDir = Platform.environment['EUDEMONIA_STT_MODEL_DIR'];
+//   EUDAEMONIA_STT_MODEL_DIR=models/parakeet flutter test test/native/stt_native_release_host_test.dart
+final String? _library = Platform.environment['EUDAEMONIA_SHERPA_LIB'];
+final String? _modelDir = Platform.environment['EUDAEMONIA_STT_MODEL_DIR'];
 final String? _skip = _library == null || _modelDir == null
-    ? 'Set EUDEMONIA_SHERPA_LIB (the sherpa-onnx C API library) and EUDEMONIA_STT_MODEL_DIR (a directory '
+    ? 'Set EUDAEMONIA_SHERPA_LIB (the sherpa-onnx C API library) and EUDAEMONIA_STT_MODEL_DIR (a directory '
         'with the Parakeet int8 files) to run the STT native release host test.'
     : null;
 

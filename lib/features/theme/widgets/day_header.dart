@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/core/formatting/thought_timestamp.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The label above a day's group of cards, shared by Capture and Synthesis: `TODAY — 26/11`,
 /// `YESTERDAY — 25/11`, otherwise the date `23/11` (with the year, `23/11/2025`, when it is not

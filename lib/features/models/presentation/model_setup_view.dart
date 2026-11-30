@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/models/domain/model_availability.dart';
-import 'package:eudemonia/features/models/domain/model_catalogue.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_texts.dart';
-import 'package:eudemonia/features/models/presentation/model_setup_view_data.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
-import 'package:eudemonia/features/theme/widgets/pulse_dots_loader.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_texts.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
 
 /// The body of the model setup screen: the choice of speech model, the choice of writing model
 /// and the Wi-Fi switch. Pure presentational widget, fed by plain values and callbacks.

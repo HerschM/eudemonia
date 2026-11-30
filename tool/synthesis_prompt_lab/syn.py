@@ -1,4 +1,4 @@
-"""Prompt prototyping for the Eudemonia synthesis turns against a local llama-server."""
+"""Prompt prototyping for the Eudae synthesis turns against a local llama-server."""
 import json, sys, time, urllib.request
 
 URL = 'http://localhost:8089'

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:eudemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
 
 /// How long the original voice recording of a thought is kept. The text and the notes always
 /// stay; only the audio is removed. [always] is the default: nothing is removed unless the user

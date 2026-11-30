@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:eudemonia/features/capture/recording_retention.dart';
-import 'package:eudemonia/features/capture/recording_retention_settings.dart';
-import 'package:eudemonia/features/notes/data/note_model.dart';
-import 'package:eudemonia/features/notes/data/notes_repository.dart';
-import 'package:eudemonia/features/settings/background_permission_service.dart';
-import 'package:eudemonia/features/settings/settings_screen.dart';
-import 'package:eudemonia/features/synthesis/application/folder_settings.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/capture/recording_retention.dart';
+import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 
 import 'fake_permission_gateway.dart';
 import 'settings_test_harness.dart';

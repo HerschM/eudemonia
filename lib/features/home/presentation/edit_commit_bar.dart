@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:eudemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The one Save / Cancel bar of an in-place edit (a thought on Capture, a note's text on
 /// Synthesis), a full-width strip the shell shows directly above the keyboard, or at the bottom of

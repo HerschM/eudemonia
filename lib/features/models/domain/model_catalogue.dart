@@ -1,8 +1,8 @@
-/// The model files Eudemonia downloads, and the pure rules that decide which ones a phone can
+/// The model files Eudae downloads, and the pure rules that decide which ones a phone can
 /// use. Pure Dart, const data (FR16).
 library;
 
-import 'package:eudemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 
 enum ModelKind { speech, language }
 

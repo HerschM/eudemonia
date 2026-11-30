@@ -10,8 +10,8 @@
 // then reinstall the normal build. The export contains the user's notes: keep it out of git.
 import 'dart:io';
 
-import 'package:eudemonia/core/database/app_database.dart';
-import 'package:eudemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/core/database/app_database.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
