@@ -4,6 +4,60 @@ Draft v0.1, 2026-11-25 — not published; founder approval required before any u
 
 Spelling: American. Character counts include spaces and were checked by script. Placeholders in square brackets must be filled before submission.
 
+## Early-Access Listing Text for the Build Without a Paywall (v0.2, 2026-12-01; Supersedes the Sections Below Until the Paywall Build)
+
+Written for the Play Console "Default store listing" page. It differs from v0.1 below in these ways: no price, no trial and no "pay once" (the build has no purchases); folders are Work, Personal and Journal plus the user's own (`PRODUCT_SPEC.md`, folder names confirmed 2026-11-26); the transcript is shown as spoken, so no claim that filler words are removed (FR5.2); typed thoughts and search are included (FR9.16, FR9.17); "nothing leaves your phone" is replaced by wording that stays true with the optional Google backup switch; no memory figure is given, because the app itself shows which language models fit the phone (FR16.3).
+
+**App name**: `Eudae: Voice Notes` (18 characters). The name alone is not something anyone searches for.
+
+**Short description**: see the count line below the block.
+
+<!-- BEGIN SHORT V2 -->
+Speak your thoughts. Get clean, organized notes. All processed on your phone.
+<!-- END SHORT V2 -->
+
+**Full description**:
+
+<!-- BEGIN FULL V2 -->
+Speak your thoughts. Get clean, organized notes. All of it happens on your phone.
+
+Eudae turns spoken thoughts into written notes. Say what is on your mind in whatever order it comes. The app writes down your words, then turns thoughts that belong together into one clear note, filed in the right folder. Speech recognition and note writing both run on your phone. There is no account and no cloud processing.
+
+HOW IT WORKS
+
+1. Capture. Start a recording from the notification (it works from the lock screen), from the home-screen widget, or inside the app. Say your thought and tap stop. You can also type a thought instead of speaking it.
+
+2. Transcribe. Your speech is turned into text on your phone. You can play back the original recording at any time and correct the text.
+
+3. Synthesize. Thoughts you capture close together are grouped and written as one organized note with a title. Each note is filed in one folder, such as Work, Personal or Journal, and you can add your own folders. Choose how a note is written: bullet points, concise, professional, casual and more, or keep your original words. You can edit any note by hand.
+
+Search finds any word across your thoughts and notes.
+
+PRIVATE BY DESIGN
+
+Your recordings, transcripts and notes are stored on your phone. They are not sent to us or to any server for processing, and we cannot see them. There is no account, no analytics and no advertising. An optional Google backup of your notes is off unless you turn it on.
+
+The app uses the internet only to download its speech and language models, and only when you start the download.
+
+WHAT YOU NEED
+
+- Android 7.0 or later.
+- A one-time download of a speech model (about 640 MB) for transcription.
+- For Synthesis, a one-time download of a language model (about 1 to 2.5 GB). The app shows which models fit your phone. A phone with little memory may not be able to run Synthesis; recording and transcription still work.
+- Wi-Fi for the downloads. After that, the app works without a connection.
+- English only for now.
+
+EARLY ACCESS
+
+Eudae is in early access, and everything in the app is free for now. Synthesis will become a paid feature later; recording and transcription will stay free. Expect rough edges, and please tell us about them.
+
+CONTACT
+
+Eudae is made by one person at Hashi Labs. Write to hello@hashilabs.org and you will get a reply from the person who built it.
+<!-- END FULL V2 -->
+
+Open points on this text: (1) "recording and transcription will stay free" is a public promise and needs the founder's decision; (2) "works from the lock screen" and "works without a connection" rest on the specification and on engineering's statement that the only host is huggingface.co, and neither was tested by this workstream (the licence check Play may have added has not been tried in airplane mode); (3) the "EARLY ACCESS" block must be rewritten for the paywall build.
+
 ## App title options (max 30 characters)
 
 | # | Title | Characters |
