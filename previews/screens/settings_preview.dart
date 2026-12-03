@@ -531,6 +531,16 @@ class _SettingsPreviewState extends State<SettingsPreview> {
           // 7. Privacy policy and licences: small links, not cards. The policy opens on the website.
           Center(
             child: TextButton(
+              key: const Key('settings_introduction_link'),
+              style: TextButton.styleFrom(foregroundColor: PreviewTheme.textSecondary),
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Opens the introduction.')),
+              ),
+              child: const Text('Show introduction', style: TextStyle(fontSize: 12.5)),
+            ),
+          ),
+          Center(
+            child: TextButton(
               key: const Key('settings_privacy_policy_link'),
               style: TextButton.styleFrom(foregroundColor: PreviewTheme.textSecondary),
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(

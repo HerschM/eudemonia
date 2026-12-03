@@ -6,6 +6,8 @@ import '../../previews/screens/synthesis_screen_preview.dart';
 import '../../previews/screens/insights_screen_preview.dart';
 import '../../previews/screens/action_screen_preview.dart';
 import '../../previews/screens/model_setup_preview.dart';
+import '../../previews/screens/introduction_preview.dart';
+import '../../previews/screens/settings_preview.dart';
 
 void main() {
   group('Four-Stage Preview Screens Widget Tests', () {
@@ -613,6 +615,62 @@ void main() {
       await tester.tap(find.byKey(const Key('settings_models_row')));
       await tester.pumpAndSettle();
       expect(find.text('On-device models'), findsOneWidget);
+    });
+  });
+
+  group('IntroductionPreview (TASK-131) on 360dp', () {
+    testWidgets('renders the production introduction without overflow and restarts when finished', (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const MaterialApp(home: IntroductionPreview()));
+      await tester.pumpAndSettle();
+      expect(find.text('Begin'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('introduction_begin')));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.byKey(const Key('introduction_next')));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Set up Eudae'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('introduction_finish')));
+      await tester.pumpAndSettle();
+      expect(find.text('Begin'), findsOneWidget, reason: 'finishing restarts the introduction');
+
+      await tester.tap(find.byKey(const Key('introduction_preview_replay')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('introduction_skip')));
+      await tester.pumpAndSettle();
+      expect(find.text('Begin'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('reachable from the gallery', (tester) async {
+      tester.view.physicalSize = const Size(360 * 2, 1800 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const MaterialApp(home: GalleryShell()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('introduction_preview_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('introduction_begin')), findsOneWidget);
+    });
+
+    testWidgets('the settings preview shows Show introduction above Privacy policy', (tester) async {
+      tester.view.physicalSize = const Size(360, 4000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const MaterialApp(home: SettingsPreview()));
+      await tester.pumpAndSettle();
+      expect(find.text('Show introduction'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('settings_introduction_link'))).dy,
+        lessThan(tester.getTopLeft(find.byKey(const Key('settings_privacy_policy_link'))).dy),
+      );
+      await tester.tap(find.byKey(const Key('settings_introduction_link')));
+      await tester.pump();
+      expect(find.text('Opens the introduction.'), findsOneWidget);
     });
   });
 }

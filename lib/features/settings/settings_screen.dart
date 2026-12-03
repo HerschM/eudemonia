@@ -5,6 +5,7 @@ import 'background_permission_service.dart';
 import 'presentation/android_backup_section.dart';
 import 'presentation/capture_section.dart';
 import 'presentation/folders_section.dart';
+import 'presentation/introduction_link.dart';
 import 'presentation/licences_link.dart';
 import 'presentation/models_section.dart';
 import 'presentation/notes_view_section.dart';
@@ -80,6 +81,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           SizedBox(height: 20),
           AndroidBackupSection(),
           SizedBox(height: 12),
+          IntroductionLink(),
           PrivacyPolicyLink(),
           LicencesLink(),
           SizedBox(height: 24),

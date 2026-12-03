@@ -60,6 +60,7 @@ class ShellHarness {
     int? maxDurationMs,
     int initialIndex = 0,
     List<Override> overrides = const [],
+    Widget? home,
   }) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -92,7 +93,7 @@ class ShellHarness {
     addTearDown(container.dispose);
     await tester.pumpWidget(UncontrolledProviderScope(
       container: container,
-      child: MaterialApp(home: MainNavigationShell(initialIndex: initialIndex)),
+      child: MaterialApp(home: home ?? MainNavigationShell(initialIndex: initialIndex)),
     ));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));

@@ -9,7 +9,7 @@ import 'features/capture/native_capture_channel.dart';
 import 'features/capture/written_note_inbox_ingestor.dart';
 import 'features/capture/recording_retention.dart';
 import 'features/capture/recording_retention_settings.dart';
-import 'features/home/main_navigation_shell.dart';
+import 'features/home/presentation/first_run_gate.dart';
 import 'features/models/application/model_library_controller.dart';
 import 'features/notes/application/read_state_migration.dart';
 import 'features/notes/data/notes_repository.dart';
@@ -106,7 +106,8 @@ class EudaemoniaApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      home: const MainNavigationShell(),
+      // The introduction comes first on a fresh install (user decision 2026-12-02, TASK-131).
+      home: const FirstRunGate(),
       debugShowCheckedModeBanner: false,
     );
   }

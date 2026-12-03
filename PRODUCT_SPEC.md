@@ -377,6 +377,12 @@ Existing AI note apps (e.g., Otter, Notion AI, Whisper APIs) require uploading p
 - **FR17.4 (Google Backup Is the User's Choice, user 2026-11-29)**: Settings has a `Google backup` switch, off by default. Off: nothing of the app is included in the phone's Google backup. On: the thoughts, notes and settings are included when Android can encrypt the backup end to end; recordings and model files never are. Copying the phone directly to a new phone always brings thoughts, notes, settings and recordings along; models are downloaded again.
 - **FR17.5 (Privacy Policy Link, user 2026-12-01)**: Settings has a small `Privacy policy` link directly above the `Open-source licences` link. It opens `https://hashilabs.org/eudae/privacy` in the phone's browser; the app carries no copy of the text, so a change to the policy needs no new version of the app. When no browser opens it, the app shows the address so it can be typed.
 
+#### FR18: First-Run Introduction (User, 2026-12-02)
+- **FR18.1 (Shown Once Before Anything Else)**: A new install opens on a short introduction before the model setup and before Android asks for any permission. It starts with the app's mark and name, then says in a few lines what the app does, then shows at most six steps about the app (the first release has five: what it is, speaking, writing, Synthesis, privacy and the one download). It is not shown on its own to an install that was already offered the model setup.
+- **FR18.2 (Skippable, Replayable)**: `Skip` is offered on every page but the last and ends the introduction at once; so does finishing it. Either is remembered and the introduction does not come back on its own. Settings has a `Show introduction` link that plays it again; replaying changes nothing.
+- **FR18.3 (Motion)**: Motion is either a short entrance that plays once per page or follows the user's swipe. Nothing loops. With the system's "remove animations" setting the pages appear in their final state.
+- **FR18.4 (Truthful Texts)**: The introduction states only what the build does. The privacy step names the backup choice ("nothing you say leaves the phone unless you choose to back it up") and the model download.
+
 ---
 
 ### D. Non-Functional Requirements (NFR)

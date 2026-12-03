@@ -5,6 +5,7 @@ import 'screens/capture_screen_preview.dart';
 import 'screens/synthesis_screen_preview.dart';
 import 'screens/insights_screen_preview.dart';
 import 'screens/action_screen_preview.dart';
+import 'screens/introduction_preview.dart';
 import 'screens/settings_preview.dart';
 import 'package:eudaemonia/features/theme/app_icons.dart';
 
@@ -90,6 +91,16 @@ class _GalleryShellState extends State<GalleryShell>
       context,
       pipelineStatus: _pipelineStatus,
       onSynthesizeNow: _triggerSynthesizeNow,
+    );
+  }
+
+  void _openIntroduction() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (context) => const IntroductionPreview(),
+      ),
     );
   }
 
@@ -210,6 +221,13 @@ class _GalleryShellState extends State<GalleryShell>
           ),
         ),
         actions: [
+          IconButton(
+            key: const Key('introduction_preview_button'),
+            tooltip: 'First-run introduction',
+            icon: const Icon(Icons.slideshow_outlined,
+                color: PreviewTheme.textSecondary, size: 22.0),
+            onPressed: _openIntroduction,
+          ),
           IconButton(
             key: const Key('settings_gear_button'),
             tooltip: 'Settings',
