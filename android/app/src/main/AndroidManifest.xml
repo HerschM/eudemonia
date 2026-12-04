@@ -50,7 +50,9 @@
         <!-- The compose window the notification's and the widget's pen open. Its own task affinity,
              launched with NEW_TASK, puts it in a task of its own, so it never brings MainActivity's
              task to the front; excludeFromRecents and finishAndRemoveTask leave no trace of that task.
-             No showWhenLocked: it is never shown over the lock screen. Rotation does not recreate it. -->
+             showWhenLocked (user decision 2026-12-02): a tap on the notification opens it over the lock
+             screen without unlocking. It only takes text in: it shows no stored note, no draft typed
+             while unlocked, and refuses to paste while locked. Rotation does not recreate it. -->
         <activity
             android:name=".WriteNoteActivity"
             android:exported="false"
@@ -58,6 +60,7 @@
             android:taskAffinity="org.hashilabs.eudaemonia.write_note"
             android:launchMode="singleTask"
             android:excludeFromRecents="true"
+            android:showWhenLocked="true"
             android:theme="@style/WriteNoteTheme"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard"
             android:windowSoftInputMode="stateAlwaysVisible|adjustResize" />
@@ -80,6 +83,19 @@
             <meta-data
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />
+        </service>
+
+        <!-- Quick Settings tile: write a thought. Opens the compose window and closes the panel; it is not
+             a toggle, so it has no on/off state. -->
+        <service
+            android:name=".WriteTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_capture_pen"
+            android:label="@string/write_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
         </service>
 
         <receiver
@@ -107,6 +123,32 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/capture_widget_info" />
+        </receiver>
+
+        <!-- The Record widget (the microphone alone) and the Write widget (the pen alone): their own
+             entries in the launcher's widget picker. -->
+        <receiver
+            android:name=".RecordWidgetProvider"
+            android:label="@string/record_widget_label"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/record_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WriteWidgetProvider"
+            android:label="@string/write_widget_label"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/write_widget_info" />
         </receiver>
     </application>
     <!-- Required to query activities that can process text, see:

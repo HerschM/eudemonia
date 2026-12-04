@@ -18,11 +18,13 @@ import androidx.core.content.ContextCompat
  * Builds the persistent capture notification. It is public on the lock screen so a thought
  * can be recorded without unlocking. Its body holds symbols only, so they work with one tap
  * without expanding the notification: the microphone (or, while recording, stop) goes to the
- * capture service; the pen opens [WriteNoteActivity] directly. Tapping elsewhere opens the app.
- *
- * While idle it also carries one action that opens Android's inline field (Round 7, decision 3);
- * a reply goes to [WrittenNoteReplyReceiver]. Actions show only when expanded, so the expanded
- * body then shows the microphone alone and the pen is the action underneath.
+ * capture service. What writing looks like depends on the lock state ([CaptureNotificationContent]):
+ * unlocked, one action opens Android's inline field (a reply goes to [WrittenNoteReplyReceiver])
+ * and a tap on the notification opens the app; on the lock screen the body shows the pen and a tap
+ * on it, or anywhere else on the notification, opens [WriteNoteActivity] over the lock screen. The
+ * pen has no tap of its own there, because Android opens a window over the lock screen only from
+ * the notification's own tap and asks for unlock before any button's (seen on Android 16,
+ * 2026-12-04). While recording, the tap opens the app.
  */
 class CaptureNotificationFactory(private val context: Context) {
 
@@ -59,15 +61,10 @@ class CaptureNotificationFactory(private val context: Context) {
     }
 
     /**
-     * Idle: the microphone, and the pen beside it when [showsWriteButton]. Recording: the running
-     * timer and the stop button.
+     * Idle: the microphone, and on the lock screen the pen beside it. Recording: the running timer
+     * and the stop button.
      */
-    private fun bodyView(
-        content: CaptureNotificationContent,
-        action: PendingIntent,
-        writeNote: PendingIntent,
-        showsWriteButton: Boolean,
-    ): RemoteViews {
+    private fun bodyView(content: CaptureNotificationContent, action: PendingIntent): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.capture_notification)
         val startedAtMs = content.whenMs
         if (content.isRecording) {
@@ -94,10 +91,10 @@ class CaptureNotificationFactory(private val context: Context) {
             views.setViewVisibility(R.id.capture_notification_record, View.VISIBLE)
             views.setContentDescription(R.id.capture_notification_record, content.primaryDescription)
             views.setOnClickPendingIntent(R.id.capture_notification_record, action)
-            if (showsWriteButton) {
+            if (content.showsWriteButton) {
                 views.setViewVisibility(R.id.capture_notification_write, View.VISIBLE)
+                // No tap of its own: the tap falls through to the notification's (see the class comment).
                 views.setContentDescription(R.id.capture_notification_write, content.writeDescription)
-                views.setOnClickPendingIntent(R.id.capture_notification_write, writeNote)
             } else {
                 views.setViewVisibility(R.id.capture_notification_write, View.GONE)
             }
@@ -125,8 +122,12 @@ class CaptureNotificationFactory(private val context: Context) {
             .build()
     }
 
-    fun build(state: CaptureState): Notification {
-        val content = CaptureNotificationContent.from(state)
+    /** [phoneLocked]: a lock screen is in front; asked from Android when the caller does not follow it. */
+    fun build(
+        state: CaptureState,
+        phoneLocked: Boolean = PhoneLock.isLocked(context, whenUnknown = false),
+    ): Notification {
+        val content = CaptureNotificationContent.from(state, phoneLocked)
 
         val openApp = PendingIntent.getActivity(
             context,
@@ -141,12 +142,13 @@ class CaptureNotificationFactory(private val context: Context) {
         )
         // An activity PendingIntent: no service or receiver ever starts an activity (AGENTS.md 4.B).
         val writeNote = WriteNoteActivity.pendingIntent(context, REQUEST_WRITE_NOTE)
+        val tap = if (content.tapOpensWriting) writeNote else openApp
 
         val builder = NotificationCompat.Builder(context, EudaemoniaForegroundService.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_capture)
             .setColor(ContextCompat.getColor(context, R.color.capture_accent))
             .setContentTitle(content.title)
-            .setContentIntent(openApp)
+            .setContentIntent(tap)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -154,8 +156,8 @@ class CaptureNotificationFactory(private val context: Context) {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(bodyView(content, actionIntent, writeNote, content.collapsedShowsWriteButton))
-            .setCustomBigContentView(bodyView(content, actionIntent, writeNote, content.expandedShowsWriteButton))
+            .setCustomContentView(bodyView(content, actionIntent))
+            .setCustomBigContentView(bodyView(content, actionIntent))
 
         if (content.carriesWriteAction) builder.addAction(writeAction())
 

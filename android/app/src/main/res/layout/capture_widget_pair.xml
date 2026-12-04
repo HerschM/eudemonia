@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capture widget, two cells wide: two round buttons side by side, microphone then pen, no text.
+     While recording CaptureWidgetUpdater shows the stop button and the bare timer and hides the pen.
+     The two buttons are the tap targets (the card is not), so a stray tap beside them does nothing.
+     Same ids as capture_widget.xml minus the texts, so CaptureWidgetUpdater drives both. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/capture_widget_bg_idle"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp">
+
+    <FrameLayout
+        android:id="@+id/capture_widget_button"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/capture_widget_button_idle"
+        android:clickable="true"
+        android:contentDescription="@string/capture_widget_content_description"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/capture_widget_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_capture_mic" />
+    </FrameLayout>
+
+    <Chronometer
+        android:id="@+id/capture_widget_chronometer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:textColor="@color/capture_recording"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/capture_widget_write"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/capture_widget_write_button"
+        android:clickable="true"
+        android:contentDescription="@string/capture_write_description"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_capture_pen" />
+    </FrameLayout>
+</LinearLayout>

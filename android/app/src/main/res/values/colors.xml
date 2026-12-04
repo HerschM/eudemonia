@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Palette 8 · Honey (dark, warm), the app's palette (Round 6, decision 5; the same values as
-         the Honey palette in lib/features/theme/). Every native surface uses these: the notification,
-         the widget, the write-a-thought window and the launch background. They are always dark. -->
+         the Honey palette in lib/features/theme/). The notification, the widget and the launch
+         background use these; they are always dark. The write-a-thought window has its own neutral
+         colours that follow the phone (write_note_colors.xml, user decision 2026-12-04). -->
     <color name="capture_background">#FF151310</color>
     <color name="capture_card">#FF1F1C17</color>
     <color name="capture_card_raised">#FF28241D</color>
@@ -21,6 +22,4 @@
     <!-- The soft ring behind the widget's round button: the accent, or the recording colour, at 20%. -->
     <color name="capture_accent_soft">#33E5C98A</color>
     <color name="capture_recording_soft">#33E39E96</color>
-    <!-- Text selection in the write-a-thought window: the accent at 40%. -->
-    <color name="capture_accent_selection">#66E5C98A</color>
 </resources>

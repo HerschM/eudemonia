@@ -135,7 +135,8 @@ void main() {
       await pumpSettingsScreen(tester, height: 3000);
 
       expect(find.text('CAPTURE'), findsOneWidget);
-      expect(find.text('Add capture widget to home screen'), findsOneWidget);
+      // user report 2026-12-04: the row now opens a chooser of the three widgets, so its title changed.
+      expect(find.text('Add a widget to the home screen'), findsOneWidget);
       expect(find.text('Keep capture ready in the background'), findsOneWidget);
       expect(
         find.text(

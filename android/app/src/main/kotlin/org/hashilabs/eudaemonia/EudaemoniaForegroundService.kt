@@ -34,6 +34,9 @@ class EudaemoniaForegroundService : Service() {
 
     private val notificationFactory by lazy { CaptureNotificationFactory(this) }
 
+    /** The notification has a lock-screen form; it is posted again each time the lock state flips. */
+    private var lockWatcher: PhoneLockWatcher? = null
+
     private val captureListener = object : CaptureListener {
         override fun onStateChanged(state: CaptureState) {
             updateNotification(state)
@@ -47,7 +50,12 @@ class EudaemoniaForegroundService : Service() {
             onStopForeground = { isRunning = false }
         )
         capture = captureProvider(applicationContext ?: this).also { it.addListener(captureListener) }
+        lockWatcher = PhoneLockWatcher(applicationContext ?: this) {
+            updateNotification(capture?.state ?: CaptureState.IDLE)
+        }.also { it.start() }
     }
+
+    private fun phoneLocked(): Boolean = lockWatcher?.locked ?: false
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action ?: ForegroundServiceCoordinator.ACTION_START
@@ -100,7 +108,7 @@ class EudaemoniaForegroundService : Service() {
     private fun enterForeground(state: CaptureState): Boolean =
         try {
             notificationFactory.createChannel()
-            val notification = notificationFactory.build(state)
+            val notification = notificationFactory.build(state, phoneLocked())
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
             } else {
@@ -117,7 +125,7 @@ class EudaemoniaForegroundService : Service() {
         if (!isRunning) return
         try {
             getSystemService(NotificationManager::class.java)
-                ?.notify(NOTIFICATION_ID, notificationFactory.build(state))
+                ?.notify(NOTIFICATION_ID, notificationFactory.build(state, phoneLocked()))
         } catch (e: Exception) {
             android.util.Log.w("EudaemoniaFgService", "Unable to update capture notification: ${e.message}")
         }
@@ -126,6 +134,8 @@ class EudaemoniaForegroundService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         capture?.removeListener(captureListener)
+        lockWatcher?.stop()
+        lockWatcher = null
         coordinator.handleCommand(ForegroundServiceCoordinator.ACTION_STOP)
         isRunning = false
     }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The write-a-thought window is neutral and follows the phone's light or dark mode (user decision
+     2026-12-04: "a neutral dark or light colour that should match the rest of the phone", replacing
+     the Honey colours there). This file: light mode before Android 12. values-night: dark mode.
+     values-v31 and values-night-v31: the phone's own neutral and accent tones from Android 12 on. -->
+<resources>
+    <color name="write_note_card">#FFFFFFFF</color>
+    <color name="write_note_field">#FFF1F3F4</color>
+    <color name="write_note_hairline">#FFDADCE0</color>
+    <color name="write_note_text">#FF1F1F1F</color>
+    <color name="write_note_text_secondary">#FF5F6368</color>
+    <!-- Save, the cursor and the focused field's border. -->
+    <color name="write_note_accent">#FF1F1F1F</color>
+    <color name="write_note_on_accent">#FFFFFFFF</color>
+    <color name="write_note_disabled">#FFE8EAED</color>
+    <color name="write_note_on_disabled">#FF9AA0A6</color>
+    <color name="write_note_selection">#331F1F1F</color>
+</resources>

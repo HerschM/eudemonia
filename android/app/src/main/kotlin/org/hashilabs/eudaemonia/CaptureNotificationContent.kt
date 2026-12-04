@@ -6,10 +6,19 @@ package org.hashilabs.eudaemonia
  * The body holds symbols only (Round 6, decision 13): idle, a microphone and a pen side by side;
  * while recording, the running timer and a stop button.
  *
- * Writing from the notification uses Android's inline field (Round 7, decision 3). The field opens
- * only from a notification action, and actions show only when the notification is expanded, so
- * while idle the notification carries one write action; the collapsed body keeps its pen (which
- * opens the compose window) and the expanded body leaves the pen to the action underneath.
+ * Writing from the notification depends on whether the phone is locked (user decision 2026-12-04,
+ * second message of that day; it replaces "pen always shown, the idle tap writes" of the same
+ * morning).
+ *
+ * Unlocked: no compose window is opened from the notification. Writing happens inside it, through
+ * Android's inline field (Round 7, decision 3), which opens only from a notification action, shown
+ * when the notification is expanded; the body shows the microphone alone and a tap opens the app.
+ *
+ * Locked: Android asks for unlock before the inline field, so the action is left out and the body
+ * shows the pen beside the microphone. The pen opens the compose window over the lock screen;
+ * Android lets only a notification's own tap open a window there, never a button inside it, so
+ * the tap on the notification opens the compose window ([tapOpensWriting]) and the pen is drawn
+ * without a tap of its own.
  */
 data class CaptureNotificationContent(
     val title: String,
@@ -27,26 +36,21 @@ data class CaptureNotificationContent(
     val writeDescription: String?,
     /** Whether the notification carries the action that opens the inline write field. */
     val carriesWriteAction: Boolean,
+    /** Whether a tap on the notification opens the compose window (idle on the lock screen) or the app. */
+    val tapOpensWriting: Boolean,
     val usesChronometer: Boolean,
     /** Wall-clock start of the chronometer, or null to hide the timestamp. */
     val whenMs: Long?,
     /** Format of the running timer (`%s` is the elapsed time); null when idle. */
     val chronometerFormat: String?,
 ) {
-    /** The collapsed body shows no actions, so its pen stays wherever a pen is offered. */
-    val collapsedShowsWriteButton: Boolean
-        get() = showsWriteButton
-
-    /** The expanded body shows the pen only when no write action is underneath, so never two pens. */
-    val expandedShowsWriteButton: Boolean
-        get() = showsWriteButton && !carriesWriteAction
-
     companion object {
         const val RECORD_DESCRIPTION = "Record a thought"
         const val WRITE_DESCRIPTION = "Write a thought"
         const val STOP_DESCRIPTION = "Stop and save the recording"
 
-        fun from(state: CaptureState): CaptureNotificationContent =
+        /** [phoneLocked]: a lock screen is in front (see [PhoneLockWatcher]). */
+        fun from(state: CaptureState, phoneLocked: Boolean = false): CaptureNotificationContent =
             if (state.isRecording) {
                 CaptureNotificationContent(
                     title = "Recording thought",
@@ -58,6 +62,7 @@ data class CaptureNotificationContent(
                     showsWriteButton = false,
                     writeDescription = null,
                     carriesWriteAction = false,
+                    tapOpensWriting = false,
                     usesChronometer = true,
                     whenMs = state.startedAtMs,
                     chronometerFormat = CaptureLimits.RECORDING_CHRONOMETER_FORMAT,
@@ -70,10 +75,11 @@ data class CaptureNotificationContent(
                     isRecording = false,
                     primaryDescription = RECORD_DESCRIPTION,
                     action = ForegroundServiceCoordinator.ACTION_START_CAPTURE,
-                    showsWriteButton = true,
-                    writeDescription = WRITE_DESCRIPTION,
+                    showsWriteButton = phoneLocked,
+                    writeDescription = if (phoneLocked) WRITE_DESCRIPTION else null,
                     // Inline reply exists on every supported version (minSdk 24, Android 7.0).
-                    carriesWriteAction = true,
+                    carriesWriteAction = !phoneLocked,
+                    tapOpensWriting = phoneLocked,
                     usesChronometer = false,
                     whenMs = null,
                     chronometerFormat = null,

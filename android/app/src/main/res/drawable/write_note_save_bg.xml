@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Save: an accent pill; while there is nothing to save, the raised card colour. -->
+<!-- Save: an accent pill; while there is nothing to save, a quiet one. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
-            <solid android:color="@color/capture_card_raised" />
-            <corners android:radius="20dp" />
+            <solid android:color="@color/write_note_disabled" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
     <item>
-        <ripple android:color="@color/capture_accent_selection">
+        <ripple android:color="@color/write_note_selection">
             <item>
                 <shape android:shape="rectangle">
-                    <solid android:color="@color/capture_accent" />
-                    <corners android:radius="20dp" />
+                    <solid android:color="@color/write_note_accent" />
+                    <corners android:radius="22dp" />
                 </shape>
             </item>
         </ripple>

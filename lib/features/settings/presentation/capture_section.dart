@@ -6,14 +6,30 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
 import 'keep_recordings_row.dart';
 import 'settings_card.dart';
+import 'tile_add_message.dart';
+import 'widget_chooser_sheet.dart';
 
 /// Ways to start a capture without opening the app: the home-screen widget and the background
 /// keep-alive that keeps the lock-screen Record button ready, and how long original recordings are kept.
 class CaptureSection extends ConsumerWidget {
   const CaptureSection({super.key});
 
-  Future<void> _addCaptureWidget(BuildContext context, WidgetRef ref) async {
-    final pinned = await ref.read(nativeCaptureChannelProvider).requestPinWidget();
+  Future<void> _chooseCaptureWidget(BuildContext context, WidgetRef ref) async {
+    final channel = ref.read(nativeCaptureChannelProvider);
+    final kind = await showModalBottomSheet<CaptureWidgetKind>(
+      context: context,
+      useSafeArea: true,
+      backgroundColor: AppColors.surfaceElevated,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppColors.modalRadius)),
+      ),
+      builder: (sheetContext) => WidgetChooserSheet(
+        key: const Key('add_widget_sheet'),
+        onChosen: (kind) => Navigator.pop(sheetContext, kind),
+      ),
+    );
+    if (kind == null) return;
+    final pinned = await channel.requestPinWidget(kind);
     if (pinned || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -22,14 +38,12 @@ class CaptureSection extends ConsumerWidget {
     );
   }
 
-  Future<void> _addQuickSettingsTile(BuildContext context, WidgetRef ref) async {
-    final offered = await ref.read(nativeCaptureChannelProvider).requestAddQuickSettingsTile();
-    if (offered || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Open Quick Settings, tap the pencil, then drag "Record" into your tiles.'),
-      ),
-    );
+  /// Asks Android to add [tile] and always says what came of it: Android shows no dialog when the
+  /// tile is already in Quick Settings, so without this the tap looks dead (user report 2026-12-04).
+  Future<void> _addTile(BuildContext context, WidgetRef ref, CaptureTile tile, String name) async {
+    final result = await ref.read(nativeCaptureChannelProvider).requestAddTile(tile);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tileAddMessage(result, name))));
   }
 
   @override
@@ -47,13 +61,13 @@ class CaptureSection extends ConsumerWidget {
               ListTile(
                 key: const Key('settings_add_widget_row'),
                 leading: const Icon(Icons.widgets_outlined, color: AppColors.accentCapture),
-                title: const Text('Add capture widget to home screen',
+                title: const Text('Add a widget to the home screen',
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
                 subtitle: const Text(
-                  'One tap on the home screen starts a capture.',
+                  'Record, Write, or both together.',
                   style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
-                onTap: () => _addCaptureWidget(context, ref),
+                onTap: () => _chooseCaptureWidget(context, ref),
               ),
               const Divider(color: AppColors.borderSubtle, height: 16),
               ListTile(
@@ -65,7 +79,19 @@ class CaptureSection extends ConsumerWidget {
                   'One swipe and one tap records a thought, also on the lock screen.',
                   style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
-                onTap: () => _addQuickSettingsTile(context, ref),
+                onTap: () => _addTile(context, ref, CaptureTile.record, 'Record'),
+              ),
+              const Divider(color: AppColors.borderSubtle, height: 16),
+              ListTile(
+                key: const Key('settings_add_write_tile_row'),
+                leading: const Icon(Icons.edit_outlined, color: AppColors.accentCapture),
+                title: const Text('Add Write tile to Quick Settings',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+                subtitle: const Text(
+                  'One swipe and one tap opens a note to write.',
+                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                ),
+                onTap: () => _addTile(context, ref, CaptureTile.write, 'Write'),
               ),
               const Divider(color: AppColors.borderSubtle, height: 16),
               permStatusAsync.when(

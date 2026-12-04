@@ -17,7 +17,8 @@ void main() {
   setUp(() => store = InMemoryFolderStore());
 
   Future<void> pumpFolders(WidgetTester tester) async {
-    container = await pumpSettingsScreen(tester, folderStore: store, height: 3000);
+    // Tall enough that the whole screen fits without scrolling; the Write tile row (user decision 2026-12-04) made it longer.
+    container = await pumpSettingsScreen(tester, folderStore: store, height: 3200);
     await container.read(foldersProvider.notifier).loaded;
     await tester.pumpAndSettle();
   }

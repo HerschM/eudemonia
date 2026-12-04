@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-mode parents of the write-a-thought window's themes (see values/write_note_styles.xml). -->
+    <style name="WriteNoteTheme.Base" parent="@android:style/Theme.Material.NoActionBar" />
+    <style name="WriteNoteDiscardDialog.Base" parent="@android:style/Theme.Material.Dialog.Alert" />
+</resources>

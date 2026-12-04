@@ -1,29 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- WriteNoteActivity: a floating card at the bottom of the screen, the rest dimmed, the keyboard
-         open at once. Touching outside never closes it. Honey colours (colors.xml), always dark. -->
-    <style name="WriteNoteTheme" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+    <!-- Light-mode parents; values-night has the dark ones. -->
+    <style name="WriteNoteTheme.Base" parent="@android:style/Theme.Material.Light.NoActionBar" />
+    <style name="WriteNoteDiscardDialog.Base" parent="@android:style/Theme.Material.Light.Dialog.Alert" />
+
+    <!-- WriteNoteActivity: a see-through window over the whole screen, dimmed, with a card that sits on
+         the keyboard and comes up together with it (WriteNoteSheetMotion). Touching outside never
+         closes it. Neutral colours that follow the phone's light or dark mode (write_note_colors.xml). -->
+    <style name="WriteNoteTheme" parent="WriteNoteTheme.Base">
         <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowIsFloating">false</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">true</item>
-        <item name="android:backgroundDimAmount">0.6</item>
+        <item name="android:backgroundDimAmount">0.45</item>
         <item name="android:windowSoftInputMode">stateAlwaysVisible|adjustResize</item>
-        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
-        <item name="android:colorAccent">@color/capture_accent</item>
-        <item name="android:colorControlActivated">@color/capture_accent</item>
-        <item name="android:textColorHighlight">@color/capture_accent_selection</item>
-        <item name="android:textColorPrimary">@color/capture_text_primary</item>
-        <item name="android:textColorSecondary">@color/capture_text_secondary</item>
+        <item name="android:windowAnimationStyle">@style/WriteNoteWindowAnimation</item>
+        <item name="android:colorAccent">@color/write_note_accent</item>
+        <item name="android:colorControlActivated">@color/write_note_accent</item>
+        <item name="android:textColorHighlight">@color/write_note_selection</item>
+        <item name="android:textColorPrimary">@color/write_note_text</item>
+        <item name="android:textColorSecondary">@color/write_note_text_secondary</item>
     </style>
 
-    <!-- `Discard this note?`: a raised card with accent-coloured buttons. -->
-    <style name="WriteNoteDiscardDialog" parent="@android:style/Theme.Material.Dialog.Alert">
-        <item name="android:colorBackground">@color/capture_card_raised</item>
-        <item name="android:colorAccent">@color/capture_accent</item>
-        <item name="android:textColorPrimary">@color/capture_text_primary</item>
-        <item name="android:textColorSecondary">@color/capture_text_primary</item>
+    <!-- The window itself only fades; the card's movement is its own. -->
+    <style name="WriteNoteWindowAnimation">
+        <item name="android:windowEnterAnimation">@anim/write_note_fade_in</item>
+        <item name="android:windowExitAnimation">@anim/write_note_fade_out</item>
+        <item name="android:activityOpenEnterAnimation">@anim/write_note_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@anim/write_note_fade_out</item>
+        <item name="android:taskOpenEnterAnimation">@anim/write_note_fade_in</item>
+        <item name="android:taskOpenExitAnimation">@null</item>
+        <item name="android:taskCloseEnterAnimation">@null</item>
+        <item name="android:taskCloseExitAnimation">@anim/write_note_fade_out</item>
+    </style>
+
+    <!-- `Discard this note?`: the phone's own dialog look with the window's accent on its buttons. -->
+    <style name="WriteNoteDiscardDialog" parent="WriteNoteDiscardDialog.Base">
+        <item name="android:colorAccent">@color/write_note_accent</item>
     </style>
 
     <style name="WriteNoteButton">

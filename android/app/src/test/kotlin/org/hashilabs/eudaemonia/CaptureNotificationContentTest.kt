@@ -25,15 +25,6 @@ class CaptureNotificationContentTest {
     }
 
     @Test
-    fun idleOffersThePenBesideTheMicrophone() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
-
-        assertTrue(content.showsWriteButton)
-        assertEquals("Write a thought", content.writeDescription)
-        assertFalse(content.isRecording)
-    }
-
-    @Test
     fun recordingOffersStopActionWithChronometerFromStartTime() {
         val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
 
@@ -55,52 +46,72 @@ class CaptureNotificationContentTest {
         assertTrue(content.isRecording)
     }
 
-    @Test
-    fun idleCarriesTheInlineWriteAction() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+    // User decision 2026-12-04 (second message; replaces Round 7's "collapsed keeps the pen" and the
+    // same morning's "pen always shown, the idle tap writes"): unlocked, the notification opens no
+    // compose window, writing is the inline field; on the lock screen, where that field asks for
+    // unlock, the pen opens the compose window.
 
-        // Round 7, decision 3: writing from the notification uses Android's inline field.
+    @Test
+    fun unlockedIdleWritesThroughTheInlineFieldOnly() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null), phoneLocked = false)
+
         assertTrue(content.carriesWriteAction)
+        assertFalse(content.showsWriteButton)
+        assertNull(content.writeDescription)
+        assertFalse(content.isRecording)
     }
 
     @Test
-    fun recordingCarriesNoWriteAction() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
+    fun unlockedIdleTapOpensTheApp() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null), phoneLocked = false)
+
+        assertFalse(content.tapOpensWriting)
+    }
+
+    @Test
+    fun lockedIdleShowsThePenBesideTheMicrophone() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null), phoneLocked = true)
+
+        assertTrue(content.showsWriteButton)
+        assertEquals("Write a thought", content.writeDescription)
+        assertEquals("Record a thought", content.primaryDescription)
+        assertEquals(ForegroundServiceCoordinator.ACTION_START_CAPTURE, content.action)
+    }
+
+    @Test
+    fun lockedIdleTapOpensTheComposeWindow() {
+        // Only the notification's own tap can open a window over the lock screen.
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null), phoneLocked = true)
+
+        assertTrue(content.tapOpensWriting)
+    }
+
+    @Test
+    fun lockedIdleLeavesOutTheInlineFieldThatWouldAskForUnlock() {
+        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null), phoneLocked = true)
 
         assertFalse(content.carriesWriteAction)
     }
 
     @Test
-    fun collapsedViewKeepsThePenWhileIdle() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+    fun anUnknownLockStateCountsAsUnlocked() {
+        val idle = CaptureState(isRecording = false, startedAtMs = null)
 
-        // A collapsed notification shows no actions, so its pen still opens the compose window.
-        assertTrue(content.collapsedShowsWriteButton)
+        assertEquals(CaptureNotificationContent.from(idle, phoneLocked = false), CaptureNotificationContent.from(idle))
     }
 
     @Test
-    fun expandedViewShowsOnlyTheMicrophoneWhenTheWriteActionIsPresent() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
+    fun recordingIsTheSameLockedOrUnlocked() {
+        val recording = CaptureState(isRecording = true, startedAtMs = 1234L)
+        val unlocked = CaptureNotificationContent.from(recording, phoneLocked = false)
 
-        // Round 7, decision 3: the pen is the action underneath, so the expanded body never shows a second one.
-        assertFalse(content.expandedShowsWriteButton)
-    }
-
-    @Test
-    fun expandedViewKeepsThePenWhenTheWriteActionIsAbsent() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = false, startedAtMs = null))
-            .copy(carriesWriteAction = false)
-
-        assertTrue(content.expandedShowsWriteButton)
-        assertTrue(content.collapsedShowsWriteButton)
-    }
-
-    @Test
-    fun recordingShowsNoPenInEitherView() {
-        val content = CaptureNotificationContent.from(CaptureState(isRecording = true, startedAtMs = 1234L))
-
-        assertFalse(content.collapsedShowsWriteButton)
-        assertFalse(content.expandedShowsWriteButton)
+        assertEquals(unlocked, CaptureNotificationContent.from(recording, phoneLocked = true))
+        assertFalse(unlocked.showsWriteButton)
+        assertNull(unlocked.writeDescription)
+        assertFalse(unlocked.carriesWriteAction)
+        // The tap opens the app while recording, as before.
+        assertFalse(unlocked.tapOpensWriting)
+        assertTrue(unlocked.isRecording)
     }
 
     @Test
@@ -115,6 +126,7 @@ class CaptureNotificationContentTest {
     fun noTextMentionsVolumeButtonsOrBackgroundListener() {
         val all = listOf(
             CaptureNotificationContent.from(CaptureState(false, null)),
+            CaptureNotificationContent.from(CaptureState(false, null), phoneLocked = true),
             CaptureNotificationContent.from(CaptureState(true, 1L)),
         ).flatMap { listOf(it.title, it.text, it.actionLabel, it.primaryDescription, it.writeDescription) } +
             listOf(CaptureNotificationFactory.CHANNEL_NAME, CaptureNotificationFactory.CHANNEL_DESCRIPTION)

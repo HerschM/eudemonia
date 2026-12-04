@@ -57,6 +57,16 @@ class PendingCapture {
   }
 }
 
+/// The Quick Settings tiles the app can ask Android to add. The names are what the channel sends.
+enum CaptureTile { record, write }
+
+/// What Android answered to a request to add a [CaptureTile]. The names are what native sends.
+enum TileAddResult { added, alreadyAdded, notAdded, unavailable }
+
+/// The home-screen widgets the app offers: the microphone alone, the pen alone, or both. The names
+/// are what the channel sends.
+enum CaptureWidgetKind { record, write, both }
+
 typedef NativeStateListener = void Function(NativeCaptureState state);
 typedef NativeCaptureSavedListener = void Function(PendingCapture capture);
 typedef NativeWrittenNoteListener = void Function();
@@ -143,10 +153,10 @@ class NativeCaptureChannel {
     }
   }
 
-  /// Asks the launcher to pin the capture widget; `false` when pinning is unsupported.
-  Future<bool> requestPinWidget() async {
+  /// Asks the launcher to pin the chosen home-screen widget; `false` when pinning is unsupported.
+  Future<bool> requestPinWidget(CaptureWidgetKind kind) async {
     try {
-      return await _channel.invokeMethod<bool>('requestPinWidget') ?? false;
+      return await _channel.invokeMethod<bool>('requestPinWidget', {'kind': kind.name}) ?? false;
     } on MissingPluginException {
       return false;
     } on PlatformException {
@@ -154,15 +164,17 @@ class NativeCaptureChannel {
     }
   }
 
-  /// Offers to add the `Record` tile to Quick Settings; `false` when the system cannot ask
-  /// (before Android 13).
-  Future<bool> requestAddQuickSettingsTile() async {
+  /// Offers to add a Quick Settings tile and says what the system answered. Android shows no
+  /// dialog when the tile is already there; it only reports [TileAddResult.alreadyAdded]. Anything
+  /// unexpected (before Android 13, no native side, an error) is [TileAddResult.unavailable].
+  Future<TileAddResult> requestAddTile(CaptureTile tile) async {
     try {
-      return await _channel.invokeMethod<bool>('requestAddQuickSettingsTile') ?? false;
+      final answer = await _channel.invokeMethod<String>('requestAddTile', {'tile': tile.name});
+      return TileAddResult.values.asNameMap()[answer] ?? TileAddResult.unavailable;
     } on MissingPluginException {
-      return false;
+      return TileAddResult.unavailable;
     } on PlatformException {
-      return false;
+      return TileAddResult.unavailable;
     }
   }
 

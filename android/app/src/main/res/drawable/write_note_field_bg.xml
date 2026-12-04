@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The text field of the write-a-thought window: the raised card colour; the border takes the
-     accent while the field has focus. -->
+<!-- The text field of the write-a-thought window; the border takes the accent while the field has
+     focus. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/capture_card_raised" />
+            <solid android:color="@color/write_note_field" />
             <stroke
                 android:width="1dp"
-                android:color="@color/capture_accent" />
-            <corners android:radius="14dp" />
+                android:color="@color/write_note_accent" />
+            <corners android:radius="16dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/capture_card_raised" />
+            <solid android:color="@color/write_note_field" />
             <stroke
                 android:width="1dp"
-                android:color="@color/capture_hairline" />
-            <corners android:radius="14dp" />
+                android:color="@color/write_note_hairline" />
+            <corners android:radius="16dp" />
         </shape>
     </item>
 </selector>

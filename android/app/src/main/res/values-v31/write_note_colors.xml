@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The write-a-thought window, light mode from Android 12: the phone's own neutral and accent tones
+     (see values/write_note_colors.xml). -->
+<resources>
+    <color name="write_note_card">@android:color/system_neutral1_50</color>
+    <color name="write_note_field">@android:color/system_neutral1_10</color>
+    <color name="write_note_hairline">@android:color/system_neutral1_200</color>
+    <color name="write_note_text">@android:color/system_neutral1_900</color>
+    <color name="write_note_text_secondary">@android:color/system_neutral2_600</color>
+    <color name="write_note_accent">@android:color/system_accent1_600</color>
+    <color name="write_note_on_accent">@android:color/system_neutral1_0</color>
+    <color name="write_note_disabled">@android:color/system_neutral1_100</color>
+    <color name="write_note_on_disabled">@android:color/system_neutral2_400</color>
+    <color name="write_note_selection">@android:color/system_accent1_100</color>
+</resources>

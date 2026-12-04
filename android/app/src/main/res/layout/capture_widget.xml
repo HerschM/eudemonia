@@ -2,7 +2,8 @@
 <!-- Capture widget, full size: round record button on the left, title and subtitle, and the round pen
      on the right (idle only). RemoteViews-only views; the root id lets launchers clip the card to the
      system corner radius on Android 12+. The card is the record / stop tap target; the pen is its own
-     target and opens WriteNoteActivity. See capture_widget_compact.xml for narrow sizes. -->
+     target and opens WriteNoteActivity. capture_widget_pair.xml and capture_widget_single.xml are the
+     narrower sizes. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"

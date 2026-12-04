@@ -85,11 +85,51 @@ void main() {
       expect(pending.map((p) => (p.path, p.startedAtMs)), [('/inbox/a.wav', 1), ('/inbox/b.wav', 3)]);
     });
 
-    test('requestPinWidget returns the native answer', () async {
+    test('requestPinWidget returns the native answer and sends the chosen widget', () async {
       mockNative((call) async => false);
-      expect(await native.requestPinWidget(), isFalse);
+      expect(await native.requestPinWidget(CaptureWidgetKind.both), isFalse);
       mockNative((call) async => true);
-      expect(await native.requestPinWidget(), isTrue);
+      expect(await native.requestPinWidget(CaptureWidgetKind.record), isTrue);
+      expect(await native.requestPinWidget(CaptureWidgetKind.write), isTrue);
+      // user report 2026-12-04: the widget row now offers three widgets, so the kind is sent.
+      expect(calls.map((c) => c.method).toSet(), {'requestPinWidget'});
+      expect(calls.map((c) => c.arguments), [
+        {'kind': 'both'},
+        {'kind': 'record'},
+        {'kind': 'write'},
+      ]);
+    });
+  });
+
+  group('Quick Settings tiles', () {
+    test('requestAddTile sends the tile and maps each wire answer', () async {
+      for (final (wire, expected) in [
+        ('added', TileAddResult.added),
+        ('alreadyAdded', TileAddResult.alreadyAdded),
+        ('notAdded', TileAddResult.notAdded),
+        ('unavailable', TileAddResult.unavailable),
+      ]) {
+        mockNative((call) async => wire);
+        expect(await native.requestAddTile(CaptureTile.write), expected, reason: wire);
+      }
+      expect(calls.map((c) => c.method).toSet(), {'requestAddTile'});
+      expect(calls.map((c) => c.arguments), everyElement({'tile': 'write'}));
+      mockNative((call) async => 'added');
+      await native.requestAddTile(CaptureTile.record);
+      expect(calls.last.arguments, {'tile': 'record'});
+    });
+
+    test('an unknown or missing answer is unavailable', () async {
+      mockNative((call) async => 'sideways');
+      expect(await native.requestAddTile(CaptureTile.record), TileAddResult.unavailable);
+      mockNative((call) async => null);
+      expect(await native.requestAddTile(CaptureTile.record), TileAddResult.unavailable);
+    });
+
+    test('without a platform implementation or on a platform error the tile is unavailable', () async {
+      expect(await native.requestAddTile(CaptureTile.write), TileAddResult.unavailable);
+      mockNative((call) async => throw PlatformException(code: 'boom'));
+      expect(await native.requestAddTile(CaptureTile.write), TileAddResult.unavailable);
     });
   });
 
@@ -99,7 +139,7 @@ void main() {
       expect(await native.start(), NativeCaptureState.idle);
       expect(await native.stop(), NativeCaptureState.idle);
       expect(await native.listPendingCaptures(), isEmpty);
-      expect(await native.requestPinWidget(), isFalse);
+      expect(await native.requestPinWidget(CaptureWidgetKind.both), isFalse);
     });
 
     test('a platform error is treated the same way', () async {

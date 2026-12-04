@@ -262,36 +262,69 @@ class MainActivity: FlutterActivity() {
             "listPendingCaptures" -> captureCore.listCommitted { committed ->
                 result.success(committed.map(CaptureChannelCodec::encodeCommitted))
             }
-            "requestPinWidget" -> result.success(requestPinCaptureWidget())
-            "requestAddQuickSettingsTile" -> result.success(requestAddCaptureTile())
+            "requestPinWidget" -> result.success(
+                requestPinCaptureWidget(CaptureWidgetRenderState.Kind.fromWire(call.argument<String>("kind")))
+            )
+            "requestAddTile" -> when (call.argument<String>("tile")) {
+                "write" -> requestAddTile(result, WriteTileService::class.java, R.string.write_tile_label, R.drawable.ic_capture_pen)
+                else -> requestAddTile(result, CaptureTileService::class.java, R.string.capture_tile_label, R.drawable.ic_stat_capture)
+            }
             else -> result.notImplemented()
         }
     }
 
-    /** Offers to add the "Record" tile to Quick Settings (Android 13+); false when the system cannot ask. */
-    private fun requestAddCaptureTile(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
-        return try {
-            val statusBar = getSystemService(android.app.StatusBarManager::class.java) ?: return false
+    /**
+     * Offers to add one of our tiles ("Record" or "Write") to Quick Settings (Android 13+) and answers
+     * [result] with the [TileAddOutcome.wire] of what the system said, exactly once. When the tile is
+     * already there the system shows no dialog and only reports it (user report 2026-12-04), so the
+     * answer is what lets Settings say so. The raw code is logged to diagnose a silent denial.
+     */
+    private fun requestAddTile(
+        result: MethodChannel.Result,
+        service: Class<*>,
+        labelRes: Int,
+        iconRes: Int
+    ) {
+        val answered = java.util.concurrent.atomic.AtomicBoolean(false)
+        fun answer(outcome: TileAddOutcome) {
+            if (answered.compareAndSet(false, true)) result.success(outcome.wire)
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            answer(TileAddOutcome.UNAVAILABLE)
+            return
+        }
+        try {
+            val statusBar = getSystemService(android.app.StatusBarManager::class.java)
+            if (statusBar == null) {
+                answer(TileAddOutcome.UNAVAILABLE)
+                return
+            }
             statusBar.requestAddTileService(
-                ComponentName(this, CaptureTileService::class.java),
-                getString(R.string.capture_tile_label),
-                android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_capture),
+                ComponentName(this, service),
+                getString(labelRes),
+                android.graphics.drawable.Icon.createWithResource(this, iconRes),
                 mainExecutor
-            ) { }
-            true
+            ) { code ->
+                android.util.Log.i("MainActivity", "Quick Settings tile request for ${service.simpleName} answered $code")
+                answer(TileAddOutcome.fromResultCode(code))
+            }
         } catch (e: Exception) {
             android.util.Log.w("MainActivity", "Unable to offer the Quick Settings tile: ${e.message}")
-            false
+            answer(TileAddOutcome.UNAVAILABLE)
         }
     }
 
-    private fun requestPinCaptureWidget(): Boolean {
+    private fun requestPinCaptureWidget(kind: CaptureWidgetRenderState.Kind): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        val provider = when (kind) {
+            CaptureWidgetRenderState.Kind.RECORD -> RecordWidgetProvider::class.java
+            CaptureWidgetRenderState.Kind.WRITE -> WriteWidgetProvider::class.java
+            CaptureWidgetRenderState.Kind.BOTH -> CaptureWidgetProvider::class.java
+        }
         return try {
             val manager = getSystemService(AppWidgetManager::class.java) ?: return false
             manager.isRequestPinAppWidgetSupported &&
-                manager.requestPinAppWidget(ComponentName(this, CaptureWidgetProvider::class.java), null, null)
+                manager.requestPinAppWidget(ComponentName(this, provider), null, null)
         } catch (e: Exception) {
             android.util.Log.w("MainActivity", "Unable to request widget pin: ${e.message}")
             false

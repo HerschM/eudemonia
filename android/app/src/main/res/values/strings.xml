@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="capture_widget_label">Capture thought</string>
-    <string name="capture_widget_description">One tap to record a thought from your home screen, or the pen to write one. Tap again to stop and save a recording.</string>
-    <string name="capture_widget_record">Record</string>
+    <!-- The three home-screen widgets (user decision 2026-12-04): Record & write is the original
+         CaptureWidgetProvider, Record is the microphone alone, Write is the pen alone. -->
+    <string name="capture_widget_label">Record &amp; write</string>
+    <string name="capture_widget_description">The microphone and the pen side by side. Tap the microphone to record a thought and tap again to stop and save it, or tap the pen to write one.</string>
+    <string name="record_widget_label">Record</string>
+    <string name="record_widget_description">One tap to record a thought from your home screen. Tap again to stop and save it.</string>
+    <string name="write_widget_label">Write</string>
+    <string name="write_widget_description">One tap to write a thought from your home screen.</string>
     <!-- Idle texts of the widget layouts (previews and first render); the live texts come from CaptureWidgetRenderState. -->
     <string name="capture_widget_title">Capture a thought</string>
     <string name="capture_widget_subtitle">Tap to record</string>
     <string name="capture_widget_content_description">Record a thought</string>
     <string name="capture_tile_label">Record</string>
+    <string name="write_tile_label">Write</string>
     <!-- Content descriptions of the notification's and the widget's symbol buttons (also in
          CaptureNotificationContent and CaptureWidgetRenderState, which set them at runtime). -->
     <string name="capture_record_description">Record a thought</string>

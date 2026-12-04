@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The write-a-thought window, dark mode before Android 12 (see values/write_note_colors.xml). -->
+<resources>
+    <color name="write_note_card">#FF1F1F1F</color>
+    <color name="write_note_field">#FF2D2E30</color>
+    <color name="write_note_hairline">#FF3C4043</color>
+    <color name="write_note_text">#FFE3E3E3</color>
+    <color name="write_note_text_secondary">#FF9AA0A6</color>
+    <color name="write_note_accent">#FFE3E3E3</color>
+    <color name="write_note_on_accent">#FF1F1F1F</color>
+    <color name="write_note_disabled">#FF2D2E30</color>
+    <color name="write_note_on_disabled">#FF80868B</color>
+    <color name="write_note_selection">#40E3E3E3</color>
+</resources>
