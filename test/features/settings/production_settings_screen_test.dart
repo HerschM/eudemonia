@@ -140,7 +140,7 @@ void main() {
       expect(find.text('Keep capture ready in the background'), findsOneWidget);
       expect(
         find.text(
-            'Keeps the Record button on your lock screen and finishes transcription and notes while the app is closed.'),
+            'Instant capture from your notifications and lock screen, and your notes are finished in the background. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
         findsOneWidget,
       );
       expect(find.text('Keep App Alive in Background'), findsNothing);

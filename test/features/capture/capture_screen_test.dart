@@ -169,6 +169,39 @@ void main() {
       expect(find.byKey(const Key('capture_readiness_banner')), findsNothing);
     });
 
+    // User report 2026-12-04: the Record notification can be turned off from the notification itself
+    // (Android blocks its channel) or in the app's Settings; the banner follows what is really the case.
+    testWidgets('a notification hidden by Android shows the Open settings banner', (tester) async {
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'captureReadiness') {
+          return {'keepReady': true, 'serviceRunning': true, 'notificationBlock': 'channel'};
+        }
+        return true;
+      });
+      await pumpCapture(tester, permissions: FakePermissionGateway());
+
+      expect(find.text('Android is hiding the Record notification.'), findsOneWidget);
+
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+
+      expect(calls, contains('openCaptureNotificationSettings'));
+    });
+
+    testWidgets('no banner about notifications once the Record button is switched off in Settings', (tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'captureReadiness') {
+          return {'keepReady': false, 'serviceRunning': false, 'notificationBlock': 'channel'};
+        }
+        return null;
+      });
+      await pumpCapture(tester, permissions: FakePermissionGateway(notification: PermissionStatus.denied));
+
+      expect(find.byKey(const Key('capture_readiness_banner')), findsNothing);
+    });
+
     testWidgets('a missing microphone takes precedence over off notifications', (tester) async {
       await pumpCapture(
         tester,

@@ -9,8 +9,9 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
 /**
- * The two Quick Settings tiles (user decision 2026-12-04: "both mic and text individually"):
- * "Record" toggles a recording, "Write" only opens the compose window and so is not toggleable.
+ * The one Quick Settings tile. User decision 2026-12-04: "let's remove the write tile option
+ * altogether. the interface is not at all user friendly ... the record option is fine as it records
+ * in place." So only "Record" exists; it toggles a recording and is toggleable.
  */
 class CaptureTileManifestTest {
 
@@ -42,29 +43,35 @@ class CaptureTileManifestTest {
         return (0 until actions.length).map { (actions.item(it) as Element).android("name") }
     }
 
+    private fun tileServices(): List<Element> {
+        val services = manifest().getElementsByTagName("service")
+        return (0 until services.length).map { services.item(it) as Element }
+            .filter { it.actions().contains("android.service.quicksettings.action.QS_TILE") }
+    }
+
     @Test
-    fun bothTilesAreDeclaredWithThePermissionTheActionAndTheirLabels() {
+    fun theRecordTileIsDeclaredWithThePermissionTheActionAndItsLabel() {
         val record = service(".CaptureTileService")
-        val write = service(".WriteTileService")
 
-        for (tile in listOf(record, write)) {
-            assertEquals("android.permission.BIND_QUICK_SETTINGS_TILE", tile.android("permission"))
-            assertEquals("true", tile.android("exported"))
-            assertTrue(tile.actions().contains("android.service.quicksettings.action.QS_TILE"))
-        }
+        assertEquals("android.permission.BIND_QUICK_SETTINGS_TILE", record.android("permission"))
+        assertEquals("true", record.android("exported"))
+        assertTrue(record.actions().contains("android.service.quicksettings.action.QS_TILE"))
         assertEquals("@string/capture_tile_label", record.android("label"))
-        assertEquals("@string/write_tile_label", write.android("label"))
-        assertEquals("@drawable/ic_capture_pen", write.android("icon"))
     }
 
     @Test
-    fun onlyTheRecordTileIsToggleable() {
+    fun theRecordTileIsToggleable() {
         assertTrue(service(".CaptureTileService").isToggleable())
-        assertFalse(service(".WriteTileService").isToggleable())
+    }
+
+    // user decision 2026-12-04: the Write tile is removed altogether.
+    @Test
+    fun theRecordTileIsTheOnlyTile() {
+        assertEquals(listOf(".CaptureTileService"), tileServices().map { it.android("name") })
     }
 
     @Test
-    fun theLabelsAreRecordAndWrite() {
+    fun theLabelIsRecordAndThereIsNoWriteTileLabel() {
         val candidates = listOf(File("src/main/res/values/strings.xml"), File("app/src/main/res/values/strings.xml"))
         val strings = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(candidates.first { it.exists() }).getElementsByTagName("string")
@@ -72,6 +79,6 @@ class CaptureTileManifestTest {
             .associate { it.getAttribute("name") to it.textContent }
 
         assertEquals("Record", values["capture_tile_label"])
-        assertEquals("Write", values["write_tile_label"])
+        assertFalse(values.containsKey("write_tile_label"))
     }
 }

@@ -38,6 +38,7 @@ class CaptureNotificationFactory(private val context: Context) {
         private const val REQUEST_STOP_CAPTURE = 2
         private const val REQUEST_WRITE_NOTE = 3
         private const val REQUEST_WRITE_REPLY = 4
+        private const val REQUEST_REPOST = 5
     }
 
     fun createChannel() {
@@ -150,6 +151,8 @@ class CaptureNotificationFactory(private val context: Context) {
             .setContentTitle(content.title)
             .setContentIntent(tap)
             .setOngoing(true)
+            // Android 14+ lets the user swipe an ongoing notification away; it comes straight back.
+            .setDeleteIntent(CaptureNotificationReposter.pendingIntent(context, REQUEST_REPOST))
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)

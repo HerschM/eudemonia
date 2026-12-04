@@ -85,19 +85,6 @@
                 android:value="true" />
         </service>
 
-        <!-- Quick Settings tile: write a thought. Opens the compose window and closes the panel; it is not
-             a toggle, so it has no on/off state. -->
-        <service
-            android:name=".WriteTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_capture_pen"
-            android:label="@string/write_tile_label"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
-
         <receiver
             android:name=".CaptureNotificationRestorer"
             android:exported="false">
@@ -111,6 +98,12 @@
              the notification's explicit PendingIntent; it never starts an activity or a service. -->
         <receiver
             android:name=".WrittenNoteReplyReceiver"
+            android:exported="false" />
+
+        <!-- Puts the capture notification back when the user swipes it away (possible since Android 14).
+             Reached only through the notification's delete intent. -->
+        <receiver
+            android:name=".CaptureNotificationReposter"
             android:exported="false" />
 
         <receiver

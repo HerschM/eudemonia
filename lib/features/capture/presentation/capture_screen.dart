@@ -314,10 +314,18 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           message = 'Microphone access is needed to capture thoughts.';
           action = 'Allow';
           onAction = permService.requestMicrophone;
+        } else if (!status.needsNotificationAttention) {
+          // Nothing is missing, or the user switched the Record button off in Settings (their choice).
+          return const SizedBox.shrink();
         } else if (!status.areNotificationsEnabled) {
           message = 'Notifications are off, so the Record button on your lock screen is hidden.';
           action = 'Turn on';
           onAction = permService.requestNotifications;
+        } else if (status.notificationBlock != CaptureNotificationBlock.none) {
+          // Turned off from the notification itself: only Android's own page can turn it back on.
+          message = 'Android is hiding the Record notification.';
+          action = 'Open settings';
+          onAction = permService.openCaptureNotificationSettings;
         } else {
           return const SizedBox.shrink();
         }

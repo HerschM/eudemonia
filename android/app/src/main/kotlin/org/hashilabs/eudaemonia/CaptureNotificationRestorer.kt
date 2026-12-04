@@ -23,9 +23,11 @@ class CaptureNotificationRestorer : BroadcastReceiver() {
     companion object {
         private const val TAG = "CaptureNotifRestorer"
 
-        /** Posts the idle Record notification if the app may record and may notify. */
+        /** Posts the idle Record notification if the user keeps capture ready and the app may record and notify. */
         fun postIdleNotification(context: Context) {
             try {
+                // User report 2026-12-04: the user switched the Record notification off in Settings.
+                if (!CaptureServiceRules.postsIdleNotification(CaptureReadinessPreference.isOn(context))) return
                 if (!isGranted(context, Manifest.permission.RECORD_AUDIO)) return
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     !isGranted(context, Manifest.permission.POST_NOTIFICATIONS)

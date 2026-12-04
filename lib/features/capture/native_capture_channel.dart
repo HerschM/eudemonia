@@ -57,11 +57,10 @@ class PendingCapture {
   }
 }
 
-/// The Quick Settings tiles the app can ask Android to add. The names are what the channel sends.
-enum CaptureTile { record, write }
-
-/// What Android answered to a request to add a [CaptureTile]. The names are what native sends.
-enum TileAddResult { added, alreadyAdded, notAdded, unavailable }
+/// What Android answered to a request to add the Record tile to Quick Settings. The names are what native sends.
+/// [notAdded] is a refusal in the dialog; [blocked] is Android answering "not added" without a
+/// dialog, which it does after a few refusals (user report 2026-12-04).
+enum TileAddResult { added, alreadyAdded, notAdded, blocked, unavailable }
 
 /// The home-screen widgets the app offers: the microphone alone, the pen alone, or both. The names
 /// are what the channel sends.
@@ -164,12 +163,12 @@ class NativeCaptureChannel {
     }
   }
 
-  /// Offers to add a Quick Settings tile and says what the system answered. Android shows no
-  /// dialog when the tile is already there; it only reports [TileAddResult.alreadyAdded]. Anything
-  /// unexpected (before Android 13, no native side, an error) is [TileAddResult.unavailable].
-  Future<TileAddResult> requestAddTile(CaptureTile tile) async {
+  /// Offers to add the Record tile to Quick Settings and says what the system answered. Android
+  /// shows no dialog when the tile is already there; it only reports [TileAddResult.alreadyAdded].
+  /// Anything unexpected (before Android 13, no native side, an error) is [TileAddResult.unavailable].
+  Future<TileAddResult> requestAddTile() async {
     try {
-      final answer = await _channel.invokeMethod<String>('requestAddTile', {'tile': tile.name});
+      final answer = await _channel.invokeMethod<String>('requestAddTile');
       return TileAddResult.values.asNameMap()[answer] ?? TileAddResult.unavailable;
     } on MissingPluginException {
       return TileAddResult.unavailable;

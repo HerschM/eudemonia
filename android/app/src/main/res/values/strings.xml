@@ -13,7 +13,6 @@
     <string name="capture_widget_subtitle">Tap to record</string>
     <string name="capture_widget_content_description">Record a thought</string>
     <string name="capture_tile_label">Record</string>
-    <string name="write_tile_label">Write</string>
     <!-- Content descriptions of the notification's and the widget's symbol buttons (also in
          CaptureNotificationContent and CaptureWidgetRenderState, which set them at runtime). -->
     <string name="capture_record_description">Record a thought</string>

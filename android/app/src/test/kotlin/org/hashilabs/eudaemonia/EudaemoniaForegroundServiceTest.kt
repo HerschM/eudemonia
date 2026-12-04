@@ -137,6 +137,85 @@ class EudaemoniaForegroundServiceTest {
         assertEquals(CaptureState(isRecording = true, startedAtMs = 99L), notifiedState)
     }
 
+    // User report 2026-12-04: with `Keep capture ready in the background` off the service exists only
+    // for a recording.
+
+    @Test
+    fun testChoiceOffStartCaptureEntersForegroundThenRecordsAndIsNotStopped() {
+        service.keepReady = { false }
+
+        val result = service.onStartCommand(intentFor(ForegroundServiceCoordinator.ACTION_START_CAPTURE), 0, 1)
+
+        assertEquals(Service.START_STICKY, result)
+        assertEquals(listOf("foreground", "start"), calls)
+        assertTrue(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testChoiceOffServiceStopsWhenTheRecordingEnds() {
+        service.keepReady = { false }
+        capture.state = CaptureState(isRecording = true, startedAtMs = 5L)
+        service.onStartCommand(null, 0, 1)
+        assertTrue(EudaemoniaForegroundService.isRunning)
+
+        capture.state = CaptureState.IDLE
+        capture.listeners.single().onStateChanged(CaptureState.IDLE)
+
+        assertFalse(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testChoiceOffServiceStaysWhileARecordingContinues() {
+        service.keepReady = { false }
+        service.onStartCommand(intentFor(ForegroundServiceCoordinator.ACTION_START_CAPTURE), 0, 1)
+
+        capture.listeners.single().onStateChanged(CaptureState(isRecording = true, startedAtMs = 5L))
+
+        assertTrue(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testChoiceOffPlainStartEntersForegroundThenStops() {
+        service.keepReady = { false }
+
+        val result = service.onStartCommand(null, 0, 1)
+
+        assertEquals(Service.START_NOT_STICKY, result)
+        // The foreground is entered first: the caller used startForegroundService().
+        assertEquals(listOf("foreground"), calls)
+        assertFalse(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testChoiceOffPlainStartDuringARecordingKeepsTheService() {
+        service.keepReady = { false }
+        capture.state = CaptureState(isRecording = true, startedAtMs = 7L)
+
+        val result = service.onStartCommand(null, 0, 1)
+
+        assertEquals(Service.START_STICKY, result)
+        assertTrue(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testChoiceOnNeverStopsWhenIdle() {
+        service.keepReady = { true }
+        service.onStartCommand(null, 0, 1)
+
+        capture.listeners.single().onStateChanged(CaptureState.IDLE)
+
+        assertTrue(EudaemoniaForegroundService.isRunning)
+    }
+
+    @Test
+    fun testTheChoiceDefaultsToOnWithoutStoredPreferences() {
+        // The unit-test platform has no preferences; a failed read counts as on.
+        val result = service.onStartCommand(null, 0, 1)
+
+        assertEquals(Service.START_STICKY, result)
+        assertTrue(EudaemoniaForegroundService.isRunning)
+    }
+
     @Test
     fun testServiceNeverHoldsCaptureBeforeOnCreate() {
         val fresh = EudaemoniaForegroundService()

@@ -14,7 +14,8 @@ class PermissionsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final permStatusAsync = ref.watch(backgroundPermissionStatusProvider);
     final status = permStatusAsync.value;
-    final needsAttention = status != null && (!status.isMicrophoneGranted || !status.areNotificationsEnabled);
+    // A user who switched the Record button off in Settings is not nagged about notifications.
+    final needsAttention = status != null && (!status.isMicrophoneGranted || status.needsNotificationAttention);
     return CollapsibleSettingsSection(
       headerKey: const Key('settings_permissions_header'),
       title: 'PERMISSIONS',
@@ -55,15 +56,22 @@ class PermissionsSection extends ConsumerWidget {
                     const Divider(color: AppColors.borderSubtle, height: 16),
                     _PermissionRow(
                       key: const Key('settings_notifications_row'),
-                      granted: status.areNotificationsEnabled,
+                      granted: status.areNotificationsEnabled && status.notificationBlock == CaptureNotificationBlock.none,
                       grantedIcon: Icons.check_circle,
                       missingIcon: Icons.notifications_off,
                       title: 'Notifications (lock-screen Record button)',
-                      subtitle: status.areNotificationsEnabled
-                          ? 'Start a capture from the lock screen.'
-                          : 'Turn on to show the Record button on your lock screen.',
+                      subtitle: !status.areNotificationsEnabled
+                          ? 'Turn on to show the Record button on your lock screen.'
+                          : status.notificationBlock != CaptureNotificationBlock.none
+                              ? "The Capture notification is turned off in Android's settings. Tap to open them."
+                              : 'Start a capture from the lock screen.',
+                      // Permission granted but blocked: only Android's page can undo it (user report 2026-12-04).
                       onTap: () async {
-                        await permService.requestNotifications();
+                        if (status.areNotificationsEnabled && status.notificationBlock != CaptureNotificationBlock.none) {
+                          await permService.openCaptureNotificationSettings();
+                        } else {
+                          await permService.requestNotifications();
+                        }
                         ref.invalidate(backgroundPermissionStatusProvider);
                       },
                     ),

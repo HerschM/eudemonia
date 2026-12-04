@@ -125,17 +125,14 @@ class FakeNativeCaptureChannel implements NativeCaptureChannel {
     return pinSucceeds;
   }
 
-  /// What the system answers to each tile request; every tap is recorded in [tileRequests].
-  final Map<CaptureTile, TileAddResult> tileAnswers = {
-    CaptureTile.record: TileAddResult.added,
-    CaptureTile.write: TileAddResult.added,
-  };
-  final List<CaptureTile> tileRequests = [];
+  /// What the system answers to a request to add the Record tile; every tap is counted in [tileRequests].
+  TileAddResult tileAnswer = TileAddResult.added;
+  int tileRequests = 0;
 
   @override
-  Future<TileAddResult> requestAddTile(CaptureTile tile) async {
-    tileRequests.add(tile);
-    return tileAnswers[tile]!;
+  Future<TileAddResult> requestAddTile() async {
+    tileRequests++;
+    return tileAnswer;
   }
 }
 

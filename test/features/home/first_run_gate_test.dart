@@ -59,7 +59,7 @@ void main() {
 
     expect(find.byType(IntroductionView), findsOneWidget);
     expect(find.byType(MainNavigationShell), findsNothing);
-    expect(calls, isNot(contains('startForegroundService')));
+    expect(calls, isNot(contains('ensureCaptureService')));
   });
 
   testWidgets('finishing stores seen and shows the shell', (tester) async {

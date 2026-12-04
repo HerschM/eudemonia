@@ -6,17 +6,30 @@ import 'package:eudaemonia/features/settings/presentation/widget_chooser_sheet.d
 
 void main() {
   group('tileAddMessage', () {
-    test('says something different for each answer, naming the tile', () {
-      expect(tileAddMessage(TileAddResult.added, 'Record'), 'The Record tile is now in Quick Settings.');
-      expect(tileAddMessage(TileAddResult.alreadyAdded, 'Write'), 'The Write tile is already in Quick Settings.');
+    test('says something different for each answer, naming the Record tile', () {
+      expect(tileAddMessage(TileAddResult.added), 'The Record tile is now in Quick Settings.');
+      expect(tileAddMessage(TileAddResult.alreadyAdded), 'The Record tile is already in Quick Settings.');
+      // user report 2026-12-04: a declined dialog says only that; Android's silent refusal gets its own text.
+      expect(tileAddMessage(TileAddResult.notAdded), 'The Record tile was not added.');
       expect(
-        tileAddMessage(TileAddResult.notAdded, 'Write'),
-        'Not added. You can also open Quick Settings, tap the pencil and drag "Write" into your tiles.',
+        tileAddMessage(TileAddResult.blocked),
+        'Android has stopped offering the Record tile because the request was declined a few times. '
+        'To add it, swipe down twice from the top, tap the pencil and drag "Record" up.',
       );
       expect(
-        tileAddMessage(TileAddResult.unavailable, 'Record'),
+        tileAddMessage(TileAddResult.unavailable),
         'Open Quick Settings, tap the pencil, then drag "Record" into your tiles.',
       );
+    });
+
+    test('names the Record tile in every answer and never a Write tile', () {
+      // user decision 2026-12-04: "let's remove the write tile option altogether."
+      final texts = {for (final result in TileAddResult.values) tileAddMessage(result)};
+      expect(texts, hasLength(TileAddResult.values.length));
+      for (final result in TileAddResult.values) {
+        expect(tileAddMessage(result), contains('Record'), reason: result.name);
+        expect(tileAddMessage(result), isNot(contains('Write')), reason: result.name);
+      }
     });
   });
 

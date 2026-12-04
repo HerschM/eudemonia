@@ -1,5 +1,6 @@
 package org.hashilabs.eudaemonia
 
+import android.app.NotificationManager
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
@@ -8,6 +9,7 @@ import android.os.Bundle
 import android.window.OnBackInvokedCallback
 import android.window.OnBackInvokedDispatcher
 import androidx.annotation.RequiresApi
+import androidx.core.app.NotificationManagerCompat
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -38,6 +40,11 @@ class MainActivity: FlutterActivity() {
     private var captureListener: CaptureListener? = null
     private var writtenNoteListener: (() -> Unit)? = null
     private var modelFilesChannel: ModelFilesChannel? = null
+
+    /** A Quick Settings tile request is waiting for Android's answer; see [requestAddRecordTile]. */
+    private var tileRequestPending = false
+    /** The window lost focus since that request started, so Android showed its dialog. */
+    private var tileDialogShown = false
 
     /** Receives Back at the root under predictive back; see [onCreate]. Null before Android 13. */
     private val rootBackCallback: OnBackInvokedCallback? =
@@ -78,16 +85,23 @@ class MainActivity: FlutterActivity() {
         
         methodChannel?.setMethodCallHandler { call, result ->
             when (call.method) {
-                "startForegroundService" -> {
-                    result.success(startCaptureServiceOrRequestPermissions())
-                }
-                "stopForegroundService" -> {
-                    val serviceIntent = Intent(this, EudaemoniaForegroundService::class.java).apply {
-                        action = ForegroundServiceCoordinator.ACTION_STOP
+                "ensureCaptureService" -> result.success(ensureCaptureService())
+                "setKeepCaptureReady" -> {
+                    val on = call.argument<Boolean>("on")
+                    if (on == null) {
+                        result.error("INVALID_ARGUMENT", "The argument 'on' is required", null)
+                    } else {
+                        result.success(setKeepCaptureReady(on))
                     }
-                    startService(serviceIntent)
-                    result.success(true)
                 }
+                "captureReadiness" -> result.success(
+                    mapOf(
+                        "keepReady" to CaptureReadinessPreference.isOn(applicationContext),
+                        "serviceRunning" to EudaemoniaForegroundService.isRunning,
+                        "notificationBlock" to captureNotificationBlock().wire
+                    )
+                )
+                "openCaptureNotificationSettings" -> result.success(openCaptureNotificationSettings())
                 "isForegroundServiceRunning" -> {
                     result.success(EudaemoniaForegroundService.isRunning)
                 }
@@ -171,9 +185,79 @@ class MainActivity: FlutterActivity() {
         return micGranted && startCaptureService()
     }
 
-    private fun startCaptureService(): Boolean {
+    /**
+     * The launch call. With `Keep capture ready in the background` on it is [startCaptureServiceOrRequestPermissions];
+     * with it off (user report 2026-12-04) nothing is started, but the microphone permission is still
+     * asked for, because the in-app Record button needs it. Answers whether the service was started.
+     */
+    private fun ensureCaptureService(): Boolean {
+        if (CaptureReadinessPreference.isOn(applicationContext)) return startCaptureServiceOrRequestPermissions()
+        if (!isGranted(android.Manifest.permission.RECORD_AUDIO)) {
+            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), CAPTURE_PERMISSIONS_REQUEST_CODE)
+        }
+        return false
+    }
+
+    /** Stores the choice and applies it: on starts the service (and asks for permissions), off stops it. */
+    private fun setKeepCaptureReady(on: Boolean): Boolean {
+        CaptureReadinessPreference.set(applicationContext, on)
+        // The tile is greyed out while the choice is off (it cannot record then).
+        CaptureTileService.requestRefresh(applicationContext)
+        if (on) return startCaptureServiceOrRequestPermissions()
+        try {
+            startService(Intent(this, EudaemoniaForegroundService::class.java).apply {
+                action = ForegroundServiceCoordinator.ACTION_STOP
+            })
+            // A plain notification posted while the service was not running is not the service's to remove.
+            getSystemService(NotificationManager::class.java)?.cancel(EudaemoniaForegroundService.NOTIFICATION_ID)
+        } catch (e: Exception) {
+            android.util.Log.w("MainActivity", "Unable to stop the capture service: ${e.message}")
+        }
+        return true
+    }
+
+    /** Why Android may hide the Record notification; see [CaptureNotificationBlock]. */
+    private fun captureNotificationBlock(): CaptureNotificationBlock = try {
+        val importance = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            getSystemService(NotificationManager::class.java)
+                ?.getNotificationChannel(EudaemoniaForegroundService.CHANNEL_ID)?.importance
+        } else {
+            null
+        }
+        CaptureNotificationBlock.from(NotificationManagerCompat.from(this).areNotificationsEnabled(), importance)
+    } catch (e: Exception) {
+        android.util.Log.w("MainActivity", "Unable to read the notification block: ${e.message}")
+        CaptureNotificationBlock.NONE
+    }
+
+    /**
+     * Opens Android's page for the Record notification: its own channel when only that is off, the
+     * app's notification page otherwise, the app's details before Android 8. Started from the user's tap
+     * on the visible activity; answers false when no screen took it.
+     */
+    private fun openCaptureNotificationSettings(): Boolean {
+        val intent = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null))
+        } else if (captureNotificationBlock() == CaptureNotificationBlock.CHANNEL) {
+            Intent(android.provider.Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+                .putExtra(android.provider.Settings.EXTRA_CHANNEL_ID, EudaemoniaForegroundService.CHANNEL_ID)
+        } else {
+            Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
+        }
+        return try {
+            startActivity(intent)
+            true
+        } catch (e: Exception) {
+            android.util.Log.w("MainActivity", "Unable to open the notification settings: ${e.message}")
+            false
+        }
+    }
+
+    private fun startCaptureService(action: String = ForegroundServiceCoordinator.ACTION_START): Boolean {
         val serviceIntent = Intent(this, EudaemoniaForegroundService::class.java).apply {
-            action = ForegroundServiceCoordinator.ACTION_START
+            this.action = action
         }
         return try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -197,7 +281,8 @@ class MainActivity: FlutterActivity() {
         if (requestCode == CAPTURE_PERMISSIONS_REQUEST_CODE &&
             isGranted(android.Manifest.permission.RECORD_AUDIO)
         ) {
-            startCaptureService()
+            // With the choice off a plain start would only make the service leave again.
+            if (CaptureReadinessPreference.isOn(applicationContext)) startCaptureService()
             // Widgets drawn without the permission open the app; let them record directly now.
             CaptureWidgetUpdater.renderAll(applicationContext, captureCore.state)
         }
@@ -254,7 +339,13 @@ class MainActivity: FlutterActivity() {
                     result.success(CaptureChannelCodec.encodeState(CaptureState.IDLE))
                     return
                 }
-                startCaptureService()
+                // With the choice off the service exists only for this recording: it is asked to record
+                // too (starting is idempotent), so a plain start that finds nothing recording yet
+                // cannot make it leave before the recorder is up.
+                startCaptureService(
+                    if (CaptureReadinessPreference.isOn(applicationContext)) ForegroundServiceCoordinator.ACTION_START
+                    else ForegroundServiceCoordinator.ACTION_START_CAPTURE
+                )
                 captureCore.start { state -> result.success(CaptureChannelCodec.encodeState(state)) }
             }
             // The saved file is not returned here; it always arrives through onCaptureSaved.
@@ -265,29 +356,31 @@ class MainActivity: FlutterActivity() {
             "requestPinWidget" -> result.success(
                 requestPinCaptureWidget(CaptureWidgetRenderState.Kind.fromWire(call.argument<String>("kind")))
             )
-            "requestAddTile" -> when (call.argument<String>("tile")) {
-                "write" -> requestAddTile(result, WriteTileService::class.java, R.string.write_tile_label, R.drawable.ic_capture_pen)
-                else -> requestAddTile(result, CaptureTileService::class.java, R.string.capture_tile_label, R.drawable.ic_stat_capture)
-            }
+            "requestAddTile" -> requestAddRecordTile(result)
             else -> result.notImplemented()
         }
     }
 
     /**
-     * Offers to add one of our tiles ("Record" or "Write") to Quick Settings (Android 13+) and answers
-     * [result] with the [TileAddOutcome.wire] of what the system said, exactly once. When the tile is
-     * already there the system shows no dialog and only reports it (user report 2026-12-04), so the
-     * answer is what lets Settings say so. The raw code is logged to diagnose a silent denial.
+     * Offers to add our "Record" tile to Quick Settings (Android 13+) and answers
+     * [result] with the [TileAddOutcome.wire] of what the system said, exactly once.
+     *
+     * User report 2026-12-04: after a few refusals Android answers every request with "not added" at
+     * once, without a dialog and before it checks whether the tile is there. So a tile the app knows
+     * is added ([QuickTilePresence]) is answered here without asking, and a refusal is told apart
+     * by whether the dialog took the window focus ([dialogShown]) before the answer.
      */
-    private fun requestAddTile(
-        result: MethodChannel.Result,
-        service: Class<*>,
-        labelRes: Int,
-        iconRes: Int
-    ) {
+    private fun requestAddRecordTile(result: MethodChannel.Result) {
         val answered = java.util.concurrent.atomic.AtomicBoolean(false)
         fun answer(outcome: TileAddOutcome) {
+            if (outcome == TileAddOutcome.ADDED || outcome == TileAddOutcome.ALREADY_ADDED) {
+                QuickTilePresence.markAdded(applicationContext)
+            }
             if (answered.compareAndSet(false, true)) result.success(outcome.wire)
+        }
+        if (QuickTilePresence.isAdded(applicationContext)) {
+            answer(TileAddOutcome.ALREADY_ADDED)
+            return
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             answer(TileAddOutcome.UNAVAILABLE)
@@ -299,19 +392,46 @@ class MainActivity: FlutterActivity() {
                 answer(TileAddOutcome.UNAVAILABLE)
                 return
             }
+            tileRequestPending = true
+            tileDialogShown = false
             statusBar.requestAddTileService(
-                ComponentName(this, service),
-                getString(labelRes),
-                android.graphics.drawable.Icon.createWithResource(this, iconRes),
+                ComponentName(this, CaptureTileService::class.java),
+                getString(R.string.capture_tile_label),
+                android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_stat_capture),
                 mainExecutor
             ) { code ->
-                android.util.Log.i("MainActivity", "Quick Settings tile request for ${service.simpleName} answered $code")
-                answer(TileAddOutcome.fromResultCode(code))
+                tileRequestPending = false
+                val dialogShown = tileDialogShown
+                android.util.Log.i(
+                    "MainActivity",
+                    "Quick Settings tile request for the Record tile answered $code (dialogShown $dialogShown)"
+                )
+                answer(TileAddOutcome.from(code, dialogShown))
             }
         } catch (e: Exception) {
+            tileRequestPending = false
             android.util.Log.w("MainActivity", "Unable to offer the Quick Settings tile: ${e.message}")
             answer(TileAddOutcome.UNAVAILABLE)
         }
+    }
+
+    /**
+     * A real "add tile" dialog takes the window focus before the user can answer; Android's silent
+     * refusal comes back before any focus change. Only watched while a request is pending.
+     */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus && tileRequestPending) tileDialogShown = true
+    }
+
+    /**
+     * Safety net for the capture notification: should it be missing while the capture service runs
+     * (swiped away on Android 14+ and not put back by [CaptureNotificationReposter]), opening the
+     * app posts it again.
+     */
+    override fun onResume() {
+        super.onResume()
+        if (EudaemoniaForegroundService.isRunning) CaptureNotificationReposter.repost(applicationContext)
     }
 
     private fun requestPinCaptureWidget(kind: CaptureWidgetRenderState.Kind): Boolean {

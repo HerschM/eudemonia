@@ -101,35 +101,35 @@ void main() {
     });
   });
 
-  group('Quick Settings tiles', () {
-    test('requestAddTile sends the tile and maps each wire answer', () async {
+  group('Quick Settings Record tile', () {
+    test('requestAddTile sends no tile argument and maps each wire answer', () async {
       for (final (wire, expected) in [
         ('added', TileAddResult.added),
         ('alreadyAdded', TileAddResult.alreadyAdded),
         ('notAdded', TileAddResult.notAdded),
+        ('blocked', TileAddResult.blocked), // user report 2026-12-04
         ('unavailable', TileAddResult.unavailable),
       ]) {
         mockNative((call) async => wire);
-        expect(await native.requestAddTile(CaptureTile.write), expected, reason: wire);
+        expect(await native.requestAddTile(), expected, reason: wire);
       }
       expect(calls.map((c) => c.method).toSet(), {'requestAddTile'});
-      expect(calls.map((c) => c.arguments), everyElement({'tile': 'write'}));
-      mockNative((call) async => 'added');
-      await native.requestAddTile(CaptureTile.record);
-      expect(calls.last.arguments, {'tile': 'record'});
+      // user decision 2026-12-04 ("let's remove the write tile option altogether"): there is one tile,
+      // so the request carries no tile argument.
+      expect(calls.map((c) => c.arguments), everyElement(isNull));
     });
 
     test('an unknown or missing answer is unavailable', () async {
       mockNative((call) async => 'sideways');
-      expect(await native.requestAddTile(CaptureTile.record), TileAddResult.unavailable);
+      expect(await native.requestAddTile(), TileAddResult.unavailable);
       mockNative((call) async => null);
-      expect(await native.requestAddTile(CaptureTile.record), TileAddResult.unavailable);
+      expect(await native.requestAddTile(), TileAddResult.unavailable);
     });
 
     test('without a platform implementation or on a platform error the tile is unavailable', () async {
-      expect(await native.requestAddTile(CaptureTile.write), TileAddResult.unavailable);
+      expect(await native.requestAddTile(), TileAddResult.unavailable);
       mockNative((call) async => throw PlatformException(code: 'boom'));
-      expect(await native.requestAddTile(CaptureTile.write), TileAddResult.unavailable);
+      expect(await native.requestAddTile(), TileAddResult.unavailable);
     });
   });
 

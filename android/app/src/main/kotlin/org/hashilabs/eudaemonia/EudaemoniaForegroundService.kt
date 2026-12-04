@@ -32,6 +32,12 @@ class EudaemoniaForegroundService : Service() {
     /** Enters the foreground showing [CaptureState]; false if the system refused. */
     internal var foregroundStarter: (CaptureState) -> Boolean = { state -> enterForeground(state) }
 
+    /**
+     * The user's choice `Keep capture ready in the background` (user report 2026-12-04). While it is
+     * off the service exists only for a recording: see [stopWhenIdle].
+     */
+    internal var keepReady: () -> Boolean = { CaptureReadinessPreference.isOn(applicationContext ?: this) }
+
     private val notificationFactory by lazy { CaptureNotificationFactory(this) }
 
     /** The notification has a lock-screen form; it is posted again each time the lock state flips. */
@@ -39,7 +45,7 @@ class EudaemoniaForegroundService : Service() {
 
     private val captureListener = object : CaptureListener {
         override fun onStateChanged(state: CaptureState) {
-            updateNotification(state)
+            if (!stopWhenIdle(state)) updateNotification(state)
         }
     }
 
@@ -63,13 +69,7 @@ class EudaemoniaForegroundService : Service() {
         if (action == ForegroundServiceCoordinator.ACTION_STOP) {
             // A recording must not outlive the foreground service that keeps it legitimate.
             capture?.stop()
-            coordinator.handleCommand(action)
-            try {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-            } catch (_: Exception) {}
-            try {
-                stopSelf()
-            } catch (_: Exception) {}
+            leaveForeground()
             return START_NOT_STICKY
         }
 
@@ -92,17 +92,37 @@ class EudaemoniaForegroundService : Service() {
 
         // A tap that changes nothing (for example Stop on a widget left showing a recording by
         // a killed process) emits no state change, so the surfaces are redrawn from the result.
+        // With the choice off, the service leaves from there once no recording runs; a start is
+        // judged on the state it leads to, not on the one before it.
         when (action) {
             ForegroundServiceCoordinator.ACTION_START_CAPTURE -> capture?.start { refreshSurfaces(it) }
             ForegroundServiceCoordinator.ACTION_STOP_CAPTURE -> capture?.stop { refreshSurfaces(it) }
             else -> refreshSurfaces(currentState)
         }
-        return START_STICKY
+        return if (isRunning) START_STICKY else START_NOT_STICKY
     }
 
     private fun refreshSurfaces(state: CaptureState) {
-        updateNotification(state)
+        if (!stopWhenIdle(state)) updateNotification(state)
         CaptureWidgetUpdater.renderAll(applicationContext ?: this, state)
+    }
+
+    /** With the choice off and nothing recording, leaves the foreground and stops; true if it did. */
+    private fun stopWhenIdle(state: CaptureState): Boolean {
+        if (!CaptureServiceRules.stopsWhenIdle(keepReady(), state.isRecording)) return false
+        leaveForeground()
+        return true
+    }
+
+    /** Takes the notification down with the foreground state and stops the service. */
+    private fun leaveForeground() {
+        coordinator.handleCommand(ForegroundServiceCoordinator.ACTION_STOP)
+        try {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } catch (_: Exception) {}
+        try {
+            stopSelf()
+        } catch (_: Exception) {}
     }
 
     private fun enterForeground(state: CaptureState): Boolean =

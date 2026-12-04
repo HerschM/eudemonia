@@ -28,12 +28,12 @@ void main() {
     await shell.pump(tester, clusters: [shellTestCluster(1)], initialIndex: 1);
 
     expect(find.byType(CaptureScreen), findsNothing, reason: 'the Capture page is not built until it is visited');
-    expect(calls, contains('startForegroundService'));
+    expect(calls, contains('ensureCaptureService'));
   });
 
   testWidgets('opening on Capture starts it too, once', (tester) async {
     await shell.pump(tester);
 
-    expect(calls.where((m) => m == 'startForegroundService'), hasLength(1));
+    expect(calls.where((m) => m == 'ensureCaptureService'), hasLength(1));
   });
 }

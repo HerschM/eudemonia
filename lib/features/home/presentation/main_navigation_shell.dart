@@ -59,7 +59,7 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
       // The capture service keeps the Record button ready and lets transcription and Synthesis
       // finish after the app is left. Started here, not by a screen: the shell may open on
       // Synthesis and never build the Capture screen.
-      ref.read(backgroundPermissionServiceProvider).startForegroundService();
+      ref.read(backgroundPermissionServiceProvider).ensureCaptureService();
       _publishSelectedTab();
       if (ref.read(shouldOfferModelSetupProvider)) _offerModelSetup();
     });

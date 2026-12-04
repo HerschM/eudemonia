@@ -7,6 +7,7 @@ import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
 import 'package:eudaemonia/features/settings/settings_screen.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 import '../capture/capture_test_doubles.dart';
 import 'fake_permission_gateway.dart';
@@ -22,10 +23,12 @@ void main() {
     late FakePermissionGateway permissions;
     late FakeNativeCaptureChannel capture;
     bool mockForegroundRunning = false;
+    Object? readiness;
 
     setUp(() {
       methodCalls = [];
       mockForegroundRunning = false;
+      readiness = null;
       permissions = FakePermissionGateway(
         microphone: PermissionStatus.denied,
         notification: PermissionStatus.denied,
@@ -38,6 +41,8 @@ void main() {
         switch (call.method) {
           case 'isForegroundServiceRunning':
             return mockForegroundRunning;
+          case 'captureReadiness':
+            return readiness;
           default:
             return null;
         }
@@ -205,45 +210,244 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
-    testWidgets('the Write tile row sits under the Record tile row', (tester) async {
+    // user decision 2026-12-04: "let's remove the write tile option altogether. the interface is not at
+    // all user friendly ... the record option is fine as it records in place."
+    testWidgets('one Record tile row asks directly; there is no Write tile anywhere', (tester) async {
       await pumpSettings(tester);
-      await showRow(tester, 'settings_add_write_tile_row');
+      await showRow(tester, 'settings_tiles_row');
 
+      expect(find.byKey(const Key('settings_tiles_row')), findsOneWidget);
       expect(find.text('Add Record tile to Quick Settings'), findsOneWidget);
-      expect(find.text('Add Write tile to Quick Settings'), findsOneWidget);
+      expect(find.text('One swipe and one tap records a thought, also on the lock screen.'), findsOneWidget);
+      expect(find.text('Add a Quick Settings tile'), findsNothing);
+      expect(find.textContaining('Write tile'), findsNothing);
+      expect(find.byKey(const Key('settings_add_write_tile_row')), findsNothing);
+      expect(capture.tileRequests, 0);
+    });
+
+    // user report 2026-12-04: a tile request is never silent. The tap says what Android answered.
+    for (final (result, text) in [
+      (TileAddResult.added, 'The Record tile is now in Quick Settings.'),
+      (TileAddResult.alreadyAdded, 'The Record tile is already in Quick Settings.'),
+      (TileAddResult.notAdded, 'The Record tile was not added.'),
+      (
+        TileAddResult.blocked,
+        'Android has stopped offering the Record tile because the request was declined a few times. '
+            'To add it, swipe down twice from the top, tap the pencil and drag "Record" up.'
+      ),
+      (TileAddResult.unavailable, 'Open Quick Settings, tap the pencil, then drag "Record" into your tiles.'),
+    ]) {
+      testWidgets('tapping the tile row answered ${result.name} says so and opens no sheet', (tester) async {
+        capture.tileAnswer = result;
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_tiles_row');
+
+        await tester.tap(find.byKey(const Key('settings_tiles_row')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        expect(capture.tileRequests, 1);
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(find.text(text), findsOneWidget);
+        expect(find.textContaining('Write tile'), findsNothing);
+      });
+    }
+
+    // user report 2026-12-04: the switch is the user's stored choice and says why the Record button
+    // is not there; the Notifications row can open Android's page for a blocked channel.
+    Map<String, Object?> readinessOf({bool keepReady = true, String block = 'none'}) =>
+        {'keepReady': keepReady, 'serviceRunning': keepReady, 'notificationBlock': block};
+
+    SwitchListTile keepReadySwitch(WidgetTester tester) =>
+        tester.widget<SwitchListTile>(find.byKey(const Key('settings_keep_ready_switch')));
+
+    Icon keepReadyIcon(WidgetTester tester) => tester.widget<Icon>(find.descendant(
+        of: find.byKey(const Key('settings_keep_ready_switch')), matching: find.byType(Icon)));
+
+    Finder keepReadyText(String text) =>
+        find.descendant(of: find.byKey(const Key('settings_keep_ready_switch')), matching: find.text(text));
+
+    Iterable<String> nativeCalls() => methodCalls.map((c) => c.method).where((m) => m != 'captureReadiness');
+
+    testWidgets('the Record button shown: switch on, cloud_done in the accent, the usual subtitle', (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf();
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      expect(find.text('Keep capture ready in the background'), findsOneWidget);
+      expect(keepReadySwitch(tester).value, isTrue);
+      expect(keepReadyIcon(tester).icon, Icons.cloud_done);
+      expect(keepReadyIcon(tester).color, AppColors.accentCapture);
       expect(
-        tester.getTopLeft(find.byKey(const Key('settings_add_write_tile_row'))).dy,
-        greaterThan(tester.getTopLeft(find.byKey(const Key('settings_add_tile_row'))).dy),
+        keepReadyText(
+            'Instant capture from your notifications and lock screen, and your notes are finished in the background. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
+        findsOneWidget,
+      );
+      // User 2026-12-04: the switch's sentences are justified, not left-aligned.
+      final subtitle = tester.widget<Text>(find.descendant(
+        of: find.byKey(const Key('settings_keep_ready_switch')),
+        matching: find.textContaining('Instant capture from your notifications'),
+      ));
+      expect(subtitle.textAlign, TextAlign.justify);
+    });
+
+    testWidgets('the choice off: switch off, cloud_off in the secondary colour, says what still records',
+        (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf(keepReady: false);
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      expect(keepReadySwitch(tester).value, isFalse);
+      expect(keepReadyIcon(tester).icon, Icons.cloud_off);
+      expect(keepReadyIcon(tester).color, AppColors.textSecondary);
+      expect(
+        keepReadyText(
+            'Off. No background activity, which saves that bit of battery. No Record button in your notifications or on the lock screen, and notes are only processed while the app is open. The app and the widgets still record; the Quick Settings tile needs this on.'),
+        findsOneWidget,
       );
     });
 
-    // user report 2026-12-04: a tile request is never silent. Each row says what Android answered.
-    for (final (rowKey, tile, name) in [
-      ('settings_add_tile_row', CaptureTile.record, 'Record'),
-      ('settings_add_write_tile_row', CaptureTile.write, 'Write'),
+    for (final (name, block, notificationsGranted) in [
+      ('its channel turned off in Android', 'channel', true),
+      ('all notifications turned off in Android', 'app', true),
+      ('the notification permission missing', 'none', false),
     ]) {
-      for (final (result, text) in [
-        (TileAddResult.added, 'The $name tile is now in Quick Settings.'),
-        (TileAddResult.alreadyAdded, 'The $name tile is already in Quick Settings.'),
-        (
-          TileAddResult.notAdded,
-          'Not added. You can also open Quick Settings, tap the pencil and drag "$name" into your tiles.'
-        ),
-        (TileAddResult.unavailable, 'Open Quick Settings, tap the pencil, then drag "$name" into your tiles.'),
-      ]) {
-        testWidgets('$rowKey answered ${result.name} says so', (tester) async {
-          capture.tileAnswers[tile] = result;
-          await pumpSettings(tester);
-          await showRow(tester, rowKey);
+      testWidgets('the choice on but Android hiding the notification ($name): switch off, warning icon and subtitle',
+          (tester) async {
+        permissions = FakePermissionGateway(notification: notificationsGranted ? PermissionStatus.granted : PermissionStatus.denied);
+        readiness = readinessOf(block: block);
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_keep_ready_switch');
 
-          await tester.tap(find.byKey(Key(rowKey)));
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 100));
-
-          expect(capture.tileRequests, [tile]);
-          expect(find.text(text), findsOneWidget);
-        });
-      }
+        expect(keepReadySwitch(tester).value, isFalse);
+        expect(keepReadyIcon(tester).icon, Icons.notifications_off);
+        expect(keepReadyIcon(tester).color, AppColors.accentWarning);
+        expect(
+          keepReadyText("Android is hiding the Record notification. Turn this on to open Android's settings and allow it."),
+          findsOneWidget,
+        );
+      });
     }
+
+    testWidgets('turning the switch off stores the choice and opens nothing', (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf();
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      await tester.tap(find.byKey(const Key('settings_keep_ready_switch')));
+      await tester.pumpAndSettle();
+
+      expect(nativeCalls(), ['setKeepCaptureReady']);
+      expect(methodCalls.firstWhere((c) => c.method == 'setKeepCaptureReady').arguments, {'on': false});
+    });
+
+    testWidgets('turning it on while Android blocks the channel stores the choice then opens its settings',
+        (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf(block: 'channel');
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      await tester.tap(find.byKey(const Key('settings_keep_ready_switch')));
+      await tester.pumpAndSettle();
+
+      expect(nativeCalls(), ['setKeepCaptureReady', 'openCaptureNotificationSettings']);
+      expect(methodCalls.firstWhere((c) => c.method == 'setKeepCaptureReady').arguments, {'on': true});
+    });
+
+    testWidgets('turning it on after switching it off, nothing blocked, only stores the choice', (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf(keepReady: false);
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      await tester.tap(find.byKey(const Key('settings_keep_ready_switch')));
+      await tester.pumpAndSettle();
+
+      expect(nativeCalls(), ['setKeepCaptureReady']);
+      expect(methodCalls.firstWhere((c) => c.method == 'setKeepCaptureReady').arguments, {'on': true});
+    });
+
+    testWidgets('turning it on with the permission missing leaves the dialog to the native start', (tester) async {
+      permissions = FakePermissionGateway(notification: PermissionStatus.denied);
+      readiness = readinessOf(block: 'none');
+      await pumpSettings(tester);
+      await showRow(tester, 'settings_keep_ready_switch');
+
+      await tester.tap(find.byKey(const Key('settings_keep_ready_switch')));
+      await tester.pumpAndSettle();
+
+      expect(nativeCalls(), ['setKeepCaptureReady']);
+    });
+
+    testWidgets('the Notifications row of a blocked channel says so and opens Android settings on tap',
+        (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf(block: 'channel');
+      await pumpSettings(tester);
+      await openPermissions(tester);
+
+      expect(find.text("The Capture notification is turned off in Android's settings. Tap to open them."),
+          findsOneWidget);
+      expect(find.descendant(of: badgeIn('settings_notifications_row'), matching: find.text('Disabled')),
+          findsOneWidget);
+
+      await tester.ensureVisible(find.byKey(const Key('settings_notifications_row')));
+      await tester.tap(find.byKey(const Key('settings_notifications_row')));
+      await tester.pumpAndSettle();
+
+      expect(nativeCalls(), ['openCaptureNotificationSettings']);
+      expect(permissions.requested, isEmpty);
+    });
+
+    testWidgets('the Notifications row stays as it was when nothing is blocked', (tester) async {
+      permissions = FakePermissionGateway();
+      readiness = readinessOf();
+      await pumpSettings(tester);
+      await openPermissions(tester);
+
+      expect(find.text('Start a capture from the lock screen.'), findsOneWidget);
+      expect(find.descendant(of: badgeIn('settings_notifications_row'), matching: find.text('Enabled')),
+          findsOneWidget);
+    });
+
+    group('the Needs attention badge', () {
+      final badge = find.byKey(const Key('settings_permissions_attention_badge'));
+
+      testWidgets('nothing wrong: no badge', (tester) async {
+        permissions = FakePermissionGateway();
+        readiness = readinessOf();
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_permissions_header');
+        expect(badge, findsNothing);
+      });
+
+      testWidgets('the choice on and Android blocking the channel: badge', (tester) async {
+        permissions = FakePermissionGateway();
+        readiness = readinessOf(block: 'channel');
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_permissions_header');
+        expect(badge, findsOneWidget);
+      });
+
+      testWidgets('the choice off: no badge for the notification, blocked or not permitted', (tester) async {
+        permissions = FakePermissionGateway(notification: PermissionStatus.denied);
+        readiness = readinessOf(keepReady: false, block: 'channel');
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_permissions_header');
+        expect(badge, findsNothing);
+      });
+
+      testWidgets('the microphone missing: badge, whatever the choice', (tester) async {
+        permissions = FakePermissionGateway(microphone: PermissionStatus.denied);
+        readiness = readinessOf(keepReady: false);
+        await pumpSettings(tester);
+        await showRow(tester, 'settings_permissions_header');
+        expect(badge, findsOneWidget);
+      });
+    });
   });
 }
