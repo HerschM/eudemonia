@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_folder_sheet.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// What the user can do to one note in Edit mode: file it under a folder (a chooser sheet with a
-/// search field, see `NoteFolderSheet`), choose its style, edit its text, merge it into another
+/// search field, see `NoteFolderSheet`; the chip names the note's folder, `Parent › Child` for a
+/// folder inside another), choose its style, edit its text, merge it into another
 /// note, delete it, and copy it (`note_copy_button`, when [onCopy] is given). Pure presentational
 /// widget; every action is a callback. Keys, all from the session's `clusterId`:
 /// `cluster_folder_dropdown_<id>`, `style_button_<id>`, `edit_text_button_<id>`, `merge_button_<id>`
@@ -14,6 +16,9 @@ class NoteActionRow extends StatelessWidget {
 
   /// The folders to choose from; the note's own [folder] is offered even when it is not among them.
   final List<String> folderNames;
+
+  /// Each folder that is inside another, with that folder's name (see `folderParentsOf`).
+  final Map<String, String> folderParents;
 
   /// The label of the style the note is written in (or `Edited by hand`).
   final String styleLabel;
@@ -42,6 +47,7 @@ class NoteActionRow extends StatelessWidget {
     required this.onMerge,
     required this.onDelete,
     this.onCopy,
+    this.folderParents = const {},
   });
 
   @override
@@ -54,12 +60,13 @@ class NoteActionRow extends StatelessWidget {
         _ActionChip(
           key: Key('cluster_folder_dropdown_$clusterId'),
           icon: Icons.folder_outlined,
-          label: folder,
+          label: folderPathLabel(folder, folderParents),
           trailing: Icons.arrow_drop_down,
           color: AppColors.textSecondary,
           tooltip: 'Move to folder',
           onTap: () async {
-            final chosen = await NoteFolderSheet.show(context, current: folder, folderNames: folderNames);
+            final chosen = await NoteFolderSheet.show(context,
+                current: folder, folderNames: folderNames, folderParents: folderParents);
             if (chosen != null && chosen != folder) onFolderChanged(chosen);
           },
         ),

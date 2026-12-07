@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:eudaemonia/features/settings/presentation/folders_section.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import '../mock_data.dart';
+import '../preview_folder_store.dart';
 import '../preview_theme.dart';
+import '../synthesis_preview_data.dart';
 import 'model_setup_preview.dart';
 
+/// Settings with mock values. The FOLDERS section is the production [FoldersSection] and its
+/// editor, run on an in-memory folder store seeded with the two-level list of
+/// `SynthesisPreviewData.folders` and on no stored notes: adding, moving, renaming and deleting
+/// folders works as in the app until the preview closes.
 class SettingsPreview extends StatefulWidget {
   final MockSettingsConfig? initialConfig;
 
@@ -13,8 +24,39 @@ class SettingsPreview extends StatefulWidget {
 }
 
 class _SettingsPreviewState extends State<SettingsPreview> {
+  /// What the production folder list and editor read.
+  late final List<Override> _overrides = [
+    folderStoreProvider.overrideWithValue(PreviewFolderStore(SynthesisPreviewData.folders)),
+    synthesisRepositoryProvider.overrideWith(() => SynthesisRepository(const [])),
+  ];
+
+  /// The folder editor and the sheets it opens go on the nearest Navigator, which must sit below
+  /// the [ProviderScope] that holds those providers (the sheets read them): so the page has a
+  /// Navigator of its own. Its back button leaves to the one that opened this preview.
+  @override
+  Widget build(BuildContext context) {
+    return ProviderScope(
+      overrides: _overrides,
+      child: Navigator(
+        onGenerateRoute: (_) => MaterialPageRoute<void>(
+          builder: (_) => _SettingsPage(initialConfig: widget.initialConfig),
+        ),
+      ),
+    );
+  }
+}
+
+class _SettingsPage extends StatefulWidget {
+  final MockSettingsConfig? initialConfig;
+
+  const _SettingsPage({this.initialConfig});
+
+  @override
+  State<_SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<_SettingsPage> {
   late MockSettingsConfig _config;
-  late List<MockSettingsFolder> _folders;
   int _unprocessedBufferCount = 2;
   bool _memoryOpen = false;
   bool _permissionsOpen = false;
@@ -23,7 +65,6 @@ class _SettingsPreviewState extends State<SettingsPreview> {
   void initState() {
     super.initState();
     _config = widget.initialConfig ?? MockData.settingsConfig;
-    _folders = List.of(_config.folders);
   }
 
   void _triggerSynthesisNow() {
@@ -74,7 +115,7 @@ class _SettingsPreviewState extends State<SettingsPreview> {
         leading: IconButton(
           key: const Key('settings_back_button'),
           icon: const Icon(Icons.arrow_back, color: PreviewTheme.textPrimary),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
         ),
         title: const Text(
           'Settings',
@@ -88,62 +129,8 @@ class _SettingsPreviewState extends State<SettingsPreview> {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         children: [
-          // 1. Folders synthesis files notes under: tap one to edit it
-          _buildSectionHeader('FOLDERS'),
-          _buildCard(
-            padding: EdgeInsets.zero,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
-                child: Text(
-                  'Synthesis files each note in one of these folders. The description tells it what belongs there.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: PreviewTheme.textSecondary.withValues(alpha: 0.85),
-                  ),
-                ),
-              ),
-              Column(
-                key: const Key('settings_folder_list'),
-                children: [
-                  for (final folder in _folders) _buildFolderRow(folder),
-                ],
-              ),
-              const Divider(height: 1, color: PreviewTheme.borderSubtle),
-              InkWell(
-                key: const Key('settings_add_folder_row'),
-                onTap: _folders.length >= 12 ? null : () => _editFolder(null),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    children: [
-                      Icon(Icons.add,
-                          size: 20,
-                          color: _folders.length >= 12 ? PreviewTheme.textTertiary : PreviewTheme.accentAction),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Add folder',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: _folders.length >= 12 ? PreviewTheme.textTertiary : PreviewTheme.accentAction,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              if (_folders.length >= 12)
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(14, 0, 14, 14),
-                  child: Text(
-                    'You can have up to 12 folders.',
-                    style: TextStyle(fontSize: 12, color: PreviewTheme.textSecondary),
-                  ),
-                ),
-            ],
-          ),
+          // 1. Folders synthesis files notes under: the production section, two levels
+          const FoldersSection(),
           const SizedBox(height: 20),
 
           // 2. Automatic Synthesis Trigger & Batching Safeguards
@@ -628,140 +615,6 @@ class _SettingsPreviewState extends State<SettingsPreview> {
           onChanged: onChanged,
         ),
       ],
-    );
-  }
-
-  Widget _buildFolderRow(MockSettingsFolder folder) {
-    final protected = folder.name == 'Uncategorized';
-    return Column(
-      children: [
-        const Divider(height: 1, color: PreviewTheme.borderSubtle),
-        InkWell(
-          key: Key('settings_folder_row_${folder.name}'),
-          onTap: () => _editFolder(folder),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        folder.name,
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w700, color: PreviewTheme.textPrimary),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        folder.description,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            fontSize: 12, height: 1.35, color: PreviewTheme.textSecondary),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Icon(protected ? Icons.lock_outline : Icons.edit_outlined,
-                      size: 18, color: PreviewTheme.textTertiary),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Opens the folder editor sheet; [folder] null adds one. Uncategorized is read-only.
-  void _editFolder(MockSettingsFolder? folder) {
-    final protected = folder?.name == 'Uncategorized';
-    final name = TextEditingController(text: folder?.name ?? '');
-    final description = TextEditingController(text: folder?.description ?? '');
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: PreviewTheme.surfaceElevated,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(PreviewTheme.modalRadius)),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                folder == null ? 'New folder' : (protected ? folder.name : 'Edit folder'),
-                style: const TextStyle(
-                    fontSize: 16, fontWeight: FontWeight.w700, color: PreviewTheme.textPrimary),
-              ),
-              const SizedBox(height: 12),
-              if (protected) ...[
-                Text(folder!.description,
-                    style: const TextStyle(fontSize: 14, color: PreviewTheme.textPrimary)),
-                const SizedBox(height: 12),
-                const Text(
-                  'Catches whatever fits no other folder. It cannot be changed.',
-                  style: TextStyle(fontSize: 12, color: PreviewTheme.textSecondary),
-                ),
-              ] else ...[
-                TextField(
-                  controller: name,
-                  maxLength: 24,
-                  style: const TextStyle(color: PreviewTheme.textPrimary),
-                  decoration: const InputDecoration(labelText: 'Name'),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: description,
-                  maxLength: 200,
-                  minLines: 3,
-                  maxLines: 6,
-                  style: const TextStyle(color: PreviewTheme.textPrimary),
-                  decoration: const InputDecoration(labelText: 'Description'),
-                ),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  key: const Key('folder_save_button'),
-                  style: ElevatedButton.styleFrom(backgroundColor: PreviewTheme.accentAction),
-                  onPressed: () {
-                    final next = MockSettingsFolder(
-                        name: name.text.trim(), description: description.text.trim());
-                    if (next.name.isEmpty) return;
-                    setState(() {
-                      if (folder == null) {
-                        _folders.insert(_folders.length - 1, next);
-                      } else {
-                        _folders[_folders.indexOf(folder)] = next;
-                      }
-                    });
-                    Navigator.pop(ctx);
-                  },
-                  child: const Text('Save', style: TextStyle(color: Colors.white)),
-                ),
-                if (folder != null)
-                  TextButton(
-                    key: const Key('folder_delete_button'),
-                    onPressed: () {
-                      setState(() => _folders.remove(folder));
-                      Navigator.pop(ctx);
-                    },
-                    child: const Text('Delete folder', style: TextStyle(color: PreviewTheme.accentError)),
-                  ),
-              ],
-            ],
-          ),
-        ),
-      ),
     );
   }
 

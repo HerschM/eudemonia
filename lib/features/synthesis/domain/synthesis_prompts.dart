@@ -2,7 +2,11 @@
 /// Pure Dart. Wording was tuned in tool/synthesis_prompt_lab/syn.py; change both together.
 library;
 
+import 'dart:convert';
+import 'dart:math' show max;
+
 import 'folder_definition.dart';
+import 'folder_hierarchy.dart';
 import 'note_style.dart';
 import 'synthesis_model_profile.dart';
 
@@ -38,6 +42,9 @@ const String _organiseExample = 'Example:\nThoughts:\n1. Ask Dev to move the rel
     '3. Also the login button should be bigger.\n4. Slept badly, feeling low today.\n'
     'Answer:\n1: Work\n2: Personal\n3: Work\n4: Journal';
 
+/// The organise turn. Every folder is named by its label ([folderModelLabel]: a folder inside
+/// another is `Parent / Child`), in its list line and in the notes already in progress, and the
+/// reply is expected in the same labels ([buildOrganiseGrammar], [parseOrganiseReply]).
 String buildOrganisePrompt(
   List<String> thoughts, {
   List<FolderDefinition> folders = defaultFolders,
@@ -45,8 +52,10 @@ String buildOrganisePrompt(
   ChatFormat format = ChatFormat.chatml,
 }) {
   final rules = StringBuffer("Folders (each is a subject area of the speaker's life):\n");
+  final labelOf = <String, String>{};
   for (final f in folders) {
-    rules.write('- ${f.name}: ${f.description}\n');
+    labelOf[f.name] = folderModelLabel(f);
+    rules.write('- ${labelOf[f.name]}: ${f.description}\n');
   }
   rules.write('\nChoose by what the thought is about, not by whether it is a task, a reminder or an idea.\n');
 
@@ -58,8 +67,9 @@ String buildOrganisePrompt(
 
   final user = StringBuffer();
   if (openSessions.isNotEmpty) {
+    // A session of a folder that is no longer in the list keeps the name it stores.
     user.write('Notes already in progress:\n'
-        '${openSessions.map((s) => '[${s.folder}] ${s.note}').join('\n')}\n\n');
+        '${openSessions.map((s) => '[${labelOf[s.folder] ?? s.folder}] ${s.note}').join('\n')}\n\n');
   }
   user.write('Thoughts:\n${_numbered(thoughts)}\nAnswer:');
   return _wrap(format, system, user.toString());
@@ -109,18 +119,29 @@ String buildStructuredWritePrompt(List<String> thoughts, {ChatFormat format = Ch
 /// 1.2-2.1 tokens per spoken word (headings and full sentences).
 int structuredOutputBudget(int inputWords) => (inputWords * 1.3).round() + 96;
 
-/// Output token budget for an organise turn: one short "n: Folder" line per thought.
-int organiseOutputBudget(int thoughtCount) => 8 * thoughtCount + 8;
+/// Output token budget for an organise turn: one short "n: Folder" line per thought. Unchanged
+/// for a list without a folder inside another. With one, a line is `Parent / Child`, so the
+/// budget also covers [thoughtCount] lines of the longest label of [folders]: a line is at most
+/// the digits of its number, `: `, the label (never more tokens than its UTF-8 bytes) and a line
+/// break.
+int organiseOutputBudget(int thoughtCount, [List<FolderDefinition> folders = const []]) {
+  final singleLevel = 8 * thoughtCount + 8;
+  if (!folders.any((f) => f.parent != null)) return singleLevel;
+  final longestLabel = folders.map((f) => utf8.encode(folderModelLabel(f)).length).reduce(max);
+  final perLine = '$thoughtCount'.length + 2 + longestLabel + 1;
+  return max(singleLevel, perLine * thoughtCount + 8);
+}
 
 /// GBNF grammar for the reply to an organise turn of [thoughtCount] thoughts: exactly the lines
-/// `1: <folder>` … `n: <folder>` separated by `\n`, each folder one of [folders], nothing else.
-/// The form is fixed; which folder is the model's choice. [parseOrganiseReply] stays the check.
+/// `1: <folder>` … `n: <folder>` separated by `\n`, each folder the label of one of [folders]
+/// ([folderModelLabel]), nothing else. The form is fixed; which folder is the model's choice.
+/// [parseOrganiseReply] stays the check.
 String buildOrganiseGrammar(int thoughtCount, List<FolderDefinition> folders) {
   if (thoughtCount <= 0) throw ArgumentError.value(thoughtCount, 'thoughtCount', 'must be positive');
   if (folders.isEmpty) throw ArgumentError.value(folders, 'folders', 'must not be empty');
   final lines = [for (var i = 1; i <= thoughtCount; i++) '"${i == 1 ? '' : r'\n'}$i: " folder'];
   return 'root ::= ${lines.join(' ')}\n'
-      'folder ::= ${folders.map((f) => '"${_gbnfEscape(f.name)}"').join(' | ')}\n';
+      'folder ::= ${folders.map((f) => '"${_gbnfEscape(folderModelLabel(f))}"').join(' | ')}\n';
 }
 
 /// Escapes [text] for the inside of a GBNF string literal.
@@ -152,8 +173,10 @@ int writeOutputBudget(int inputWords) => (inputWords * 1.6).round() + 96;
 
 final RegExp _organiseEntry = RegExp(r'^(\d+)\s*[.:)]\s*(.+)$');
 
-/// Returns one folder name per thought, or null unless the reply is exactly `thoughtCount`
-/// entries `"{i}: {Folder}"` (1-based, in order) with every folder a known name.
+/// Returns one folder name per thought (what a session stores), or null unless the reply is
+/// exactly `thoughtCount` entries `"{i}: {Folder}"` (1-based, in order) with every folder the
+/// label of one of [folders] ([folderModelLabel]: `Parent / Child` for a folder inside another,
+/// whose bare name is not accepted).
 ///
 /// Only the form is read leniently, never the choice: the number may be followed by `:`, `.`
 /// or `)`, blank lines are skipped, and one heading line before the entries (text ending in a
@@ -169,16 +192,15 @@ List<String>? parseOrganiseReply(String reply, int thoughtCount, List<FolderDefi
   final first = lines.first;
   if (first.endsWith(':') && !first.contains(RegExp(r'\d'))) lines.removeAt(0);
   if (lines.length != thoughtCount) return null;
-  final names = {for (final f in folders) f.name};
-  final labels = <String>[];
+  final names = <String>[];
   for (var i = 0; i < lines.length; i++) {
     final entry = _organiseEntry.firstMatch(lines[i]);
     if (entry == null || entry[1] != '${i + 1}') return null;
-    final folder = entry[2]!.trim();
-    if (!names.contains(folder)) return null;
-    labels.add(folder);
+    final name = folderNameForModelLabel(folders, entry[2]!.trim());
+    if (name == null) return null;
+    names.add(name);
   }
-  return labels;
+  return names;
 }
 
 const Set<String> _commonWords = {

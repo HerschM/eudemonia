@@ -78,6 +78,31 @@ void main() {
       expect(searchThoughtsAndNotes('**plant', thoughts: const [], notes: notes), isEmpty);
     });
 
+    // User decision 2026-12-07 (`c-levels`, FR11.40: "a folder may contain folders; there is no third
+    // level"): a note in a folder inside another is also found by the name of that folder.
+    test('a note in a folder inside another also matches the name of that folder', () {
+      final notes = [
+        note('a', '# Standup\n\nBlocked on staging', folder: 'Atlas'),
+        note('b', '# Hiring\n\nTwo interviews', folder: 'Work'),
+        note('c', '# Gym\n\nLegs on Monday', folder: 'Personal'),
+      ];
+      const parents = {'Atlas': 'Work'};
+      List<String> ids(String query, {Map<String, String> folderParents = parents}) => [
+            for (final r in searchThoughtsAndNotes(query, thoughts: const [], notes: notes, folderParents: folderParents))
+              r.clusterId!,
+          ]..sort();
+
+      expect(ids('work'), ['a', 'b'], reason: 'the folder itself and the folder inside it');
+      expect(ids('WORK atlas'), ['a'], reason: 'words may be spread over the folder and its parent');
+      expect(ids('atlas'), ['a']);
+      expect(ids('personal'), ['c']);
+      // Without the hierarchy only a note's own folder counts, as before.
+      expect(ids('work', folderParents: const {}), ['b']);
+      // A parent name matches case-insensitively and the snippet marks nothing for a folder-only match.
+      final r = searchThoughtsAndNotes('work', thoughts: const [], notes: [notes.first], folderParents: parents).single;
+      expect(r.matches, isEmpty);
+    });
+
     test('results are newest first across thoughts and notes', () {
       final results = searchThoughtsAndNotes(
         'idea',

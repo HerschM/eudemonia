@@ -27,6 +27,9 @@ class NoteBody extends StatefulWidget {
   final bool editMode;
   final List<String> folderNames;
 
+  /// Each folder that is inside another, with that folder's name (see `folderParentsOf`).
+  final Map<String, String> folderParents;
+
   /// Merge needs another note to merge into.
   final bool canMerge;
   final void Function(int taskIndex, bool checked) onTaskToggled;
@@ -68,6 +71,7 @@ class NoteBody extends StatefulWidget {
     this.onCancelEdit,
     this.onDraftChanged,
     this.onOpenThought,
+    this.folderParents = const {},
   }) : assert(!editing || (onSaveText != null && onCancelEdit != null), 'an editing note needs onSaveText and onCancelEdit');
 
   @override
@@ -133,6 +137,7 @@ class _NoteBodyState extends State<NoteBody> {
             clusterId: note.clusterId,
             folder: note.folder,
             folderNames: widget.folderNames,
+            folderParents: widget.folderParents,
             styleLabel: noteStyleLabel(note.appliedStyleId),
             canMerge: widget.canMerge,
             onFolderChanged: widget.onFolderChanged,

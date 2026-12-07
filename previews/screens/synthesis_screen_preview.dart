@@ -143,6 +143,7 @@ class _SynthesisScreenPreviewState extends State<SynthesisScreenPreview> with Au
       context,
       sourceCluster: note,
       availableClusters: _notes,
+      folderParents: SynthesisPreviewData.folderParents,
       onMergeToTargetCluster: (target) {
         setState(() {
           _notes = [
@@ -167,6 +168,7 @@ class _SynthesisScreenPreviewState extends State<SynthesisScreenPreview> with Au
       rawNote: thought,
       currentCluster: note,
       availableClusters: _notes,
+      folderParents: SynthesisPreviewData.folderParents,
       onMoveToTargetCluster: (target) {
         setState(() {
           _notes = [
@@ -234,6 +236,7 @@ class _SynthesisScreenPreviewState extends State<SynthesisScreenPreview> with Au
               child: SynthesisView(
                 notes: _notes,
                 folderNames: SynthesisPreviewData.folderNames,
+                folderParents: SynthesisPreviewData.folderParents,
                 folder: _folder,
                 triage: _triage,
                 readMode: _readMode,

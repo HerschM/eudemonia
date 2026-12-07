@@ -4,12 +4,17 @@ import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'folder_parent_sheet.dart';
 import 'folder_style_sheet.dart';
 import 'folder_texts.dart';
 
-/// Bottom sheet that adds a folder ([folder] null) or edits one: name, description, default style,
-/// Save, and Delete. [uncategorizedFolderName] shows its name and description read-only; its
-/// default style is saved as soon as it is picked. Why a change was refused shows inline.
+/// Bottom sheet that adds a folder ([folder] null) or edits one: the folder it is inside (`Inside`,
+/// `folder_parent_field`, opening [FolderParentSheet]), name, description, default style, Save,
+/// and Delete. A folder that holds folders stays at the top level: its `Inside` cannot be changed
+/// and a line says why. A new folder whose style was not picked by hand takes the default style of
+/// the folder it is put inside. [uncategorizedFolderName] shows its name and description
+/// read-only and has no `Inside`; its default style is saved as soon as it is picked. Why a change
+/// was refused shows inline.
 class FolderEditorSheet extends ConsumerStatefulWidget {
   final FolderDefinition? folder;
 
@@ -45,6 +50,13 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
   /// The default style picked, and the one stored now.
   late String _style = widget.folder?.defaultStyleId ?? defaultNoteStyleId;
   late String _savedStyle = widget.folder?.defaultStyleId ?? defaultNoteStyleId;
+
+  /// Whether the default style was picked by hand here.
+  bool _styleTouched = false;
+
+  /// The folder this one is inside, as picked and as stored now; null is the top level.
+  late String? _parent = widget.folder?.parent;
+  late String? _savedParent = widget.folder?.parent;
   String? _error;
   bool _busy = false;
 
@@ -69,11 +81,15 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
     final folders = ref.read(foldersProvider.notifier);
     var change = FolderChange.done;
     if (_isNew) {
-      change = await folders.add(_name.text, _description.text, defaultStyleId: _style);
+      change = await folders.add(_name.text, _description.text, defaultStyleId: _style, parent: _parent);
     } else {
       if (_clean(_name.text) != _currentName) {
         change = await folders.rename(_currentName, _name.text);
         if (change == FolderChange.done) _currentName = _clean(_name.text);
+      }
+      if (change == FolderChange.done && _parent != _savedParent) {
+        change = await folders.setParent(_currentName, _parent);
+        if (change == FolderChange.done) _savedParent = _parent;
       }
       if (change == FolderChange.done && _clean(_description.text) != _clean(widget.folder!.description)) {
         change = await folders.updateDescription(_currentName, _description.text);
@@ -112,13 +128,14 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
   }
 
   Future<void> _delete() async {
+    final hasFolders = ref.read(foldersProvider).any((f) => f.parent == _currentName);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surfaceElevated,
         title: const Text('Delete folder?',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-        content: Text(deleteFolderMessage(_currentName),
+        content: Text(deleteFolderMessage(_currentName, hasFolders: hasFolders),
             style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
         actions: [
           TextButton(
@@ -186,8 +203,84 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
     if (_isProtected) {
       await _saveProtectedStyle(id);
     } else {
-      setState(() => _style = id);
+      setState(() {
+        _style = id;
+        _styleTouched = true;
+      });
     }
+  }
+
+  Future<void> _chooseParent(List<String> candidates) async {
+    final choice = await FolderParentSheet.show(context, selected: _parent, candidates: candidates);
+    if (choice == null || choice.parent == _parent || !mounted) return;
+    setState(() {
+      _parent = choice.parent;
+      // A new folder takes the default style of the folder it is put inside, until one is picked by hand.
+      if (_isNew && !_styleTouched) {
+        _style = choice.parent == null
+            ? defaultNoteStyleId
+            : folderDefaultStyle(ref.read(foldersProvider), choice.parent!);
+      }
+    });
+  }
+
+  /// The folder this one is inside as a tappable field: its name, or `None (top level)`, and a
+  /// chevron. Tapping opens [FolderParentSheet] with the top-level folders that can hold it. A
+  /// folder that holds folders cannot go inside another: the field is dimmed, does nothing, and a
+  /// line under it says why.
+  Widget _parentField(List<FolderDefinition> folders) {
+    final locked = !_isNew && folders.any((f) => f.parent == _currentName);
+    final candidates = [
+      for (final f in folders)
+        if (f.parent == null && f.name != uncategorizedFolderName && (_isNew || f.name != _currentName)) f.name,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Material(
+          color: AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+            side: const BorderSide(color: AppColors.borderSubtle),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            key: const Key('folder_parent_field'),
+            onTap: _busy || locked ? null : () => _chooseParent(candidates),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _parent ?? folderTopLevelLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: locked ? AppColors.textTertiary : AppColors.textPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(Icons.unfold_more, size: 20, color: locked ? AppColors.textTertiary : AppColors.textSecondary),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (locked)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(4, 6, 4, 0),
+            child: Text(
+              folderParentLockedNote,
+              key: Key('folder_parent_locked_note'),
+              style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textSecondary),
+            ),
+          ),
+      ],
+    );
   }
 
   /// The chosen style as a tappable field: its name, its description under it and a chevron.
@@ -242,6 +335,7 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final folders = ref.watch(foldersProvider);
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
@@ -283,6 +377,9 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
               _styleField(),
               if (_error != null) _errorText(),
             ] else ...[
+              _caption(folderParentCaption),
+              _parentField(folders),
+              const SizedBox(height: 16),
               _caption('Name'),
               TextField(
                 key: const Key('folder_name_field'),

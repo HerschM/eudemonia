@@ -1,3 +1,5 @@
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
@@ -23,7 +25,33 @@ class SynthesisPreviewScenario {
 /// Mock Synthesis data for the preview: production [SynthesisCluster]s, dated relative to today
 /// so the day headers read `TODAY`, `YESTERDAY` and a date.
 class SynthesisPreviewData {
-  static const List<String> folderNames = ['Work', 'Personal', 'Journal', 'Uncategorized'];
+  static FolderDefinition _default(String name) => defaultFolders.firstWhere((f) => f.name == name);
+
+  /// The folders of the preview, with two levels (user decision 2026-12-07, `c-levels`, FR11.40):
+  /// Work holds two project folders, listed right after it; Uncategorized is last.
+  static final List<FolderDefinition> folders = [
+    _default('Work'),
+    const FolderDefinition(
+      name: 'Atlas',
+      description: 'the Atlas app; its sprints, bugs, releases and the people on the team.',
+      defaultStyleId: 'bullets',
+      parent: 'Work',
+    ),
+    const FolderDefinition(
+      name: 'Billing',
+      description: 'invoices, quotes and payments for clients.',
+      parent: 'Work',
+    ),
+    _default('Personal'),
+    _default('Journal'),
+    _default('Uncategorized'),
+  ];
+
+  /// The folder names in list order, a folder inside another directly after it.
+  static List<String> get folderNames => [for (final f in folders) f.name];
+
+  /// Each folder that is inside another, with that folder's name.
+  static Map<String, String> get folderParents => folderParentsOf(folders);
 
   static DateTime _at(int daysAgo, int hour, int minute) {
     final now = DateTime.now();
@@ -107,6 +135,15 @@ class SynthesisPreviewData {
     ];
   }
 
+  /// [manyNotes] with three of the Work notes filed in the folders inside Work.
+  static List<SynthesisCluster> _inTwoLevels() {
+    const inChild = {'n18': 'Atlas', 'n15': 'Atlas', 'n13': 'Billing'};
+    return [
+      for (final n in manyNotes())
+        if (inChild.containsKey(n.clusterId)) n.copyWith(folder: inChild[n.clusterId]) else n,
+    ];
+  }
+
   static List<SynthesisPreviewScenario> get scenarios => [
         SynthesisPreviewScenario(label: 'Many notes', notes: manyNotes()),
         SynthesisPreviewScenario(label: 'Open (Read)', notes: manyNotes(), openIds: const {'n24', 'n23', 'n21'}),
@@ -116,6 +153,7 @@ class SynthesisPreviewData {
           openIds: const {'n24', 'n20'},
           readMode: false,
         ),
-        SynthesisPreviewScenario(label: 'Folder panel', notes: manyNotes(), panelOpen: true),
+        // The panel lists Work with the two folders inside it, which hold some of its notes.
+        SynthesisPreviewScenario(label: 'Folder panel', notes: _inTwoLevels(), panelOpen: true),
       ];
 }

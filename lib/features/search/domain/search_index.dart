@@ -1,6 +1,7 @@
 import 'package:flutter/painting.dart' show TextRange;
 import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
@@ -40,11 +41,14 @@ const int _snippetLead = 30;
 
 /// The thoughts and synthesis notes that contain every whitespace-separated word of [query]
 /// (case-insensitive), newest first. A thought is searched by its text (a thought still being
-/// transcribed has none and never matches); a note by its title, its plain text and its folder name.
+/// transcribed has none and never matches); a note by its title, its plain text, its folder name
+/// and, for a folder inside another, the name of that folder ([folderParents], see
+/// `folderParentsOf`).
 List<SearchResult> searchThoughtsAndNotes(
   String query, {
   required List<Note> thoughts,
   required List<SynthesisCluster> notes,
+  Map<String, String> folderParents = const {},
 }) {
   final words = query.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
   if (words.isEmpty) return const [];
@@ -71,7 +75,8 @@ List<SearchResult> searchThoughtsAndNotes(
   for (final note in notes) {
     final title = noteListTitle(note.synthesizedContent);
     final plain = _collapse(noteTextForClipboard('', note.synthesizedContent));
-    if (!containsAll('$title\n$plain\n${note.folder}')) continue;
+    final parentFolder = folderParentOf(folderParents, note.folder) ?? '';
+    if (!containsAll('$title\n$plain\n${note.folder}\n$parentFolder')) continue;
     final snippet = _snippet(plain, patterns);
     results.add(SearchResult(
       source: SearchSource.synthesis,

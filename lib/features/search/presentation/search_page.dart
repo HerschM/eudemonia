@@ -6,7 +6,9 @@ import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/search/domain/search_index.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Pushes the search page over the navigation shell.
@@ -61,7 +63,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   Widget build(BuildContext context) {
     final thoughts = ref.watch(recentNotesProvider).value ?? const [];
     final notes = ref.watch(synthesisRepositoryProvider);
-    final results = searchThoughtsAndNotes(_query, thoughts: thoughts, notes: notes);
+    final results = searchThoughtsAndNotes(
+      _query,
+      thoughts: thoughts,
+      notes: notes,
+      folderParents: folderParentsOf(ref.watch(foldersProvider)),
+    );
 
     return Scaffold(
       backgroundColor: AppColors.background,

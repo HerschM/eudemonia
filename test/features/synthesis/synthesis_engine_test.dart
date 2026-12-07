@@ -72,6 +72,41 @@ void main() {
       expect(out.plans[1].newThoughts.map((t) => t.id), [2]);
     });
 
+    // User decision 2026-12-07 (`c-levels`, FR11.40): "a folder may contain folders; there is no third level".
+    test('a folder inside another is offered and answered as "Parent / Child"; its sessions store its name', () async {
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work', defaultStyleId: 'bullets'),
+        FolderDefinition(name: 'Uncategorized', description: 'none.'),
+      ];
+      final model = FakeModel((p, _) => labelAll(p, (t) => t.endsWith('2') ? 'Work' : 'Work / Atlas'));
+      final existing = ExistingSession(id: 's1', folder: 'Atlas', note: 'Old Atlas note.', thoughts: [th(1, 0)]);
+      final own = ExistingSession(id: 's2', folder: 'Work', note: 'Old Work note.', thoughts: [th(9, 1)]);
+      final engine = SynthesisEngine(generate: model.call, folders: folders);
+
+      final out = await engine.organise([th(2, 5), th(3, 6)], [existing, own]);
+
+      expect(model.prompts.single, contains('- Work / Atlas: the Atlas project.\n'));
+      expect(model.prompts.single, contains('[Work / Atlas] Old Atlas note.\n[Work] Old Work note.'));
+      expect(model.grammars.single, buildOrganiseGrammar(2, folders));
+      expect(model.budgets.single, organiseOutputBudget(2, folders));
+      expect(out.failedThoughtIds, isEmpty);
+      // A child's thought joins the child's session, never its parent's: sessions join by exact folder name.
+      expect({for (final p in out.plans) p.existingSessionId: p.folder}, {'s2': 'Work', 's1': 'Atlas'});
+      expect(out.plans.firstWhere((p) => p.folder == 'Atlas').newThoughts.map((t) => t.id), [3]);
+
+      // A new session is filed under the child's name and written in the child's default style.
+      final fresh = await SynthesisEngine(generate: model.call, folders: folders).organise([th(5, 0)], const []);
+      expect(fresh.plans.single.folder, 'Atlas');
+      expect(fresh.plans.single.styleId, 'bullets');
+
+      // The bare child name is not a label: the reply is rejected, as any unknown folder is.
+      final bare = FakeModel((p, _) => labelAll(p, (_) => 'Atlas'));
+      final rejected = await SynthesisEngine(generate: bare.call, folders: folders).organise([th(7, 0)], const []);
+      expect(rejected.plans, isEmpty);
+      expect(rejected.failedThoughtIds, [7]);
+    });
+
     test('joins an existing session of the same folder inside the window', () async {
       final model = FakeModel((p, _) => labelAll(p, (_) => 'Work'));
       final existing = ExistingSession(id: 's1', folder: 'Work', note: 'Old note.', thoughts: [th(1, 0), th(2, 20)]);
