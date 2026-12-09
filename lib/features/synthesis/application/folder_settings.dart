@@ -7,6 +7,7 @@ import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 
 /// Outcome of a folder change, for the UI to show. Anything but [done] changed nothing.
@@ -25,9 +26,25 @@ enum FolderChange {
 
   /// The id is not a style a folder can default to (see [isFolderDefaultStyle]).
   styleUnknown,
+
+  /// The folder to put this one inside does not exist.
+  parentNotFound,
+
+  /// The folder to put this one inside is itself inside a folder: there is no third level.
+  parentIsChild,
+
+  /// [uncategorizedFolderName] holds no folders.
+  parentProtected,
+
+  /// A folder cannot be inside itself.
+  parentIsSelf,
+
+  /// The folder holds folders, so it stays at the top level: there is no third level.
+  hasChildren,
 }
 
-const int maxFolderCount = 12;
+/// Every folder counts, at either level, [uncategorizedFolderName] included.
+const int maxFolderCount = 24;
 const int maxFolderNameLength = 24;
 const int maxFolderDescriptionLength = 200;
 
@@ -54,6 +71,8 @@ class SharedPreferencesFolderStore implements FolderStore {
             defaultStyleId: entry['defaultStyleId'] is String && isFolderDefaultStyle(entry['defaultStyleId'] as String)
                 ? entry['defaultStyleId'] as String
                 : defaultNoteStyleId,
+            // Missing in folders saved before the second level, and for every top-level folder.
+            parent: entry['parent'] is String ? entry['parent'] as String : null,
           ),
     ];
   }
@@ -61,7 +80,13 @@ class SharedPreferencesFolderStore implements FolderStore {
   @override
   Future<void> save(List<FolderDefinition> folders) async {
     final raw = jsonEncode([
-      for (final f in folders) {'name': f.name, 'description': f.description, 'defaultStyleId': f.defaultStyleId},
+      for (final f in folders)
+        {
+          'name': f.name,
+          'description': f.description,
+          'defaultStyleId': f.defaultStyleId,
+          if (f.parent != null) 'parent': f.parent,
+        },
     ]);
     await (await SharedPreferences.getInstance()).setString(_key, raw);
   }
@@ -77,6 +102,12 @@ final String _journalDefaultStyle = defaultFolders.firstWhere((f) => f.name == j
 /// The folders Synthesis files thoughts under, edited by the user and persisted. Starts with
 /// [defaultFolders] and loads the stored list asynchronously; every change waits for [loaded].
 /// [uncategorizedFolderName] always exists and is always last; only its default style can change.
+///
+/// There are two levels: a folder may be inside a top-level folder ([FolderDefinition.parent]),
+/// and a folder that is inside another holds none. The folders inside a folder are listed directly
+/// after it, in the order they were put there. Names are unique across both levels, and so are the
+/// labels the language model sees ([folderModelLabel]). [uncategorizedFolderName] is at the top
+/// level and holds no folders.
 class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
   Future<void> _loaded = Future.value();
 
@@ -100,12 +131,14 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
   }
 
   /// Once per install (user decision 2026-12-07, `Journal`: "let's switch and make journal entry as
-  /// default for journal folder"): a stored folder named exactly [journalFolderName] whose style is
-  /// organised becomes the style of the default Journal folder (journal entry), and the stored list
-  /// is saved with that change alone. The user can change it back; the flag keeps it from being
-  /// switched again. Notes already in the folder are not rewritten (a folder's default is for new
-  /// notes). A list that was never stored needs nothing: it starts with the defaults. When the flag
-  /// or the store cannot be used the list loads as it is and the switch is tried at the next launch.
+  /// default for journal folder"): a stored top-level folder named exactly [journalFolderName]
+  /// whose style is organised becomes the style of the default Journal folder (journal entry), and
+  /// the stored list is saved with that change alone. A folder of that name inside another folder
+  /// is the user's own and is not the default Journal folder: it is left as it is. The user can
+  /// change it back; the flag keeps it from being switched again. Notes already in the folder are
+  /// not rewritten (a folder's default is for new notes). A list that was never stored needs
+  /// nothing: it starts with the defaults. When the flag or the store cannot be used the list loads
+  /// as it is and the switch is tried at the next launch.
   Future<List<FolderDefinition>?> _withJournalSwitched(FolderStore store, List<FolderDefinition>? stored) async {
     try {
       final flag = ref.read(journalDefaultFlagStoreProvider);
@@ -114,7 +147,7 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
       if (stored != null) {
         final switched = [
           for (final f in stored)
-            if (f.name == journalFolderName && f.defaultStyleId == defaultNoteStyleId)
+            if (f.name == journalFolderName && f.parent == null && f.defaultStyleId == defaultNoteStyleId)
               f.copyWith(defaultStyleId: _journalDefaultStyle)
             else
               f,
@@ -134,8 +167,8 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
   }
 
   /// A stored list as a valid one: invalid or repeated names dropped, at most [maxFolderCount]
-  /// folders, Uncategorized last with its fixed description and its stored style, every unknown
-  /// style read as organised.
+  /// folders, the two levels as [_arranged] makes them, Uncategorized last with its fixed
+  /// description and its stored style, every unknown style read as organised.
   static List<FolderDefinition> _normalized(List<FolderDefinition> stored) {
     final out = <FolderDefinition>[];
     var uncategorized = _uncategorized;
@@ -145,24 +178,88 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
       if (name == uncategorizedFolderName) uncategorized = _uncategorized.copyWith(defaultStyleId: style);
       if (out.length >= maxFolderCount - 1 || _nameProblem(name) != null) continue;
       if (_isTaken([...out, _uncategorized], name)) continue;
-      out.add(FolderDefinition(name: name, description: _describe(name, f.description), defaultStyleId: style));
+      out.add(FolderDefinition(
+          name: name, description: _describe(name, f.description), defaultStyleId: style, parent: f.parent));
     }
-    return [...out, uncategorized];
+    return [..._arranged(out), uncategorized];
+  }
+
+  /// [body] (every folder but Uncategorized, its names valid and unique) with the rules of the two
+  /// levels applied. A folder keeps its parent only when that names another folder of [body] which
+  /// itself names none, so there is no third level; a parent that is missing, is the folder itself
+  /// or is Uncategorized leaves the folder at the top level. A folder inside another whose label
+  /// ([folderModelLabel]) another folder already has becomes top level. The folders inside a
+  /// folder follow it, in the order given; top-level folders keep their order. A valid list comes
+  /// back as it is.
+  static List<FolderDefinition> _arranged(List<FolderDefinition> body) {
+    final byName = {for (final f in body) f.name: f};
+    bool namesParent(FolderDefinition f) => f.parent != null && f.parent != f.name && byName.containsKey(f.parent);
+    var folders = [
+      for (final f in body)
+        if (f.parent == null || (namesParent(f) && !namesParent(byName[f.parent]!))) f else f.withParent(null),
+    ];
+    while (true) {
+      final labels = {
+        for (final f in folders)
+          if (f.parent == null) f.name.toLowerCase(),
+      };
+      final repeated =
+          folders.where((f) => f.parent != null && !labels.add(folderModelLabel(f).toLowerCase())).firstOrNull;
+      if (repeated == null) break;
+      folders = [for (final f in folders) identical(f, repeated) ? f.withParent(null) : f];
+    }
+    return [
+      for (final top in folders)
+        if (top.parent == null) ...[top, ...folders.where((f) => f.parent == top.name)],
+    ];
   }
 
   static String _knownStyle(String id) => isFolderDefaultStyle(id) ? id : defaultNoteStyleId;
 
-  Future<FolderChange> add(String name, String description, {String defaultStyleId = defaultNoteStyleId}) async {
+  /// Every folder but [uncategorizedFolderName], which is always last.
+  List<FolderDefinition> get _body => state.sublist(0, state.length - 1);
+
+  /// Adds a folder: at the top level before [uncategorizedFolderName] or, with [parent], inside
+  /// that top-level folder, after the folders already in it.
+  Future<FolderChange> add(String name, String description,
+      {String defaultStyleId = defaultNoteStyleId, String? parent}) async {
     await _loaded;
     final clean = _cleanName(name);
     final problem = _nameProblem(clean) ?? _descriptionProblem(description);
     if (problem != null) return problem;
     if (!isFolderDefaultStyle(defaultStyleId)) return FolderChange.styleUnknown;
-    if (_isTaken(state, clean)) return FolderChange.nameTaken;
+    final parentProblem = parent == null ? null : _parentProblem(parent);
+    if (parentProblem != null) return parentProblem;
+    final added = FolderDefinition(
+        name: clean, description: _describe(clean, description), defaultStyleId: defaultStyleId, parent: parent);
+    if (_isTaken(state, clean) || _hasRepeatedLabel([...state, added])) return FolderChange.nameTaken;
     if (state.length >= maxFolderCount) return FolderChange.tooManyFolders;
-    final added =
-        FolderDefinition(name: clean, description: _describe(clean, description), defaultStyleId: defaultStyleId);
-    await _save([...state.take(state.length - 1), added, state.last]);
+    await _save([..._arranged([..._body, added]), state.last]);
+    return FolderChange.done;
+  }
+
+  /// Puts folder [name] inside the top-level folder [parent], after the folders already in it, or,
+  /// with [parent] null, back at the top level, right after the folders of the one it was in. Its
+  /// sessions stay in it. A folder that holds folders stays at the top level.
+  Future<FolderChange> setParent(String name, String? parent) async {
+    await _loaded;
+    final problem = _editProblem(name);
+    if (problem != null) return problem;
+    final folder = state.firstWhere((f) => f.name == name);
+    if (folder.parent == parent) return FolderChange.done;
+    if (parent != null) {
+      if (parent == name) return FolderChange.parentIsSelf;
+      final parentProblem = _parentProblem(parent);
+      if (parentProblem != null) return parentProblem;
+      if (state.any((f) => f.parent == name)) return FolderChange.hasChildren;
+    }
+    final moved = folder.withParent(parent);
+    // Into a folder it goes last; out of one it keeps its place, which [_arranged] puts after that folder's others.
+    final body = parent == null
+        ? [for (final f in _body) f.name == name ? moved : f]
+        : [for (final f in _body) if (f.name != name) f, moved];
+    if (_hasRepeatedLabel(body)) return FolderChange.nameTaken;
+    await _save([..._arranged(body), state.last]);
     return FolderChange.done;
   }
 
@@ -192,7 +289,8 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
     return FolderChange.done;
   }
 
-  /// Renames a folder and files every session under it under the new name.
+  /// Renames a folder and files every session under it under the new name. The folders inside it
+  /// stay inside it.
   Future<FolderChange> rename(String oldName, String newName) async {
     await _loaded;
     final clean = _cleanName(newName);
@@ -200,24 +298,33 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
     if (problem != null) return problem;
     if (_isTaken(state.where((f) => f.name != oldName), clean)) return FolderChange.nameTaken;
     if (clean == oldName) return FolderChange.done;
+    final renamed = [
+      for (final f in state)
+        if (f.name == oldName) f.copyWith(name: clean) else if (f.parent == oldName) f.withParent(clean) else f,
+    ];
+    if (_hasRepeatedLabel(renamed)) return FolderChange.nameTaken;
     final sessions = ref.read(synthesisRepositoryProvider.notifier);
     await sessions.hydrated;
-    await _save([
-      for (final f in state)
-        if (f.name == oldName) f.copyWith(name: clean) else f,
-    ]);
+    await _save(renamed);
     sessions.renameFolder(oldName, clean);
     return FolderChange.done;
   }
 
-  /// Removes a folder; its sessions move to [uncategorizedFolderName].
+  /// Removes a folder; its sessions move to [uncategorizedFolderName]. The folders inside it
+  /// become top-level folders in its place and keep their sessions.
   Future<FolderChange> remove(String name) async {
     await _loaded;
     final problem = _editProblem(name);
     if (problem != null) return problem;
     final sessions = ref.read(synthesisRepositoryProvider.notifier);
     await sessions.hydrated;
-    await _save([for (final f in state) if (f.name != name) f]);
+    await _save([
+      ..._arranged([
+        for (final f in _body)
+          if (f.name != name) f.parent == name ? f.withParent(null) : f,
+      ]),
+      state.last,
+    ]);
     sessions.moveFolderSessions(name, uncategorizedFolderName);
     return FolderChange.done;
   }
@@ -226,6 +333,15 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
   FolderChange? _editProblem(String name) {
     if (name == uncategorizedFolderName) return FolderChange.protectedFolder;
     return state.any((f) => f.name == name) ? null : FolderChange.notFound;
+  }
+
+  /// Why a folder cannot be put inside [parent], or null when it can: only a top-level folder
+  /// other than [uncategorizedFolderName] holds folders.
+  FolderChange? _parentProblem(String parent) {
+    if (parent == uncategorizedFolderName) return FolderChange.parentProtected;
+    final target = state.where((f) => f.name == parent).firstOrNull;
+    if (target == null) return FolderChange.parentNotFound;
+    return target.parent == null ? null : FolderChange.parentIsChild;
   }
 
   Future<void> _save(List<FolderDefinition> next) async {
@@ -260,6 +376,13 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
 
   static bool _isTaken(Iterable<FolderDefinition> folders, String name) =>
       folders.any((f) => f.name.toLowerCase() == name.toLowerCase());
+
+  /// Whether two of [folders] would be shown to the language model under the same label, ignoring
+  /// case (a top-level `A / B` beside `B` inside `A`).
+  static bool _hasRepeatedLabel(Iterable<FolderDefinition> folders) {
+    final seen = <String>{};
+    return folders.any((f) => !seen.add(folderModelLabel(f).toLowerCase()));
+  }
 }
 
 final foldersProvider =

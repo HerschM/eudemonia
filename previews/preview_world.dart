@@ -1,0 +1,251 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:permission_handler/permission_handler.dart';
+import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/core/platform/external_link_opener.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/ai_processing/llm_config.dart';
+import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
+import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart';
+import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
+import 'package:eudaemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/capture/recording_retention.dart';
+import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
+import 'package:eudaemonia/features/capture/thought_recording_player.dart';
+import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
+import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/models/data/model_files_channel.dart';
+import 'package:eudaemonia/features/models/domain/model_availability.dart';
+import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/notes/audio_playback_controller.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/settings/android_backup_settings.dart';
+import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'preview_fakes.dart';
+import 'preview_stores.dart';
+import 'synthesis_preview_data.dart';
+
+/// One state of the On-device models screen: the phone's memory and where each download stands.
+class PreviewModelScenario {
+  final String label;
+  final int totalRamMb;
+  final Map<String, ModelAvailability> availability;
+  final String? selectedLanguageModelId;
+
+  const PreviewModelScenario({
+    required this.label,
+    required this.totalRamMb,
+    this.availability = const {},
+    this.selectedLanguageModelId,
+  });
+
+  /// The five states the model setup screen must handle (FR16).
+  static List<PreviewModelScenario> get all {
+    final speech = ModelCatalogue.parakeetV2;
+    final big = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return [
+      const PreviewModelScenario(label: 'Nothing downloaded', totalRamMb: 7600),
+      PreviewModelScenario(
+        label: 'Speech downloading',
+        totalRamMb: 7600,
+        availability: {
+          speech.id: ModelAvailability(
+            ModelAvailabilityKind.downloading,
+            downloadedBytes: 312000000,
+            totalBytes: speech.totalBytes,
+          ),
+        },
+      ),
+      PreviewModelScenario(
+        label: '4B ready and in use',
+        totalRamMb: 7600,
+        availability: {speech.id: ready(speech), big.id: ready(big)},
+        selectedLanguageModelId: big.id,
+      ),
+      PreviewModelScenario(
+        label: 'Phone too small for 4B',
+        totalRamMb: 5600,
+        availability: {speech.id: ready(speech)},
+      ),
+      PreviewModelScenario(
+        label: 'No model fits',
+        totalRamMb: 3600,
+        availability: {speech.id: ready(speech)},
+      ),
+    ];
+  }
+}
+
+/// What a preview entry starts with: the phone the production app believes it runs on. Everything
+/// else about the app is production code.
+class PreviewWorldSpec {
+  /// The thoughts, notes and recordings of `SynthesisPreviewData`; none when false (a fresh install).
+  final bool withData;
+  final bool introductionSeen;
+  final bool setupShown;
+  final int totalRamMb;
+
+  /// Where each model stands, by model id.
+  final Map<String, ModelAvailability> models;
+  final String? selectedSpeechModelId;
+  final String? selectedLanguageModelId;
+  final PermissionStatus microphone;
+  final PermissionStatus notifications;
+
+  const PreviewWorldSpec({
+    this.withData = true,
+    this.introductionSeen = true,
+    this.setupShown = true,
+    this.totalRamMb = 7600,
+    this.models = const {},
+    this.selectedSpeechModelId,
+    this.selectedLanguageModelId,
+    this.microphone = PermissionStatus.granted,
+    this.notifications = PermissionStatus.granted,
+  });
+
+  /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
+  static PreviewWorldSpec populated() {
+    final speech = ModelCatalogue.parakeetV2;
+    final writing = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return PreviewWorldSpec(
+      models: {speech.id: ready(speech), writing.id: ready(writing)},
+      selectedSpeechModelId: speech.id,
+      selectedLanguageModelId: writing.id,
+    );
+  }
+
+  /// A fresh install: the introduction first, then an empty app with no model and no permission.
+  static const PreviewWorldSpec firstLaunch = PreviewWorldSpec(
+    withData: false,
+    introductionSeen: false,
+    setupShown: false,
+    microphone: PermissionStatus.denied,
+    notifications: PermissionStatus.denied,
+  );
+
+  /// The model setup screen on a phone in [scenario].
+  static PreviewWorldSpec modelSetup(PreviewModelScenario scenario) => PreviewWorldSpec(
+        withData: false,
+        totalRamMb: scenario.totalRamMb,
+        models: scenario.availability,
+        selectedLanguageModelId: scenario.selectedLanguageModelId,
+      );
+}
+
+/// The container the production app runs in inside the preview: every service that would reach
+/// the phone (microphone, models, database, native channels, shared preferences, the network) is
+/// replaced by a stand-in from `preview_fakes.dart` and `preview_stores.dart`, and the stores of
+/// notes and notes' sessions are filled with the mock data. The first launch is real: the
+/// introduction decides, from the in-memory settings, whether it comes first.
+class PreviewWorld {
+  PreviewWorld._();
+
+  static Future<ProviderContainer> create(PreviewWorldSpec spec) async {
+    final data = spec.withData ? SynthesisPreviewData.build() : null;
+    final container = ProviderContainer(overrides: overrides(spec, data));
+    if (data != null) {
+      final notes = container.read(notesRepositoryProvider);
+      for (final thought in data.thoughts) {
+        await notes.saveNote(thought);
+      }
+      publishQueue(
+        data.queue,
+        queue: container.read(queueItemsProvider.notifier),
+        pending: container.read(pendingQueueCountProvider.notifier),
+        failed: container.read(failedQueueCountProvider.notifier),
+      );
+    }
+    return container;
+  }
+
+  static List<Override> overrides(PreviewWorldSpec spec, PreviewDataSet? data) {
+    final permissions = PreviewPermissionGateway(microphone: spec.microphone, notification: spec.notifications);
+    final clock = PreviewClock(newest: data?.newest);
+    return [
+      appLoggerProvider.overrideWithValue(PreviewLogger()),
+
+      // Settings stores, in memory.
+      folderStoreProvider.overrideWithValue(PreviewFolderStore(SynthesisPreviewData.folders)),
+      modelSettingsStoreProvider.overrideWithValue(PreviewModelSettingsStore(ModelSettings(
+        selectedSpeechModelId: spec.selectedSpeechModelId,
+        selectedLanguageModelId: spec.selectedLanguageModelId,
+        setupShown: spec.setupShown,
+      ))),
+      introductionSettingsStoreProvider.overrideWithValue(PreviewIntroductionSettingsStore(seen: spec.introductionSeen)),
+      synthesisSettingsStoreProvider.overrideWithValue(PreviewSynthesisSettingsStore()),
+      notesViewPrefsStoreProvider.overrideWithValue(PreviewNotesViewPrefsStore()),
+      androidBackupStoreProvider.overrideWithValue(PreviewAndroidBackupStore()),
+      recordingRetentionStoreProvider.overrideWithValue(PreviewRecordingRetentionStore()),
+      // The one-time switch of the Journal folder to its default style has nothing to do on the
+      // mock folders and must not read shared preferences: the flag is in memory and already set.
+      journalDefaultFlagStoreProvider.overrideWithValue(InMemoryJournalDefaultFlagStore(done: true)),
+
+      // The kept readings of the language model's prompts: `main()` names a cache directory for
+      // them, the preview names none, so nothing is kept, and the cleaner that deletes them when a
+      // model is deleted in the model setup screen deletes nothing, whatever the configuration.
+      llmConfigProvider.overrideWith(() => LLMConfigNotifier(const LLMConfig())),
+      promptReadingsCleanerProvider.overrideWithValue(() async {}),
+
+      // The notes of Synthesis. The thoughts of Capture are stored in the in-memory repository by [create].
+      synthesisRepositoryProvider.overrideWith(() => SynthesisRepository(data?.notes ?? const [])),
+      synthesisRunnerProvider.overrideWith((ref) => PreviewSynthesisRunner(ref)),
+
+      // Capture: the recorder, what becomes of a recording, the permissions it needs.
+      nativeCaptureChannelProvider.overrideWithValue(PreviewNativeCaptureChannel()),
+      captureInboxIngestorProvider.overrideWith((ref) => PreviewCaptureInboxIngestor(ref, clock)),
+      audioQueueServiceProvider.overrideWith((ref) => PreviewAudioQueueService(ref)),
+      modelLifecycleManagerProvider.overrideWithValue(PreviewModelLifecycleManager()),
+      runtimePermissionGatewayProvider.overrideWithValue(permissions),
+      backgroundPermissionServiceProvider.overrideWithValue(PreviewBackgroundPermissionService(permissions)),
+      writtenNoteCaptureProvider.overrideWith((ref) {
+        final notes = ref.watch(notesRepositoryProvider);
+        return WrittenNoteCapture(
+          notes: notes,
+          nextSequenceNumber: (day) => nextDailyNumber(ref, day),
+          onSaved: () {},
+          now: clock.now,
+        );
+      }),
+      thoughtRecordingPlayerProvider.overrideWith(
+        (ref) => ThoughtRecordingPlayer(
+          notes: ref.watch(notesRepositoryProvider),
+          togglePlayback: (path) => ref.read(audioPlaybackControllerProvider.notifier).togglePlayback(path),
+          // The mock recordings have no file: they are taken to be on the phone.
+          exists: (_) async => true,
+        ),
+      ),
+      recordingRetentionServiceProvider.overrideWith(
+        (ref) => RecordingRetentionService(
+          notes: ref.watch(notesRepositoryProvider),
+          busyAudioPaths: () => const {},
+          playingAudioPath: () => null,
+          now: DateTime.now,
+          fileSize: (_) async => 1920000,
+          deleteFile: (_) async {},
+        ),
+      ),
+
+      // The models: files, downloads and the phone's memory.
+      modelFilesChannelProvider.overrideWithValue(
+        PreviewModelFilesChannel(totalRamMb: spec.totalRamMb, availability: spec.models),
+      ),
+
+      // Settings and the pipeline sheet.
+      systemTelemetryServiceProvider.overrideWithValue(const PreviewSystemTelemetryService()),
+      externalLinkOpenerProvider.overrideWithValue(const PreviewExternalLinkOpener()),
+    ];
+  }
+}

@@ -23,7 +23,8 @@ class NoteRow extends StatelessWidget {
   final String timeLabel;
   final bool unread;
 
-  /// Shown small under the title (when the list mixes folders); null shows nothing.
+  /// Shown small under the title, on one line (when the list mixes folders; `Parent › Child` for a
+  /// folder inside another); null shows nothing.
   final String? folderLabel;
 
   /// The note waits for, or is in, a rewrite: the time is replaced by the thinking indicator.

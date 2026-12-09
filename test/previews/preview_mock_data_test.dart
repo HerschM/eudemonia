@@ -1,90 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
+import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import '../../previews/mock_data.dart';
+import '../../previews/preview_world.dart';
+import '../../previews/synthesis_preview_data.dart';
 
+/// The mock data of the previews. Owner, 2026-12-08: the screens that had hand-made mock data (Capture,
+/// Synthesis, Settings, the model setup) now run on production models; the mock capture notes, mock
+/// synthesis clusters, style presets, pipeline status, settings config, folder manifestos and model
+/// scenarios of the old previews are gone with them. What stays here are the design mocks of screens
+/// that are not built, and the coherence of the one data set the production screens run on.
 void main() {
-  group('Preview MockData Unit Tests', () {
-    test('MockData provides valid Capture raw notes with daily sequence numbers and status colors', () {
-      final notes = MockData.captureNotes;
-      expect(notes.isNotEmpty, isTrue);
-      expect(notes.length, greaterThanOrEqualTo(6));
-
-      // Note sequence checks
-      expect(notes[0].dailySequenceNumber, equals(6));
-      expect(notes[0].formattedSequence, equals('#06'));
-      expect(notes[0].status, equals(MockNoteStatus.pending));
-
-      expect(notes[1].dailySequenceNumber, equals(5));
-      expect(notes[1].formattedSequence, equals('#05'));
-      expect(notes[1].status, equals(MockNoteStatus.processed));
-
-      expect(notes[2].dailySequenceNumber, equals(4));
-      expect(notes[2].formattedSequence, equals('#04'));
-      expect(notes[2].status, equals(MockNoteStatus.processed));
-
-      expect(notes[3].dailySequenceNumber, equals(3));
-      expect(notes[3].formattedSequence, equals('#03'));
-      expect(notes[3].status, equals(MockNoteStatus.synthesized));
-
-      expect(notes[4].dailySequenceNumber, equals(2));
-      expect(notes[4].formattedSequence, equals('#02'));
-      expect(notes[4].status, equals(MockNoteStatus.failed));
-
-      expect(notes[5].dailySequenceNumber, equals(1));
-      expect(notes[5].formattedSequence, equals('#01'));
-      expect(notes[5].status, equals(MockNoteStatus.synthesized));
-
-      // Verify all statuses are represented
-      final statuses = notes.map((n) => n.status).toSet();
-      expect(statuses, contains(MockNoteStatus.pending));
-      expect(statuses, contains(MockNoteStatus.processed));
-      expect(statuses, contains(MockNoteStatus.synthesized));
-      expect(statuses, contains(MockNoteStatus.failed));
-
-      // Verify timestamp format: DD/MM  HH:MM AM/PM
-      for (final note in notes) {
-        expect(note.formattedTimestamp, matches(r'^\d{2}/\d{2}\s\s\d{2}:\d{2}\s[AP]M$'));
-        expect(note.cleanedText.isNotEmpty, isTrue);
-        expect(note.audioDuration.inSeconds, greaterThan(0));
-      }
-    });
-
-    test('MockData provides valid Synthesis clusters mapped to predefined folders', () {
-      final clusters = MockData.synthesisClusters;
-      expect(clusters.isNotEmpty, isTrue);
-
-      for (final cluster in clusters) {
-        expect(cluster.sequenceNumber, matches(r'^#S-\d{2}$'));
-        expect(
-          ['Work', 'Ideas', 'Todos', 'Journal', 'Uncategorized'],
-          contains(cluster.folder),
-          reason: 'Cluster folder must adhere to single-folder discipline',
-        );
-        expect(cluster.originNotes.isNotEmpty, isTrue);
-        expect(cluster.synthesizedContent.isNotEmpty, isTrue);
-        expect(cluster.formattedTimeSpan.isNotEmpty, isTrue);
-        expect(cluster.sessionDuration.inMinutes, greaterThan(0));
-        expect(cluster.appliedStyleId.isNotEmpty, isTrue);
-      }
-    });
-
-    test('MockData provides exactly the 6 defined AI Style presets', () {
-      final presets = MockData.stylePresets;
-      expect(presets.length, equals(6));
-
-      final presetNames = presets.map((p) => p.name).toList();
-      expect(presetNames, contains('Concise & Direct'));
-      expect(presetNames, contains('Bullet Points'));
-      expect(presetNames, contains('Professional'));
-      expect(presetNames, contains('Journal / Reflective'));
-      expect(presetNames, contains('Actionable / Next Steps'));
-      expect(presetNames, contains('Casual / Conversational'));
-
-      for (final preset in presets) {
-        expect(preset.prompt.isNotEmpty, isTrue);
-        expect(preset.outputFormat.isNotEmpty, isTrue);
-      }
-    });
-
+  group('Design mocks data (Insights and Action, screens that are not built)', () {
     test('MockData provides Action commitments and Calendar Time Blocks', () {
       final actions = MockData.actionItems;
       expect(actions.isNotEmpty, isTrue);
@@ -120,80 +51,106 @@ void main() {
         expect(pattern.frequencyCount, greaterThan(1));
       }
     });
+  });
 
-    test('MockData provides AI Pipeline status telemetry across stages', () {
-      final pipeline = MockData.pipelineStatus;
-      expect(pipeline.captureTranscribingCount, equals(1));
-      expect(pipeline.synthesisReadyCount, equals(2));
-      expect(pipeline.actionPendingCount, equals(0));
-      expect(pipeline.totalPending, equals(3));
-      expect(pipeline.hasActiveJobs, isTrue);
-      expect(pipeline.insightsNextRefresh, equals('14h'));
+  group('SynthesisPreviewData, the one data set of the app preview', () {
+    final data = SynthesisPreviewData.build();
 
-      final idlePipeline = const MockPipelineStatus(
-        captureTranscribingCount: 0,
-        synthesisReadyCount: 0,
-        actionPendingCount: 0,
-      );
-      expect(idlePipeline.totalPending, equals(0));
-      expect(idlePipeline.hasActiveJobs, isFalse);
-    });
-
-    test('MockData provides Settings and Batching Configuration thresholds', () {
-      final settings = MockData.settingsConfig;
-      expect(settings.isForegroundKeepAlive, isTrue);
-      expect(settings.synthesisNoteThreshold, equals(3));
-      expect(settings.synthesisInactivityMinutes, equals(15));
-      expect(settings.isCalendarSyncEnabled, isTrue);
-      expect(settings.calendarProvider, equals('Google Calendar'));
-      expect(settings.targetCalendar, equals('Personal (Default)'));
-      expect(settings.autoSyncOnExtract, isTrue);
-      expect(settings.thermalHeadroomPercent, equals(84));
-      expect(settings.ramFootprint, equals('1.58 GB'));
-      expect(settings.evictionCountdownSeconds, equals(104));
-    });
-
-    test('MockData provides Settings folders with descriptions, Uncategorized last', () {
-      final folders = MockData.settingsConfig.folders;
-      expect(folders.map((f) => f.name), ['Work', 'Personal', 'Journal', 'Uncategorized']);
-      expect(folders.every((f) => f.description.isNotEmpty), isTrue);
-      expect(MockData.settingsConfig.isMicrophoneGranted, isTrue);
-      expect(MockData.settingsConfig.areNotificationsEnabled, isFalse);
-    });
-
-    test('MockSynthesisCluster tracks unread indicator and action extraction completion', () {
-      final clusters = MockData.synthesisClusters;
-      expect(clusters.length, greaterThanOrEqualTo(2));
-
-      // First cluster (#S-02) is unread and action extraction is complete (green)
-      expect(clusters[0].isUnread, isTrue);
-      expect(clusters[0].isActionExtracted, isTrue);
-
-      // Second cluster (#S-01) is read and awaiting action extraction pass (blue)
-      expect(clusters[1].isUnread, isFalse);
-      expect(clusters[1].isActionExtracted, isFalse);
-    });
-
-    test('MockData provides semantic folder manifestos with descriptions and auto keywords', () {
-      final manifestos = MockData.folderManifestos;
-      expect(manifestos.length, equals(5));
-
-      final names = manifestos.map((m) => m.name).toList();
-      expect(names, containsAll(['Work', 'Ideas', 'Todos', 'Journal', 'Eudae']));
-
-      for (final manifesto in manifestos) {
-        expect(manifesto.id.isNotEmpty, isTrue);
-        expect(manifesto.name.isNotEmpty, isTrue);
-        expect(manifesto.description.isNotEmpty, isTrue);
-        expect(manifesto.noteCount, greaterThan(0));
-        expect(manifesto.autoGeneratedKeywords.isNotEmpty, isTrue);
+    test('every thought a note was written from is a stored thought with the same id, text, time and daily number', () {
+      final stored = {for (final t in data.thoughts) t.id: t};
+      for (final note in data.notes) {
+        expect(note.originNotes, isNotEmpty, reason: note.clusterId);
+        for (final origin in note.originNotes) {
+          final thought = stored[origin.id];
+          expect(thought, isNotNull, reason: '${note.clusterId}: thought ${origin.id}');
+          expect(thought!.state, ThoughtState.synthesized);
+          expect(thought.correctedText, origin.cleanedText);
+          expect(thought.createdAt, origin.timestamp);
+          expect(origin.formattedSequence, '#${thought.dailySequenceNumber.toString().padLeft(2, '0')}');
+        }
       }
+    });
+
+    test('the daily numbers of a day run from 1 without a gap or a repeat, the queue included', () {
+      final byDay = <String, List<int>>{};
+      String dayOf(DateTime t) => '${t.year}-${t.month}-${t.day}';
+      for (final t in data.thoughts) {
+        byDay.putIfAbsent(dayOf(t.createdAt!), () => []).add(t.dailySequenceNumber!);
+      }
+      for (final q in data.queue) {
+        byDay.putIfAbsent(dayOf(q.recordedAt), () => []).add(q.sequenceNumber!);
+      }
+      expect(byDay.length, 4, reason: 'today, yesterday and the two days before');
+      for (final numbers in byDay.values) {
+        expect(([...numbers]..sort()), [for (var i = 1; i <= numbers.length; i++) i]);
+      }
+    });
+
+    test('the thoughts are in every state of Capture: written into a note, waiting, transcribing and failed', () {
+      final waiting = data.thoughts.where((t) => t.state == ThoughtState.processed).toList();
+      expect(waiting, hasLength(2));
+      expect(waiting.any((t) => t.isWritten), isTrue, reason: 'a typed thought waits too');
+      expect(waiting.every((t) => !t.isRead), isTrue);
+      expect(data.thoughts.where((t) => t.state == ThoughtState.synthesized && t.isWritten), isNotEmpty);
+      expect(data.queue.map((q) => q.status), [AudioQueueStatus.failed, AudioQueueStatus.transcribing]);
+      expect(data.queue.first.errorMessage, isNotEmpty);
+      // The ids stay clear of the ones the in-memory notes store hands out to a new thought.
+      expect(data.thoughts.every((t) => t.id >= 1000), isTrue);
+      expect({for (final t in data.thoughts) t.id}, hasLength(data.thoughts.length));
+    });
+
+    test('the notes are every kind of card: unread, being rewritten, edited by hand, a checklist, in a folder inside Work', () {
+      final notes = data.notes;
+      expect(notes, hasLength(17));
+      expect({for (final n in notes) n.clusterId}, hasLength(17));
+      expect(notes.where((n) => n.isUnread).map((n) => n.clusterId), ['n24', 'n23', 'n18']);
+      expect(notes.where((n) => n.isReprocessing).map((n) => n.clusterId), ['n21']);
+      expect(notes.where((n) => n.isHandEdited).map((n) => n.clusterId), ['n20']);
+      expect(notes.where((n) => n.synthesizedContent.contains('- [ ]')).map((n) => n.clusterId), ['n23']);
+      expect(notes.where((n) => n.folder == 'Atlas').map((n) => n.clusterId), ['n18', 'n15']);
+      expect(notes.where((n) => n.folder == 'Billing').map((n) => n.clusterId), ['n13']);
+      expect(notes.every((n) => SynthesisPreviewData.folderNames.contains(n.folder)), isTrue);
+      expect(notes.every((n) => n.appliedStyleId == defaultNoteStyleId || n.isHandEdited), isTrue);
+      for (final n in notes) {
+        expect(n.sequenceNumber, matches(r'^#S-\d{2}$'));
+      }
+    });
+
+    test('every call builds fresh thoughts, so one world never changes another', () {
+      final first = SynthesisPreviewData.build();
+      final second = SynthesisPreviewData.build();
+      first.thoughts.first.isRead = !second.thoughts.first.isRead;
+      expect(first.thoughts.first.isRead, isNot(second.thoughts.first.isRead));
+      expect(identical(first.thoughts.first, second.thoughts.first), isFalse);
+    });
+  });
+
+  group('PreviewWorld, the app preview\'s container', () {
+    test('fills the in-memory stores with the data set and publishes the queue', () async {
+      final container = await PreviewWorld.create(PreviewWorldSpec.populated());
+      addTearDown(container.dispose);
+      final data = SynthesisPreviewData.build();
+
+      expect(await container.read(notesRepositoryProvider).getAllNotes(), hasLength(data.thoughts.length));
+      expect(container.read(synthesisRepositoryProvider), hasLength(data.notes.length));
+      expect(container.read(queueItemsProvider), hasLength(2));
+      expect(container.read(pendingQueueCountProvider), 1);
+      expect(container.read(failedQueueCountProvider), 1);
+    });
+
+    test('a first launch has no thoughts, no notes and no queue', () async {
+      final container = await PreviewWorld.create(PreviewWorldSpec.firstLaunch);
+      addTearDown(container.dispose);
+
+      expect(await container.read(notesRepositoryProvider).getAllNotes(), isEmpty);
+      expect(container.read(synthesisRepositoryProvider), isEmpty);
+      expect(container.read(queueItemsProvider), isEmpty);
     });
   });
 
   group('Model setup scenarios', () {
     test('cover nothing downloaded, speech downloading, 4B in use, a small phone and no fit', () {
-      final scenarios = MockData.modelScenarios;
+      final scenarios = PreviewModelScenario.all;
       expect(scenarios.length, 5);
       expect(scenarios[0].availability, isEmpty);
       expect(scenarios[1].availability.values.single.fraction, greaterThan(0));

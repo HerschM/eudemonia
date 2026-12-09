@@ -8,9 +8,13 @@ import 'folder_texts.dart';
 import 'settings_card.dart';
 
 /// The folders Synthesis files notes under: each one with its description and its default style
-/// when it is not organised, tap to edit, and a row to add another.
+/// when it is not organised, tap to edit, and a row to add another. A folder inside another is
+/// listed under it, indented by [childIndent].
 class FoldersSection extends ConsumerWidget {
   const FoldersSection({super.key});
+
+  /// How far the row of a folder inside another starts to the right of its parent's.
+  static const double childIndent = 20;
 
   Future<void> _openEditor(BuildContext context, FolderDefinition? folder) {
     return showModalBottomSheet<void>(
@@ -101,14 +105,16 @@ class _FolderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final protected = folder.name == uncategorizedFolderName;
     final styleLine = folderStyleLine(folder.defaultStyleId);
+    // A folder inside another starts further right, and so does the line above it.
+    final indent = folder.parent == null ? 0.0 : FoldersSection.childIndent;
     return Column(
       children: [
-        const Divider(height: 1, color: AppColors.borderSubtle),
+        Divider(height: 1, indent: indent, color: AppColors.borderSubtle),
         InkWell(
           key: Key('settings_folder_row_${folder.name}'),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            padding: EdgeInsets.fromLTRB(14 + indent, 12, 14, 12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

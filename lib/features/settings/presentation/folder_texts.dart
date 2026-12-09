@@ -10,9 +10,21 @@ const String folderDescriptionHelp =
 
 const String uncategorizedNote = 'Catches whatever fits no other folder. It cannot be changed.';
 
+/// The caption of the folder editor's field that says which folder this one is inside.
+const String folderParentCaption = 'Inside';
+
+/// What that field and its chooser show for a folder that is inside no other.
+const String folderTopLevelLabel = 'None (top level)';
+
+/// Under that field when it cannot be changed: the folder holds folders, and there is no third level.
+const String folderParentLockedNote = 'This folder has folders inside it, so it stays at the top level.';
+
 String folderLimitHint() => 'You can have up to $maxFolderCount folders.';
 
-String deleteFolderMessage(String name) => 'Notes in "$name" will move to Uncategorized.';
+/// Asked before a folder is deleted. [hasFolders]: it holds folders, which are kept.
+String deleteFolderMessage(String name, {bool hasFolders = false}) => hasFolders
+    ? 'Notes in "$name" will move to Uncategorized. The folders inside it keep their notes and move to the top level.'
+    : 'Notes in "$name" will move to Uncategorized.';
 
 /// A plain-words reason a folder change did not happen. Empty for [FolderChange.done].
 String folderChangeMessage(FolderChange change) => switch (change) {
@@ -26,6 +38,11 @@ String folderChangeMessage(FolderChange change) => switch (change) {
       FolderChange.protectedFolder => 'Uncategorized cannot be changed.',
       FolderChange.notFound => 'This folder no longer exists.',
       FolderChange.styleUnknown => 'Choose one of the listed styles.',
+      FolderChange.parentNotFound => 'The folder to put it in no longer exists.',
+      FolderChange.parentIsChild => 'That folder is inside another folder, so it cannot hold folders.',
+      FolderChange.parentProtected => 'Uncategorized cannot hold folders.',
+      FolderChange.parentIsSelf => 'A folder cannot be inside itself.',
+      FolderChange.hasChildren => folderParentLockedNote,
     };
 
 /// The folder list's line for a folder's default style; null for organised, which is not shown.

@@ -9,13 +9,28 @@ class FolderDefinition {
   /// (see [isFolderDefaultStyle]).
   final String defaultStyleId;
 
-  const FolderDefinition({required this.name, required this.description, this.defaultStyleId = defaultNoteStyleId});
+  /// The name of the folder this one is inside; null for a top-level folder. There are two levels
+  /// only: a folder that has a parent holds no folders (see `folder_hierarchy.dart`).
+  final String? parent;
 
+  const FolderDefinition({
+    required this.name,
+    required this.description,
+    this.defaultStyleId = defaultNoteStyleId,
+    this.parent,
+  });
+
+  /// Keeps [parent]; [withParent] changes it.
   FolderDefinition copyWith({String? name, String? description, String? defaultStyleId}) => FolderDefinition(
         name: name ?? this.name,
         description: description ?? this.description,
         defaultStyleId: defaultStyleId ?? this.defaultStyleId,
+        parent: parent,
       );
+
+  /// This folder inside [parent], or at the top level when [parent] is null.
+  FolderDefinition withParent(String? parent) =>
+      FolderDefinition(name: name, description: description, defaultStyleId: defaultStyleId, parent: parent);
 }
 
 /// The default style of folder [name] in [folders]: organised when the folder is not listed or

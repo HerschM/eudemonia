@@ -339,6 +339,49 @@ void main() {
       expect(buildNoteFolderPrompt(['A.'], folders: folders), contains(system));
     });
 
+    test('lists a folder inside another by its label `Parent / Child`, exactly as the organise prompt does', () {
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work'),
+        FolderDefinition(name: 'Garden', description: 'the plants.'),
+      ];
+      final system = buildNoteFolderSystem(folders);
+      expect(
+        system,
+        contains("Folders (each is a subject area of the speaker's life):\n"
+            '- Work: the job.\n- Work / Atlas: the Atlas project.\n- Garden: the plants.\n'),
+      );
+      expect(system, isNot(contains('- Atlas:')));
+      // The organise prompt lists the same lines.
+      final organiseLines = RegExp(r'^- .*$', multiLine: true);
+      expect(
+        [for (final m in organiseLines.allMatches(buildOrganiseSystem(folders))) m[0]],
+        [for (final m in organiseLines.allMatches(system)) m[0]],
+      );
+      expect(buildNoteFolderPrompt(['A.'], folders: folders), contains(system));
+    });
+
+    test('a list without a folder inside another is listed by the folder names alone', () {
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Garden', description: 'the plants.'),
+      ];
+      expect(buildNoteFolderSystem(folders), contains('- Work: the job.\n- Garden: the plants.\n'));
+      expect(buildNoteFolderSystem(folders), isNot(contains(' / ')));
+    });
+
+    test('the grammar of a two-level list allows the labels and the reply is read back to the folder name', () {
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work'),
+      ];
+      final grammar = buildOrganiseGrammar(2, folders);
+      expect(grammar, contains('folder ::= "Work" | "Work / Atlas"'));
+      expect(grammar, isNot(contains('"Atlas"')));
+      expect(parseOrganiseReply('1: Work / Atlas\n2: Work', 2, folders), ['Atlas', 'Work']);
+      expect(parseOrganiseReply('1: Atlas\n2: Work', 2, folders), isNull);
+    });
+
     test('shows a note of up to 80 words whole and cuts a longer one with an ellipsis', () {
       expect(noteFolderItemText([_words(80)]), _words(80));
       expect(noteFolderItemText([_words(81)]), '${_words(80)}…');

@@ -10,21 +10,24 @@ import w_todo10 as B
 
 SYSTEM = B.SYSTEM; REQUEST = B.REQUEST; user = B.user; user_strict = B.user_strict; second_try = B.second_try
 NOT_SECOND = B.NOT_SECOND; NOT_WILL = B.NOT_WILL; DONE = B.DONE; NEED = B.NEED; SOFT = B.SOFT; NEEDS = B.NEEDS; WILL = B.WILL
-VERBS = B.VERBS | set("""run build deploy merge ship release commit save record film edit publish clear wipe vacuum mow iron defrost
-marinate soak boil fry grill rinse scrub sweep mop hoover rename reset restart reboot upgrade scan shred withdraw deposit claim
-negotiate accept decline approve enrol enroll subscribe unsubscribe postpone carry lift unpack assemble repair mend sew glue tape
-tighten loosen oil sharpen plant prune weed harvest pull open close lock unlock shut plug unplug connect disconnect pair sync
-photocopy photograph respond forward reserve hire exchange refund greet thank congratulate apologise apologize warn inform notify
-brief train teach rehearse memorise memorize verify validate proofread listen weigh count calculate choose select prep purchase
-sell donate refuel extend ping nudge let explain describe rewrite type sketch draw uninstall delete place store raise lower
-translate transcribe proof resubmit recalculate remeasure reprint recharge""".split())
+VERBS = B.VERBS | set("""run build deploy merge ship commit save film edit publish clear wipe vacuum mow iron defrost marinate soak boil fry
+grill rinse scrub sweep mop hoover rename reset restart reboot upgrade scan shred withdraw negotiate accept decline
+approve enrol enroll subscribe unsubscribe postpone carry lift unpack assemble mend sew glue tape tighten loosen oil
+sharpen prune weed harvest pull open close lock unlock shut plug unplug connect disconnect sync photocopy photograph
+respond forward reserve hire greet thank congratulate apologise apologize warn inform notify brief train teach
+rehearse memorise memorize verify validate proofread listen weigh calculate choose select prep purchase sell donate
+refuel extend ping nudge let explain describe rewrite uninstall delete translate transcribe resubmit recalculate
+remeasure reprint recharge""".split())
 # After "need to / have to / must / should", these are states of mind, not things to do.
-NOT_OBLIGED = set("stop be feel think admit accept say remember calm relax rest sleep breathe".split())
+NOT_OBLIGED = set("stop feel think admit accept calm relax rest sleep breathe".split())
 LEAD = re.compile(r"^(?:so|and|then|also|but|please|plus|or|and then|so then)\s+", re.I)
 # In the middle of a sentence: the speaker says what they will or have to do.
 FIRST_PERSON = re.compile(r"\b(?:I'm going to|I am going to|I will|I'll|I have to|I need to|I must|I should|we need to|we have to|we must|we should|we will|we'll)\s+(?!not\b|never\b)([a-z'-]+)", re.I)
 # An obligation with any subject: "Dr Hollis must deliver ...", "the report must be filed", "the cash box has to come ...".
-OBLIGED = re.compile(r"\b(?:must|has to|have to|needs to|need to)\s+(?!have\b|not\b)(?:be\s+)?([a-z'-]+)", re.I)
+OBLIGED = re.compile(r"\b(?:must|has to|have to|needs to|need to)\s+(?!have\b|not\b)(be\s+)?([a-z'-]+)", re.I)
+# After "must be", only something that is done to a thing counts ("must be filed"), not a state ("must be three days old").
+PARTICIPLE = re.compile(r"(?:ed|en|ne|wn|nt|ld|id|pt|ft|ught|aid|ade|old|one)$", re.I)
+NARRATION = re.compile(r"^(?:I|We)\s+[a-z]+", re.I)
 NEED_THING = re.compile(r"^(?:I|We)(?: still| really| also| just)? need (?!to\b)\S", re.I)
 MONEY_WORD = {"£": r"pounds?|quid", "$": r"dollars?|bucks?", "€": r"euros?", "₹": r"rupees?"}
 
@@ -48,11 +51,15 @@ def sentence_task(sentence):
         v = m.group(1).lower()
         if v in VERBS and v not in NOT_WILL and v not in NOT_OBLIGED: return sentence
     for m in OBLIGED.finditer(sentence):
-        if m.group(1).lower() not in NOT_OBLIGED: return sentence
+        v = m.group(2).lower()
+        if v in NOT_OBLIGED: continue
+        if m.group(1) and not PARTICIPLE.search(v): continue
+        return sentence
     return None
 
 def _after_comma(clause):
     """The instructions that follow a comma inside a clause: "If ..., take her to ...", "Meena madam, ask her tonight"."""
+    if NARRATION.match(clause): return False  # "I cleaned the kitchen, ..., and put on a podcast" tells what happened
     for part in clause.split(", ")[1:]:
         part = LEAD.sub("", part.strip())
         w = re.findall(r"[A-Za-z'-]+", part[:60])

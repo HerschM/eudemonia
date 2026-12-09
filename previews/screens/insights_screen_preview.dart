@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import '../mock_data.dart';
-import '../preview_theme.dart';
 
 class InsightsScreenPreview extends StatefulWidget {
   const InsightsScreenPreview({super.key});
@@ -22,9 +22,9 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
 
   Color _getValenceColor(double valence) {
     if (valence >= 0.4) {
-      return PreviewTheme.accentCapture; // Green
+      return AppColors.accentCapture; // Green
     } else if (valence >= 0.0) {
-      return PreviewTheme.accentWarning; // Yellow
+      return AppColors.accentWarning; // Yellow
     } else {
       return const Color(0xFFC084FC); // Purple
     }
@@ -34,15 +34,15 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: PreviewTheme.surfaceElevated,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(PreviewTheme.modalRadius)),
+        backgroundColor: AppColors.surfaceElevated,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppColors.modalRadius)),
         title: const Row(
           children: [
-            Icon(Icons.spa, color: PreviewTheme.accentCapture),
+            Icon(Icons.spa, color: AppColors.accentCapture),
             SizedBox(width: 8),
             Text(
               'Coherence Breath',
-              style: TextStyle(color: PreviewTheme.textPrimary, fontSize: 18),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 18),
             ),
           ],
         ),
@@ -51,19 +51,19 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
           children: [
             Text(
               'Somatic parasympathetic reset activated.',
-              style: TextStyle(color: PreviewTheme.textPrimary, fontSize: 14),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
             ),
             SizedBox(height: 12),
             Text(
               'Breathe in for 4 seconds, hold for 4 seconds, and exhale for 6 seconds with haptic sync.',
-              style: TextStyle(color: PreviewTheme.textSecondary, fontSize: 13),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close', style: TextStyle(color: PreviewTheme.accentCapture)),
+            child: const Text('Close', style: TextStyle(color: AppColors.accentCapture)),
           ),
         ],
       ),
@@ -73,7 +73,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: PreviewTheme.background,
+      color: AppColors.background,
       child: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         children: [
@@ -90,17 +90,17 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                   child: ChoiceChip(
                     label: Text(subView),
                     selected: isSelected,
-                    selectedColor: PreviewTheme.accentAction.withValues(alpha: 0.2),
-                    backgroundColor: PreviewTheme.surfaceElevated,
+                    selectedColor: AppColors.accentAction.withValues(alpha: 0.2),
+                    backgroundColor: AppColors.surfaceElevated,
                     labelStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                      color: isSelected ? PreviewTheme.accentAction : PreviewTheme.textSecondary,
+                      color: isSelected ? AppColors.accentAction : AppColors.textSecondary,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(PreviewTheme.pillRadius),
+                      borderRadius: BorderRadius.circular(AppColors.pillRadius),
                       side: BorderSide(
-                        color: isSelected ? PreviewTheme.accentAction : PreviewTheme.borderSubtle,
+                        color: isSelected ? AppColors.accentAction : AppColors.borderSubtle,
                       ),
                     ),
                     onSelected: (val) {
@@ -136,7 +136,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
         // Card: Weekly Climate Summary
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: PreviewTheme.cardDecoration(),
+          decoration: AppColors.cardDecoration(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -146,7 +146,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: PreviewTheme.textSecondary.withValues(alpha: 0.7),
+                  color: AppColors.textSecondary.withValues(alpha: 0.7),
                 ),
               ),
               const SizedBox(height: 6),
@@ -155,7 +155,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: PreviewTheme.textPrimary,
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 16),
@@ -174,7 +174,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                             day.dayLabel,
                             style: const TextStyle(
                               fontSize: 11,
-                              color: PreviewTheme.textSecondary,
+                              color: AppColors.textSecondary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -202,7 +202,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                             day.moodSummary,
                             style: TextStyle(
                               fontSize: 9,
-                              color: PreviewTheme.textTertiary.withValues(alpha: 0.8),
+                              color: AppColors.textTertiary.withValues(alpha: 0.8),
                             ),
                           ),
                         ],
@@ -218,7 +218,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
         // Energy Breakdown Card
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: PreviewTheme.cardDecoration(),
+          decoration: AppColors.cardDecoration(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -228,15 +228,15 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.0,
-                  color: PreviewTheme.textSecondary.withValues(alpha: 0.7),
+                  color: AppColors.textSecondary.withValues(alpha: 0.7),
                 ),
               ),
               const SizedBox(height: 12),
-              _buildEnergyRow(Icons.lightbulb_outline, '58% Creative Architecture', PreviewTheme.accentAI),
+              _buildEnergyRow(Icons.lightbulb_outline, '58% Creative Architecture', AppColors.accentAI),
               const SizedBox(height: 8),
-              _buildEnergyRow(Icons.business_center_outlined, '28% Logistics & Coordination', PreviewTheme.accentAction),
+              _buildEnergyRow(Icons.business_center_outlined, '28% Logistics & Coordination', AppColors.accentAction),
               const SizedBox(height: 8),
-              _buildEnergyRow(Icons.spa_outlined, '14% Somatic Reflection & Rest', PreviewTheme.accentCapture),
+              _buildEnergyRow(Icons.spa_outlined, '14% Somatic Reflection & Rest', AppColors.accentCapture),
             ],
           ),
         ),
@@ -246,17 +246,17 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
           width: double.infinity,
           child: ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: PreviewTheme.surfaceElevated,
+              backgroundColor: AppColors.surfaceElevated,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(PreviewTheme.buttonRadius),
-                side: const BorderSide(color: PreviewTheme.borderSubtle),
+                borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+                side: const BorderSide(color: AppColors.borderSubtle),
               ),
             ),
-            icon: const Icon(Icons.spa, color: PreviewTheme.accentCapture),
+            icon: const Icon(Icons.spa, color: AppColors.accentCapture),
             label: const Text(
               '2-Minute Coherence Breath',
-              style: TextStyle(color: PreviewTheme.textPrimary, fontWeight: FontWeight.w600),
+              style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600),
             ),
             onPressed: _triggerCoherenceBreath,
           ),
@@ -273,7 +273,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(fontSize: 13, color: PreviewTheme.textPrimary),
+            style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
           ),
         ),
       ],
@@ -283,7 +283,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
   Widget _buildTopicDensity() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: PreviewTheme.cardDecoration(),
+      decoration: AppColors.cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -293,7 +293,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
               fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.0,
-              color: PreviewTheme.textSecondary.withValues(alpha: 0.7),
+              color: AppColors.textSecondary.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: 16),
@@ -306,9 +306,9 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(entry.key, style: const TextStyle(fontSize: 13, color: PreviewTheme.textPrimary)),
+                      Text(entry.key, style: const TextStyle(fontSize: 13, color: AppColors.textPrimary)),
                       Text('${(entry.value * 100).toInt()}%',
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: PreviewTheme.textSecondary)),
+                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -316,8 +316,8 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                     borderRadius: BorderRadius.circular(4),
                     child: LinearProgressIndicator(
                       value: entry.value,
-                      backgroundColor: PreviewTheme.surfaceElevated,
-                      valueColor: const AlwaysStoppedAnimation<Color>(PreviewTheme.accentAction),
+                      backgroundColor: AppColors.surfaceElevated,
+                      valueColor: const AlwaysStoppedAnimation<Color>(AppColors.accentAction),
                       minHeight: 6,
                     ),
                   ),
@@ -333,7 +333,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
   Widget _buildRecurrentLoops() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: PreviewTheme.cardDecoration(),
+      decoration: AppColors.cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -343,7 +343,7 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
               fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 1.0,
-              color: PreviewTheme.textSecondary.withValues(alpha: 0.7),
+              color: AppColors.textSecondary.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: 12),
@@ -352,13 +352,13 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: PreviewTheme.surfaceElevated,
-                borderRadius: BorderRadius.circular(PreviewTheme.buttonRadius),
-                border: Border.all(color: PreviewTheme.borderSubtle),
+                color: AppColors.surfaceElevated,
+                borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+                border: Border.all(color: AppColors.borderSubtle),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.repeat, color: PreviewTheme.accentAI, size: 18),
+                  const Icon(Icons.repeat, color: AppColors.accentAI, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -366,17 +366,17 @@ class _InsightsScreenPreviewState extends State<InsightsScreenPreview> {
                       children: [
                         Text(
                           '"${pattern.phrase}"',
-                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: PreviewTheme.textPrimary),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           'Mentioned ${pattern.frequencyCount} times across ${pattern.sessionCount} sessions',
-                          style: const TextStyle(fontSize: 11, color: PreviewTheme.textSecondary),
+                          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
                   ),
-                  const Icon(Icons.chevron_right, size: 16, color: PreviewTheme.textTertiary),
+                  const Icon(Icons.chevron_right, size: 16, color: AppColors.textTertiary),
                 ],
               ),
             );

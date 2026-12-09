@@ -6,6 +6,7 @@
 library;
 
 import 'folder_definition.dart';
+import 'folder_hierarchy.dart';
 import 'synthesis_model_profile.dart';
 import 'synthesis_prompts.dart';
 
@@ -193,12 +194,14 @@ const String _noteFolderRules = '\n'
     '4: Journal';
 
 /// The system text of the folder turn over whole notes: the folders as the organise turn lists
-/// them, without its rule that a short thought continues the subject of its neighbours. The reply
-/// is the organise reply (`1: Folder` per note), checked by [parseOrganiseReply].
+/// them, without its rule that a short thought continues the subject of its neighbours. Every
+/// folder is named by its label ([folderModelLabel]: a folder inside another is `Parent / Child`),
+/// exactly as in the organise turn. The reply is the organise reply (`1: Folder` per note, the
+/// folder by its label), checked by [parseOrganiseReply].
 String buildNoteFolderSystem(List<FolderDefinition> folders) {
   final lines = StringBuffer();
   for (final f in folders) {
-    lines.write('- ${f.name}: ${f.description}\n');
+    lines.write('- ${folderModelLabel(f)}: ${f.description}\n');
   }
   return '$_noteFolderIntro$lines$_noteFolderRules';
 }

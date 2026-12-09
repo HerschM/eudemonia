@@ -6,6 +6,12 @@ G2 = [
     {"name": "Journal", "description": "how the speaker feels; mood, worries, sleep, health, exercise, reflections on the day or on life."},
     {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."},
 ]
+G3 = [
+    {"name": "Work", "description": "the speaker's job, business, trade or studies, whatever it is: customers and clients, orders, colleagues and staff, projects, deadlines, money earned or owed for work."},
+    {"name": "Personal", "description": "the speaker's private life: home, family and friends, household shopping and errands, appointments, hobbies, private money, things to remember."},
+    {"name": "Journal", "description": "how the speaker feels: mood, worries, anger or joy about a day or a person, sleep and health, doubts and pride, reflections on life. Also when the feeling is about work or family."},
+    {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."},
+]
 DESC = "today"
 DEFAULT = F.DEFAULT
 EX_TODAY = F.EXAMPLE

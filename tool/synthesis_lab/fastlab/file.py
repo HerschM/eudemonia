@@ -33,9 +33,15 @@ if __name__ == "__main__":
         elif who: system = F.system_today(fl).replace("\nA short or unclear", "\nAbout the speaker: %s\n\nA short or unclear" % who)
         else: system = None
         items = [cut(" ".join(m["text"] for m in g), int(opts.get("fwords", 80))) for g in groups]
-        if FM and opts.get("desc") == "g2" and SP[s["speaker"]]["folders"] == "default":
-            fl = FM.G2; system = FM.system(fl, who=who)
-        if FM and opts.get("desc", "").startswith("w") and SP[s["speaker"]]["folders"] == "default":
+        if FM and opts.get("desc") in ("g2", "g3") and SP[s["speaker"]]["folders"] == "default":
+            fl = FM.G2 if opts["desc"] == "g2" else FM.G3; system = FM.system(fl, who=who)
+        if FM and opts.get("desc") in ("w3", "w4") and SP[s["speaker"]]["folders"] == "default":
+            # The starter folders with neutral descriptions (G3) and the line the user gave about their work in the
+            # introduction: as keywords (w3, from the descfile's "k") or as a sentence (w4, its "s").
+            line = json.load(open(opts["descfile"]))[s["speaker"]]["Work"]["k" if opts["desc"] == "w3" else "s"].rstrip(".")
+            fl = [dict(f, description=f["description"] + " About the speaker's work: " + line + ".") if f["name"] == "Work" else f for f in FM.G3]
+            system = FM.system(fl, who=None)
+        elif FM and opts.get("desc", "").startswith("w") and SP[s["speaker"]]["folders"] == "default":
             fl = FM.personal(opts["desc"], SP[s["speaker"]]["who"]); system = FM.system(fl, who=None)
         if opts.get("descfile"):  # descriptions as a user would type them: descform=k (keywords) | s (sentences) | names (none)
             D = json.load(open(opts["descfile"])).get(s["speaker"], {}); form = opts.get("descform", "k")

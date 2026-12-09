@@ -1,5 +1,6 @@
 import 'package:eudaemonia/features/synthesis/domain/checklist_prompts.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/subject_prompts.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_engine.dart';
@@ -21,6 +22,14 @@ SynthesisThought _thought(int id, int minutes, String mark, {int words = 12}) =>
 
 const _folders = [
   FolderDefinition(name: 'Allotment', description: 'the vegetable plot, seeds and the shed.'),
+  FolderDefinition(name: 'Choir', description: 'rehearsals and concerts.', defaultStyleId: 'journal'),
+];
+
+/// A folder inside another (two folder levels): the folder turns list it, and are answered, by its
+/// label `Allotment / Beans`.
+const _twoLevelFolders = [
+  FolderDefinition(name: 'Allotment', description: 'the vegetable plot, seeds and the shed.'),
+  FolderDefinition(name: 'Beans', description: 'the runner beans and the climbing frames.', parent: 'Allotment'),
   FolderDefinition(name: 'Choir', description: 'rehearsals and concerts.', defaultStyleId: 'journal'),
 ];
 
@@ -74,7 +83,8 @@ class _RecordingModel {
     if (grammar != null) {
       // An organise or note-folder turn: every item goes to a folder, the two in turn.
       final items = numbered.allMatches(prompt.split(RegExp(r'(Thoughts|Notes):\n')).last);
-      return [for (final m in items) '${m[1]}: ${folders[int.parse(m[1]!) % folders.length].name}'].join('\n');
+      // A folder is answered by its label: its name, or `Parent / Child` for a folder inside another.
+      return [for (final m in items) '${m[1]}: ${folderModelLabel(folders[int.parse(m[1]!) % folders.length])}'].join('\n');
     }
     // A write turn: every third reply leaves nearly everything out, which makes the engine ask
     // again (the long-thought text, then the halves); the others give the thoughts back.
@@ -248,6 +258,49 @@ void main() {
         expect(used(first.model.prompts), used(second.model.prompts));
       });
     }
+
+    // Two folder levels: the folder turns name a folder inside another by its label, and the starts
+    // are built through the same functions, so every prompt still begins with a declared start.
+    for (final MapEntry(key: name, value: profile) in _profiles.entries) {
+      test('with a folder inside another, every prompt of a run begins with a declared start, and every declared start is used: $name',
+          () async {
+        final declared = SynthesisEngine(
+                generate: (_, _, {grammar}) => throw StateError('not called'), profile: profile, folders: _twoLevelFolders)
+            .fixedPromptStarts();
+        final run = await _runEverything(profile, _twoLevelFolders);
+
+        expect(run.model.prompts, isNotEmpty);
+        // The folder turns of the run were answered with the label of the folder inside another.
+        expect(run.model.prompts.any((p) => p.contains('- Allotment / Beans: the runner beans')), isTrue);
+        for (final prompt in run.model.prompts) {
+          expect(declared.where(prompt.startsWith), isNotEmpty,
+              reason: 'no declared start for the prompt beginning "${prompt.substring(0, 160)}"');
+        }
+        for (final start in declared) {
+          expect(run.model.prompts.any((p) => p.startsWith(start)), isTrue,
+              reason: 'unused declared start beginning "${start.substring(0, 160)}"');
+        }
+        // The folder turn's start lists the folders by label; the bare name of the folder inside
+        // another is not listed.
+        final folderStarts = declared.where((s) => s.contains('- Allotment / Beans: the runner beans')).toList();
+        expect(folderStarts, hasLength(1));
+        expect(folderStarts.single, contains('- Allotment: the vegetable plot, seeds and the shed.\n'));
+        expect(declared.where((s) => s.contains('- Beans:')), isEmpty);
+      });
+    }
+
+    test('the folder turns of a list with a folder inside another are built from the labels', () {
+      for (final format in ChatFormat.values) {
+        expect(
+          buildOrganisePrompt(['Buy seeds.'], folders: _twoLevelFolders, format: format),
+          wrapChat(format, buildOrganiseSystem(_twoLevelFolders), 'Thoughts:\n1. Buy seeds.\nAnswer:'),
+        );
+        expect(
+          buildNoteFolderPrompt(['Buy seeds.'], folders: _twoLevelFolders, format: format),
+          wrapChat(format, buildNoteFolderSystem(_twoLevelFolders), 'Notes:\n1. Buy seeds.\nAnswer:'),
+        );
+      }
+    });
 
     test('the starts of a profile are those of its instruction texts in its chat format', () {
       Set<String> starts(SynthesisModelProfile profile) =>

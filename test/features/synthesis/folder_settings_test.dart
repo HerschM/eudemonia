@@ -5,6 +5,7 @@ import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.da
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -325,13 +326,16 @@ void main() {
       expect(await n.add('Long', 'd' * 200), FolderChange.done);
     });
 
-    test('at most 12 folders in total', () async {
+    // User decision 2026-12-07 (`c-levels`, FR11.40: "a folder may contain folders; there is no
+    // third level"): with two levels the limit is 24 folders in total, where it was 12.
+    test('at most 24 folders in total', () async {
       final c = launch();
       final n = await loaded(c);
-      for (var i = 0; i < 8; i++) {
+      for (var i = 0; i < 20; i++) {
         expect(await n.add('Extra $i', ''), FolderChange.done);
       }
-      expect(c.read(foldersProvider).length, 12);
+      expect(c.read(foldersProvider).length, 24);
+      expect(maxFolderCount, 24);
       expect(await n.add('One too many', ''), FolderChange.tooManyFolders);
       expect(c.read(foldersProvider).last.name, 'Uncategorized');
     });
@@ -411,6 +415,390 @@ void main() {
       expect(await n.remove('Uncategorized'), FolderChange.protectedFolder);
       await n.add('Garden', '');
       expect(c.read(foldersProvider).last.name, 'Uncategorized');
+    });
+  });
+
+  // User decision 2026-12-07 (`c-levels`, FR11.40): "a folder may contain folders; there is no
+  // third level". A folder names its parent; names stay unique across both levels.
+  group('two levels', () {
+    SynthesisCluster session(String id, String folder) => SynthesisCluster(
+          clusterId: id,
+          sequenceNumber: '#S-01',
+          folder: folder,
+          synthesizedContent: 'Note',
+          sessionStart: DateTime(2026, 12, 7, 9),
+          sessionEnd: DateTime(2026, 12, 7, 9),
+          sessionDuration: Duration.zero,
+          originNotes: [
+            SynthesisOriginNote(id: id.hashCode, formattedSequence: '#01', cleanedText: 't', timestamp: DateTime(2026, 12, 7, 9)),
+          ],
+        );
+
+    Map<String, String> sessionFolders(ProviderContainer c) =>
+        {for (final s in c.read(synthesisRepositoryProvider)) s.clusterId: s.folder};
+
+    /// Every folder in list order as `Name` or `Parent>Name`.
+    List<String> tree(ProviderContainer c) =>
+        [for (final f in c.read(foldersProvider)) f.parent == null ? f.name : '${f.parent}>${f.name}'];
+
+    const workTree = [
+      FolderDefinition(name: 'Work', description: 'the job.'),
+      FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work'),
+      FolderDefinition(name: 'Billing', description: 'invoices.', parent: 'Work'),
+      FolderDefinition(name: 'Personal', description: 'home.'),
+    ];
+
+    group('storage', () {
+      test('the shared-preferences store writes "parent" only for a child and reads it back', () async {
+        SharedPreferences.setMockInitialValues({});
+        final prefs = SharedPreferencesFolderStore();
+        await prefs.save(workTree);
+        final raw = (await SharedPreferences.getInstance()).getString('synthesis.folders')!;
+        expect(raw, contains('"parent":"Work"'));
+        expect('"parent"'.allMatches(raw), hasLength(2), reason: 'absent for a top-level folder');
+        expect([for (final f in (await prefs.load())!) f.parent], [null, 'Work', 'Work', null]);
+      });
+
+      test('legacy JSON without "parent" loads every folder at the top level, unchanged', () async {
+        SharedPreferences.setMockInitialValues({
+          'synthesis.folders': '[{"name":"Work","description":"w","defaultStyleId":"journal"},'
+              '{"name":"Garden","description":"g"},'
+              '{"name":"Odd","description":"o","parent":7},'
+              '{"name":"Uncategorized","description":"u"}]',
+        });
+        final legacy = await SharedPreferencesFolderStore().load();
+        expect(names(legacy!), ['Work', 'Garden', 'Odd', 'Uncategorized']);
+        expect(legacy.map((f) => f.parent).toSet(), {null});
+        expect(legacy.first.defaultStyleId, 'journal');
+
+        store.stored = legacy;
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['Work', 'Garden', 'Odd', 'Uncategorized']);
+      });
+
+      test('a restart restores the tree', () async {
+        final first = launch();
+        final n = await loaded(first);
+        expect(await n.add('Atlas', 'the project.', parent: 'Work'), FolderChange.done);
+        final second = launch();
+        await loaded(second);
+        expect(tree(second), ['Work', 'Work>Atlas', 'Personal', 'Journal', 'Uncategorized']);
+      });
+    });
+
+    group('a stored list is made valid on load', () {
+      test('children are listed directly after their parent, in stored order; top-level order is kept', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Atlas', description: 'a', parent: 'Work'),
+          FolderDefinition(name: 'Personal', description: 'p'),
+          FolderDefinition(name: 'Work', description: 'w'),
+          FolderDefinition(name: 'Billing', description: 'b', parent: 'Work'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['Personal', 'Work', 'Work>Atlas', 'Work>Billing', 'Uncategorized']);
+      });
+
+      test('a dangling parent, Uncategorized as parent or the folder itself: the folder becomes top level', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Gone', description: 'g', parent: 'No such folder'),
+          FolderDefinition(name: 'Misc', description: 'm', parent: 'Uncategorized'),
+          FolderDefinition(name: 'Self', description: 's', parent: 'Self'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['Gone', 'Misc', 'Self', 'Uncategorized']);
+      });
+
+      test('a three-level attempt: the folder whose parent is itself a child becomes top level', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Work', description: 'w'),
+          FolderDefinition(name: 'Atlas', description: 'a', parent: 'Work'),
+          FolderDefinition(name: 'Sprint', description: 's', parent: 'Atlas'),
+        ];
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['Work', 'Work>Atlas', 'Sprint', 'Uncategorized']);
+      });
+
+      test('two folders that name each other as parent both load at the top level', () async {
+        store.stored = const [
+          FolderDefinition(name: 'A', description: 'a', parent: 'B'),
+          FolderDefinition(name: 'B', description: 'b', parent: 'A'),
+        ];
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['A', 'B', 'Uncategorized']);
+      });
+
+      test('Uncategorized is top level and last, whatever parent was stored for it', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Uncategorized', description: 'u', parent: 'Work'),
+          FolderDefinition(name: 'Work', description: 'w'),
+        ];
+        final c = launch();
+        await loaded(c);
+        expect(tree(c), ['Work', 'Uncategorized']);
+      });
+
+      test('a child whose label another folder already has becomes top level', () async {
+        store.stored = const [
+          FolderDefinition(name: 'A', description: 'a'),
+          FolderDefinition(name: 'A / B', description: 'ab'),
+          FolderDefinition(name: 'B', description: 'b', parent: 'A'),
+          FolderDefinition(name: 'B / C', description: 'bc', parent: 'A'),
+          FolderDefinition(name: 'C', description: 'c', parent: 'A / B'),
+        ];
+        final c = launch();
+        await loaded(c);
+        // "A / B" (child B of A) repeats the top-level name; "A / B / C" is both B / C in A and C in A / B.
+        expect(tree(c), ['A', 'A>B / C', 'A / B', 'B', 'C', 'Uncategorized']);
+        final labels = [for (final f in c.read(foldersProvider)) folderModelLabel(f).toLowerCase()];
+        expect(labels.toSet(), hasLength(labels.length));
+      });
+
+      test('more than 24 stored folders: the first 23 and Uncategorized', () async {
+        store.stored = [for (var i = 0; i < 30; i++) FolderDefinition(name: 'F$i', description: 'd')];
+        final c = launch();
+        await loaded(c);
+        expect(c.read(foldersProvider), hasLength(24));
+        expect(names(c.read(foldersProvider)).take(2), ['F0', 'F1']);
+        expect(c.read(foldersProvider).last.name, 'Uncategorized');
+      });
+    });
+
+    group('add', () {
+      test('a child is inserted after its parent\'s last child and saved with its parent', () async {
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.add('Atlas', 'the project.', parent: 'Work'), FolderChange.done);
+        expect(await n.add('Billing', 'invoices.', parent: 'Work', defaultStyleId: 'bullets'), FolderChange.done);
+        expect(await n.add('Garden', 'plants.'), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Atlas', 'Work>Billing', 'Personal', 'Journal', 'Garden', 'Uncategorized']);
+        expect(store.stored!.firstWhere((f) => f.name == 'Billing').parent, 'Work');
+        expect(c.read(foldersProvider).firstWhere((f) => f.name == 'Billing').defaultStyleId, 'bullets');
+      });
+
+      test('refuses a parent that does not exist, is itself a child or is Uncategorized', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.add('X', '', parent: 'Nope'), FolderChange.parentNotFound);
+        expect(await n.add('X', '', parent: 'Atlas'), FolderChange.parentIsChild);
+        expect(await n.add('X', '', parent: 'Uncategorized'), FolderChange.parentProtected);
+        expect(names(c.read(foldersProvider)), isNot(contains('X')));
+      });
+
+      test('names stay unique across both levels, ignoring case', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.add('atlas', ''), FolderChange.nameTaken, reason: 'a child already has it');
+        expect(await n.add('ATLAS', '', parent: 'Personal'), FolderChange.nameTaken, reason: 'also under another parent');
+        expect(await n.add('personal', '', parent: 'Work'), FolderChange.nameTaken, reason: 'a top-level folder has it');
+      });
+
+      test('children count towards the 24 folders', () async {
+        final c = launch();
+        final n = await loaded(c);
+        for (var i = 0; i < 20; i++) {
+          expect(await n.add('Project $i', '', parent: 'Work'), FolderChange.done);
+        }
+        expect(c.read(foldersProvider), hasLength(24));
+        expect(await n.add('One more', '', parent: 'Work'), FolderChange.tooManyFolders);
+        expect(await n.add('One more', ''), FolderChange.tooManyFolders);
+      });
+    });
+
+    group('setParent', () {
+      test('moves a folder under a top-level folder, as its last child', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        await n.add('Garden', 'plants.');
+        expect(await n.setParent('Garden', 'Work'), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Atlas', 'Work>Billing', 'Work>Garden', 'Personal', 'Uncategorized']);
+        expect(store.stored!.firstWhere((f) => f.name == 'Garden').parent, 'Work');
+        expect(await n.setParent('Garden', 'Personal'), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Atlas', 'Work>Billing', 'Personal', 'Personal>Garden', 'Uncategorized']);
+      });
+
+      test('back to the top level it stands right after its former parent\'s folders', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.setParent('Atlas', null), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Billing', 'Atlas', 'Personal', 'Uncategorized']);
+        expect(store.stored!.firstWhere((f) => f.name == 'Atlas').parent, isNull);
+      });
+
+      test('the same parent again changes and saves nothing', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        final saves = store.saves;
+        expect(await n.setParent('Atlas', 'Work'), FolderChange.done);
+        expect(await n.setParent('Personal', null), FolderChange.done);
+        expect(store.saves, saves);
+      });
+
+      test('is refused for a folder with children, a target that is a child, Uncategorized, itself or missing', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.setParent('Work', 'Personal'), FolderChange.hasChildren);
+        expect(await n.setParent('Personal', 'Atlas'), FolderChange.parentIsChild);
+        expect(await n.setParent('Personal', 'Uncategorized'), FolderChange.parentProtected);
+        expect(await n.setParent('Personal', 'Personal'), FolderChange.parentIsSelf);
+        expect(await n.setParent('Personal', 'Nope'), FolderChange.parentNotFound);
+        expect(await n.setParent('Nope', 'Work'), FolderChange.notFound);
+        expect(await n.setParent('Uncategorized', 'Work'), FolderChange.protectedFolder);
+        expect(tree(c), ['Work', 'Work>Atlas', 'Work>Billing', 'Personal', 'Uncategorized']);
+      });
+
+      test('moving a folder leaves its notes where they are', () async {
+        await sessionStore.put(session('p', 'Personal'));
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.setParent('Personal', 'Work'), FolderChange.done);
+        await c.read(synthesisRepositoryProvider.notifier).hydrated;
+        expect(sessionFolders(c), {'p': 'Personal'});
+      });
+    });
+
+    group('two folders never have the same label', () {
+      test('a top-level name equal to a child\'s label is refused as taken, also in another case', () async {
+        store.stored = const [
+          FolderDefinition(name: 'A', description: 'a'),
+          FolderDefinition(name: 'B', description: 'b', parent: 'A'),
+          FolderDefinition(name: 'X', description: 'x'),
+        ];
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.add('A / B', ''), FolderChange.nameTaken);
+        expect(await n.add('a / b', ''), FolderChange.nameTaken);
+        expect(await n.rename('X', 'A / B'), FolderChange.nameTaken);
+        expect(await n.add('A / C', ''), FolderChange.done, reason: 'no folder has this label');
+      });
+
+      test('a child whose label a top-level name already is, is refused as taken', () async {
+        store.stored = const [
+          FolderDefinition(name: 'A', description: 'a'),
+          FolderDefinition(name: 'C', description: 'c', parent: 'A'),
+          FolderDefinition(name: 'A / B', description: 'ab'),
+          FolderDefinition(name: 'B', description: 'b'),
+          FolderDefinition(name: 'P', description: 'p'),
+          FolderDefinition(name: 'D', description: 'd', parent: 'P'),
+        ];
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.setParent('B', 'A'), FolderChange.nameTaken, reason: 'B in A would be "A / B"');
+        expect(await n.remove('B'), FolderChange.done);
+        expect(await n.rename('C', 'B'), FolderChange.nameTaken, reason: 'C in A renamed B would be "A / B"');
+        expect(await n.add('B', '', parent: 'A'), FolderChange.nameTaken);
+        expect(await n.rename('D', 'B'), FolderChange.done, reason: '"P / B" is free');
+        expect(tree(c), ['A', 'A>C', 'A / B', 'P', 'P>B', 'Uncategorized']);
+      });
+
+      test('renaming a parent is refused when a child\'s new label would repeat another folder\'s', () async {
+        store.stored = const [
+          FolderDefinition(name: 'A / B', description: 'ab'),
+          FolderDefinition(name: 'P', description: 'p'),
+          FolderDefinition(name: 'B', description: 'b', parent: 'P'),
+        ];
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.rename('P', 'A'), FolderChange.nameTaken, reason: 'B in A would be "A / B"');
+        expect(tree(c), ['A / B', 'P', 'P>B', 'Uncategorized']);
+      });
+
+      test('a child that would take another child\'s label at the top level is refused; removing its parent '
+          'still leaves every label unique', () async {
+        store.stored = const [
+          FolderDefinition(name: 'X', description: 'x'),
+          FolderDefinition(name: 'Y', description: 'y', parent: 'X'),
+          FolderDefinition(name: 'P', description: 'p'),
+          FolderDefinition(name: 'X / Y', description: 'xy', parent: 'P'),
+        ];
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.setParent('X / Y', null), FolderChange.nameTaken);
+        expect(await n.remove('P'), FolderChange.done);
+        final labels = [for (final f in c.read(foldersProvider)) folderModelLabel(f).toLowerCase()];
+        expect(labels.toSet(), hasLength(labels.length));
+        expect(names(c.read(foldersProvider)).toSet(), {'X', 'Y', 'X / Y', 'Uncategorized'});
+      });
+    });
+
+    group('rename and remove', () {
+      test('renaming a parent: its children follow it, and every note stays in its folder', () async {
+        await sessionStore.put(session('w', 'Work'));
+        await sessionStore.put(session('a', 'Atlas'));
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+
+        expect(await n.rename('Work', 'Job'), FolderChange.done);
+
+        expect(tree(c), ['Job', 'Job>Atlas', 'Job>Billing', 'Personal', 'Uncategorized']);
+        expect([for (final f in store.stored!) f.parent], [null, 'Job', 'Job', null, null]);
+        expect(sessionFolders(c), {'w': 'Job', 'a': 'Atlas'});
+      });
+
+      test('renaming a child keeps its parent and moves its notes to the new name', () async {
+        await sessionStore.put(session('a', 'Atlas'));
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.rename('Atlas', 'Apollo'), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Apollo', 'Work>Billing', 'Personal', 'Uncategorized']);
+        expect(sessionFolders(c), {'a': 'Apollo'});
+      });
+
+      test('removing a parent: its children become top-level folders at its place and keep their notes; '
+          'its own notes go to Uncategorized', () async {
+        await sessionStore.put(session('w', 'Work'));
+        await sessionStore.put(session('a', 'Atlas'));
+        await sessionStore.put(session('b', 'Billing'));
+        await sessionStore.put(session('p', 'Personal'));
+        store.stored = const [
+          FolderDefinition(name: 'Journal', description: 'j'),
+          ...workTree,
+        ];
+        final c = launch();
+        final n = await loaded(c);
+
+        expect(await n.remove('Work'), FolderChange.done);
+
+        expect(tree(c), ['Journal', 'Atlas', 'Billing', 'Personal', 'Uncategorized']);
+        expect(store.stored!.map((f) => f.parent).toSet(), {null});
+        expect(sessionFolders(c), {'w': 'Uncategorized', 'a': 'Atlas', 'b': 'Billing', 'p': 'Personal'});
+      });
+
+      test('removing a child: its notes go to Uncategorized, its parent and siblings stay', () async {
+        await sessionStore.put(session('w', 'Work'));
+        await sessionStore.put(session('a', 'Atlas'));
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.remove('Atlas'), FolderChange.done);
+        expect(tree(c), ['Work', 'Work>Billing', 'Personal', 'Uncategorized']);
+        expect(sessionFolders(c), {'w': 'Work', 'a': 'Uncategorized'});
+      });
+
+      test('a new description or default style keeps the parent', () async {
+        store.stored = workTree;
+        final c = launch();
+        final n = await loaded(c);
+        expect(await n.updateDescription('Atlas', 'the rewrite.'), FolderChange.done);
+        expect(await n.updateDefaultStyle('Atlas', 'journal'), FolderChange.done);
+        final atlas = c.read(foldersProvider).firstWhere((f) => f.name == 'Atlas');
+        expect((atlas.parent, atlas.description, atlas.defaultStyleId), ('Work', 'the rewrite.', 'journal'));
+      });
     });
   });
 
@@ -541,6 +929,95 @@ void main() {
       });
       expect(store.saves, 0);
       expect(flag.done, isTrue);
+    });
+
+    group('with two folder levels', () {
+      /// Every folder in list order as `Name` or `Parent>Name`, with its default style.
+      List<String> tree(ProviderContainer c) => [
+            for (final f in c.read(foldersProvider))
+              '${f.parent == null ? f.name : '${f.parent}>${f.name}'}:${f.defaultStyleId}',
+          ];
+
+      test('a top-level Journal folder that holds folders is switched, and the tree is kept as stored and saved', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Work', description: 'w.'),
+          FolderDefinition(name: 'Atlas', description: 'a.', parent: 'Work'),
+          FolderDefinition(name: 'Journal', description: 'my own words.'),
+          FolderDefinition(name: 'Mood', description: 'how I feel.', parent: 'Journal', defaultStyleId: 'bullets'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final c = launchWithFlag();
+        await loaded(c);
+
+        expect(tree(c), [
+          'Work:organised',
+          'Work>Atlas:organised',
+          'Journal:journal',
+          'Journal>Mood:bullets',
+          'Uncategorized:organised',
+        ]);
+        expect(store.saves, 1);
+        expect([for (final f in store.stored!) '${f.parent}>${f.name}:${f.defaultStyleId}'], [
+          'null>Work:organised',
+          'Work>Atlas:organised',
+          'null>Journal:journal',
+          'Journal>Mood:bullets',
+          'null>Uncategorized:organised',
+        ]);
+        expect(flag.done, isTrue);
+      });
+
+      test('a folder named Journal inside another folder is not the default Journal folder and is not switched', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Work', description: 'w.'),
+          FolderDefinition(name: 'Journal', description: 'the work log.', parent: 'Work'),
+          FolderDefinition(name: 'Personal', description: 'p.'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final c = launchWithFlag();
+        await loaded(c);
+
+        expect(tree(c), ['Work:organised', 'Work>Journal:organised', 'Personal:organised', 'Uncategorized:organised']);
+        expect(store.saves, 0, reason: 'nothing was switched, so nothing is saved');
+        expect(flag.done, isTrue, reason: 'the switch is over for this install either way');
+        expect(logger.infos, isEmpty);
+      });
+
+      test('an unarranged stored list is arranged and the top-level Journal folder still switches', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Mood', description: 'how I feel.', parent: 'Journal'),
+          FolderDefinition(name: 'Atlas', description: 'a.', parent: 'Work'),
+          FolderDefinition(name: 'Journal', description: 'my own words.'),
+          FolderDefinition(name: 'Work', description: 'w.'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final c = launchWithFlag();
+        await loaded(c);
+
+        expect(tree(c), [
+          'Journal:journal',
+          'Journal>Mood:organised',
+          'Work:organised',
+          'Work>Atlas:organised',
+          'Uncategorized:organised',
+        ]);
+        expect(flag.done, isTrue);
+      });
+
+      test('a Journal folder inside another stays as it is on every launch', () async {
+        store.stored = const [
+          FolderDefinition(name: 'Work', description: 'w.'),
+          FolderDefinition(name: 'Journal', description: 'the work log.', parent: 'Work'),
+          FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ];
+        final first = launchWithFlag();
+        await loaded(first);
+        final second = launchWithFlag();
+        await loaded(second);
+
+        expect(tree(second), ['Work:organised', 'Work>Journal:organised', 'Uncategorized:organised']);
+        expect(store.saves, 0);
+      });
     });
 
     test('nothing stored: the defaults apply, nothing is saved and the flag is set', () async {

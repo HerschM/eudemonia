@@ -541,6 +541,50 @@ void main() {
       expect(out.plans.last.styleId, 'bullets');
     });
 
+    group('two folder levels', () {
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work', defaultStyleId: 'journal'),
+        FolderDefinition(name: 'Personal', description: 'my own life.'),
+      ];
+
+      test('the folder turn lists the folders by label, with the grammar and the budget of the labels', () async {
+        final model = FakeModel(sameOf: (_) => other);
+        await filerFor(model, folders: folders).organise([th(1, 0), th(2, 1)], const []);
+        final folderCall = model.prompts.indexWhere((p) => userOf(p).startsWith('Notes:'));
+        expect(model.prompts[folderCall], contains('- Work / Atlas: the Atlas project.\n'));
+        expect(model.prompts[folderCall], isNot(contains('- Atlas:')));
+        expect(model.grammars[folderCall], buildOrganiseGrammar(2, folders));
+        expect(model.grammars[folderCall], contains('"Work / Atlas"'));
+        expect(model.budgets[folderCall], organiseOutputBudget(2, folders));
+      });
+
+      test('a reply `Work / Atlas` files the note under Atlas with that folder default style', () async {
+        final model = FakeModel(sameOf: (_) => other, folderOf: (notes) => ok('1: Work / Atlas'));
+        final out = await filerFor(model, folders: folders).organise([th(1, 0, 'The Atlas launch date.')], const []);
+        expect(out.plans.single.folder, 'Atlas');
+        expect(out.plans.single.styleId, 'journal');
+      });
+
+      test('the bare name of a folder inside another is not a valid reply and is retried like any invalid reply', () async {
+        final rejections = <Rejection>[];
+        final model = FakeModel(sameOf: (_) => other, folderOf: (notes) => ok('1: Atlas'));
+        final out = await filerFor(model, folders: folders, rejections: rejections).organise([th(1, 0)], const []);
+        expect(rejections.map((r) => r.kind), ['folder']);
+        expect(out.plans, isEmpty);
+        expect(out.failedThoughtIds, [1]);
+      });
+
+      test('a note in progress in a folder inside another is a candidate and keeps its folder name', () async {
+        final model = FakeModel(sameOf: (_) => same);
+        final existing = session('atlas', [th(1, -5, 'The Atlas launch date.')], folder: 'Atlas', styleId: 'journal');
+        final out = await filerFor(model, folders: folders).organise([th(2, 0, 'Also the Atlas budget.')], [existing]);
+        expect(out.plans.single.existingSessionId, 'atlas');
+        expect(out.plans.single.folder, 'Atlas');
+        expect(model.folderBatches, isEmpty);
+      });
+    });
+
     test('a note is shown to the question by its raw thoughts, not by its written note', () async {
       final model = FakeModel(sameOf: (_) => other);
       final long = [th(1, 0, words(40)), th(2, 5, words(40, 'x'))];

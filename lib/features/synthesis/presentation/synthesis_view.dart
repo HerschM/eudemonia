@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/presentation/folder_panel.dart';
@@ -21,9 +22,14 @@ import 'package:eudaemonia/features/theme/widgets/read_on_dwell.dart';
 class SynthesisView extends StatelessWidget {
   /// Every note; this widget filters and orders them by [folder] and [triage].
   final List<SynthesisCluster> notes;
+
+  /// The user's folders in list order: a folder inside another directly after it.
   final List<String> folderNames;
 
-  /// The selected folder; null is `All notes`.
+  /// Each folder that is inside another, with that folder's name (see `folderParentsOf`).
+  final Map<String, String> folderParents;
+
+  /// The selected folder; null is `All notes`. A folder that holds folders lists their notes too.
   final String? folder;
   final SynthesisTriage triage;
 
@@ -120,6 +126,7 @@ class SynthesisView extends StatelessWidget {
     required this.onMerge,
     required this.onDelete,
     required this.onMoveOut,
+    this.folderParents = const {},
     this.unwrittenThoughts = 0,
     this.editingId,
     this.draftText,
@@ -138,7 +145,7 @@ class SynthesisView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final visible = visibleNotes(notes, folder: folder, triage: triage, keep: keptIds);
+    final visible = visibleNotes(notes, folder: folder, triage: triage, keep: keptIds, parents: folderParents);
     final visibleIds = [for (final n in visible) n.clusterId];
     final allOpen = visible.isNotEmpty && visible.every((n) => isOpen(n.clusterId));
 
@@ -202,7 +209,7 @@ class SynthesisView extends StatelessWidget {
                 selectedFolder: folder,
                 totalCount: notes.length,
                 totalUnread: notes.where((n) => n.isUnread).length,
-                folders: folderCounts(notes, folderNames),
+                folders: folderCounts(notes, folderNames, parents: folderParents),
                 onSelectAll: onSelectAllNotes,
                 onSelectFolder: onSelectFolder,
                 onManageFolders: onManageFolders,
@@ -214,6 +221,13 @@ class SynthesisView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Whether the list can hold notes of more than one folder: under `All notes`, and under a
+  /// folder that holds folders. Each row then names its note's folder.
+  bool get _listMixesFolders {
+    final selected = folder?.toLowerCase();
+    return selected == null || folderParents.values.any((parent) => parent.toLowerCase() == selected);
   }
 
   Widget _buildRow(BuildContext context, SynthesisCluster note) {
@@ -237,7 +251,7 @@ class SynthesisView extends StatelessWidget {
           title: noteListTitle(note.synthesizedContent),
           timeLabel: formatNoteTime(note.sessionStart),
           unread: note.isUnread,
-          folderLabel: folder == null ? note.folder : null,
+          folderLabel: _listMixesFolders ? folderPathLabel(note.folder, folderParents) : null,
           rewriting: note.isReprocessing,
           animateRewriting: synthesisBusy,
           onStopRewrite: note.isReprocessing && onStopRewrite != null ? () => onStopRewrite!(note) : null,
@@ -255,6 +269,7 @@ class SynthesisView extends StatelessWidget {
                     note: note,
                     editMode: !readMode,
                     folderNames: folderNames,
+                    folderParents: folderParents,
                     canMerge: notes.length > 1,
                     onTaskToggled: (index, checked) => onTaskToggled(id, index, checked),
                     onToggleThoughts: () => onToggleThoughts(id),

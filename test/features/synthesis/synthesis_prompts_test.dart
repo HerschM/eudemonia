@@ -203,6 +203,102 @@ void main() {
     expect(structuredOutputBudget(100), 226);
   });
 
+  // User decision 2026-12-07 (`c-levels`, FR11.40): "a folder may contain folders; there is no
+  // third level". The model sees and answers a child as "Parent / Child"; a session stores the name.
+  group('two-level folders', () {
+    const folders = [
+      FolderDefinition(name: 'Work', description: 'the job.'),
+      FolderDefinition(name: 'Atlas', description: 'the Atlas project.', parent: 'Work'),
+      FolderDefinition(name: 'Billing', description: 'invoices and payments.', parent: 'Work'),
+      FolderDefinition(name: 'Home / Garden', description: 'plants.'),
+      FolderDefinition(name: 'Uncategorized', description: 'none.'),
+    ];
+
+    test('the prompt lists a child as "- Parent / Child: description", in list order', () {
+      final prompt = buildOrganisePrompt(['x'], folders: folders);
+      expect(
+        prompt,
+        contains('- Work: the job.\n'
+            '- Work / Atlas: the Atlas project.\n'
+            '- Work / Billing: invoices and payments.\n'
+            '- Home / Garden: plants.\n'
+            '- Uncategorized: none.\n'),
+      );
+      expect(prompt, isNot(contains('- Atlas:')));
+    });
+
+    test('a note already in progress is shown under the label of its folder', () {
+      final prompt = buildOrganisePrompt(
+        ['x'],
+        folders: folders,
+        openSessions: const [
+          OpenSessionContext(folder: 'Atlas', note: 'Ship the importer.'),
+          OpenSessionContext(folder: 'Work', note: 'Plan the quarter.'),
+          OpenSessionContext(folder: 'Old folder', note: 'Kept as it is.'),
+        ],
+      );
+      expect(
+        prompt,
+        contains('Notes already in progress:\n[Work / Atlas] Ship the importer.\n[Work] Plan the quarter.\n'
+            '[Old folder] Kept as it is.\n\nThoughts:'),
+      );
+    });
+
+    test('the grammar offers every label, a child as "Parent / Child"', () {
+      expect(
+        buildOrganiseGrammar(1, folders),
+        'root ::= "1: " folder\n'
+        'folder ::= "Work" | "Work / Atlas" | "Work / Billing" | "Home / Garden" | "Uncategorized"\n',
+      );
+    });
+
+    test('a reply in labels is read back as the folder names sessions store', () {
+      expect(
+        parseOrganiseReply('1: Work / Atlas\n2: Work\n3: Home / Garden\n4. Work / Billing', 4, folders),
+        ['Atlas', 'Work', 'Home / Garden', 'Billing'],
+      );
+    });
+
+    test('a child is only accepted by its full label, in its exact case', () {
+      expect(parseOrganiseReply('1: Atlas', 1, folders), isNull, reason: 'the bare child name is not a label');
+      expect(parseOrganiseReply('1: work / atlas', 1, folders), isNull);
+      expect(parseOrganiseReply('1: Work / atlas', 1, folders), isNull);
+      expect(parseOrganiseReply('1: Work/Atlas', 1, folders), isNull);
+      expect(parseOrganiseReply('1: Home / Billing', 1, folders), isNull, reason: 'not under that parent');
+      expect(parseOrganiseReply('1: Home', 1, folders), isNull);
+    });
+
+    test('the organise budget is unchanged for a single-level list and grows for the longest label', () {
+      for (var n = 1; n <= 12; n++) {
+        expect(organiseOutputBudget(n), 8 * n + 8);
+        expect(organiseOutputBudget(n, defaultFolders), 8 * n + 8, reason: 'single level: as before');
+      }
+      const longTop = [
+        FolderDefinition(name: 'A very long folder name!', description: 'x'),
+        FolderDefinition(name: 'Uncategorized', description: 'none.'),
+      ];
+      expect(organiseOutputBudget(5, longTop), 48, reason: 'no child folder: as before, whatever the names');
+
+      // The longest label is "Work / Billing" (14 bytes); a line is its number, ": ", the label and a line break.
+      expect(organiseOutputBudget(5, folders), greaterThan(organiseOutputBudget(5)));
+      expect(organiseOutputBudget(5, folders), greaterThanOrEqualTo(5 * (1 + 2 + 14 + 1)));
+      expect(organiseOutputBudget(1, folders), greaterThanOrEqualTo(1 + 2 + 14 + 1));
+
+      // A label's token count is at most its UTF-8 byte count: "Été / Café", 12 bytes for 10 characters.
+      const accents = [
+        FolderDefinition(name: 'Été', description: 'x'),
+        FolderDefinition(name: 'Café', description: 'y', parent: 'Été'),
+      ];
+      expect(organiseOutputBudget(3, accents), greaterThanOrEqualTo(3 * (1 + 2 + 12 + 1)));
+      // A short child label never makes the budget smaller than the single-level one.
+      const short = [
+        FolderDefinition(name: 'A', description: 'x'),
+        FolderDefinition(name: 'B', description: 'y', parent: 'A'),
+      ];
+      expect(organiseOutputBudget(4, short), greaterThanOrEqualTo(organiseOutputBudget(4)));
+    });
+  });
+
   test('structured prompt shows a worked example and demands every thought', () {
     final prompt = buildStructuredWritePrompt(['One.', 'Two.']);
     expect(prompt, contains('Every numbered thought must appear in the note.'));

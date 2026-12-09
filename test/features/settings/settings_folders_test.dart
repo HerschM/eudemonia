@@ -149,6 +149,9 @@ void main() {
       expect(find.text('$maxFolderDescriptionLength/$maxFolderDescriptionLength'), findsOneWidget);
     });
 
+    // User decision 2026-12-07 (`c-levels`, FR11.40: "a folder may contain folders; there is no third
+    // level"): the limit is 24 folders in total, where it was 12; the hint names the new number (here
+    // and in the two tests below that quoted "12").
     testWidgets('at the limit Add folder is disabled with a hint', (tester) async {
       store.stored = [
         for (var i = 1; i < maxFolderCount; i++) FolderDefinition(name: 'Folder $i', description: 'd$i'),
@@ -156,7 +159,7 @@ void main() {
       await pumpFolders(tester);
 
       expect(container.read(foldersProvider), hasLength(maxFolderCount));
-      expect(find.text('You can have up to 12 folders.'), findsOneWidget);
+      expect(find.text('You can have up to 24 folders.'), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('settings_add_folder_row')));
       await tester.tap(find.byKey(const Key('settings_add_folder_row')));
       await tester.pumpAndSettle();
@@ -165,7 +168,8 @@ void main() {
 
     testWidgets('below the limit there is no hint', (tester) async {
       await pumpFolders(tester);
-      expect(find.text('You can have up to 12 folders.'), findsNothing);
+      expect(find.text('You can have up to 24 folders.'), findsNothing);
+      expect(find.byKey(const Key('settings_folder_limit_hint')), findsNothing);
     });
   });
 
@@ -504,10 +508,16 @@ void main() {
       expect(messages[FolderChange.nameTooLong], 'A folder name can be up to 24 characters.');
       expect(messages[FolderChange.nameInvalid], 'A folder name must be a single line of text.');
       expect(messages[FolderChange.descriptionTooLong], 'A description can be up to 200 characters.');
-      expect(messages[FolderChange.tooManyFolders], 'You can have up to 12 folders.');
+      expect(messages[FolderChange.tooManyFolders], 'You can have up to 24 folders.');
       expect(messages[FolderChange.protectedFolder], 'Uncategorized cannot be changed.');
       expect(messages[FolderChange.notFound], 'This folder no longer exists.');
       expect(messages[FolderChange.styleUnknown], 'Choose one of the listed styles.');
+      // Two levels (user decision 2026-12-07, `c-levels`): why a folder cannot go inside another.
+      expect(messages[FolderChange.parentNotFound], 'The folder to put it in no longer exists.');
+      expect(messages[FolderChange.parentIsChild], 'That folder is inside another folder, so it cannot hold folders.');
+      expect(messages[FolderChange.parentProtected], 'Uncategorized cannot hold folders.');
+      expect(messages[FolderChange.parentIsSelf], 'A folder cannot be inside itself.');
+      expect(messages[FolderChange.hasChildren], 'This folder has folders inside it, so it stays at the top level.');
       expect(messages.values.toSet(), hasLength(messages.length), reason: 'no two share a message');
       expect(folderChangeMessage(FolderChange.done), isEmpty);
     });

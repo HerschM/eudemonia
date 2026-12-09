@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
@@ -12,6 +13,10 @@ class NoteEjectionModal extends StatefulWidget {
   final VoidCallback? onMoveToCluster;
   final VoidCallback? onMakeIndependent;
 
+  /// Each folder that is inside another, with that folder's name (see `folderParentsOf`): a note
+  /// to move the thought to names its folder, `Parent › Child` for such a folder.
+  final Map<String, String> folderParents;
+
   const NoteEjectionModal({
     super.key,
     required this.rawNote,
@@ -20,6 +25,7 @@ class NoteEjectionModal extends StatefulWidget {
     this.onMoveToTargetCluster,
     this.onMoveToCluster,
     this.onMakeIndependent,
+    this.folderParents = const {},
   });
 
   static Future<void> show(
@@ -30,6 +36,7 @@ class NoteEjectionModal extends StatefulWidget {
     ValueChanged<SynthesisCluster>? onMoveToTargetCluster,
     VoidCallback? onMoveToCluster,
     VoidCallback? onMakeIndependent,
+    Map<String, String> folderParents = const {},
   }) {
     return showModalBottomSheet(
       context: context,
@@ -47,6 +54,7 @@ class NoteEjectionModal extends StatefulWidget {
         onMoveToTargetCluster: onMoveToTargetCluster,
         onMoveToCluster: onMoveToCluster,
         onMakeIndependent: onMakeIndependent,
+        folderParents: folderParents,
       ),
     );
   }
@@ -198,7 +206,9 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        target.folder,
+                                        folderPathLabel(target.folder, widget.folderParents),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,

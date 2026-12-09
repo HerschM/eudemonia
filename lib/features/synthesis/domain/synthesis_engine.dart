@@ -292,7 +292,7 @@ class SynthesisEngine {
       openSessions: ctx,
       format: profile.chatFormat,
     );
-    final reply = await _call(prompt, organiseOutputBudget(batch.length),
+    final reply = await _call(prompt, organiseOutputBudget(batch.length, folders),
         grammar: buildOrganiseGrammar(batch.length, folders));
     final labels = reply == null || reply.hitOutputCap ? null : parseOrganiseReply(reply.text, batch.length, folders);
     if (labels == null) {

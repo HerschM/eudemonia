@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/theme/app_theme.dart';
+import 'package:eudaemonia/main.dart' show EudaemoniaApp;
+import 'design_mocks_page.dart';
+import 'preview_world.dart';
+
+/// One thing the gallery can show: a whole app (a `MaterialApp`) running on the mock [world].
+class PreviewEntry {
+  final String id;
+  final String label;
+
+  /// The phone the app runs on; null for an entry that needs no app services (the design mocks).
+  final PreviewWorldSpec? world;
+  final WidgetBuilder app;
+
+  const PreviewEntry({required this.id, required this.label, required this.app, this.world});
+}
+
+/// The entries of the gallery: first the screens that exist in the app, then, apart, the design
+/// mocks of screens that are not built.
+class PreviewEntries {
+  PreviewEntries._();
+
+  static const String appId = 'app';
+  static const String firstLaunchId = 'first_launch';
+  static const String designMocksId = 'design_mocks';
+
+  static String modelSetupId(int scenario) => 'model_setup_$scenario';
+
+  /// A screen of the app on its own, in the app's theme.
+  static Widget _screenApp(Widget screen) => MaterialApp(
+        title: 'Eudae',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.system,
+        debugShowCheckedModeBanner: false,
+        home: screen,
+      );
+
+  /// Screens that exist in `lib/`: the production widgets, on mock data.
+  static List<PreviewEntry> get production => [
+        // The app as `main.dart` starts it: the introduction decides, then the navigation shell with
+        // Capture and Synthesis, and from there Settings, the search, the written-note sheet and the
+        // pipeline sheet, each reached the way a user reaches it.
+        PreviewEntry(
+          id: appId,
+          label: 'The app (Capture, Synthesis, Settings)',
+          world: PreviewWorldSpec.populated(),
+          app: (_) => const EudaemoniaApp(),
+        ),
+        PreviewEntry(
+          id: firstLaunchId,
+          label: 'First launch (introduction, then an empty app)',
+          world: PreviewWorldSpec.firstLaunch,
+          app: (_) => const EudaemoniaApp(),
+        ),
+        for (final (i, scenario) in PreviewModelScenario.all.indexed)
+          PreviewEntry(
+            id: modelSetupId(i),
+            label: 'On-device models: ${scenario.label}',
+            world: PreviewWorldSpec.modelSetup(scenario),
+            app: (_) => _screenApp(const ModelSetupScreen()),
+          ),
+      ];
+
+  /// Screens of later stages: not in the app, so apart from the list above.
+  static PreviewEntry get designMocks => PreviewEntry(
+        id: designMocksId,
+        label: 'Design mocks (not built)',
+        app: (_) => _screenApp(const DesignMocksPage()),
+      );
+
+  static List<PreviewEntry> get all => [...production, designMocks];
+
+  static PreviewEntry byId(String id) => all.firstWhere((e) => e.id == id);
+}

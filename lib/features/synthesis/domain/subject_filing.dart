@@ -222,9 +222,11 @@ class SubjectFiler {
       folders: folders,
       format: profile.chatFormat,
     );
-    final reply = await _call(prompt, organiseOutputBudget(batch.length), grammar: buildOrganiseGrammar(batch.length, folders));
-    final labels = reply == null || reply.hitOutputCap ? null : parseOrganiseReply(reply.text, batch.length, folders);
-    if (labels == null) {
+    final reply = await _call(prompt, organiseOutputBudget(batch.length, folders),
+        grammar: buildOrganiseGrammar(batch.length, folders));
+    // The folder NAME of each note (a reply `Work / Atlas` names the folder Atlas).
+    final names = reply == null || reply.hitOutputCap ? null : parseOrganiseReply(reply.text, batch.length, folders);
+    if (names == null) {
       final ids = [
         for (final n in batch)
           for (final t in n.thoughts) t.id,
@@ -242,8 +244,8 @@ class SubjectFiler {
     }
     for (var i = 0; i < batch.length; i++) {
       batch[i]
-        ..folder = labels[i]
-        ..styleId = folderDefaultStyle(folders, labels[i]);
+        ..folder = names[i]
+        ..styleId = folderDefaultStyle(folders, names[i]);
     }
   }
 }

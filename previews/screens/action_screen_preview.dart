@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import '../mock_data.dart';
-import '../preview_theme.dart';
 
 /// Screen 4: Action Center Preview
 /// Pure presentational preview showing extracted todo commitments, urgency tagging,
@@ -47,7 +47,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
     final completedCount = _items.where((i) => i.isCompleted).length;
 
     return Container(
-      color: PreviewTheme.background,
+      color: AppColors.background,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         child: Column(
@@ -67,7 +67,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 const Text(
                   'COMMITMENTS & TODOS',
                   style: TextStyle(
-                    color: PreviewTheme.textSecondary,
+                    color: AppColors.textSecondary,
                     fontSize: 12.0,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.1,
@@ -76,13 +76,13 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 2.0),
                   decoration: BoxDecoration(
-                    color: PreviewTheme.accentAction.withValues(alpha: 0.18),
-                    borderRadius: BorderRadius.circular(PreviewTheme.pillRadius),
+                    color: AppColors.accentAction.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(AppColors.pillRadius),
                   ),
                   child: Text(
                     '$pendingCount open',
                     style: const TextStyle(
-                      color: PreviewTheme.accentAction,
+                      color: AppColors.accentAction,
                       fontSize: 11.0,
                       fontWeight: FontWeight.w600,
                     ),
@@ -92,7 +92,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                   Text(
                     '$completedCount done',
                     style: const TextStyle(
-                      color: PreviewTheme.textTertiary,
+                      color: AppColors.textTertiary,
                       fontSize: 11.0,
                     ),
                   ),
@@ -117,7 +117,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 const Text(
                   'SCHEDULE TIME-BLOCKS',
                   style: TextStyle(
-                    color: PreviewTheme.textSecondary,
+                    color: AppColors.textSecondary,
                     fontSize: 12.0,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.1,
@@ -126,7 +126,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   '${_blocks.length} scheduled',
                   style: const TextStyle(
-                    color: PreviewTheme.textTertiary,
+                    color: AppColors.textTertiary,
                     fontSize: 11.0,
                   ),
                 ),
@@ -146,10 +146,10 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
               child: ElevatedButton.icon(
                 key: const Key('push_to_calendar_button'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: PreviewTheme.accentAction,
+                  backgroundColor: AppColors.accentAction,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(PreviewTheme.buttonRadius),
+                    borderRadius: BorderRadius.circular(AppColors.buttonRadius),
                   ),
                   elevation: 0,
                 ),
@@ -167,14 +167,14 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        backgroundColor: PreviewTheme.surfaceElevated,
+                        backgroundColor: AppColors.surfaceElevated,
                         content: Row(
                           children: [
-                            const Icon(Icons.check_circle, color: PreviewTheme.accentCapture, size: 18.0),
+                            const Icon(Icons.check_circle, color: AppColors.accentCapture, size: 18.0),
                             const SizedBox(width: 8.0),
                             Text(
                               'Pushed ${_blocks.length} time blocks to device calendar',
-                              style: const TextStyle(color: PreviewTheme.textPrimary),
+                              style: const TextStyle(color: AppColors.textPrimary),
                             ),
                           ],
                         ),
@@ -195,21 +195,21 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
   Widget _buildCalendarSyncCard() {
     return Container(
       padding: const EdgeInsets.all(14.0),
-      decoration: PreviewTheme.cardDecoration(
-        bgColor: PreviewTheme.surface,
-        borderColor: PreviewTheme.accentAction.withValues(alpha: 0.25),
+      decoration: AppColors.cardDecoration(
+        bgColor: AppColors.surface,
+        borderColor: AppColors.accentAction.withValues(alpha: 0.25),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10.0),
             decoration: BoxDecoration(
-              color: PreviewTheme.accentAction.withValues(alpha: 0.15),
+              color: AppColors.accentAction.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.sync,
-              color: PreviewTheme.accentAction,
+              color: AppColors.accentAction,
               size: 20.0,
             ),
           ),
@@ -221,7 +221,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   widget.calendarSyncStatus,
                   style: const TextStyle(
-                    color: PreviewTheme.textPrimary,
+                    color: AppColors.textPrimary,
                     fontSize: 13.0,
                     fontWeight: FontWeight.w600,
                   ),
@@ -230,7 +230,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 const Text(
                   'Two-way sync • Background polling every 30m',
                   style: TextStyle(
-                    color: PreviewTheme.textSecondary,
+                    color: AppColors.textSecondary,
                     fontSize: 11.0,
                   ),
                 ),
@@ -239,7 +239,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
           ),
           IconButton(
             tooltip: 'Calendar Settings',
-            icon: const Icon(Icons.settings_outlined, color: PreviewTheme.textSecondary, size: 20.0),
+            icon: const Icon(Icons.settings_outlined, color: AppColors.textSecondary, size: 20.0),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
@@ -260,9 +260,9 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
       padding: const EdgeInsets.all(14.0),
-      decoration: PreviewTheme.cardDecoration(
-        bgColor: item.isCompleted ? PreviewTheme.surface.withValues(alpha: 0.5) : PreviewTheme.surface,
-        borderColor: isUrgent ? PreviewTheme.accentWarning.withValues(alpha: 0.3) : PreviewTheme.borderSubtle,
+      decoration: AppColors.cardDecoration(
+        bgColor: item.isCompleted ? AppColors.surface.withValues(alpha: 0.5) : AppColors.surface,
+        borderColor: isUrgent ? AppColors.accentWarning.withValues(alpha: 0.3) : AppColors.borderSubtle,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,10 +276,10 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 height: 24.0,
                 child: Checkbox(
                   value: item.isCompleted,
-                  activeColor: PreviewTheme.accentAction,
+                  activeColor: AppColors.accentAction,
                   checkColor: Colors.white,
                   side: BorderSide(
-                    color: item.isCompleted ? PreviewTheme.accentAction : PreviewTheme.textTertiary,
+                    color: item.isCompleted ? AppColors.accentAction : AppColors.textTertiary,
                     width: 1.5,
                   ),
                   shape: RoundedRectangleBorder(
@@ -295,11 +295,11 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 child: Text(
                   item.description,
                   style: TextStyle(
-                    color: item.isCompleted ? PreviewTheme.textTertiary : PreviewTheme.textPrimary,
+                    color: item.isCompleted ? AppColors.textTertiary : AppColors.textPrimary,
                     fontSize: 14.0,
                     fontWeight: FontWeight.w500,
                     decoration: item.isCompleted ? TextDecoration.lineThrough : null,
-                    decorationColor: PreviewTheme.textTertiary,
+                    decorationColor: AppColors.textTertiary,
                   ),
                 ),
               ),
@@ -320,14 +320,14 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.0),
                   decoration: BoxDecoration(
                     color: isUrgent
-                        ? PreviewTheme.accentWarning.withValues(alpha: 0.18)
-                        : PreviewTheme.surfaceElevated,
-                    borderRadius: BorderRadius.circular(PreviewTheme.badgeRadius),
+                        ? AppColors.accentWarning.withValues(alpha: 0.18)
+                        : AppColors.surfaceElevated,
+                    borderRadius: BorderRadius.circular(AppColors.badgeRadius),
                   ),
                   child: Text(
                     isUrgent ? '⚡ High Urgency' : '${item.urgency} Urgency',
                     style: TextStyle(
-                      color: isUrgent ? PreviewTheme.accentWarning : PreviewTheme.textSecondary,
+                      color: isUrgent ? AppColors.accentWarning : AppColors.textSecondary,
                       fontSize: 11.0,
                       fontWeight: FontWeight.w600,
                     ),
@@ -338,18 +338,18 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 3.0),
                   decoration: BoxDecoration(
-                    color: PreviewTheme.surfaceElevated,
-                    borderRadius: BorderRadius.circular(PreviewTheme.badgeRadius),
+                    color: AppColors.surfaceElevated,
+                    borderRadius: BorderRadius.circular(AppColors.badgeRadius),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.access_time, size: 12.0, color: PreviewTheme.textTertiary),
+                      const Icon(Icons.access_time, size: 12.0, color: AppColors.textTertiary),
                       const SizedBox(width: 4.0),
                       Text(
                         item.temporalAnchor,
                         style: const TextStyle(
-                          color: PreviewTheme.textSecondary,
+                          color: AppColors.textSecondary,
                           fontSize: 11.0,
                           fontWeight: FontWeight.w500,
                         ),
@@ -362,7 +362,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   item.originSessionTitle,
                   style: const TextStyle(
-                    color: PreviewTheme.textTertiary,
+                    color: AppColors.textTertiary,
                     fontSize: 11.0,
                     fontStyle: FontStyle.italic,
                   ),
@@ -379,17 +379,17 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10.0),
       padding: const EdgeInsets.all(14.0),
-      decoration: PreviewTheme.cardDecoration(
-        bgColor: PreviewTheme.surface,
-        borderColor: PreviewTheme.accentAction.withValues(alpha: 0.3),
+      decoration: AppColors.cardDecoration(
+        bgColor: AppColors.surface,
+        borderColor: AppColors.accentAction.withValues(alpha: 0.3),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0),
             decoration: BoxDecoration(
-              color: PreviewTheme.accentAction.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(PreviewTheme.buttonRadius),
+              color: AppColors.accentAction.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(AppColors.buttonRadius),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -397,7 +397,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   block.date,
                   style: const TextStyle(
-                    color: PreviewTheme.accentAction,
+                    color: AppColors.accentAction,
                     fontSize: 11.0,
                     fontWeight: FontWeight.w700,
                   ),
@@ -406,7 +406,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   block.timeRange,
                   style: const TextStyle(
-                    color: PreviewTheme.textPrimary,
+                    color: AppColors.textPrimary,
                     fontSize: 11.0,
                     fontWeight: FontWeight.w600,
                   ),
@@ -422,7 +422,7 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 Text(
                   block.title,
                   style: const TextStyle(
-                    color: PreviewTheme.textPrimary,
+                    color: AppColors.textPrimary,
                     fontSize: 14.0,
                     fontWeight: FontWeight.w600,
                   ),
@@ -431,14 +431,14 @@ class _ActionScreenPreviewState extends State<ActionScreenPreview> {
                 const Text(
                   'Auto-scheduled focus block',
                   style: TextStyle(
-                    color: PreviewTheme.textSecondary,
+                    color: AppColors.textSecondary,
                     fontSize: 11.0,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: PreviewTheme.textTertiary, size: 20.0),
+          const Icon(Icons.chevron_right, color: AppColors.textTertiary, size: 20.0),
         ],
       ),
     );

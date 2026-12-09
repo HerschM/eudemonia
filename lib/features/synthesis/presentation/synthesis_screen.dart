@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/application/unwritten_thoughts.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -249,11 +250,12 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   }
 
   /// Merges [note] into the chosen one at once (Round 6, decision 10): no run is started.
-  void _merge(SynthesisCluster note, List<SynthesisCluster> notes) {
+  void _merge(SynthesisCluster note, List<SynthesisCluster> notes, Map<String, String> folderParents) {
     NoteMergeModal.show(
       context,
       sourceCluster: note,
       availableClusters: notes,
+      folderParents: folderParents,
       onMergeToTargetCluster: (target) {
         ref.read(synthesisRepositoryProvider.notifier).mergeClusters(note.clusterId, target.clusterId);
         _showMessage(
@@ -262,13 +264,19 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     );
   }
 
-  void _moveOut(SynthesisCluster note, SynthesisOriginNote thought, List<SynthesisCluster> notes) {
+  void _moveOut(
+    SynthesisCluster note,
+    SynthesisOriginNote thought,
+    List<SynthesisCluster> notes,
+    Map<String, String> folderParents,
+  ) {
     final repo = ref.read(synthesisRepositoryProvider.notifier);
     NoteEjectionModal.show(
       context,
       rawNote: thought,
       currentCluster: note,
       availableClusters: notes,
+      folderParents: folderParents,
       onMoveToTargetCluster: (target) {
         repo.ejectRawNoteToTarget(note.clusterId, target.clusterId, thought.id);
         _showMessage(
@@ -287,7 +295,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     ref.listen(synthesisFocusRequestProvider, (_, clusterId) => _handleFocusRequest(clusterId));
     ref.listen(restyleNoticeProvider, (_, notice) => _showRestyleNotice(notice));
     final notes = ref.watch(synthesisRepositoryProvider);
-    final folderNames = [for (final f in ref.watch(foldersProvider)) f.name];
+    final folders = ref.watch(foldersProvider);
+    final folderNames = [for (final f in folders) f.name];
+    final folderParents = folderParentsOf(folders);
     final prefs = ref.watch(notesViewPrefsProvider);
     final repo = ref.read(synthesisRepositoryProvider.notifier);
     final pendingThoughts = ref.watch(rawNotesReadyToClusterCountProvider).value ?? 0;
@@ -306,7 +316,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     if (_triage == SynthesisTriage.all) {
       _kept.clear();
     } else {
-      _kept.addAll([for (final n in visibleNotes(notes, folder: folder, triage: _triage)) n.clusterId]);
+      _kept.addAll([
+        for (final n in visibleNotes(notes, folder: folder, triage: _triage, parents: folderParents)) n.clusterId,
+      ]);
     }
     // Without a chosen writing model a run cannot start, so the buttons lead to the choice (FR16.5).
     void synthesizeNow() => hasWritingModel ? startManualSynthesis(context) : openModelSetup(Navigator.of(context));
@@ -320,6 +332,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       child: SynthesisView(
         notes: notes,
         folderNames: folderNames,
+        folderParents: folderParents,
         folder: folder,
         triage: _triage,
         keptIds: _kept,
@@ -374,9 +387,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         onCancelEdit: _stopEditing,
         onDraftChanged: (text) => _draft = text,
         onOpenThought: (id) => ref.read(captureFocusRequestProvider.notifier).request(id),
-        onMerge: (note) => _merge(note, notes),
+        onMerge: (note) => _merge(note, notes, folderParents),
         onDelete: (note) => unawaited(_delete(note)),
-        onMoveOut: (note, thought) => _moveOut(note, thought, notes),
+        onMoveOut: (note, thought) => _moveOut(note, thought, notes, folderParents),
         onStopRewrite: (note) => unawaited(ref.read(sessionActionsProvider).stopRewrite(note.clusterId)),
       ),
     );

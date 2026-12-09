@@ -5,7 +5,8 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The content of the folder panel: the triage chips (All / Unread / Read) at the top, `All
 /// notes` with its counts, one row per folder with its note count and a badge with its unread
-/// count, and the footer: the link `Manage folders` and a `+` that adds a folder. Pure presentational widget. Keys: `folder_panel`,
+/// count (a folder inside another is indented under it by [childIndent]; there is no collapse
+/// control, the list scrolls), and the footer: the link `Manage folders` and a `+` that adds a folder. Pure presentational widget. Keys: `folder_panel`,
 /// `folder_panel_all_notes`, `folder_panel_row_<name>`, `triage_chip_<all|unread|read>`,
 /// `manage_folders_link` and `folder_panel_add`. The footer is lifted by [shellActionBarClearanceOf]
 /// so the shell's floating row of bubbles never covers it.
@@ -38,6 +39,10 @@ class FolderPanel extends StatelessWidget {
     required this.onManageFolders,
     required this.onAddFolder,
   });
+
+  /// How far the row of a folder inside another starts to the right of its parent's: the width of
+  /// the folder icon and its gap, so its icon stands under the parent's name.
+  static const double childIndent = 28;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +108,7 @@ class FolderPanel extends StatelessWidget {
                       name: f.name,
                       count: f.count,
                       unread: f.unread,
+                      indent: f.parent == null ? 0 : childIndent,
                       selected: selectedFolder != null && selectedFolder!.toLowerCase() == f.name.toLowerCase(),
                       onTap: () => onSelectFolder(f.name),
                     ),
@@ -160,6 +166,9 @@ class _PanelRow extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// Extra space before the icon (a folder inside another).
+  final double indent;
+
   const _PanelRow({
     required this.keyId,
     required this.icon,
@@ -168,6 +177,7 @@ class _PanelRow extends StatelessWidget {
     required this.unread,
     required this.selected,
     required this.onTap,
+    this.indent = 0,
   });
 
   @override
@@ -180,7 +190,7 @@ class _PanelRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            padding: EdgeInsets.fromLTRB(16 + indent, 6, 16, 6),
             child: Row(
               children: [
                 Icon(icon, size: 18, color: selected ? AppColors.accentAction : AppColors.textSecondary),

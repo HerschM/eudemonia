@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
@@ -9,17 +10,20 @@ import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart'
 /// Modal bottom sheet allowing users to explicitly merge one synthesis session into another.
 /// A search field (`merge_search_field`, hint `Search notes`) narrows the candidates by a
 /// case-insensitive text match over each note's title and text; nothing matching shows
-/// `No note matches`.
+/// `No note matches`. Each candidate names its folder, `Parent › Child` for a folder inside
+/// another ([folderParents], see `folderParentsOf`).
 class NoteMergeModal extends StatefulWidget {
   final SynthesisCluster sourceCluster;
   final List<SynthesisCluster> availableClusters;
   final ValueChanged<SynthesisCluster> onMergeToTargetCluster;
+  final Map<String, String> folderParents;
 
   const NoteMergeModal({
     super.key,
     required this.sourceCluster,
     required this.availableClusters,
     required this.onMergeToTargetCluster,
+    this.folderParents = const {},
   });
 
   static Future<void> show(
@@ -27,6 +31,7 @@ class NoteMergeModal extends StatefulWidget {
     required SynthesisCluster sourceCluster,
     required List<SynthesisCluster> availableClusters,
     required ValueChanged<SynthesisCluster> onMergeToTargetCluster,
+    Map<String, String> folderParents = const {},
   }) {
     return showModalBottomSheet(
       context: context,
@@ -41,6 +46,7 @@ class NoteMergeModal extends StatefulWidget {
         sourceCluster: sourceCluster,
         availableClusters: availableClusters,
         onMergeToTargetCluster: onMergeToTargetCluster,
+        folderParents: folderParents,
       ),
     );
   }
@@ -230,7 +236,9 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
                                       spacing: 6,
                                       children: [
                                         Text(
-                                          target.folder,
+                                          folderPathLabel(target.folder, widget.folderParents),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
