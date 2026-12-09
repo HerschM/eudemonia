@@ -83,7 +83,7 @@ Always use these exact CLI commands to build, test, and verify changes.
 ### UI/UX Component Sandbox
 - **Run UI/UX preview sandbox (isolated from backend services)**:
   ```bash
-  ~/flutter/bin/flutter run -t previews/main_preview.dart -d macos # or chrome/emulator
+  ~/flutter/bin/flutter run -t previews/main_preview.dart -d macos # macOS desktop (no web target) or an Android emulator, never the phone with real notes
   ```
 
 ---
@@ -125,7 +125,7 @@ Future agents may evolve algorithms, models, and UI screens, but must **NEVER** 
 - Write unit or widget tests for every functional change (Test-Driven Development).
 - Verify tests and static analysis (`flutter test`, `dart analyze`) pass with 0 errors before concluding.
 - Consult and update [`TASKS.md`](file:///Users/harshmavani/Documents/Eudemonia/TASKS.md) when picking up or finishing tasks.
-- Prototype UI/UX screen modifications in the isolated `previews/` sandbox before promoting to production code in `lib/`.
+- Look at every UI/UX change in the isolated `previews/` sandbox before calling it done: since 2026-12-08 the sandbox runs the production screens of `lib/` on mock data (user decision: no hand-made copies of screens that exist), so a change to an existing screen is made on its production widget and checked there. A screen or stage that does not exist yet is first prototyped as a design mock in `previews/` (`Design mocks (not built)`) and promoted to `lib/` when approved. Never run the previews on a phone that holds real notes: the build has the app's own id and replaces the installed app.
 - Provide failure isolation: if one queued item fails, log the error, mark it failed, and continue processing remaining items.
 - Use resilient, synchronous state providers (like Riverpod `NotifierProvider`) for values required by new subscribers, avoiding raw broadcast streams that drop past events.
 - **Update [`IMPLEMENTATION.md`](file:///Users/harshmavani/Documents/Eudemonia/IMPLEMENTATION.md)** whenever you refactor, optimize, or alter any subsystem to keep the living blueprint synchronized.
@@ -197,7 +197,7 @@ When executing operational engineering procedures, activate the dedicated skill:
    - *Use when*: Validating changes, running static analysis, or verifying 360dp narrow viewport constraints before marking tasks complete.
 2. **UI/UX Component Sandbox (Flutter Code-as-Design)**:
    - **Skill**: [`.agents/skills/eudaemonia-preview-sandbox/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-preview-sandbox/SKILL.md)
-   - *Use when*: Designing, modifying, or iterating on any screen, UI component, or modal in `previews/` before promoting to `lib/`.
+   - *Use when*: Changing any screen, UI component, or modal (to see the production widget in the sandbox), adding a preview entry or a fake, or prototyping a screen that is not built yet before promoting it to `lib/`.
 3. **Task Lifecycle & TDD Engineering**:
    - **Skill**: [`.agents/skills/eudaemonia-task-lifecycle/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-task-lifecycle/SKILL.md)
    - *Use when*: Creating new tasks, picking up `[ ]` tasks, enforcing Red-Green-Refactor, writing contract-enforcing test doubles, and updating `IMPLEMENTATION.md`.
@@ -224,10 +224,11 @@ lib/
 │   ├── synthesis/       # Synthesis sessions, persistence & screen
 │   └── settings/        # Permissions, diagnostics, system telemetry & configuration
 previews/                # Isolated UI/UX Component Sandbox (0 prod boilerplate)
-├── main_preview.dart    # Standalone launcher: flutter run -t previews/main_preview.dart
-├── mock_data.dart       # Typed mock datasets for all edge cases
-├── gallery_shell.dart   # Interactive gallery switcher & Pipeline HUD
-└── screens/             # Dedicated screen previews (Home, Capture HUD, Notes, Settings)
+├── main_preview.dart    # Standalone launcher: flutter run -t previews/main_preview.dart -d macos
+├── preview_*.dart       # Gallery strip, entries, mock world (provider overrides), in-memory fakes & stores
+├── synthesis_preview_data.dart  # Mock thoughts, notes & two-level folders (production models)
+├── mock_data.dart       # Mock data of the design mocks only
+└── screens/             # Design mocks of stages not built (Insights, Action)
 .agents/
 └── skills/              # Model-agnostic procedural skills & standard operating procedures
 android/

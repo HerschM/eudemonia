@@ -76,7 +76,7 @@ def task_text(point):
     clauses = [c for c in clauses if c]
     if len(clauses) == 1:
         t = sentence_task(clauses[0])
-        if t: return t if clauses[0] == point or t != clauses[0] else point
+        if t: return t if clauses[0] == point.lstrip(": ") or t != clauses[0] else point  # a colon left at the start is no part of the point
         return point if _after_comma(clauses[0]) else None
     return point if any(sentence_task(x[0].upper() + x[1:]) or _after_comma(x) for x in clauses) else None
 

@@ -37,9 +37,16 @@ if __name__ == "__main__":
             fl = FM.G2 if opts["desc"] == "g2" else FM.G3; system = FM.system(fl, who=who)
         if FM and opts.get("desc") in ("w3", "w4") and SP[s["speaker"]]["folders"] == "default":
             # The starter folders with neutral descriptions (G3) and the line the user gave about their work in the
-            # introduction: as keywords (w3, from the descfile's "k") or as a sentence (w4, its "s").
-            line = json.load(open(opts["descfile"]))[s["speaker"]]["Work"]["k" if opts["desc"] == "w3" else "s"].rstrip(".")
+            # introduction: as keywords (w3, from the "k" of workfile=<json>) or as a sentence (w4, its "s").
+            line = json.load(open(opts["workfile"]))[s["speaker"]]["Work"]["k" if opts["desc"] == "w3" else "s"].rstrip(".")
             fl = [dict(f, description=f["description"] + " About the speaker's work: " + line + ".") if f["name"] == "Work" else f for f in FM.G3]
+            system = FM.system(fl, who=None)
+        elif FM and opts.get("desc") == "w5" and SP[s["speaker"]]["folders"] == "default":
+            # As w1 (the line inside the Work description, before its general items), but with the line a user would type
+            # (workfile=<json>, form=k|s) instead of the persona text; Personal and Journal as in G3.
+            line = json.load(open(opts["workfile"]))[s["speaker"]]["Work"][opts.get("form", "k")].rstrip(".")
+            work = "the speaker's job and everything done for it. About the job: %s. Its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, deadlines, money earned or owed for work." % line
+            fl = [dict(f, description=work) if f["name"] == "Work" else f for f in FM.G3]
             system = FM.system(fl, who=None)
         elif FM and opts.get("desc", "").startswith("w") and SP[s["speaker"]]["folders"] == "default":
             fl = FM.personal(opts["desc"], SP[s["speaker"]]["who"]); system = FM.system(fl, who=None)

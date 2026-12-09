@@ -159,15 +159,16 @@ void main() {
 
     test('the arranged text is the note, and the checks ran on the reply as the model wrote it', () async {
       // "I need to" is not in the note once arranged, but the checks saw the model's own words.
-      final reply = '**Calls**\n\n- I went out.\n- I need to call Marta on Saturday.\n- I need to measure the car.';
+      // (The first point has five words: a shorter one is no opening line since the eleventh version, owner's review 2026-12-09.)
+      final reply = '**Calls**\n\n- I went out for a walk.\n- I need to call Marta on Saturday.\n- I need to measure the car.';
       final model = FakeModel((p, _) => ok(reply));
       final note = await _engine(model).write(_plan([
-        th(1, 0, 'I went out.'),
+        th(1, 0, 'I went out for a walk.'),
         th(2, 1, 'I need to call Marta on Saturday.'),
         th(3, 2, 'I need to measure the car.'),
       ]));
-      expect(note, '**Calls**\n\nI went out.\n\n**To do**\n- [ ] Call Marta on Saturday.\n- [ ] Measure the car.');
-      expect(note, arrangeChecklistNote(reply, ['I went out.', 'I need to call Marta on Saturday.', 'I need to measure the car.']));
+      expect(note, '**Calls**\n\nI went out for a walk.\n\n**To do**\n- [ ] Call Marta on Saturday.\n- [ ] Measure the car.');
+      expect(note, arrangeChecklistNote(reply, ['I went out for a walk.', 'I need to call Marta on Saturday.', 'I need to measure the car.']));
     });
 
     test('a currency sign the speaker never said is taken off the note', () async {

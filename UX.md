@@ -2,7 +2,7 @@
 
 > **Eudae Design System & Interaction Blueprint**  
 > This document defines the visual design standards, design tokens, agent instructions, ASCII wireframes, and component contracts for all application screens.  
-> **Rule**: Code implementation belongs in `.dart` files under [`previews/screens/`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens) and [`lib/features/`](file:///Users/harshmavani/Documents/Eudemonia/lib/features). This file serves as the canonical design contract.
+> **Rule**: Code implementation belongs in `.dart` files under [`lib/features/`](file:///Users/harshmavani/Documents/Eudemonia/lib/features); [`previews/`](file:///Users/harshmavani/Documents/Eudemonia/previews) runs those production screens on mock data and holds only the design mocks of stages that are not built, under [`previews/screens/`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens). This file serves as the canonical design contract.
 
 ---
 
@@ -24,7 +24,7 @@ When designing, modifying, or refactoring any screen in Eudae, AI agents and dev
 5. **Pure Presentational Widget Contract**:
    - UI widgets must accept primitive values and callback closures. Never embed direct calls to native platform channels (`MethodChannel`), databases (`Isar`), or on-device AI inference runtimes (`sherpa_onnx`, `llama_cpp_dart`) inside presentational widgets.
 6. **Component Sandbox Prototyping (`previews/`)**:
-   - All exploratory UI/UX design changes requested by the user must be implemented and tested in the isolated [`previews/`](file:///Users/harshmavani/Documents/Eudemonia/previews) sandbox first, using typed mock data, before promoting to [`lib/`](file:///Users/harshmavani/Documents/Eudemonia/lib).
+   - All exploratory UI/UX design changes requested by the user are seen and tested in the isolated [`previews/`](file:///Users/harshmavani/Documents/Eudemonia/previews) sandbox, using typed mock data. The sandbox runs the **production screens of [`lib/`](file:///Users/harshmavani/Documents/Eudemonia/lib)** under provider overrides; there are no hand-made copies of them. A screen that is not built exists there only as a design mock and is promoted to `lib/` once the user approves it (Section 4).
 
 ---
 
@@ -99,10 +99,10 @@ When designing, modifying, or refactoring any screen in Eudae, AI agents and dev
 ### A. The Paradigm Shift: From Category Folders to Thought Maturation
 In the previous UX design, category folder pills (`Work`, `Personal`, `Journal`, `Uncategorized`) occupied the global top bar of the home screen. In the revised architecture:
 - **Global top folders are relocated**: The app-level header now hosts the persistent 4-stage segmented bar (**`Capture`**, **`Synthesis`**, **`Insights`**, **`Action`**).
-- **Predefined Folder Taxonomy is preserved inside `Synthesis`**: The structured folder system (`Work`, `Personal`, `Journal`, `Uncategorized`) lives directly within the **Synthesis** screen via a sleek **Folder Filter Dropdown** (e.g. `[ 📁 Filter: All Folders ▾ ]`) and card reassignment dropdowns. This eliminates heavy horizontal carousels while preserving strict Single-Folder Discipline and preventing uncontrolled, chaotic auto-tag explosion.
+- **Predefined Folder Taxonomy is preserved inside `Synthesis`**: The structured folder system (`Work`, `Personal`, `Journal`, `Uncategorized`) lives directly within the **Synthesis** screen via the **Folder Panel** (opened by the folder button of the Synthesis bar, e.g. `[ All notes ▾ ]`) and each note's `Move to folder` sheet; a folder may hold folders, never deeper (Section 6). This eliminates heavy horizontal carousels while preserving strict Single-Folder Discipline and preventing uncontrolled, chaotic auto-tag explosion.
 - The 4 stages of thought maturation:
   1. **Capture**: Immediate, unfiltered voice captures. Speech-to-Text + grammar/filler cleanup only. Zero classification or color coding.
-  2. **Synthesis**: Clustered and classified thoughts. Disjointed thoughts recorded in a single session or semantically related are synthesized into unified notes and assigned to one of the defined folders, with a compact folder filter dropdown.
+  2. **Synthesis**: Clustered and classified thoughts. Disjointed thoughts recorded in a single session or semantically related are synthesized into unified notes and assigned to one of the defined folders, with the folder panel (two folder levels).
   3. **Insights**: High-level macro views, emotion climate heatmaps, project density heatmaps, and recurring pattern dashboards.
   4. **Action**: Execution engine extracting todos, commitments, calendar time-blocks, and calendar synchronizations.
 
@@ -124,6 +124,8 @@ $$\mathbf{Capture} \longrightarrow \mathbf{Synthesis} \longrightarrow \mathbf{In
 > **The name (user, 2026-11-30)**: the app is called **Eudae** wherever a person reads its name: launcher label, notification title, the widget picker hint (`Long-press your home screen, choose Widgets, then Eudae.`), the model-setup text (`Eudae runs on this phone. …`) and the licence page. The screens themselves still show no app name.
 >
 > **The mark (user, 2026-11-30)**: the app's logo — a hub, an open ring and six linked dots, gold `#E5C98A` on `#151310` — is the launcher icon and the symbol of the pipeline in the app (top-row circle, the turning indicator, the pipeline sheet, everything synthesized). Where earlier text says "spark", it is this mark.
+>
+> **Notes, styles and two folder levels (user, 2026-12-07 to 2026-12-10) — supersedes Section 6's wireframe, folder dropdowns and style table where they differ; the contracts are in Section 6, Section 10 and Section 13.** (1) **The note a user sees**: the default style `Organised` writes a title (on the note's row), an opening line, the details as points and, only when something is still to be done, a `To do` section whose lines are boxes the user can tick; `Journal entry` writes a title and paragraphs, and the `Journal` folder defaults to it (`PRODUCT_SPEC.md` FR11.35, FR11.37). A tick is stored in the note's text, is not an edit, and survives a rewrite. (2) **Style pickers** (a note's style sheet and a folder's `Default style` sheet): `Write again` (first, notes only), `Organised`, `Journal entry` and `Original words` (last); `Short summary`, `Key points`, `Professional` and `Casual note` (user, 2026-12-07) and `Actionable next steps` (user, 2026-12-09) are hidden until verified; a note or folder already on a hidden style shows it as an extra, active row (FR11.39). (3) **Two folder levels** (user, 2026-12-07, FR11.40; the user's review answer of 2026-12-09: "looks right"): a folder may hold folders, never deeper, 24 folders at most; the folder panel, the move sheet and the Settings list show a folder inside another indented under it; a parent shows totals and lists its children's notes with its own; a note's folder reads `Parent › Child`; the folder editor has an `Inside` field; deleting a parent keeps its folders as top-level folders; the search also finds a note by the name of the folder it is inside. (4) **Previews (owner, 2026-12-08)**: the sandbox runs the production screens on mock data; there are no hand-made copies of them (Section 4).
 >
 > **Writing outside the app (user, 2026-12-02 and twice on 2026-12-04) — supersedes the round-7 and round-6 rules for the notification, the widget and the compose window where they differ**: (1) **Notification, unlocked**: the microphone alone; expanded, the `✎` inline action beneath; a tap on the notification opens the app; no window is opened from it. (2) **Notification, lock screen**: `mic | pen`, no `✎` action; a tap on the pen or anywhere but the microphone opens the compose card over the lock screen with no unlock. (3) **Compose card**: neutral colours that follow the phone's light or dark mode (the phone's own neutral tones and accent from Android 12 on; plain greys before), 24 dp card, 16 dp field, pill buttons; the screen dims at once and the card rises together with the keyboard as one piece, then stays on it. (4) **Widgets**: `Record` (1 cell, microphone), `Write` (1 cell, pen), `Record & write` (2 cells, both); no text below three cells; two cells always show both symbols; three cells and wider keep the round-6 card with its text. (5) **Quick Settings**: one tile, `Record` (a `Write` tile was removed the day it was built, user decision 2026-12-04). Details: `PRODUCT_SPEC.md` FR9.28 and FR10.10.
 >
@@ -194,20 +196,27 @@ The global top navigation shell clearly separates **AI Machine Processing** from
 
 ```
 previews/
-├── main_preview.dart                 # Preview sandbox runner: flutter run -t previews/main_preview.dart
-├── mock_data.dart                    # Typed mock thoughts, audio durations, daily counters, clusters
-├── gallery_shell.dart                # Interactive screen gallery & scenario switcher
+├── main_preview.dart                 # Preview sandbox runner: flutter run -t previews/main_preview.dart -d macos
+├── preview_gallery.dart              # Thin strip (the menu of entries) over one entry in a phone-wide column
+├── preview_entries.dart              # The entries: PreviewEntries.production (screens of lib/), then PreviewEntries.designMocks
+├── preview_world.dart                # PreviewWorldSpec (the phone the app runs on) and PreviewWorld (every provider override)
+├── preview_fakes.dart                # In-memory stand-ins for every service that would reach the phone
+├── preview_stores.dart               # In-memory stand-ins for the settings stores (no shared preferences)
+├── synthesis_preview_data.dart       # Mock thoughts, notes, queue and two-level folders (production models)
+├── design_mocks_page.dart            # The page `Design mocks (not built)`: Insights and Action tabs
+├── mock_data.dart                    # Typed mock data of the design mocks only (Insights, Action)
 └── screens/
-    ├── capture_screen_preview.dart   # Screen 1: Capture (Daily #01, [▶ Audio], • Unread, Cleaned text)
-    ├── synthesis_screen_preview.dart # Screen 2: Synthesis (Clubbed notes, #S-01, Session metrics, Ejection)
-    ├── insights_screen_preview.dart  # Screen 3: Insights (Emotion heatmap, Topic treemap, Recurrent loops)
-    ├── action_screen_preview.dart    # Screen 4: Action Engine (Commitments todo, Calendar time-blocking)
-    ├── capture_hud_preview.dart      # Instant Audio Capture HUD (<5ms hardware trigger)
-    ├── style_rewriter_preview.dart   # AI Style Context Prompt Bottom Sheet
-    ├── note_ejection_preview.dart    # Disaggregate / Reassign Raw Note Modal
-    ├── settings_preview.dart         # Settings & Diagnostics (Calendar Sync config, Inactivity TTL)
-    └── permissions_modal_preview.dart# Dual Background Onboarding Sheet
+    ├── insights_screen_preview.dart  # Design mock, Screen 3: Insights (not built)
+    └── action_screen_preview.dart    # Design mock, Screen 4: Action Engine (not built)
 ```
+
+**What the sandbox is (owner's decision 2026-12-08)**: `previews/` runs the **production app of `lib/`** (the navigation shell, Capture, Synthesis, Settings, the search, the model setup and the introduction) under Riverpod provider overrides. There are no hand-made copies of production screens, no preview theme (the theme is the app's own) and no scenario switcher inside an entry: a state is reached the way a user reaches it.
+- **Entries**: the gallery strip's menu lists `IN THE APP` — `The app (Capture, Synthesis, Settings)`, `First launch (introduction, then an empty app)` and five `On-device models: <state>` entries (nothing downloaded, speech downloading, 4B ready and in use, phone too small for 4B, no model fits) — and, apart, `NOT IN THE APP YET` — `Design mocks (not built)`. Leaving an entry throws its world away, so every visit starts as new. On a window wider than a phone the app is shown in a 412 dp column.
+- **Nothing real is touched**: no native service, model, microphone, database, shared preferences, file or network. Every service that would reach the phone is replaced by an in-memory stand-in (`preview_fakes.dart`, `preview_stores.dart`); the production screens, providers and notifiers run on them unchanged. A choice made in a preview is kept until the entry is left and never written anywhere.
+- **Mock data**: the thoughts, notes and queue of the app are production models (`synthesis_preview_data.dart`), dated relative to today. `mock_data.dart` serves the design mocks only; no screen that exists shows anything from it.
+- **Design mocks**: screens of later stages that are not built (Insights, Action) are drawn by hand with mock data under `Design mocks (not built)`, apart from the screens that exist. A design mock is promoted to `lib/` once the user approves it, and its mock is then removed.
+- **Run**: `~/flutter/bin/flutter run -t previews/main_preview.dart -d macos`. The project has a macOS target and no web target. Never run it on the phone that holds the real notes: a debug install replaces the installed app (same application id).
+- **Tests**: `test/previews/` opens every entry on a 360 dp phone and checks the stand-ins, the mock data and that the preview touches nothing real. The procedure is the skill [`eudaemonia-preview-sandbox`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-preview-sandbox/SKILL.md).
 
 ---
 
@@ -295,7 +304,7 @@ The default landing screen. Displays all captured thoughts in reverse-chronologi
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/capture_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/capture_screen_preview.dart)
+- **Sandbox**: the production `CaptureScreen` in the preview entry `The app (Capture, Synthesis, Settings)` (`previews/preview_entries.dart`), on the mock thoughts and queue of `previews/synthesis_preview_data.dart`; no hand-made copy exists (`previews/screens/capture_screen_preview.dart` was deleted 2026-12-08).
 - **Production Target**: `lib/features/capture/presentation/capture_screen.dart`
 - **Key Parameters**:
   - `String activeTriageFilter`: Selected triage dropdown value (`all`, `unread`, `read`).
@@ -322,11 +331,11 @@ The default landing screen. Displays all captured thoughts in reverse-chronologi
 
 ### Screen Overview
 The second screen in the application. Thoughts captured in close proximity or sharing strong semantic similarity are automatically clustered and synthesized into structured notes.
-- **Compact Dual Dropdown Filter Bar**:
-  - Located directly in the sub-header row, mirroring Capture's ergonomics:
-    - **Triage Filter Dropdown**: `[ 👁️ All Triage ▾ ]` (`All`, `Unread`, `Read`). Filters new vs reviewed synthesized sessions.
-    - **Folder Filter Dropdown**: `[ 📁 All Folders ▾ ]` (`All Folders`, `Work`, `Personal`, `Journal`, `Uncategorized`, plus folders the user added).
-  - Strict **Single-Folder Discipline**: Synthesized notes are strictly assigned to one of the predefined folders. Unconstrained auto-tagging or arbitrary tag generation is prohibited to prevent tag explosion and naming chaos.
+- **Synthesis Bar, Folder Button & Folder Panel (replace the dual dropdown filter bar)**:
+  - One row at the top of the tab, fitting 360 dp: on the left the **folder button**, which names what is listed (`All notes ▾`, a folder's name, or the read filter in front: `Unread · Work`); on the right the open-all / collapse-all toggle and the `Read | Edit` switch.
+  - The folder button opens the **Folder Panel** (wireframe below): the triage chips `All`, `Unread`, `Read` at the top (filtering new against reviewed notes), the row `All notes`, one row per folder with its note count and an unread badge, and the footer `Manage folders` with a `+` that adds a folder.
+  - **Two folder levels (user decision 2026-12-07, `PRODUCT_SPEC.md` FR11.40)**: a folder may hold folders, never deeper; at most 24 folders, `Uncategorized` included. A folder inside another is listed directly under it, indented. A folder that holds folders shows **totals**, and selecting it lists its own notes and its folders' notes together; selecting a folder inside another lists only its own.
+  - Strict **Single-Folder Discipline**: Synthesized notes are strictly assigned to one folder of the user's list (names are unique across both levels). Unconstrained auto-tagging or arbitrary tag generation is prohibited to prevent tag explosion and naming chaos.
 - **Card State Color Accents (Pipeline Maturation Transparency)**:
   - Synthesis cluster cards reflect lifecycle state via border and background color accents:
     - **Yellow (`stateEnqueuedBg` / Amber `#F59E0B`)**: Currently re-synthesizing / regenerating (e.g. after style change or raw note ejection).
@@ -345,12 +354,12 @@ The second screen in the application. Thoughts captured in close proximity or sh
   - **Semantic Vector Similarity**: On-device embedding / LLM similarity clustering disjointed fragments on the same topic.
 - **Clubbed Note Attributes**:
   - **Sequential Synthesis Identifier**: e.g., `#S-01`, `#S-02` (Synthesis Session #).
-  - **Card Folder Reassignment Dropdown**: Displays assigned folder badge (e.g. `[ 💼 Work ▾ ]`, `[ 🏠 Personal ▾ ]`). Tapping opens a 1-tap quick-picker to reassign the note among the defined folders.
-  - **AI Style Re-Writer (`[ ✨ Style ▾ ]`)**:
-    - Embedded on each synthesized cluster card, as this is where final structured text is consolidated.
-    - Tapping opens the Style Re-Writer modal offering preset context prompts applied on-device.
-    - **Active Style Checkmark**: The currently active style preset is highlighted with an explicit checkmark (`Icons.check`).
-    - **Yellow Re-Processing State**: When a user selects a different style, that synthesized note is flagged for re-generation and its card color transitions to **Yellow (`stateEnqueuedBg`)** while the local LLM runs inference.
+  - **Folder Chip & Move-to-Folder Sheet** (in Edit mode): the chip names the note's folder (`[ Work ▾ ]`; `Work › Atlas` for a folder inside another, `Parent › Child`) and opens the `Move to folder` sheet: a search field (`Search folders`, matching folder names and the name of the folder a folder is inside, never descriptions), one row per folder, a folder inside another indented 20 dp under its parent, the note's own folder marked with a check. A folder that matches the search is listed with its folders; a folder listed without its parent is named `Parent › Child`; nothing matching shows `No folder matches`. The merge and move-out target pickers name each note's folder the same way.
+  - **AI Style Re-Writer (`[ Style Organised ▾ ]`)**:
+    - Among the actions of each opened note in Edit mode, as this is where final structured text is consolidated; the chip carries the name of the note's style.
+    - Tapping opens the Style Re-Writer sheet offering the offered styles, `Write again` and `Original words` (see AI Style Re-Writer Preset Options below).
+    - **Active Style Checkmark**: The currently active style is marked `Active` with an explicit checkmark (`Icons.check`).
+    - **Yellow Re-Processing State**: When a user selects a different style written by the model, that synthesized note is flagged for re-generation and its card color transitions to **Yellow (`stateEnqueuedBg`)** while the local LLM runs inference.
   - **Explicit Synthesis Note Merging (`[ 🔗 Merge ]`)**:
     - Embedded alongside Style and Edit actions on each cluster card.
     - Tapping opens the `NoteMergeModal` listing other synthesized sessions (`#S-01`, `#S-02`, etc.) with sequence labels and content previews.
@@ -375,54 +384,99 @@ The second screen in the application. Thoughts captured in close proximity or sh
     2. **Make it an independent note**: Detaches the raw note into its own standalone synthesized session.
        - *State Transition*: The source clubbed note turns Yellow (`stateEnqueuedBg`) to trigger re-synthesis, and a new independent synthesized session is created.
 
+### Note Text Forms: Organised Note with To Do Boxes, Journal Entry, Original Words & Ticking
+The text of a note is light Markdown (`note_markdown.dart`), drawn by `NoteMarkdownView`; the style a note is written in decides its form. The title is the note's first heading: it is shown on the note's row and is **not repeated** inside the opened note.
+- **`Organised` (the default style; user decisions 2026-12-07, `PRODUCT_SPEC.md` FR11.35)**: an opened note shows one or two sentences that say what the matter is and where it stands (the opening line), the details as bulleted points, and only when something is still to be done a heading `To do` followed by one **box row** for each thing to do. No other headings. The opening line is the first plain point when it has at least five words; a shorter first point is the first item of a list and stays a point. A single short line that is a task becomes a title and one box. What is done, agreed or only felt is not a task.
+- **Box row**: a 16 dp rounded box in the synthesis accent colour, filled with a check when ticked; the text of a ticked row is dimmed and struck through; the row is at least 44 dp high and the whole row is the tap target; a wrapped line starts under the text, not under the box. A tap on a box ticks it and does **not** start text editing (a tap on any other text of the note does).
+- **Ticking is the user's own change**: the tick is stored in the note's text (`- [x]` / `- [ ]`), works in Read and Edit mode, and does not mark the note unread, does not flag it for a rewrite and does not make it `Edited by hand`.
+- **A tick survives a rewrite** (a style change, `Write again`, new thoughts joined to the note, an edited, deleted or moved thought): a thing to do that was ticked is ticked again in the new text when it is the same thing to do (the same words, or words that overlap enough); a ticked thing that matches nothing in the new text is added with its tick at the end of the `To do` section when new thoughts joined the note, and dropped for every other rewrite. A note edited by hand is never rewritten, so its ticks stay as they are; a note in `Original words` is made from its thoughts and has no `To do` section.
+- **`Journal entry`**: a title and paragraphs in the speaker's own voice, keeping feelings and reasons; no points and no boxes. The `Journal` folder defaults to it (FR11.37); a `Journal` folder that was still on `Organised` when the app was updated was switched once and can be set back in Settings.
+- **`Original words`**: the thoughts exactly as said or written, in order, under the note's title; made from the thoughts at once, with no model.
+
 ### Visual ASCII Wireframe
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Eudae               [ ⚡ 3 in Pipeline ▾ ]  [ ⚙ ]  │
+│  (pipeline)   [ Capture | Synthesis ]            ( ⚙ ) │ ◄── Shell top row: pipeline chip, tabs, Settings
 ├────────────────────────────────────────────────────────┤
+│  All notes ▾                   [ ⇳ ]  [ Read | Edit ]  │ ◄── Synthesis bar: folder button, open all, mode
+│                                                        │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │   Capture (2)  [ Synthesis (1) ] Insights Action │  │ ◄── Stage Switcher (Synthesis Active)
+│  │ 2 thoughts ready for Synthesis [Synthesize Now]  │  │ ◄── Banner, only while thoughts wait
+│  └──────────────────────────────────────────────────┘  │
+│  TODAY                                                 │ ◄── Day header
+│  ┌──────────────────────────────────────────────────┐  │ ◄── Opened note, Read mode (accent dot = unread; card colour by state)
+│  │ [#S-02] Renew the passport        07:10 AM  ●  ⌄ │  │ ◄── Number, whole title, time, unread dot, chevron
+│  │ Work › Atlas                                     │  │ ◄── Folder label: only when the list mixes folders
+│  │                                                  │  │
+│  │ The passport must be renewed before the trip;    │  │ ◄── Opening line (the title is on the row, not repeated)
+│  │ the form takes three weeks.                      │  │
+│  │ • The trip is on the 14th.                       │  │ ◄── Points
+│  │ • The photos are done.                           │  │
+│  │ To do                                            │  │ ◄── Heading, only when something is still to be done
+│  │ [ ] Renew the passport before the trip           │  │ ◄── Box row: tap to tick
+│  │ [✓] Book the photo appointment (struck through)  │  │ ◄── Ticked: filled box, dimmed, struck through
+│  │                                                  │  │
+│  │ From 2 thoughts ⌄   05/11  07:10 AM   ⧉ Copy     │  │ ◄── Origin link, time span, Copy
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── Closed note
+│  │ [#S-01] Prepare the quarterly review 04:15 PM  › │  │
+│  │ Work                                             │  │
 │  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  FILTERS:                                              │
-│  [ 👁️ All Triage ▾ ]    [ 📁 All Folders ▾ ]           │ ◄── Compact Dual Dropdowns (Triage + Folder)
-│                                                        │
-│  ┌──────────────────────────────────────────────────┐  │ ◄── Pending Batch Banner with Override
-│  │ 🧩 2 raw thoughts ready to cluster  [Synthesize] │  │
-│  └──────────────────────────────────────────────────┘  │
-│                                                        │
-│  ┌──────────────────────────────────────────────────┐  │ ◄── 🟢 Green Card (Fully processed into Action)
-│  │ [#S-02]  •  [ 💡 Ideas ▾ ] [ ✨ Style ▾] [ 🔗 Merge ] [ ✎ Edit ] │ ◄── Sequence, Unread dot, Folder, Style, Merge, Edit
-│  │                                                  │  │
-│  │ "Consolidated architectural roadmap for local    │  │ ◄── LLM Synthesis of Morning Walk Captures
-│  │  speech clustering. Decided to separate raw      │  │
-│  │  inbox from synthesized notes to prevent clutter.│  │
-│  │  Will implement SQLite vector indices."          │  │
-│  │                                                  │  │
-│  │ ──────────────────────────────────────────────── │  │
-│  │ 📅 05/11  07:10 AM - 07:45 AM • ⏱️ 35m session   │  │ ◄── Date then Time Span & Duration
-│  │                                                  │  │
-│  │ [ 🧩 3 Raw Notes Included (Tap to Expand) ▲ ]    │  │ ◄── Expandable Origin Pill (Expanded)
-│  │ ┌──────────────────────────────────────────────┐ │  │
-│  │ │ • [#01] "Idea about splitting raw & processed"│ │  │ ◄── Origin Raw Note #01
-│  │ │   [ ▶ 00:04 ]            [ ⤢ Move Out ]      │ │  │     Audio + Move Out Trigger
-│  │ │ • [#02] "Need local embeddings for walk notes"│ │  │
-│  │ │   [ ▶ 00:08 ]            [ ⤢ Move Out ]      │ │  │
-│  │ │ • [#04] "Performance should stay under 50ms"  │ │  │
-│  │ │   [ ▶ 00:06 ]            [ ⤢ Move Out ]      │ │  │
-│  │ └──────────────────────────────────────────────┘ │  │
-│  └──────────────────────────────────────────────────┘  │
-│                                                        │
-│  ┌──────────────────────────────────────────────────┐  │ ◄── 🔵 Blue Card (Awaiting Action Extraction)
-│  │ [#S-01]     [ 💼 Work ▾ ]  [ ✨ Style ▾] [ 🔗 Merge ] [ ✎ Edit ] │ ◄── Read, Awaiting action pass
-│  │ "Prepare quarterly deliverables before 3 PM sync"│  │
-│  │ ──────────────────────────────────────────────── │  │
-│  │ 📅 04/11  04:15 PM - 04:27 PM • ⏱️ 12m session   │  │
-│  │ [ 🧩 1 Raw Note Included (Tap to Expand) ▼ ]     │  │
+│  (✎)  (  🔍 Search                            )  (🎤)  │ ◄── Bottom row of three glass bubbles
+└────────────────────────────────────────────────────────┘
+```
+
+Edit mode adds the actions above the opened note (`NoteActionRow`):
+
+```
+┌────────────────────────────────────────────────────────┐
+│  Edit mode: the actions above the opened note          │
+│  [ Work › Atlas ▾ ] [ Style Organised ▾ ] [ Edit text ]│ ◄── Folder chip, style chip, edit in place
+│  [ Merge ] [ Delete ]  ⧉                               │ ◄── Merge needs another note; Copy at the end
+└────────────────────────────────────────────────────────┘
+```
+
+The origin link `From N thoughts` reveals the thoughts the note was written from (`RawThoughtsList`):
+
+```
+┌────────────────────────────────────────────────────────┐
+│  From 2 thoughts ⌃                    05/11  07:10 AM  │ ◄── The origin link, open
+│  ORIGIN RAW NOTES (2)                                  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [#01] 07:10 AM                [ Move Out ]  ›    │  │ ◄── Number, time, text; Move Out only in Edit mode and only
+│  │       Idea about splitting raw & processed       │  │ ◄── when the note has more than one thought; the arrow opens
+│  └──────────────────────────────────────────────────┘  │ ◄── the thought in Capture
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [#02] 07:21 AM                [ Move Out ]  ›    │  │
+│  │       Need local embeddings for walk notes       │  │
 │  └──────────────────────────────────────────────────┘  │
 └────────────────────────────────────────────────────────┘
 ```
+
+### Folder Panel Wireframe (Two Folder Levels, Totals on a Parent)
+The folder button of the Synthesis bar opens this panel from the left (about 80 % of the width, at most 320 dp, with a scrim behind that closes it when tapped; there is no drag to open it, because horizontal swipes switch the tab). The footer is lifted so the floating row of bubbles never covers it.
+
+```
+┌────────────────────────────────────────────┐
+│  [ All ]  [ Unread ]  [ Read ]             │ ◄── Triage chips; the chosen one has the accent fill
+├────────────────────────────────────────────┤
+│  ▤  All notes                      [3]  12 │ ◄── Unread badge, then the total count
+│  ▢  Work                           [2]   8 │ ◄── Parent: totals include the folders inside it
+│       ▢  Atlas                     [1]   4 │ ◄── Child: 28 dp further right, its icon under the name above
+│       ▢  Billing                         3 │ ◄── No unread notes: no badge
+│  ▢  Personal                       [1]   2 │
+│  ▢  Journal                              1 │
+│  ▢  Uncategorized                        1 │ ◄── Always last
+├────────────────────────────────────────────┤
+│  ⚙ Manage folders                   [ + ]  │ ◄── `+` opens the editor for a new folder
+└────────────────────────────────────────────┘
+```
+- A row is 48 dp high at least: icon, name on one line, the unread badge, the count. The chosen folder (or `All notes`) has a 12 % accent fill and a bold name.
+- A folder inside another is listed directly under its parent and starts 28 dp further right, so its icon stands under the parent's name. There is no collapse control.
+- A folder that holds folders shows totals (its own notes and those of its folders); selecting it lists its own notes and those of its folders, and each row of that list names its folder (`Work › Atlas`). `All notes` lists the notes of every folder, and its rows name their folders too.
+- A folder removed since that still holds notes is listed after the others.
 
 ### Synthesis Note Merge Modal Wireframe
 When tapping `[ 🔗 Merge ]` on any synthesis session card:
@@ -444,6 +498,8 @@ When tapping `[ 🔗 Merge ]` on any synthesis session card:
 │  [ Cancel ]                                            │
 └────────────────────────────────────────────────────────┘
 ```
+
+Each candidate session names its folder: `Work › Atlas` for a folder inside another (`Parent › Child`).
 
 ### Raw Note Ejection Modal Wireframe
 When tapping `[ ⤢ Move Out ]` on an origin note inside the expanded drawer:
@@ -470,29 +526,72 @@ When tapping `[ ⤢ Move Out ]` on an origin note inside the expanded drawer:
 └────────────────────────────────────────────────────────┘
 ```
 
-### AI Style Re-Writer Preset Options
-When the user taps `[ ✨ Style ▾ ]` on any synthesis card, a bottom modal appears with preset context prompts applied on-device. The currently selected preset displays a checkmark (`Icons.check`). Selecting a new preset turns the card Yellow (`stateEnqueuedBg` / pending re-processing):
+Each candidate note names its folder: `Work › Atlas` for a folder inside another (`Parent › Child`).
 
-| Preset Name | Icon | Prompt Injected to On-Device LLM | Output Format |
+### AI Style Re-Writer Preset Options
+When the user taps the style chip (`[ Style Organised ▾ ]`) among a note's Edit-mode actions, a bottom sheet titled `AI Style Re-Writer` (with the note's number) lists the rows below. The note's current style is marked `Active` and a check (`Icons.check`). Choosing a row closes the sheet. Choosing a style written by the model turns the card Yellow (`stateEnqueuedBg` / pending re-processing) while the model works; `Original words` needs no model.
+
+```
+┌────────────────────────────────────────────────────────┐
+│               ••••  DRAG INDICATOR                     │
+│  ✎ AI Style Re-Writer                          [#S-02] │ ◄── Title and the note number
+│  Select an on-device prompt preset to rewrite this     │
+│  synthesized note:                                     │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ ↻ Write again                                    │  │ ◄── First; notes written by the model only
+│  │  From this note's thoughts, in the current style │  │
+│  │   (Organised).                                   │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── The style in use: Active + outline
+│  │ ▤ Organised  [Active]                          ✓ │  │
+│  │ A title, an opening line, points and a checklist │  │
+│  │ of what is still to do, with every detail kept.  │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ ☘ Journal entry                                  │  │
+│  │   A title and paragraphs in your own voice,      │  │
+│  │   keeping feelings and reasons.                  │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── Last; made from the thoughts with no model
+│  │ ❝ Original words                                 │  │
+│  │ Your thoughts exactly as you said or wrote them, │  │
+│  │   in order. Nothing is rewritten.                │  │
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
+
+| Row | Icon | Shown | What the row says it writes |
 | :--- | :--- | :--- | :--- |
-| **Concise & Direct** | ⚡ | *"Distill this thought into a punchy, 1-2 sentence core insight without fluff."* | 1-2 sentences |
-| **Bullet Points** | 📋 | *"Convert this thought into a structured, clear bulleted list highlighting key ideas."* | Markdown bullets |
-| **Professional** | 💼 | *"Rewrite this thought in polished, professional business language suitable for work."* | Formal prose |
-| **Journal / Reflective** | 🌿 | *"Rewrite with introspective, thoughtful prose preserving personal sentiment and nuances."* | Reflective narrative |
-| **Actionable / Next Steps**| 🎯 | *"Extract the concrete actionable intent and format as immediate clear next steps."* | Action steps |
-| **Casual / Conversational**| 💬 | *"Rewrite as a friendly, natural speaking-style personal note."* | Conversational |
+| **Write again** | `Icons.refresh` | First; only for a note the model wrote (not for a note edited by hand or in `Original words`). Never marked active. | *From this note's thoughts, in the current style (Organised).* Writes the note again in the style it already has. |
+| **Organised** | `Icons.view_agenda_outlined` | Always | *A title, an opening line, points and a checklist of what is still to do, with every detail kept.* |
+| **Journal entry** | `Icons.spa` | Always | *A title and paragraphs in your own voice, keeping feelings and reasons.* |
+| *the note's own style* | that style's icon | Only when the note is on a hidden style (table below); marked `Active` | that style's description |
+| **Original words** | `Icons.format_quote` | Last, always | *Your thoughts exactly as you said or wrote them, in order. Nothing is rewritten.* |
+
+**Hidden styles (user decisions 2026-12-07 and 2026-12-09; `PRODUCT_SPEC.md` FR11.39)**: a style is offered only when it has been verified. These five are valid styles of existing notes and folders, which keep them and keep working, but no picker offers them:
+
+| Hidden style | Hidden since | Description |
+| :--- | :--- | :--- |
+| **Short summary** | 2026-12-07 | A title and one to three sentences with the core of what you said. |
+| **Key points** | 2026-12-07 | A title and one flat list of bullet points, with every detail kept. |
+| **Professional** | 2026-12-07 | The organised note in polished, neutral business wording. |
+| **Casual note** | 2026-12-07 | A friendly, natural note, as you would write it to yourself. |
+| **Actionable next steps** | 2026-12-09 | A checklist of the things to do, each starting with a verb. |
+
+A folder's `Default style` sheet (Section 10) lists the same rows without `Write again`: the offered styles, the folder's own style as an extra when it is a hidden one, and `Original words` last, the chosen row marked with a check. The `Journal` folder defaults to `Journal entry`; every other starter folder to `Organised`.
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/synthesis_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/synthesis_screen_preview.dart)
+- **Sandbox**: the production `SynthesisScreen` in the preview entry `The app (Capture, Synthesis, Settings)` (`previews/preview_entries.dart`), on the mock notes and two-level folders of `previews/synthesis_preview_data.dart`; no hand-made copy exists (`previews/screens/synthesis_screen_preview.dart` was deleted 2026-12-08).
 - **Production Target**: `lib/features/synthesis/presentation/synthesis_screen.dart`
+- **Naming**: the names below are the contract's vocabulary; the production widget is `SynthesisView` (`lib/features/synthesis/presentation/synthesis_view.dart`), whose parameters are `folder`, `folderNames`, `folderParents`, `triage`, `onSelectFolder`, `onSelectAllNotes`, `onTriageChanged`, `onFolderChanged`, `onStyle`, `onTaskToggled` and so on.
 - **Key Parameters**:
-  - `String activeFolderFilter`: Selected filter from dropdown (`all`, `work`, `ideas`, `todos`, `journal`, `uncategorized`).
-  - `List<String> availableFolders`: Defined folders list (`['All Folders', 'Work', 'Personal', 'Journal', 'Uncategorized']`).
+  - `String? activeFolderFilter`: The selected folder's name; `null` is `All notes`. A folder that holds folders lists the notes of its folders too. `SynthesisTriage triage`: `all`, `unread`, `read`.
+  - `List<String> availableFolders` and `Map<String, String> folderParents`: The user's folders in list order (a folder inside another directly after its parent) and each folder that is inside another with its parent's name (two levels, at most 24 folders; the starter list is `Work`, `Personal`, `Journal`, `Uncategorized`).
   - `List<SynthesisClusterItem> clusters`:
     - `String clusterId`: Unique cluster ID.
     - `String clusterSequenceNumber`: e.g. `#S-01`, `#S-02`.
-    - `String folder`: Predefined folder (`Work`, `Personal`, `Journal`, `Uncategorized`).
-    - `String appliedStyleId`: Currently selected style preset ID (default: `'concise'`).
+    - `String folder`: The name of the folder the note is filed under (names are unique across both levels; a folder inside another is shown as `Parent › Child`).
+    - `String appliedStyleId`: Currently selected style ID (default: `'organised'`; `'journal'`, `'original'` for Original words, `'manual'` for a note edited by hand, and the hidden `'concise'`, `'bullets'`, `'professional'`, `'actionable'`, `'casual'`).
     - `bool isReprocessing`: Toggles Yellow pending state accent when style is changed or cluster is modified.
     - `String synthesizedContent`: Unified synthesis text.
     - `DateTime sessionStart`, `DateTime sessionEnd`: Session boundary timestamps.
@@ -500,14 +599,15 @@ When the user taps `[ ✨ Style ▾ ]` on any synthesis card, a bottom modal app
     - `List<RawNoteItem> originNotes`: Complete list of origin raw notes.
     - `bool isExpanded`: Controls expansion of included raw notes drawer.
   - Callbacks:
-    - `onSelectFolderFilter(folder)`: Filters synthesized sessions by folder via dropdown.
-    - `onReassignFolder(clusterId, newFolder)`: Updates folder category via 1-tap card dropdown.
-    - `onApplyStyleRewrite(clusterId, presetId)`: Regenerates cluster text in chosen style and sets `isReprocessing = true`.
+    - `onSelectFolderFilter(folder)`: Selects a folder in the folder panel (a folder that holds folders lists its folders' notes too); `onSelectAllNotes` and `onTriageChanged(triage)` select `All notes` and the triage chip.
+    - `onReassignFolder(clusterId, newFolder)`: Updates the folder via the `Move to folder` sheet; a folder inside another is named `Parent › Child`.
+    - `onApplyStyleRewrite(clusterId, presetId)`: Opens the style sheet (`Write again`, the offered styles, `Original words`); a chosen style regenerates the cluster text and sets `isReprocessing = true` (`Original words` needs no model).
     - `onToggleExpand(clusterId)`: Expands/collapses included raw notes list.
     - `onPlayRawAudio(rawNoteId)`: Plays individual audio snippet.
     - `onMoveRawNoteToCluster(rawNoteId, targetClusterId)`: Transfers raw note to another session.
     - `onMakeRawNoteIndependent(rawNoteId)`: Promotes raw note to a standalone synthesized note.
     - `onEditSynthesis(clusterId, newText)`: Manual edit of the consolidated summary.
+    - `onToggleTask(clusterId, taskIndex, checked)`: Ticks or unticks a box of the `To do` section; the user's own change, stored in the note's text, not an edit and not a reason to rewrite.
 
 ---
 
@@ -562,7 +662,7 @@ The macro-intelligence hub of Eudae. Organizes synthesized thoughts across time,
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/insights_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/insights_screen_preview.dart)
+- **Sandbox File** (design mock, the screen is not built): [`previews/screens/insights_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/insights_screen_preview.dart), the `Insights` tab of [`previews/design_mocks_page.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/design_mocks_page.dart), on `previews/mock_data.dart`; shown under the gallery entry `Design mocks (not built)`.
 - **Production Target**: `lib/features/insights/presentation/insights_screen.dart`
 - **Key Parameters**:
   - `String activeSubView`: `emotionMap`, `topicDensity`, `recurrentLoops`.
@@ -629,7 +729,7 @@ Converts passive voice reflections into intentional momentum. Surfaces actionabl
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/action_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/action_screen_preview.dart)
+- **Sandbox File** (design mock, the screen is not built): [`previews/screens/action_screen_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/action_screen_preview.dart), the `Action` tab of [`previews/design_mocks_page.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/design_mocks_page.dart), on `previews/mock_data.dart`; shown under the gallery entry `Design mocks (not built)`.
 - **Production Target**: `lib/features/action/presentation/action_screen.dart`
 - **Key Parameters**:
   - `List<ActionItem> pendingActions`: List of extracted commitments with description, time anchor, urgency level, and origin cluster ID.
@@ -675,7 +775,7 @@ Triggered instantaneously (<5ms) upon dual-volume button hardware press or lock 
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/capture_hud_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/capture_hud_preview.dart)
+- **Sandbox**: none. No preview of this screen exists (a file `previews/screens/capture_hud_preview.dart` was named here and never existed) and no widget of `lib/` is this HUD today: the volume-button trigger is parked until after the first public release (`PRODUCT_SPEC.md` Section 5 R1), and a recording in the app is shown by the bottom row's bubbles (Section 3.C, Round 5) and in the notification (Section 12).
 - **Key Parameters**:
   - `Duration elapsedDuration`: Current recording time (formatted as `mm:ss.S`).
   - `List<double> soundwaveAmplitudes`: Normalized audio amplitude levels (0.0 to 1.0).
@@ -695,6 +795,28 @@ Controls background resilience, physical hardware button listener status, synthe
 ┌────────────────────────────────────────────────────────┐
 │  [ ‹ Back ]       Settings & Diagnostics               │
 ├────────────────────────────────────────────────────────┤
+│  FOLDERS                                               │ ◄── Section header; the first section of Settings
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Synthesis files each note in one of these        │  │ ◄── Intro line
+│  │ folders. The description tells it what belongs   │  │
+│  │ there.                                           │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Work                                           ✎ │  │ ◄── Top-level folder: name, description (2 lines at most)
+│  │ the job and the app or software being built; ... │  │
+│  │   ────────────────────────────────────────────── │  │ ◄── A folder inside another: row and divider indented 20 dp
+│  │   Atlas                                        ✎ │  │
+│  │   the Atlas app; its sprints, bugs, ...          │  │
+│  │   Style: Original words                          │  │ ◄── Only when the default style is not Organised
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Journal                                        ✎ │  │
+│  │ how the speaker feels; mood, sleep, health, ...  │  │
+│  │ Style: Journal entry                             │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Uncategorized                                  ⚿ │  │ ◄── Always last; only its default style can be chosen
+│  │ ──────────────────────────────────────────────── │  │
+│  │ + Add folder                                     │  │ ◄── Disabled at 24 folders, with the hint below it
+│  └──────────────────────────────────────────────────┘  │
+│                                                        │
 │  HARDWARE & BACKGROUND PERMISSIONS                     │
 │  Accessibility Interceptor:        [ ENABLED (Green) ] │ ◄── Hardware button listener
 │  Battery Optimization Exemption:   [ ENABLED (Green) ] │ ◄── Prevent OS Doze
@@ -705,20 +827,6 @@ Controls background resilience, physical hardware button listener status, synthe
 │  Trigger after Y minutes of quiet: [ 15 mins ▾ ]       │ ◄── Session inactivity window (5–60m)
 │  Unprocessed Thoughts in Buffer:   2 notes ready       │
 │  [ ⚡ Synthesize Buffer Now ]                           │ ◄── Manual batch override
-│                                                        │
-│  FOLDER MANAGEMENT & SEMANTIC MANIFESTOS               │ ◄── Project-level contextual categorization
-│  "Folder descriptions guide on-device AI classification│
-│   to distinguish between different apps and projects." │
-│  ┌──────────────────────────────────────────────────┐  │
-│  │ 💼 Work (4 notes)                                │  │
-│  │ "Flutter app development, technical architecture"│  │
-│  │ 🏷️ flutter, riverpod, isar, debouncer • [ Edit ] │  │
-│  ├──────────────────────────────────────────────────┤  │
-│  │ 💡 Ideas (2 notes)                               │  │
-│  │ "Creative concepts and startup brainstorms"      │  │
-│  │ 🏷️ voice-first, ai-hud, mobile • [ Edit ]        │  │
-│  └──────────────────────────────────────────────────┘  │
-│  [ + Add Custom Folder ]                               │ ◄── Create new custom folder
 │                                                        │
 │  CALENDAR SYNCHRONIZATION                              │
 │  Sync Action Items with Calendar:  [ Toggle ON ]       │ ◄── Calendar Sync Toggle
@@ -743,7 +851,7 @@ Controls background resilience, physical hardware button listener status, synthe
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/settings_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/settings_preview.dart)
+- **Sandbox**: the production `SettingsScreen`, reached with the gear of the preview entry `The app (Capture, Synthesis, Settings)` (`previews/preview_entries.dart`), on in-memory settings stores; no hand-made copy exists (`previews/screens/settings_preview.dart` was deleted 2026-12-08).
 - **Production Target**: [`lib/features/settings/settings_screen.dart`](file:///Users/harshmavani/Documents/Eudemonia/lib/features/settings/settings_screen.dart)
 - **Key Parameters**:
   - `bool isAccessibilityGranted`: Controls Accessibility status badge.
@@ -756,6 +864,126 @@ Controls background resilience, physical hardware button listener status, synthe
   - `String modelLifecycleState`: `Unloaded`, `Loading`, or `Ready`.
   - `String activeRamFootprint`: e.g. `< 60 MB` (idle) or `~1.58 GB` (active).
   - Callbacks: `onToggleCalendarSync`, `onSelectCalendarProvider`, `onUpdateSynthesisThresholds`, `onTriggerSynthesisNow`, `onEvictModels`, `onViewLogs`.
+
+### Folders Section & Folder Editor Wireframes (Two Folder Levels, Inside Field, Default Style, Delete)
+The `FOLDERS` section is the first section of the production Settings screen (`FoldersSection`); the folder panel's `+` and Settings' `Add folder` open the same editor.
+
+```
+┌────────────────────────────────────────────────────────┐
+│  FOLDERS                                               │ ◄── Section header; the first section of Settings
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Synthesis files each note in one of these        │  │ ◄── Intro line
+│  │ folders. The description tells it what belongs   │  │
+│  │ there.                                           │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Work                                           ✎ │  │ ◄── Top-level folder: name, description (2 lines at most)
+│  │ the job and the app or software being built; ... │  │
+│  │   ────────────────────────────────────────────── │  │ ◄── A folder inside another: row and divider indented 20 dp
+│  │   Atlas                                        ✎ │  │
+│  │   the Atlas app; its sprints, bugs, ...          │  │
+│  │   Style: Original words                          │  │ ◄── Only when the default style is not Organised
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Journal                                        ✎ │  │
+│  │ how the speaker feels; mood, sleep, health, ...  │  │
+│  │ Style: Journal entry                             │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Uncategorized                                  ⚿ │  │ ◄── Always last; only its default style can be chosen
+│  │ ──────────────────────────────────────────────── │  │
+│  │ + Add folder                                     │  │ ◄── Disabled at 24 folders, with the hint below it
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
+
+**Folder list contract**
+- One row per folder in list order: a folder inside another directly after its parent, its row and its divider indented 20 dp. A row shows the name (bold), the description on two lines at most, and a line `Style: <style>` only when the folder's default style is not `Organised`; a pencil icon, or a lock for `Uncategorized`. Tapping a row opens the editor.
+- `Add folder` is disabled at 24 folders (`Uncategorized` included) and `You can have up to 24 folders.` appears under it. A name is unique across both levels ignoring case, up to 24 characters; a description is up to 200 characters.
+- Rules kept on load and in every change: two levels at most; a folder can be put only inside an existing top-level folder other than `Uncategorized`; `Uncategorized` is always last, holds no folders and cannot be renamed, moved or deleted (only its default style can be chosen, saved as soon as it is picked, with no Save button); a renamed parent keeps its folders.
+- **Delete a folder**: a dialog `Delete folder?` says `Notes in "Work" will move to Uncategorized.`; for a parent it adds `The folders inside it keep their notes and move to the top level.` The folders of a deleted parent become top-level folders, at its place in the list.
+
+**Folder editor** (`FolderEditorSheet`, a bottom sheet; the title reads `New folder` or `Edit folder`):
+
+```
+┌────────────────────────────────────────────────────────┐
+│               ••••  DRAG INDICATOR                     │
+│  Edit folder                                     [ ✕ ] │ ◄── New folder: the title reads `New folder`
+│                                                        │
+│  Inside                                                │ ◄── A caption above each field
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Work                                           ⇅ │  │ ◄── `None (top level)` when it is inside no folder; opens the Inside sheet
+│  └──────────────────────────────────────────────────┘  │
+│  Name                                                  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Atlas                                            │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                  5/24  │ ◄── Name counter
+│  Description                                           │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ the Atlas app; its sprints, bugs, releases and   │  │
+│  │ the people on the team.                          │  │
+│  └──────────────────────────────────────────────────┘  │
+│  Synthesis reads this description to decide which      │ ◄── Help under the description
+│  notes belong in this folder. Add your own words —     │
+│  topics, people, projects — to make it more accurate.  │
+│                                                        │
+│  Default style                                         │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Original words                                 ⇅ │  │ ◄── Opens the Default style sheet
+│  │ Your thoughts exactly as you said or wrote them, │  │
+│  │ in order. Nothing is rewritten.                  │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                        │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │                       Save                       │  │ ◄── Why a change was refused shows in red above Save
+│  └──────────────────────────────────────────────────┘  │
+│                    Delete folder                       │ ◄── Existing folders only
+└────────────────────────────────────────────────────────┘
+```
+- Field order, each with a caption above it (never a floating label): `Inside`, `Name`, `Description` (with its help text), `Default style`, then an error line when a change was refused (plain words, in red), `Save`, and `Delete folder` for an existing folder.
+- **`Inside` field**: shows the folder it is inside, or `None (top level)`. Tapping opens the `Inside` sheet; choosing a row closes it. A new folder whose style was not picked by hand takes the default style of the folder it is put inside (`Organised` for the top level).
+- **Locked `Inside`**: a folder that has folders inside it stays at the top level (no third level): the field is dimmed, does nothing, and one line under it reads `This folder has folders inside it, so it stays at the top level.` `Uncategorized` has no `Inside` field.
+- **`Default style` field**: the chosen style's name with its description under it; tapping opens the `Default style` sheet (the rows of the style sheet without `Write again`, Section 6).
+
+**`Inside` sheet** (`FolderParentSheet`): the row `None (top level)` and one row per top-level folder that can hold folders (not `Uncategorized`, not the folder being edited), the chosen one with a check:
+
+```
+┌────────────────────────────────────────────────────────┐
+│               ••••  DRAG INDICATOR                     │
+│  Inside                                                │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ None (top level)                                 │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── The chosen row: check and focus outline
+│  │ Work                                           ✓ │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── Every top-level folder that can hold folders
+│  │ Personal                                         │  │ ◄── (not Uncategorized, not the folder itself)
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
+
+**Move-to-folder sheet** of a note (Section 6) with a folder inside another:
+
+```
+┌────────────────────────────────────────────────────────┐
+│               ••••  DRAG INDICATOR                     │
+│  Move to folder                                  [ ✕ ] │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ 🔍 Search folders                                │  │ ◄── Matches folder names, never descriptions
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Work                                             │  │
+│  └──────────────────────────────────────────────────┘  │
+│      ┌──────────────────────────────────────────────┐  │ ◄── A folder inside another: indented 20 dp
+│      │ Atlas                                      ✓ │  │ ◄── The note's own folder: check and outline
+│      └──────────────────────────────────────────────┘  │
+│      ┌──────────────────────────────────────────────┐  │
+│      │ Billing                                      │  │
+│      └──────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Personal                                         │  │
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
 
 ---
 
@@ -792,7 +1020,7 @@ Explains clearly why Eudae requires both **Accessibility Service** (for zero-lat
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/permissions_modal_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/permissions_modal_preview.dart)
+- **Sandbox**: none. No preview of this sheet exists (a file `previews/screens/permissions_modal_preview.dart` was named here and never existed) and no widget of `lib/` implements it today: the Accessibility Service is parked and the battery exemption is removed for the first public release (`AGENTS.md` Section 4.D).
 - **Key Parameters**:
   - `bool isAccessibilityGranted`: Visual checkmark for Step 1.
   - `bool isBatteryExemptGranted`: Visual checkmark for Step 2.
@@ -828,9 +1056,78 @@ Enables instant zero-friction thought recording directly from the lock screen, A
 ```
 
 ### Component Contract & Sandbox
-- **Sandbox File**: [`previews/screens/notification_preview.dart`](file:///Users/harshmavani/Documents/Eudemonia/previews/screens/notification_preview.dart)
+- **Sandbox**: none. No preview of this screen exists (a file `previews/screens/notification_preview.dart` was named here and never existed): the notification is drawn by Android from native code and cannot be shown by `previews/`.
 - **Production Target**: `android/app/src/main/kotlin/org/hashilabs/eudaemonia/EudaemoniaForegroundService.kt`
 - **Key Parameters**:
   - `bool isRecording`: Toggles between standby capture button and active timer/stop button.
   - `String elapsedDuration`: Active recording timer string (`00:07.4`).
   - Actions: `ACTION_START_CAPTURE`, `ACTION_STOP_CAPTURE`.
+
+---
+
+## 13. Screen 9: On-Device Models Setup — Speech Model, Writing Model & Wi-Fi-Only Downloads
+
+### Screen Overview
+Opened from the model rows of Settings, from the Capture and Synthesis cards that ask for a model, and once, on its own, on a first launch without a speech model (never again on its own). The user downloads the two model files Eudae runs on, once, and chooses the speech model and the writing model. Capture and transcription do not need the writing model.
+- **Layout**: title `On-device models`; the introduction line `Eudae runs on this phone. It needs two model files, downloaded once.`; the group `Speech model` (`Turns your recordings into text.`), the group `Writing model` (`Used by Synthesis to turn your thoughts into notes. Choose one.`) with the largest model first, and the switch `Download on Wi-Fi only` (`Models are large. Turn this off to allow mobile data.`).
+- **Model card**: name, a one-line description, the download size and, for a writing model, the memory it uses while writing (`2.5 GB download · Uses about 3.7 GB of memory while writing`), then its state: `Download`; a progress bar with `312 MB of 661 MB` and `Cancel` (a paused download says why, for example `Waiting for Wi-Fi`); `Checking file…`; ready, with a radio mark and `In use`, or `Ready` with `Use this model`; failed, with the reason in plain words and `Try again`. A ready model has a `⋮` menu with `Delete`. The model in use has the accent outline.
+- **A model the phone cannot run** is greyed to 45 % with a warning line (`Needs a phone with 8 GB of memory. This phone has 6 GB.`). When no writing model fits, the group shows one card: `Synthesis needs a phone with at least N GB of memory. Capture and transcription work on this phone.`
+- **The descriptions**:
+
+| Model | Description on its card | Memory line |
+| :--- | :--- | :--- |
+| **Parakeet v2 (English)** (speech) | English only. The most accurate for English. | Not shown: a speech model's card shows its download size only (it is loaded only while transcribing) |
+| **Qwen3 4B** (writing) | Best notes. Well organised and keeps the details. | Uses about 3.7 GB of memory while writing |
+| **Qwen3 1.7B** (writing) | Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then. It groups thoughts by folder and time, while the larger model also gives each subject its own note. | Uses about 1.8 GB of memory while writing (estimate) |
+
+  The last sentence of the small model's description (since 2026-12-10) says how it differs in Synthesis: the larger model files each subject in its own note, the small one groups thoughts by folder and time.
+
+### Visual ASCII Wireframe
+
+```
+┌────────────────────────────────────────────────────────┐
+│  [ ← ]  On-device models                               │
+├────────────────────────────────────────────────────────┤
+│  Eudae runs on this phone. It needs two model files,   │ ◄── Introduction line
+│  downloaded once.                                      │
+│                                                        │
+│  Speech model                                          │
+│  Turns your recordings into text.                      │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── The model in use has the accent outline
+│  │ Parakeet v2 (English)                          ⋮ │  │ ◄── ⋮ (Delete) only when the model is ready
+│  │ English only. The most accurate for English.     │  │
+│  │ 661 MB download                                  │  │
+│  │ (●) In use                                       │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                        │
+│  Writing model                                         │
+│  Used by Synthesis to turn your thoughts into notes.   │
+│  Choose one.                                           │
+│  ┌──────────────────────────────────────────────────┐  │ ◄── Largest first
+│  │ Qwen3 4B                                       ⋮ │  │
+│  │ Best notes. Well organised and keeps the         │  │
+│  │ details.                                         │  │
+│  │ 2.5 GB download · Uses about 3.7 GB of memory    │  │
+│  │ while writing                                    │  │
+│  │ ( ) Ready                    [ Use this model ]  │  │
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Qwen3 1.7B                                       │  │
+│  │ Smaller and faster, for phones with 6 GB of      │  │
+│  │ memory. Notes are less tidy and can miss a       │  │
+│  │ detail now and then. It groups thoughts by       │  │
+│  │ folder and time, while the larger model also     │  │ ◄── The sentence about grouping
+│  │ gives each subject its own note.                 │  │
+│  │ 1.1 GB download · Uses about 1.8 GB of memory    │  │
+│  │ while writing (estimate)                         │  │
+│  │                                  [ Download ]    │  │ ◄── Progress bar and Cancel while downloading
+│  └──────────────────────────────────────────────────┘  │
+│                                                        │
+│  Download on Wi-Fi only                         [ ●  ] │ ◄── Models are large. Turn this off to allow mobile data.
+└────────────────────────────────────────────────────────┘
+```
+
+### Component Contract & Sandbox
+- **Sandbox**: the production `ModelSetupScreen` in the five preview entries `On-device models: <state>` (nothing downloaded, speech downloading, 4B ready and in use, phone too small for 4B, no model fits), each with its own mock phone memory and download state (`PreviewModelScenario`, `previews/preview_world.dart`); no download or file is real.
+- **Production Target**: `lib/features/models/presentation/model_setup_screen.dart` (the pure widget is `ModelSetupView`, `model_setup_view.dart`); the texts come from `lib/features/models/domain/model_catalogue.dart` and `model_setup_texts.dart`.
+- **Key Parameters** (`ModelSetupView`): `ModelSetupData data` (the speech cards, the writing cards, the no-fit message, the Wi-Fi switch); callbacks `onDownload(id)`, `onCancel(id)`, `onDelete(id)`, `onSelect(id)`, `onWifiOnlyChanged(value)`.
