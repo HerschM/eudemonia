@@ -1,6 +1,14 @@
 """Folder turn of the app (today's organise prompt) for a list of item texts, and variants of the folder descriptions."""
 from core import *
+# The starter folders of the app. Neutral descriptions since 2026-12-10 (user decision 2026-12-09 `fold-start`; measured equal to
+# the earlier ones, 69.9 % against 69.7 % of the gold notes of the standard list); the earlier list is DEFAULT_BEFORE_2026_12_10.
 DEFAULT = [
+    {"name": "Work", "description": "the speaker's job, business, trade or studies, whatever it is: customers and clients, orders, colleagues and staff, projects, deadlines, money earned or owed for work."},
+    {"name": "Personal", "description": "the speaker's private life: home, family and friends, household shopping and errands, appointments, hobbies, private money, things to remember."},
+    {"name": "Journal", "description": "how the speaker feels: mood, worries, anger or joy about a day or a person, sleep and health, doubts and pride, reflections on life. Also when the feeling is about work or family."},
+    {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."},
+]
+DEFAULT_BEFORE_2026_12_10 = [
     {"name": "Work", "description": "the job and the app or software being built; colleagues, clients, meetings, budgets, invoices, design, features, product plans, work travel."},
     {"name": "Personal", "description": "running the speaker's own life; shopping, errands, home, appointments, family plans, places and things to remember."},
     {"name": "Journal", "description": "how the speaker feels; mood, sleep, health, exercise, reflections on the day."},

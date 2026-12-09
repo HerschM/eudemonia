@@ -184,6 +184,8 @@ void main() {
       expect(find.descendant(of: parentField, matching: find.text('Work')), findsOneWidget);
 
       await save(tester);
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
+      await save(tester);
       expect(tree(), ['Work', 'Work>Atlas', 'Work>Billing', 'Work>Hiring', 'Personal', 'Uncategorized']);
       expect(store.stored!.firstWhere((f) => f.name == 'Hiring').parent, 'Work');
       await tester.scrollUntilVisible(row('Hiring'), 200, scrollable: find.byType(Scrollable).first);
@@ -221,6 +223,8 @@ void main() {
       await chooseParent(tester, 'Work');
       await tester.enterText(find.byKey(const Key('folder_name_field')), 'Hiring');
       await tester.pump();
+      await save(tester);
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
       await save(tester);
       expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Hiring').defaultStyleId, 'bullets');
     });
@@ -293,6 +297,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('folder_name_field')), 'Hiring');
       await tester.pump();
+      await save(tester);
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
       await save(tester);
       final hiring = container.read(foldersProvider).firstWhere((f) => f.name == 'Hiring');
       expect((hiring.parent, hiring.defaultStyleId), ('Work', 'journal'));

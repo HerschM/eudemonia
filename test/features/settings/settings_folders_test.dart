@@ -133,6 +133,8 @@ void main() {
       await openAdd(tester);
       await typeName(tester, 'journal');
       await save(tester);
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
+      await save(tester);
 
       expect(errorText(tester), 'There is already a folder with this name.');
       expect(find.byKey(const Key('folder_name_field')), findsOneWidget);
@@ -143,7 +145,9 @@ void main() {
       await openAdd(tester);
 
       await typeName(tester, 'x' * 40);
-      await typeDescription(tester, 'y' * 300);
+      // User decision 2026-12-09, FR11.41: the limit is 300 characters, where it was 200; this typed 300 to
+      // see the field stop at the limit, so it types more than the limit now.
+      await typeDescription(tester, 'y' * (maxFolderDescriptionLength + 100));
 
       expect(find.text('$maxFolderNameLength/$maxFolderNameLength'), findsOneWidget);
       expect(find.text('$maxFolderDescriptionLength/$maxFolderDescriptionLength'), findsOneWidget);
@@ -400,6 +404,8 @@ void main() {
       // steps', which leaves the pickers; it picks 'Journal entry'.
       await pickStyle(tester, 'Journal entry');
       await save(tester);
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
+      await save(tester);
 
       expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Garden').defaultStyleId, 'journal');
       expect(rowStyle(tester, 'Garden'), 'Style: Journal entry');
@@ -454,16 +460,18 @@ void main() {
   });
 
   group('folder editor guidance (TASK-093, user review 2026-11-27)', () {
-    testWidgets('the description field says Synthesis reads it to place notes and asks for the user\'s own words',
+    // User decision 2026-12-09 (`fold-keywords`, FR11.41): the help text now says a few keywords are
+    // enough; it said 'Add your own words — topics, people, projects — to make it more accurate.'
+    testWidgets('the description field says Synthesis reads it to place notes and that a few keywords are enough',
         (tester) async {
       await pumpFolders(tester);
       await openRow(tester, 'Work');
 
       expect(
         tester.widget<Text>(find.byKey(const Key('folder_description_help'))).data,
-        'Synthesis reads this description to decide which notes belong in this folder. Add your own words — topics, people, projects — to make it more accurate.',
+        'Synthesis reads this description to decide which notes belong in this folder. A few keywords are enough: topics, people, projects.',
       );
-      expect(folderDescriptionHelp, contains('Add your own words'));
+      expect(folderDescriptionHelp, contains('A few keywords are enough'));
     });
 
     testWidgets('a new folder\'s editor shows it too; Uncategorized, which has no description field, does not',
@@ -507,7 +515,8 @@ void main() {
       expect(messages[FolderChange.nameTaken], 'There is already a folder with this name.');
       expect(messages[FolderChange.nameTooLong], 'A folder name can be up to 24 characters.');
       expect(messages[FolderChange.nameInvalid], 'A folder name must be a single line of text.');
-      expect(messages[FolderChange.descriptionTooLong], 'A description can be up to 200 characters.');
+      // User decision 2026-12-09, FR11.41: the limit of a description is 300 characters, where it was 200.
+      expect(messages[FolderChange.descriptionTooLong], 'A description can be up to 300 characters.');
       expect(messages[FolderChange.tooManyFolders], 'You can have up to 24 folders.');
       expect(messages[FolderChange.protectedFolder], 'Uncategorized cannot be changed.');
       expect(messages[FolderChange.notFound], 'This folder no longer exists.');

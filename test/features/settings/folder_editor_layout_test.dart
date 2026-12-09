@@ -179,6 +179,10 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
       await tester.tap(find.byKey(const Key('folder_save_button')));
       await tester.pumpAndSettle();
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
+      await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
+      await tester.tap(find.byKey(const Key('folder_save_button')));
+      await tester.pumpAndSettle();
       expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Garden').defaultStyleId, 'journal');
     });
 
@@ -341,6 +345,10 @@ void main() {
       expect(find.descendant(of: field, matching: find.text(originalWordsDescription)), findsOneWidget);
       expect(tester.getRect(field).right, lessThanOrEqualTo(360));
 
+      await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
+      await tester.tap(find.byKey(const Key('folder_save_button')));
+      await tester.pumpAndSettle();
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
       await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
       await tester.tap(find.byKey(const Key('folder_save_button')));
       await tester.pumpAndSettle();

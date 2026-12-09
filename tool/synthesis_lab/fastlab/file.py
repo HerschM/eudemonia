@@ -41,11 +41,20 @@ if __name__ == "__main__":
             line = json.load(open(opts["workfile"]))[s["speaker"]]["Work"]["k" if opts["desc"] == "w3" else "s"].rstrip(".")
             fl = [dict(f, description=f["description"] + " About the speaker's work: " + line + ".") if f["name"] == "Work" else f for f in FM.G3]
             system = FM.system(fl, who=None)
+        elif FM and opts.get("desc") == "w7" and SP[s["speaker"]]["folders"] == "default":
+            # The general wording of w5's Work description WITHOUT any line from the user: is it the line that helps, or the wording?
+            work = "the speaker's job and everything done for it: its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, deadlines, money earned or owed for work."
+            fl = [dict(f, description=work) if f["name"] == "Work" else f for f in FM.G3]
+            system = FM.system(fl, who=None)
         elif FM and opts.get("desc") == "w5" and SP[s["speaker"]]["folders"] == "default":
             # As w1 (the line inside the Work description, before its general items), but with the line a user would type
             # (workfile=<json>, form=k|s) instead of the persona text; Personal and Journal as in G3.
             line = json.load(open(opts["workfile"]))[s["speaker"]]["Work"][opts.get("form", "k")].rstrip(".")
-            work = "the speaker's job and everything done for it. About the job: %s. Its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, deadlines, money earned or owed for work." % line
+            work = {"1": "the speaker's job and everything done for it. About the job: %s. Its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, deadlines, money earned or owed for work.",
+                    "2": "the speaker's job and everything done for it. About the job: %s. Its clients, orders, suppliers, staff and colleagues, deadlines, money earned or owed.",
+                    "3": "the speaker's job (%s) and everything done for it: clients, orders, suppliers, staff and colleagues, deadlines, money earned or owed for work.",
+                    "4": "the speaker's job and everything done for it. About the job: %s. Its customers and clients, the jobs and orders done for them, suppliers, staff and colleagues, deadlines, money earned or owed for work.",
+                    "5": "the speaker's job and everything done for it. About the job: %s. Whatever is done for its customers and clients, its suppliers, staff and colleagues, deadlines, money earned or owed for work."}[opts.get("tpl", "1")] % line  # tpl=2|3: short enough for the app's 200 characters with a line of 50
             fl = [dict(f, description=work) if f["name"] == "Work" else f for f in FM.G3]
             system = FM.system(fl, who=None)
         elif FM and opts.get("desc", "").startswith("w") and SP[s["speaker"]]["folders"] == "default":

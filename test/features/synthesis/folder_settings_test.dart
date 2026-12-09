@@ -319,11 +319,14 @@ void main() {
       expect(await n.add('Bad\u0007name', 'x'), FolderChange.nameInvalid);
     });
 
-    test('a description may be at most 200 characters', () async {
+    // User decision 2026-12-09, FR11.41: the limit is 300 characters, where it was 200, so that the
+    // Work description with the person's line in it fits (see `workDescriptionWith`).
+    test('a description may be at most 300 characters', () async {
       final c = launch();
       final n = await loaded(c);
-      expect(await n.add('Long', 'd' * 201), FolderChange.descriptionTooLong);
-      expect(await n.add('Long', 'd' * 200), FolderChange.done);
+      expect(maxFolderDescriptionLength, 300);
+      expect(await n.add('Long', 'd' * 301), FolderChange.descriptionTooLong);
+      expect(await n.add('Long', 'd' * 300), FolderChange.done);
     });
 
     // User decision 2026-12-07 (`c-levels`, FR11.40: "a folder may contain folders; there is no
@@ -347,7 +350,8 @@ void main() {
       final n = await loaded(c);
       expect(await n.updateDescription('Journal', ' moods. '), FolderChange.done);
       expect(c.read(foldersProvider).firstWhere((f) => f.name == 'Journal').description, 'moods.');
-      expect(await n.updateDescription('Journal', 'd' * 201), FolderChange.descriptionTooLong);
+      // User decision 2026-12-09, FR11.41: the limit is 300 characters, where it was 200.
+      expect(await n.updateDescription('Journal', 'd' * 301), FolderChange.descriptionTooLong);
       expect(await n.updateDescription('Uncategorized', 'anything'), FolderChange.protectedFolder);
       expect(await n.updateDescription('Nope', 'x'), FolderChange.notFound);
     });
@@ -1076,6 +1080,142 @@ void main() {
       addTearDown(c.dispose);
       expect(await c.read(journalDefaultFlagStoreProvider).isJournalSwitched(), isTrue);
       expect(await InMemoryJournalDefaultFlagStore().isJournalSwitched(), isFalse);
+    });
+  });
+
+  // FR11.41, user decision 2026-12-09 (`fold-start`): the introduction asks one optional line about what
+  // the person does, and it goes into the Work description (measured in the lab: 78 to 83 % against 70 %).
+  group('describeWork puts the person\'s line into the Work description', () {
+    const line = 'I run a small catering business';
+
+    String workDescription(ProviderContainer c) =>
+        c.read(foldersProvider).firstWhere((f) => f.name == 'Work').description;
+
+    test('replaces the starter text with the composed description and saves it, to be restored on the next launch',
+        () async {
+      final first = launch();
+      final n = await loaded(first);
+      expect(await n.describeWork(line), FolderChange.done);
+
+      expect(workDescription(first), workDescriptionWith(line));
+      expect(store.saves, 1);
+      expect(store.stored!.firstWhere((f) => f.name == 'Work').description, workDescriptionWith(line));
+      expect(names(first.read(foldersProvider)), ['Work', 'Personal', 'Journal', 'Uncategorized']);
+      expect(first.read(foldersProvider).firstWhere((f) => f.name == 'Personal').description,
+          defaultFolders.firstWhere((f) => f.name == 'Personal').description);
+
+      final second = launch();
+      await loaded(second);
+      expect(workDescription(second), workDescriptionWith(line));
+    });
+
+    test('cleans the line first', () async {
+      final c = launch();
+      final n = await loaded(c);
+      expect(await n.describeWork('  I run   a bakery!  '), FolderChange.done);
+      expect(workDescription(c), workDescriptionWith('I run a bakery'));
+    });
+
+    test('a line of 80 characters is saved: the composed description is within the limit', () async {
+      final c = launch();
+      final n = await loaded(c);
+      expect(await n.describeWork('w' * 200), FolderChange.done);
+      expect(workDescription(c), workDescriptionWith('w' * maxWorkLineLength));
+    });
+
+    test('a line that is empty or only spaces and marks does nothing', () async {
+      final c = launch();
+      final n = await loaded(c);
+      for (final empty in ['', '   ', '\n\t', ' ... ?! ']) {
+        expect(await n.describeWork(empty), FolderChange.done, reason: 'nothing to do is not a failure');
+      }
+      expect(workDescription(c), defaultFolders.first.description);
+      expect(store.saves, 0);
+      expect(store.stored, isNull);
+    });
+
+    test('leaves a description the user wrote', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Work', description: 'the day job and clients.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launch();
+      final n = await loaded(c);
+      await n.describeWork(line);
+
+      expect(workDescription(c), 'the day job and clients.');
+      expect(store.saves, 0);
+    });
+
+    test('leaves a description that is the line already composed once', () async {
+      final c = launch();
+      final n = await loaded(c);
+      await n.describeWork(line);
+      await n.describeWork('I teach piano');
+
+      expect(workDescription(c), workDescriptionWith(line));
+      expect(store.saves, 1);
+    });
+
+    test('there is no Work folder: nothing changes', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Office', description: 'the job.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launch();
+      final n = await loaded(c);
+      expect(await n.describeWork(line), FolderChange.notFound);
+
+      expect(names(c.read(foldersProvider)), ['Office', 'Uncategorized']);
+      expect(c.read(foldersProvider).first.description, 'the job.');
+      expect(store.saves, 0);
+    });
+
+    test('a folder named Work inside another folder is the user\'s own and is left alone', () async {
+      final starter = defaultFolders.first.description;
+      store.stored = [
+        const FolderDefinition(name: 'Office', description: 'the job.'),
+        FolderDefinition(name: 'Work', description: starter, parent: 'Office'),
+        const FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launch();
+      final n = await loaded(c);
+      expect(await n.describeWork(line), FolderChange.notFound);
+
+      final work = c.read(foldersProvider).firstWhere((f) => f.name == 'Work');
+      expect(work.parent, 'Office');
+      expect(work.description, starter);
+      expect(store.saves, 0);
+    });
+
+    test('a call before the stored folders have loaded waits for them, and keeps what the user wrote', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Work', description: 'the day job and clients.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launch();
+      // Not awaited: the state is still the default folders, whose Work description is the starter text.
+      final pending = c.read(foldersProvider.notifier).describeWork(line);
+      expect(workDescription(c), defaultFolders.first.description);
+      expect(await pending, FolderChange.done);
+
+      expect(workDescription(c), 'the day job and clients.');
+      expect(store.stored!.first.description, 'the day job and clients.');
+      expect(store.saves, 0);
+    });
+
+    test('a call before the stored folders have loaded still describes the stored starter Work', () async {
+      store.stored = [
+        defaultFolders[0],
+        defaultFolders[2],
+        defaultFolders[3],
+      ];
+      final c = launch();
+      expect(await c.read(foldersProvider.notifier).describeWork(line), FolderChange.done);
+
+      expect(names(c.read(foldersProvider)), ['Work', 'Journal', 'Uncategorized']);
+      expect(workDescription(c), workDescriptionWith(line));
+      expect(store.stored!.first.description, workDescriptionWith(line));
     });
   });
 }

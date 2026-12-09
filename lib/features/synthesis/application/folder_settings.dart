@@ -46,7 +46,10 @@ enum FolderChange {
 /// Every folder counts, at either level, [uncategorizedFolderName] included.
 const int maxFolderCount = 24;
 const int maxFolderNameLength = 24;
-const int maxFolderDescriptionLength = 200;
+
+/// Room for the Work description with the person's own line in it (see [workDescriptionWith]): 287
+/// characters with a line of [maxWorkLineLength]. User decision 2026-12-09, FR11.41; it was 200.
+const int maxFolderDescriptionLength = 300;
 
 /// Durable storage for the user's folder list.
 abstract class FolderStore {
@@ -95,6 +98,9 @@ class SharedPreferencesFolderStore implements FolderStore {
 final folderStoreProvider = Provider<FolderStore>((ref) => SharedPreferencesFolderStore());
 
 final FolderDefinition _uncategorized = defaultFolders.firstWhere((f) => f.name == uncategorizedFolderName);
+
+/// The description the default Work folder starts with.
+final String _starterWorkDescription = defaultFolders.firstWhere((f) => f.name == workFolderName).description;
 
 /// The style the default Journal folder starts with (user decision 2026-12-07, `Journal`).
 final String _journalDefaultStyle = defaultFolders.firstWhere((f) => f.name == journalFolderName).defaultStyleId;
@@ -270,6 +276,29 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
     await _save([
       for (final f in state)
         if (f.name == name) f.copyWith(description: _describe(name, description)) else f,
+    ]);
+    return FolderChange.done;
+  }
+
+  /// Puts the person's [line] about what they do into the description of the top-level folder named
+  /// [workFolderName] (FR11.41, user decision 2026-12-09, `fold-start`; measured in the lab, the
+  /// filing of thoughts goes from 70 % to 78 to 83 % right with the line there). The line is cleaned
+  /// first ([cleanWorkLine]). Only the starter text of [defaultFolders] is replaced, by
+  /// [workDescriptionWith]: a description the user wrote is theirs and is left alone, and so is a
+  /// folder named Work inside another folder. [FolderChange.done] when it was replaced and also when
+  /// there was nothing to do (an empty line, a description of the user's own: as `setParent` does
+  /// for a folder already where it is asked to go); [FolderChange.notFound] when there is no
+  /// top-level Work folder.
+  Future<FolderChange> describeWork(String line) async {
+    final clean = cleanWorkLine(line);
+    if (clean.isEmpty) return FolderChange.done;
+    await _loaded;
+    final work = state.where((f) => f.name == workFolderName && f.parent == null).firstOrNull;
+    if (work == null) return FolderChange.notFound;
+    if (work.description != _starterWorkDescription) return FolderChange.done;
+    await _save([
+      for (final f in state)
+        if (identical(f, work)) f.copyWith(description: workDescriptionWith(clean)) else f,
     ]);
     return FolderChange.done;
   }

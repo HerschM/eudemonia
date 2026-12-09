@@ -184,6 +184,11 @@ void main() {
       await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
       await settle(tester, const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('folder_save_button')));
+      await settle(tester, const Duration(milliseconds: 300));
+      // User decision 2026-12-09 (`fold-keywords`, FR11.41): the first Save of a new folder with an empty description asks for keywords; the second Save saves it as before.
+      await tester.ensureVisible(find.byKey(const Key('folder_save_button')));
+      await settle(tester, const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('folder_save_button')));
       await settle(tester, const Duration(milliseconds: 900));
 
       expect(row('Roadmap'), findsOneWidget);

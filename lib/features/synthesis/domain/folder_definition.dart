@@ -47,22 +47,32 @@ const String uncategorizedFolderName = 'Uncategorized';
 /// diary entries.
 const String journalFolderName = 'Journal';
 
+/// The name of the default folder for the speaker's job (see [defaultFolders]); the line about what
+/// the person does, asked in the introduction, goes into its description (see [workDescriptionWith]).
+const String workFolderName = 'Work';
+
 /// The folders offered to the model when organising thoughts until the user changes them.
 /// Order is the order shown in the prompt.
+///
+/// FR11.41, user decision 2026-12-09 (`fold-start`): the descriptions are neutral, they name no
+/// trade and no software, so they fit whoever the speaker is. Measured in the lab, they file as well
+/// as the earlier texts (69.9 % against 69.7 %). The fast lab holds the same texts
+/// (`tool/synthesis_lab/prompts/subject_filing.json`); a test compares them.
 const List<FolderDefinition> defaultFolders = [
   FolderDefinition(
-    name: 'Work',
-    description: 'the job and the app or software being built; colleagues, clients, meetings, budgets, '
-        'invoices, design, features, product plans, work travel.',
+    name: workFolderName,
+    description: "the speaker's job, business, trade or studies, whatever it is: customers and clients, "
+        'orders, colleagues and staff, projects, deadlines, money earned or owed for work.',
   ),
   FolderDefinition(
     name: 'Personal',
-    description: "running the speaker's own life; shopping, errands, home, appointments, family plans, "
-        'places and things to remember.',
+    description: "the speaker's private life: home, family and friends, household shopping and errands, "
+        'appointments, hobbies, private money, things to remember.',
   ),
   FolderDefinition(
     name: journalFolderName,
-    description: 'how the speaker feels; mood, sleep, health, exercise, reflections on the day.',
+    description: 'how the speaker feels: mood, worries, anger or joy about a day or a person, sleep and '
+        'health, doubts and pride, reflections on life. Also when the feeling is about work or family.',
     // User decision 2026-12-07 (`b-journal`): the notes of the Journal folder are diary entries.
     defaultStyleId: 'journal',
   ),
@@ -71,3 +81,33 @@ const List<FolderDefinition> defaultFolders = [
     description: 'only when the text fits none of these or makes no sense.',
   ),
 ];
+
+/// The longest line about what the person does that the introduction takes (see [cleanWorkLine]).
+const int maxWorkLineLength = 80;
+
+/// [line], typed by the person about what they do, as the one clean line [workDescriptionWith]
+/// takes: runs of whitespace as one space, trimmed, the full stops, exclamation and question marks
+/// and spaces at its end removed, then cut to [maxWorkLineLength] characters (UTF-16 units, so the
+/// composed description stays within its limit; a character is never cut in two) and trimmed again.
+/// Empty when there is nothing to say.
+String cleanWorkLine(String line) {
+  var clean = line.trim().replaceAll(RegExp(r'\s+'), ' ').replaceAll(RegExp(r'[.!? ]+$'), '');
+  if (clean.length > maxWorkLineLength) {
+    var end = maxWorkLineLength;
+    // The cut would leave the first half of a pair of units that make one character.
+    final last = clean.codeUnitAt(end - 1);
+    if (last >= 0xD800 && last <= 0xDBFF) end--;
+    clean = clean.substring(0, end);
+  }
+  // Again after the cut: it may have ended on a full stop or a space in the middle of the line.
+  return clean.replaceAll(RegExp(r'[.!? ]+$'), '');
+}
+
+/// The description of the Work folder with the person's own line in it (FR11.41, user decision
+/// 2026-12-09, `fold-start`). [line] is cleaned and not empty (see [cleanWorkLine]). Measured in
+/// the lab with a line in exactly this wording: 78 to 83 % of the thoughts filed right, against
+/// 70 % with the neutral starter text. With a line of [maxWorkLineLength] it is 287 characters.
+String workDescriptionWith(String line) =>
+    "the speaker's job and everything done for it. About the job: $line. Its customers and clients, "
+    'the jobs, orders and events done for them, suppliers, staff and colleagues, deadlines, money '
+    'earned or owed for work.';

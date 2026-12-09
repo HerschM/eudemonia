@@ -4,9 +4,18 @@ import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 const String foldersIntro =
     'Synthesis files each note in one of these folders. The description tells it what belongs there.';
 
-/// Under the description field of the folder editor: the description is what Synthesis reads.
+/// Under the description field of the folder editor: the description is what Synthesis reads. User
+/// decision 2026-12-09 (`fold-keywords`, FR11.41): a few keywords are enough.
 const String folderDescriptionHelp =
-    'Synthesis reads this description to decide which notes belong in this folder. Add your own words — topics, people, projects — to make it more accurate.';
+    'Synthesis reads this description to decide which notes belong in this folder. A few keywords are enough: topics, people, projects.';
+
+/// The hint in the folder editor's empty description field.
+const String folderDescriptionHint = 'A few keywords, e.g. clients, invoices, staff rota';
+
+/// Shown under the description field when a new folder's first Save finds it empty; Save again keeps
+/// it empty (user decision 2026-12-09, `fold-keywords`, FR11.41).
+const String folderDescriptionAsk =
+    'Add a few keywords so Synthesis knows what belongs here, or tap Save again to keep it empty.';
 
 const String uncategorizedNote = 'Catches whatever fits no other folder. It cannot be changed.';
 

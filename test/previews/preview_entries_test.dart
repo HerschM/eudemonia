@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/home/presentation/main_navigation_shell.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import '../../previews/preview_entries.dart';
+import '../../previews/preview_stores.dart';
 import '../../previews/synthesis_preview_data.dart';
 import 'preview_test_harness.dart';
 
@@ -247,6 +252,65 @@ void main() {
       expect(find.byKey(const Key('capture_speech_model_banner')), findsOneWidget);
       expect(find.byKey(const Key('capture_readiness_banner')), findsOneWidget);
       expect(find.text('Microphone access is needed to capture thoughts.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+  });
+
+  // FR11.41, user decision 2026-12-09 (`fold-start`): the first launch runs the production introduction,
+  // so it asks the optional line about what the person does too, and answers into the preview's own folders.
+  group('First launch: the optional line about what the person does', () {
+    Future<void> goToSynthesisStep(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('introduction_begin')));
+      await settle(tester, const Duration(milliseconds: 900));
+      for (var i = 1; i < 4; i++) {
+        await tester.tap(find.byKey(const Key('introduction_next')));
+        await settle(tester, const Duration(milliseconds: 900));
+      }
+    }
+
+    testWidgets('the Synthesis step shows the field, with its caption, hint and note', (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.firstLaunchId, size: const Size(360, 640));
+      await goToSynthesisStep(tester);
+
+      await tester.ensureVisible(find.byKey(const Key('introduction_work_field')));
+      expect(find.byKey(const Key('introduction_work_field')), findsOneWidget);
+      expect(find.text('What do you do? (optional)'), findsOneWidget);
+      expect(find.text('e.g. I run a small catering business'), findsOneWidget);
+      expect(
+        find.text('One line helps Eudae tell your work from the rest. You can change it later in Settings.'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    testWidgets('a line typed there describes the preview\'s own Work folder, in memory, and touches nothing real', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await pumpPreview(tester, entry: PreviewEntries.firstLaunchId, size: const Size(360, 640));
+      await goToSynthesisStep(tester);
+      await tester.ensureVisible(find.byKey(const Key('introduction_work_field')));
+      await tester.enterText(find.byKey(const Key('introduction_work_field')), 'I run a small catering business.');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('introduction_next')));
+      await settle(tester, const Duration(milliseconds: 900));
+      await tester.tap(find.byKey(const Key('introduction_finish')));
+      await settle(tester, const Duration(milliseconds: 1500));
+
+      final container = ProviderScope.containerOf(tester.element(find.byType(ModelSetupScreen)));
+      final store = container.read(folderStoreProvider);
+      expect(store, isA<PreviewFolderStore>(), reason: 'the in-memory stand-in, not shared preferences');
+      const composed = "the speaker's job and everything done for it. About the job: I run a small catering business. "
+          'Its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, '
+          'deadlines, money earned or owed for work.';
+      expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Work').description, composed);
+      expect((await store.load())!.firstWhere((f) => f.name == 'Work').description, composed);
+      // The other folders are as they were.
+      for (final name in ['Personal', 'Journal']) {
+        expect(container.read(foldersProvider).firstWhere((f) => f.name == name).description,
+            defaultFolders.firstWhere((f) => f.name == name).description, reason: name);
+      }
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
       expect(tester.takeException(), isNull);
       await leavePreview(tester);
     });

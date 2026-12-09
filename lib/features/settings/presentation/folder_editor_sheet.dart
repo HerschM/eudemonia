@@ -15,6 +15,11 @@ import 'folder_texts.dart';
 /// the folder it is put inside. [uncategorizedFolderName] shows its name and description
 /// read-only and has no `Inside`; its default style is saved as soon as it is picked. Why a change
 /// was refused shows inline.
+///
+/// A new folder's first Save with an empty description does not save: it asks under the field for a
+/// few keywords, and a second Save keeps the description empty (it becomes `Thoughts about <name>.`);
+/// typing in the description withdraws the ask (user decision 2026-12-09, `fold-keywords`, FR11.41).
+/// Before, it was saved at once. A folder that exists is never asked.
 class FolderEditorSheet extends ConsumerStatefulWidget {
   final FolderDefinition? folder;
 
@@ -60,6 +65,10 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
   String? _error;
   bool _busy = false;
 
+  /// Whether the first Save of this new folder found the description empty and asked for keywords;
+  /// the next Save then goes through.
+  bool _askedForKeywords = false;
+
   bool get _isNew => widget.folder == null;
   bool get _isProtected => widget.folder?.name == uncategorizedFolderName;
 
@@ -74,6 +83,13 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
   static String _clean(String text) => text.trim().replaceAll(RegExp(r'\s+'), ' ');
 
   Future<void> _save() async {
+    if (_isNew && !_askedForKeywords && _clean(_description.text).isEmpty) {
+      setState(() {
+        _askedForKeywords = true;
+        _error = null;
+      });
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -170,7 +186,9 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
 
   /// The field's name is a caption above it (see [_caption]), never a floating label that sits on
   /// the border.
-  InputDecoration _decoration() => InputDecoration(
+  InputDecoration _decoration({String? hint}) => InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(color: AppColors.textTertiary),
         counterStyle: const TextStyle(color: AppColors.textTertiary),
         filled: true,
         fillColor: AppColors.surface,
@@ -400,8 +418,21 @@ class _FolderEditorSheetState extends ConsumerState<FolderEditorSheet> {
                 keyboardType: TextInputType.multiline,
                 textCapitalization: TextCapitalization.sentences,
                 style: const TextStyle(color: AppColors.textPrimary),
-                decoration: _decoration(),
+                decoration: _decoration(hint: folderDescriptionHint),
+                // Typing withdraws the ask for keywords and the pending second Save.
+                onChanged: (_) {
+                  if (_askedForKeywords) setState(() => _askedForKeywords = false);
+                },
               ),
+              if (_askedForKeywords)
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(4, 2, 4, 4),
+                  child: Text(
+                    folderDescriptionAsk,
+                    key: Key('folder_description_ask'),
+                    style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.accentWarning),
+                  ),
+                ),
               const Padding(
                 padding: EdgeInsets.fromLTRB(4, 2, 4, 0),
                 child: Text(
