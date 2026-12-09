@@ -6,6 +6,7 @@ import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/synthesis/data/session_numbering_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/style_reset_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
+import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -473,20 +474,29 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
 
   /// Replaces a session's note with a newly written one, adding [addedOrigins], and clears
   /// the reprocessing flag.
+  ///
+  /// The boxes the user ticked are stored in the note's text (FR11.17), so a note the model wrote
+  /// anew would lose them. With [ticks] other than [TickCarry.none] they are carried from the text
+  /// the session has at this moment (a box ticked while the model was writing counts) to [note]
+  /// (see [carryTicksOnRewrite]). A note without ticks is stored exactly as given.
   void updateSession(
     String clusterId, {
     required String note,
     List<SynthesisOriginNote> addedOrigins = const [],
+    TickCarry ticks = TickCarry.none,
   }) {
     state = [
       for (final cluster in state)
-        if (cluster.clusterId == clusterId) _rewritten(cluster, note, addedOrigins) else cluster,
+        if (cluster.clusterId == clusterId) _rewritten(cluster, note, addedOrigins, ticks) else cluster,
     ];
   }
 
-  SynthesisCluster _rewritten(SynthesisCluster cluster, String note, List<SynthesisOriginNote> added) {
+  SynthesisCluster _rewritten(SynthesisCluster cluster, String note, List<SynthesisOriginNote> added, TickCarry ticks) {
     final origins = [...cluster.originNotes, ...added];
-    final updated = cluster.copyWith(synthesizedContent: note, isUnread: true, isReprocessing: false);
+    final text = ticks == TickCarry.none
+        ? note
+        : carryTicksOnRewrite(cluster.synthesizedContent, note, keepUnmatched: ticks == TickCarry.keepUnmatched);
+    final updated = cluster.copyWith(synthesizedContent: text, isUnread: true, isReprocessing: false);
     return origins.isEmpty ? updated : _spanning(updated, origins);
   }
 

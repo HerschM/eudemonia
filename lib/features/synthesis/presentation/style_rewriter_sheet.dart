@@ -26,11 +26,15 @@ class StylePreset {
     'casual': Icons.chat_bubble_outline,
   };
 
-  /// Every style in picker order.
-  static final List<StylePreset> defaultPresets = [
-    for (final s in noteStyles)
-      StylePreset(id: s.id, name: s.label, icon: _icons[s.id] ?? Icons.draw_outlined, description: s.description),
-  ];
+  /// The styles the picker offers, in picker order (see [offeredNoteStyles]).
+  static final List<StylePreset> defaultPresets = [for (final s in offeredNoteStyles) _of(s)];
+
+  /// The style rows of the picker of a note whose style is [currentId]: [defaultPresets], then that
+  /// style as an extra when it is a hidden one (see [pickerNoteStyles]).
+  static List<StylePreset> presetsFor(String currentId) => [for (final s in pickerNoteStyles(currentId)) _of(s)];
+
+  static StylePreset _of(NoteStyleSpec s) =>
+      StylePreset(id: s.id, name: s.label, icon: _icons[s.id] ?? Icons.draw_outlined, description: s.description);
 
   /// The note as its thoughts were captured, without the model; the sheet's last row.
   static const StylePreset originalWords = StylePreset(
@@ -42,7 +46,8 @@ class StylePreset {
 }
 
 /// The style sheet: `Write again` first (key `style_write_again`, only with [onWriteAgain]), then
-/// every style, then `Original words` (key `style_original_words`). Choosing a row closes it.
+/// the offered styles (plus the note's own when it is a hidden one, marked active), then `Original
+/// words` (key `style_original_words`). Choosing a row closes it.
 class StyleRewriterModal extends StatelessWidget {
   final String sequenceLabel;
   final String selectedPresetId;
@@ -101,7 +106,7 @@ class StyleRewriterModal extends StatelessWidget {
             writeAgain();
           },
         ),
-      for (final preset in [...StylePreset.defaultPresets, StylePreset.originalWords])
+      for (final preset in [...StylePreset.presetsFor(selectedPresetId), StylePreset.originalWords])
         _StyleRow(
           key: preset.id == originalWordsStyleId ? const Key('style_original_words') : null,
           icon: preset.icon,

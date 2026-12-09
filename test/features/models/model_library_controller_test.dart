@@ -1,3 +1,4 @@
+import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
@@ -370,6 +371,39 @@ void main() {
       expect(settings().selectedLanguageModelId, isNull);
       expect(container.read(activeSynthesisProfileProvider), isNull);
       expect(store.stored.selectedLanguageModelId, isNull);
+      container.dispose();
+    });
+
+    testWidgets('deleting a language model deletes the kept prompt readings; deleting a speech model does not',
+        (tester) async {
+      channel.setModel(big, ModelFileState.ready);
+      channel.setModel(small, ModelFileState.ready);
+      channel.setModel(speech, ModelFileState.ready);
+      // What happened so far when the readings were deleted: the model's files are gone first.
+      final cleaned = <List<String>>[];
+      container = ProviderContainer(overrides: [
+        modelFilesChannelProvider.overrideWithValue(channel),
+        modelSettingsStoreProvider.overrideWithValue(store),
+        promptReadingsCleanerProvider.overrideWithValue(() async => cleaned.add(List.of(channel.deletes))),
+      ]);
+      container.read(modelLibraryControllerProvider);
+      container.read(modelSettingsProvider);
+      await settle(tester);
+
+      await controller().delete(speech.id);
+      await settle(tester);
+      expect(cleaned, isEmpty);
+
+      await controller().delete(small.id);
+      await settle(tester);
+      expect(cleaned, hasLength(1));
+      expect(cleaned.single, containsAll(small.files.map((f) => f.relativePath)));
+
+      // Also for a model that is not the chosen one, and for an unknown id nothing happens.
+      await controller().delete(big.id);
+      await controller().delete('no-such-model');
+      await settle(tester);
+      expect(cleaned, hasLength(2));
       container.dispose();
     });
 

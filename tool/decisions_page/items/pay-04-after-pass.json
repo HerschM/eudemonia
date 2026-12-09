@@ -1,0 +1,24 @@
+{
+  "order": 104,
+  "section": "Payment",
+  "title": "Thoughts captured after the weekly pass is used",
+  "body": [
+    "Once the pass is used, you can still capture more thoughts. The question is what happens to them.",
+    "The proposal is that they stay in Capture, transcribed and editable. They are turned into notes at the next pass, or after you upgrade."
+  ],
+  "options": [
+    {
+      "key": "stay",
+      "label": "They wait in Capture",
+      "detail": "Transcribed and editable. Turned into notes at the next pass or after upgrading."
+    },
+    {
+      "key": "change",
+      "label": "Handle them differently",
+      "detail": "Say how in the comment."
+    }
+  ],
+  "recommended": "stay",
+  "added": "2026-12-08",
+  "status": "open"
+}

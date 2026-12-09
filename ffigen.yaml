@@ -32,6 +32,8 @@ functions:
     - llama_model_get_vocab
     - llama_get_memory
     - llama_memory_seq_rm
+    - llama_state_seq_save_file
+    - llama_state_seq_load_file
     - llama_batch_init
     - llama_batch_free
     - llama_decode
@@ -40,6 +42,7 @@ functions:
     - llama_tokenize
     - llama_token_to_piece
     - llama_vocab_is_eog
+    - llama_vocab_is_control
     - llama_sampler_chain_init
     - llama_sampler_chain_add
     - llama_sampler_init_greedy

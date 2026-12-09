@@ -487,6 +487,90 @@ class LlamaBindings {
   late final _llama_set_n_threads = _llama_set_n_threadsPtr
       .asFunction<void Function(ffi.Pointer<llama_context>, int, int)>();
 
+  /// If tokens_out is NULL, only the token count is reported through
+  /// n_token_count_out and no state is loaded
+  int llama_state_seq_load_file(
+    ffi.Pointer<llama_context> ctx,
+    ffi.Pointer<ffi.Char> filepath,
+    int dest_seq_id,
+    ffi.Pointer<ffi.Int32> tokens_out,
+    int n_token_capacity,
+    ffi.Pointer<ffi.Size> n_token_count_out,
+  ) {
+    return _llama_state_seq_load_file(
+      ctx,
+      filepath,
+      dest_seq_id,
+      tokens_out,
+      n_token_capacity,
+      n_token_count_out,
+    );
+  }
+
+  late final _llama_state_seq_load_filePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Size Function(
+            ffi.Pointer<llama_context>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+            ffi.Pointer<ffi.Int32>,
+            ffi.Size,
+            ffi.Pointer<ffi.Size>,
+          )
+        >
+      >('llama_state_seq_load_file');
+  late final _llama_state_seq_load_file = _llama_state_seq_load_filePtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<llama_context>,
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<ffi.Int32>,
+          int,
+          ffi.Pointer<ffi.Size>,
+        )
+      >();
+
+  int llama_state_seq_save_file(
+    ffi.Pointer<llama_context> ctx,
+    ffi.Pointer<ffi.Char> filepath,
+    int seq_id,
+    ffi.Pointer<ffi.Int32> tokens,
+    int n_token_count,
+  ) {
+    return _llama_state_seq_save_file(
+      ctx,
+      filepath,
+      seq_id,
+      tokens,
+      n_token_count,
+    );
+  }
+
+  late final _llama_state_seq_save_filePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Size Function(
+            ffi.Pointer<llama_context>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+            ffi.Pointer<ffi.Int32>,
+            ffi.Size,
+          )
+        >
+      >('llama_state_seq_save_file');
+  late final _llama_state_seq_save_file = _llama_state_seq_save_filePtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<llama_context>,
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<ffi.Int32>,
+          int,
+        )
+      >();
+
   /// Token Id -> Piece. Uses the vocabulary in the provided context. Does not
   /// write null terminator to the buffer. User can skip up to 'lstrip' leading
   /// spaces before copying (useful when encoding/decoding multiple tokens with
@@ -580,6 +664,20 @@ class LlamaBindings {
           bool,
         )
       >();
+
+  /// Identify if Token Id is a control token or a render-able token
+  bool llama_vocab_is_control(ffi.Pointer<llama_vocab> vocab, int token) {
+    return _llama_vocab_is_control(vocab, token);
+  }
+
+  late final _llama_vocab_is_controlPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_vocab>, ffi.Int32)
+        >
+      >('llama_vocab_is_control');
+  late final _llama_vocab_is_control = _llama_vocab_is_controlPtr
+      .asFunction<bool Function(ffi.Pointer<llama_vocab>, int)>();
 
   /// Check if the token is supposed to end generation (end-of-generation, eg.
   /// EOS, EOT, etc.)

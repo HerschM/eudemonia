@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/presentation/style_rewriter_sheet.dart';
 import '../../previews/gallery_shell.dart';
 import '../../previews/screens/capture_screen_preview.dart';
 import '../../previews/screens/synthesis_screen_preview.dart';
@@ -248,9 +250,18 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('AI Style Re-Writer'), findsOneWidget);
         expect(find.text('Active'), findsOneWidget);
-        await tester.tap(find.text('Key points'));
+        // The sheet lists the offered styles only (user decision 2026-12-07, styles).
+        final sheet = find.byType(StyleRewriterModal);
+        for (final s in offeredNoteStyles) {
+          expect(find.descendant(of: sheet, matching: find.text(s.label)), findsOneWidget, reason: s.id);
+        }
+        for (final s in noteStyles.where((s) => !offeredNoteStyleIds.contains(s.id))) {
+          expect(find.descendant(of: sheet, matching: find.text(s.label)), findsNothing, reason: '${s.id} is hidden');
+        }
+        // User decision 2026-12-07 (styles): this picked 'Key points', which is hidden now; it picks 'Journal entry'.
+        await tester.tap(find.text('Journal entry'));
         await tester.pumpAndSettle();
-        expect(find.text('Applying style "Key points" to #S-06...'), findsOneWidget);
+        expect(find.text('Applying style "Journal entry" to #S-06...'), findsOneWidget);
         expect(find.text('Rewriting…'), findsWidgets);
         ScaffoldMessenger.of(tester.element(find.byType(SynthesisScreenPreview))).hideCurrentSnackBar();
         await tester.pumpAndSettle();

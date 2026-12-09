@@ -18,6 +18,11 @@ void main() {
     await expectLater(engine.sendPrompt('p', maxOutputTokens: 4), throwsA(isA<StateError>()));
   });
 
+  test('declaring fixed prompt starts before load throws StateError', () {
+    final engine = LlamaIsolateEngine(const LLMConfig());
+    expect(() => engine.setFixedPromptStarts({'system'}), throwsStateError);
+  });
+
   test('a missing model file fails the load before a worker starts', () async {
     final engine = LlamaIsolateEngine(const LLMConfig());
     await expectLater(engine.load('${dir.path}/missing.gguf'), throwsA(isA<Exception>()));

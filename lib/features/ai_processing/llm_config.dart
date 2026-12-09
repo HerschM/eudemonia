@@ -23,13 +23,31 @@ class LLMConfig {
   /// after it the worker is killed. Default is 180 seconds.
   final Duration modelLoadTimeout;
 
-  /// Prompt tokens decoded per native call (`n_batch` = `n_ubatch`). A stop waits for at most
-  /// one chunk, and only whole chunks of a shared prompt start are reused. Default is 64.
+  /// The most prompt tokens decoded per native call (`n_batch` = `n_ubatch`). A stop waits for at
+  /// most one chunk, and a shared prompt start is reused up to a chunk boundary. Default is 64.
   final int promptChunkTokens;
 
-  /// Whether a prompt reuses the memory of the whole chunks it shares with the previous prompt
+  /// Whether a prompt reuses the memory of the chunks it shares with the previous prompt
   /// (IMPLEMENTATION.md 4.D). The reply is the same either way. Default is `true`.
   final bool reusePromptPrefix;
+
+  /// The directory where the model's readings of the fixed instruction texts are kept in files
+  /// between runs, so that a run restores them instead of reading the texts again (user decision
+  /// 2026-12-07, IMPLEMENTATION.md 4.D). Only text the synthesis layer declares as fixed is ever
+  /// kept. Belongs in the app's cache directory. Default is `null`: nothing is kept or restored.
+  final String? promptReadingsDirectory;
+
+  /// The fewest tokens a fixed prompt start must have for its reading to be kept; a shorter one
+  /// is read faster than its file is worth. Default is 200.
+  final int promptReadingMinTokens;
+
+  /// The most bytes the kept readings may take together (about 144 KB per token with Qwen3 4B);
+  /// the ones used longest ago are deleted first. Default is 400 MB.
+  final int promptReadingsMaxBytes;
+
+  /// Names the build of the app in the key of the kept readings, so that every update starts
+  /// without them (the engine may have changed). The app passes its build number. Default is ''.
+  final String promptReadingsBuildTag;
 
   const LLMConfig({
     this.kvCacheMaxSize = 4096,
@@ -38,8 +56,14 @@ class LLMConfig {
     this.modelLoadTimeout = const Duration(seconds: 180),
     this.promptChunkTokens = 64,
     this.reusePromptPrefix = true,
+    this.promptReadingsDirectory,
+    this.promptReadingMinTokens = 200,
+    this.promptReadingsMaxBytes = 400 * 1024 * 1024,
+    this.promptReadingsBuildTag = '',
   })  : assert(kvCacheMaxSize > 0, 'kvCacheMaxSize must be positive'),
-        assert(promptChunkTokens > 0, 'promptChunkTokens must be positive');
+        assert(promptChunkTokens > 0, 'promptChunkTokens must be positive'),
+        assert(promptReadingMinTokens > 0, 'promptReadingMinTokens must be positive'),
+        assert(promptReadingsMaxBytes >= 0, 'promptReadingsMaxBytes must not be negative');
 
   LLMConfig copyWith({
     int? kvCacheMaxSize,
@@ -48,6 +72,10 @@ class LLMConfig {
     Duration? modelLoadTimeout,
     int? promptChunkTokens,
     bool? reusePromptPrefix,
+    String? promptReadingsDirectory,
+    int? promptReadingMinTokens,
+    int? promptReadingsMaxBytes,
+    String? promptReadingsBuildTag,
   }) {
     return LLMConfig(
       kvCacheMaxSize: kvCacheMaxSize ?? this.kvCacheMaxSize,
@@ -56,6 +84,10 @@ class LLMConfig {
       modelLoadTimeout: modelLoadTimeout ?? this.modelLoadTimeout,
       promptChunkTokens: promptChunkTokens ?? this.promptChunkTokens,
       reusePromptPrefix: reusePromptPrefix ?? this.reusePromptPrefix,
+      promptReadingsDirectory: promptReadingsDirectory ?? this.promptReadingsDirectory,
+      promptReadingMinTokens: promptReadingMinTokens ?? this.promptReadingMinTokens,
+      promptReadingsMaxBytes: promptReadingsMaxBytes ?? this.promptReadingsMaxBytes,
+      promptReadingsBuildTag: promptReadingsBuildTag ?? this.promptReadingsBuildTag,
     );
   }
 
@@ -69,24 +101,35 @@ class LLMConfig {
           generationTimeout == other.generationTimeout &&
           modelLoadTimeout == other.modelLoadTimeout &&
           promptChunkTokens == other.promptChunkTokens &&
-          reusePromptPrefix == other.reusePromptPrefix;
+          reusePromptPrefix == other.reusePromptPrefix &&
+          promptReadingsDirectory == other.promptReadingsDirectory &&
+          promptReadingMinTokens == other.promptReadingMinTokens &&
+          promptReadingsMaxBytes == other.promptReadingsMaxBytes &&
+          promptReadingsBuildTag == other.promptReadingsBuildTag;
 
   @override
-  int get hashCode => Object.hash(
-      kvCacheMaxSize, modelInactivityTtl, generationTimeout, modelLoadTimeout, promptChunkTokens, reusePromptPrefix);
+  int get hashCode => Object.hash(kvCacheMaxSize, modelInactivityTtl, generationTimeout, modelLoadTimeout,
+      promptChunkTokens, reusePromptPrefix, promptReadingsDirectory, promptReadingMinTokens, promptReadingsMaxBytes,
+      promptReadingsBuildTag);
 
   @override
   String toString() {
     return 'LLMConfig(kvCacheMaxSize: $kvCacheMaxSize, '
         'modelInactivityTtl: ${modelInactivityTtl.inMinutes}m, generationTimeout: ${generationTimeout.inSeconds}s, '
-        'promptChunkTokens: $promptChunkTokens, reusePromptPrefix: $reusePromptPrefix)';
+        'promptChunkTokens: $promptChunkTokens, reusePromptPrefix: $reusePromptPrefix, '
+        'promptReadingsDirectory: $promptReadingsDirectory)';
   }
 }
 
-/// Riverpod Notifier for managing runtime LLMConfig
+/// Riverpod Notifier for managing runtime LLMConfig. Starts from the configuration it is given:
+/// the app overrides the provider with one that names its cache directory (see `main.dart`).
 class LLMConfigNotifier extends Notifier<LLMConfig> {
+  final LLMConfig _initial;
+
+  LLMConfigNotifier([this._initial = const LLMConfig()]);
+
   @override
-  LLMConfig build() => const LLMConfig();
+  LLMConfig build() => _initial;
 
   void updateConfig(LLMConfig config) {
     state = config;

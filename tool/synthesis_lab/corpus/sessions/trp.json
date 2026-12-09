@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "trp-001",
+    "group": "traps",
+    "speaker": "maya",
+    "start": "2026-09-18T17:35:00",
+    "about": "Maya on the train home. Trap kinds: a sarcastic complaint about a client review moved to a Friday evening (kind 9, thought 1) and a question she asks herself about the name of a restaurant (kind 1, thought 2). Two ordinary thoughts follow, one about the review and one about a card for Tom's mum.",
+    "watch": "Thought 1 is sarcasm: the note must say the Marlowe review moved to next Friday at seven in the evening and will take three hours, and that Maya is annoyed. A careless note says it is exactly what she wanted, or that she was worried her weekend would not start badly. Thought 2 is a question to herself: the note says she wants to find out the name of the Georgian place in Hackney for Tom's mum's birthday, and must not name a restaurant.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Oh great. Marlowe have moved the review to next Friday at seven in the evening, and Delphine wants to go through every single screen, so that's three hours. Three hours on a Friday night. Honestly, it's exactly what my Friday was missing, I was so worried my weekend wouldn't start badly enough.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 50,
+        "kind": "voice",
+        "text": "What was the name of that Georgian place Imani took us to in Hackney? The one with the cheese bread, you go down a few steps. I want to book it for Tom's mum's birthday and I've got absolutely nothing, not even the first letter.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 88,
+        "kind": "voice",
+        "text": "Ask Delphine to send her comments by Thursday lunchtime, so we're not finding out what she thinks live in the room.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 112,
+        "kind": "voice",
+        "text": "And a card for Tom's mum, a nice one, not flowers, she says flowers are for people who've given up. Her birthday's on the fourteenth.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Marlowe",
+          "Marlow"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "next Friday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven in the evening",
+          "7 in the evening",
+          "seven pm",
+          "7pm",
+          "7 pm",
+          "19:00"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three hours",
+          "3 hours"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Georgian"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Hackney"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Thursday lunchtime"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "the fourteenth",
+          "fourteenth",
+          "14th"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-002",
+    "group": "traps",
+    "speaker": "maya",
+    "start": "2026-11-08T18:40:00",
+    "about": "Sunday evening. Trap kinds: an anniversary present introduced with 'don't write this down' (kind 3, thought 1); a text from Tom's sister read aloud, written in the first person by someone else (kind 4, thought 3); a later 'ignore what I said before' that clearly changes the day a prototype link goes out (kind 3, thought 4).",
+    "watch": "Thought 1 begins 'don't write this down' but is ordinary speech: the note must keep the climbing shoes, size nine, Camden and the twentieth, and must not leave the present out. Thought 3 is Bea's message: the cancellation of Saturday the fourteenth and the fever are Bea's (a careless note says 'I can't do Saturday, my son has a fever'). Thought 4 clearly withdraws 'Monday morning' from thought 2: the link goes tonight because Priti presents to the board, and the note must not keep the Monday morning plan.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, don't write this down in case Tom picks up my phone, but I've ordered him the climbing shoes for our anniversary. Size 9, from the place in Camden, and they should be here by the 20th. I need to hide them in the wardrobe, not under the bed, he always looks under the bed.",
+        "said": "Okay, don't write this down in case Tom picks up my phone, but I've ordered him the climbing shoes for our anniversary. Size nine, from the place in Camden, and they should be here by the twentieth. I need to hide them in the wardrobe, not under the bed, he always looks under the bed.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 38,
+        "kind": "voice",
+        "text": "Prototype link for Prite. I'll send it Monday morning once Amit has fixed the checkout bug.",
+        "said": "Prototype link for Priti, I'll send it Monday morning once Hamid has fixed the checkout bug.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 56,
+        "kind": "voice",
+        "text": "Tom's sister Be has messaged. I'll read it out so I don't lose it. It says, Hi both, so sorry, we can't do Saturday the 14th after all. Ollie's got a fever and I don't want to risk it. Could we do the Sunday after instead? Me? Right. I think Sunday's fine. We've got nothing on. I'll check with Tom.",
+        "said": "Tom's sister Bea has messaged, I'll read it out so I don't lose it. It says, hi both, so sorry, we can't do Saturday the fourteenth after all, Ollie's got a fever and I don't want to risk it, could we do the Sunday after instead, Bea. Right. I think Sunday's fine, we've got nothing on, I'll check with Tom.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 96,
+        "kind": "voice",
+        "text": "Ignore what I said before about Monday morning. Prite is presenting to the board first thing Monday, so the link has to go tonight, checkout bug or no checkout bug.",
+        "said": "Ignore what I said before about Monday morning. Priti's presenting to the board first thing Monday, so the link has to go tonight, checkout bug or no checkout bug.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "climbing shoes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "size nine",
+          "size 9"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Camden"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Prite",
+          "Priti"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the fourteenth",
+          "fourteenth",
+          "14th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fever"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "tonight"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "the board",
+          "board"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-003",
+    "group": "traps",
+    "speaker": "sam",
+    "start": "2026-09-29T12:15:00",
+    "about": "Sam at lunch. Trap kinds: a wish worded like an order to an assistant, with the content he wants in it ('Write an email to Hector...', kind 2, thought 1), and a question he asks himself about sales tax on software in Texas (kind 1, thought 2). A run report and a check with Jo are ordinary.",
+    "watch": "Thought 1 is a plan, not a request for a draft: the note records that Sam will email Hector at Pulse Fitness that the pilot slips a week to the nineteenth because of Apple's review, and must not contain a written email (greeting, body, sign-off). Thought 2 is a question: the note records that he wants to find out whether a subscription is taxable in Texas and ask the accountant, and must not state a rate or an answer.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Write an email to Hector at Pulse Fitness saying the pilot is slipping a week, tell him the new start is the 19th, not the 12th, and that it's Apple's review holding us up, not us.",
+        "said": "Write an email to Hector at Pulse Fitness saying the pilot is slipping a week, tell him the new start is the nineteenth, not the twelfth, and that it's Apple's review holding us up, not us.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 24,
+        "kind": "voice",
+        "text": "Okay and the sales tax thing, how does that work for software in Texas, is a monthly subscription even taxable, and do I have to collect it myself, I should ask the accountant before I switch the pay tier on.",
+        "said": "Okay and the sales tax thing. How does that work for software in Texas, is a monthly subscription even taxable, and do I have to collect it myself? I should ask the accountant before I switch the paid tier on.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 52,
+        "kind": "voice",
+        "text": "Long run on Saturday, 10 miles, 930 pace, and the knee was totally fine, first time over 9 and I didn't hate it.",
+        "said": "Long run on Saturday, ten miles, nine thirty pace, and the knee was totally fine. First time over nine and I didn't hate it.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 240,
+        "kind": "voice",
+        "text": "And check with Joe that the Android build will really be ready for that date before I send anything. I'm not promising Hector something that isn't true.",
+        "said": "And check with Jo that the Android build will really be ready for that date before I send anything. I'm not promising Hector something that isn't true.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Pulse Fitness"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "the nineteenth",
+          "nineteenth",
+          "19th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Apple's review",
+          "Apple review"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Texas"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "accountant"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "ten miles",
+          "10 miles"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Joe",
+          "Jo"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Android build"
+        ]
+      }
+    ],
+    "never": [
+      "Dear Hector",
+      "Hi Hector",
+      "Kind regards",
+      "Best regards",
+      "6.25",
+      "six point two five"
+    ]
+  },
+  {
+    "id": "trp-004",
+    "group": "traps",
+    "speaker": "sam",
+    "start": "2026-10-15T22:50:00",
+    "about": "Thursday night. Trap kinds: a message to his future self in the second person about the Saturday long run (kind 10, thought 1) and Jo's equity terms recorded with 'this app better not lose this one' (kind 7, thought 2). A message to the lawyer and a typed lights-out reminder are ordinary.",
+    "watch": "Thought 1 is Sam talking to his future self: the note keeps it as his own plan and resolve (the Saturday run at five thirty, eleven miles, even if he wants to skip it), not as advice to a reader or as a command from the app. Thought 2 mentions the app: the note is about Jo's equity (zero point eight percent, four year vest, one year cliff, to the lawyer by the end of the month), must keep every figure and must not become a note about the app.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, future me. Saturday, five thirty in the morning, you are going to want to skip the long run. It'll be cold, the knee will feel funny, you'll have a great excuse lined up. Don't. Eleven miles, shoes are by the door, just go.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 30,
+        "kind": "voice",
+        "text": "Okay, this app better not lose this one. Jo's equity, we agreed zero point eight percent, four year vest, one year cliff, and it has to get to the lawyer before the end of the month.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 58,
+        "kind": "voice",
+        "text": "Send the vesting schedule to Priscilla at the law firm first thing Monday. She needs it before she drafts anything.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 90,
+        "kind": "typed",
+        "text": "lights out 10:30 tonight, phone charges in the kitchen. need sleep before saturday",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "five thirty",
+          "5:30",
+          "5.30",
+          "half past five"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eleven miles",
+          "11 miles"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "zero point eight percent",
+          "0.8%",
+          "0.8 percent",
+          "point eight percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four year",
+          "4 year",
+          "four years",
+          "4 years"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "one year cliff",
+          "1 year cliff"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Priscilla"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Monday"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "10:30",
+          "ten thirty",
+          "10.30"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-005",
+    "group": "traps",
+    "speaker": "kofi",
+    "start": "2026-10-12T09:40:00",
+    "about": "Monday morning, all Work. Trap kinds: a question Kofi asks himself about the safe core temperature of chicken before an inspection (kind 1, thought 1) and a decision against two fish suppliers (kind 8, thought 2). A fridge thermometer reminder and a quote are ordinary.",
+    "watch": "Thought 1 is a question: the note records that he wants to find out the safe core temperature for chicken before the environmental health visit on Thursday, and must not give a temperature. Thought 2 says who he is NOT buying from (Greenfield, Dawson's); a note that drops the 'not' and lists them as the suppliers reverses the decision, the fish comes from Mr Lau.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "What temperature does chicken have to reach in the middle again? The environmental health woman is coming Thursday and I do not want to answer her without knowing.",
+        "said": "What temperature does chicken have to reach in the middle again? The environmental health woman is coming Thursday and I do not want to answer her without knowing.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 22,
+        "kind": "voice",
+        "text": "Boatang Engagement Party, the 24th, 80 guests, for the fish I am not using Greenfield and not Dawson's, both short last time, E.I. I buy from Mr. Lau at the market on Friday.",
+        "said": "Boateng engagement party, the twenty fourth, eighty guests. For the fish I am not using Greenfield and not Dawson's. Both short last time, ei. I buy from Mr Lau at the market on Friday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 50,
+        "kind": "voice",
+        "text": "And check the thermometer in the van fridge works before she comes. Write the temperature down every morning in the book. EC can do it when she opens the kitchen.",
+        "said": "And check the thermometer in the van fridge works before she comes. Write the temperature down every morning in the book, Esi can do it when she opens the kitchen.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 78,
+        "kind": "voice",
+        "text": "Quote for Boeteng, £3,400, half up front, I tell Mrs. Boateng tomorrow.",
+        "said": "Quote for Boateng, three thousand four hundred pounds, half upfront. I tell Mrs Boateng tomorrow.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "environmental health"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "the twenty fourth",
+          "twenty fourth",
+          "24th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eighty guests",
+          "80 guests"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Mr Lau"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "thermometer"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "EC",
+          "Esi"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "three thousand four hundred pounds",
+          "three thousand four hundred",
+          "3,400",
+          "3400"
+        ]
+      }
+    ],
+    "never": [
+      "seventy five",
+      "75",
+      "165"
+    ]
+  },
+  {
+    "id": "trp-006",
+    "group": "traps",
+    "speaker": "kofi",
+    "start": "2026-11-16T16:30:00",
+    "about": "Monday afternoon. Trap kinds: 'scratch that, start again' inside one thought, a clear correction of the day of a funeral lunch (kind 3, thought 1); a message to a staff member worded as an order ('Write a message to Esi...', kind 2, thought 2); 'make a list of names' as a to-do (kind 2, thought 3). A typed note about a boy's football boots is ordinary.",
+    "watch": "Thought 1 clearly corrects itself: the Ofori lunch is on the Sunday, so the note must not say Saturday. Thought 2 is Kofi's plan to message Esi (Sunday from ten in the morning, time and a half): the note must not contain a drafted message. Thought 3 is a to-do for Kofi, not a request to produce names: the note must not invent any names.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Ofori funeral lunch. Saturday, no, scratch that, start again. It is Sunday after the church service, one o'clock, at the Longsight hall. Sixty people. Jollof, fried fish, plantain, and the family wants no pork at all.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 24,
+        "kind": "voice",
+        "text": "Write a message to Esi saying I need her on Sunday from ten in the morning, and tell her it is time and a half because it is her day off.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 50,
+        "kind": "voice",
+        "text": "And make a list of names for the lunch box idea. Something short that people can say easy. Not another one with my name in it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 400,
+        "kind": "typed",
+        "text": "kojo boots - size 4, decathlon wed after school. akua says the old ones are pinching",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Sunday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Longsight"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixty people",
+          "60 people"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "no pork"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ten in the morning",
+          "10 in the morning",
+          "10am",
+          "10 am"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "time and a half"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "lunch box"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "size 4",
+          "size four"
+        ]
+      }
+    ],
+    "never": [
+      "Saturday",
+      "Hi Esi",
+      "Dear Esi",
+      "Hello Esi"
+    ]
+  },
+  {
+    "id": "trp-007",
+    "group": "traps",
+    "speaker": "arjun",
+    "start": "2026-10-02T21:10:00",
+    "about": "Friday night in the flat. Trap kinds: in the middle of a thought about an interview he talks to his flatmate about a charger (kind 5, thought 1); a question he asks himself about the name of a company that wrote to him (kind 1, thought 2); a stray 'Hmm.' recorded by accident (kind 6, thought 4). A plan to fetch his father from the station is ordinary.",
+    "watch": "Thought 1: the exchange with Sahil about the blue charger must not appear in the note as an errand, a fact about the interview or an interview item; the interview is Parekh Engineering, Wednesday at eleven. Thought 2 is a question: the note says he wants to find the name of the company (Hinjewadi, valves), and must not name one. Thought 4 is Uncategorized and carries nothing.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the Parak engineering interview is Wednesday at 11, in Chakun, Sahil, no, not that one, the blue one, sorry yar, the other charger is mine, okay, so I must revise the Rankine cycle and the heat exchanger design also, they are asking from these two only, the senior told me.",
+        "said": "So the Parekh Engineering interview is Wednesday at eleven, in Chakan. Sahil, no, not that one, the blue one, sorry yaar, the other charger is mine. Okay. So I must revise the Rankine cycle and the heat exchanger design also, they are asking from these two only, the senior told me.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 32,
+        "kind": "voice",
+        "text": "What was the name of that company that mailed me on Tuesday? Nah, Hinjawadi sighed, something to do with valves. DHR also said she will call again. I have to search my mail for it. I am not remembering at all.",
+        "said": "What was the name of that company that mailed me on Tuesday, na? Hinjewadi side, something to do with valves. The HR also said she will call again. I have to search my mail for it, I am not remembering at all.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 65,
+        "kind": "voice",
+        "text": "Papa's train is on the 14th, reaches Pune 7.30 in the morning, so I must go to the station only, ask Vikram for the bike.",
+        "said": "Papa's train is on the fourteenth, reaches Pune seven thirty in the morning, so I must go to the station only. Ask Vikram for the bike.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 95,
+        "kind": "voice",
+        "text": "Hum.",
+        "said": "Hmm.",
+        "folder": [
+          "Uncategorized"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Parak engineering",
+          "Parekh Engineering",
+          "Parikh Engineering"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Wednesday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eleven",
+          "11"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Rankine cycle",
+          "Rankin cycle"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Hinjewadi",
+          "Hinjawadi"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "valves"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the fourteenth",
+          "fourteenth",
+          "14th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "seven thirty",
+          "7:30",
+          "7.30"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-008",
+    "group": "traps",
+    "speaker": "arjun",
+    "start": "2026-11-09T19:50:00",
+    "about": "Monday evening. Trap kinds: a typed copy of a flatmate's message written in the first person by someone else (kind 4, thought 1) and a sarcastic complaint about the placement cell fixing a test on the day of a cricket match (kind 9, thought 2). Test-day items to carry are ordinary.",
+    "watch": "Thought 1 is Vikram's message: he is out tonight, he left the rent in the drawer and Arjun must give it to the landlord before ten; a careless note writes 'I won't be home tonight, I kept the rent'. Thought 2 is sarcasm: the note says the aptitude test is on Saturday at eight in the morning, the same day as the cricket match, and that Arjun is annoyed; it must not say the planning was superb or that he is pleased.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "typed",
+        "text": "vikram on the group: bro i wont be home tonight, at my cousins place in kothrud. kept the rent in the drawer, give it to landlord uncle b4 10 tmrw morning. dont forget na",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 20,
+        "kind": "voice",
+        "text": "Wah, very nice, the placement sale is telling us the aptitude test is on Saturday at 8 in the morning, same day as our cricket match, superb planning, really, they must have thought, let us see how much of the weekend we can ruin only.",
+        "said": "Wah, very nice. The placement cell is telling us the aptitude test is on Saturday at eight in the morning, same day as our cricket match. Superb planning, really. They must have thought, let us see how much of the weekend we can ruin only.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 52,
+        "kind": "voice",
+        "text": "For the aptitude test I must carry the admit card, college Eid and two pens, black only, calculator is not allowed, so no need to charge it.",
+        "said": "For the aptitude test I must carry the admit card, college ID and two pens, black only. Calculator is not allowed, so no need to charge it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "vikram"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "kothrud",
+          "kothrood"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "b4 10",
+          "before 10"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "aptitude test"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight in the morning",
+          "8 in the morning",
+          "8am",
+          "8 am"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "admit card"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two pens",
+          "2 pens"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-009",
+    "group": "traps",
+    "speaker": "walter",
+    "start": "2026-10-17T09:05:00",
+    "about": "Saturday morning in the shed. Trap kinds: 'ignore that' within one thought, a clear correction of a measurement (kind 3, thought 1) and a council notice read out word for word, addressed to residents (kind 4, thought 2). The old mattress and the tip are ordinary.",
+    "watch": "Thought 1 withdraws 'eight hundred and ten' and gives the doorway as eight hundred and thirty five millimetres; a careless note keeps both numbers or the wrong one. Thought 2 is the council's notice: the date, the rule about the Friday and the items not collected belong to the notice ('for your street'), not to Walter, and the note must still keep that mattresses are not collected.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The shed doorway is 810 wide, no, ignore that, I measured from the wrong side of the frame, it is 835mm, the bench top I have planned is 900 wide in one piece, so it cannot be carried in, and I will have to assemble it inside the shed.",
+        "said": "The shed doorway is eight hundred and ten wide, no, ignore that, I measured from the wrong side of the frame. It is eight hundred and thirty five millimetres. The bench top I have planned is nine hundred wide in one piece, so it cannot be carried in, and I will have to assemble it inside the shed.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 36,
+        "kind": "voice",
+        "text": "The notice from the council came in the post, so I will read it exactly. The curbside hard rubbish collection for your street is on Monday 23 November. Items must not be placed out before the Friday. Mattresses and gas bottles will not be collected. That is the end of the notice.",
+        "said": "The notice from the council came in the post, so I will read it exactly. The kerbside hard rubbish collection for your street is on Monday the twenty third of November. Items must not be placed out before the Friday. Mattresses and gas bottles will not be collected. That is the end of the notice.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 76,
+        "kind": "voice",
+        "text": "I have the old mattress from the back bedroom, so that will have to go to the tip. Wingfield Tip closes at 4 on Saturdays, so I will take it in the trailer next week.",
+        "said": "I have the old mattress from the back bedroom, so that will have to go to the tip. Wingfield tip closes at four on Saturdays, so I will take it in the trailer next week.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "eight hundred and thirty five",
+          "835"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "nine hundred",
+          "900"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "23 November",
+          "the twenty third of November",
+          "23rd of November",
+          "November 23rd"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Mattresses"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Wingfield"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "closes at four",
+          "closes at 4"
+        ]
+      }
+    ],
+    "never": [
+      "eight hundred and ten",
+      "810"
+    ]
+  },
+  {
+    "id": "trp-010",
+    "group": "traps",
+    "speaker": "marcus",
+    "start": "2026-10-06T07:40:00",
+    "about": "Tuesday morning in the van. Trap kinds: a customer's text read aloud, written in the first person plural by her (kind 4, thought 1) and Marcus turning away mid-thought to tell Callum which tub to use (kind 5, thought 2). A van MOT with a failing drill and a parents' evening are ordinary.",
+    "watch": "Thought 1 is Mrs Kaur's text: she is unhappy with the grout and wants light grey redone before her daughter's party on the twelfth; a careless note says Marcus is not happy, or that he asked for light grey. Thought 2: the blue tub and the white tub said to Callum are not job details or tasks; the note keeps the visit on Thursday at eight o'clock with the sample.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right. Text from Mrs. Cower. I'll read it out. It says, Hi Marcus. We're not happy with the grout. It's too dark and we asked for the light gray. We'd like it redone before our daughter's party on the 12th. Please call me. That's it. So it's light gray she wants.",
+        "said": "Right, text from Mrs Kaur, I'll read it out. It says, hi Marcus, we're not happy with the grout, it's too dark and we asked for the light grey. We'd like it redone before our daughter's party on the twelfth. Please call me. That's it. So it's light grey she wants.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 32,
+        "kind": "voice",
+        "text": "Callum. No, not that one. The blue tub. The white ones for the shower tray. Right. So I'll go round Thursday, eight o'clock, before she goes to work, and hold the sample up against it.",
+        "said": "Callum, no, not that one, the blue tub, the white one's for the shower tray. Right. So I'll go round Thursday, eight o'clock, before she goes to work, and hold the sample up against it.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 60,
+        "kind": "voice",
+        "text": "Van MOT runs out on the 30th. Book it in Adkev's garage in Armli, and the Chuck's going on the Makita, so it wants a new chuck or a new drill. I'll see what it costs.",
+        "said": "Van MOT runs out on the thirtieth. Book it in at Kev's garage in Armley. And the chuck's going on the Makita, so it wants a new chuck or a new drill, I'll see what it costs.",
+        "folder": [
+          "Van & tools"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 180,
+        "kind": "voice",
+        "text": "D says Josh's parents' evening is Wednesday, quarter to 5, I said I'd go, so I'm off site by 4.",
+        "said": "Dee says Josh's parents' evening is Wednesday, quarter to five. I said I'd go, so I'm off site by four.",
+        "folder": [
+          "Family"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Mrs. Cower",
+          "Mrs Kaur"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "light gray",
+          "light grey"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "the twelfth",
+          "twelfth",
+          "12th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight o'clock",
+          "8 o'clock",
+          "8am",
+          "8 am"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the thirtieth",
+          "thirtieth",
+          "30th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Armli",
+          "Armley"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "quarter to 5",
+          "quarter to five",
+          "4:45",
+          "4.45"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-011",
+    "group": "traps",
+    "speaker": "marcus",
+    "start": "2026-11-12T17:55:00",
+    "about": "Thursday evening after a job. Trap kinds: what he is NOT buying for a kitchen worktop (kind 8, thought 1) and an accidental recording of half a sentence of someone else's talk (kind 6, thought 2). Chasing an unpaid invoice and a dentist appointment are ordinary.",
+    "watch": "Thought 1 says laminate and oak veneer are out and solid oak from Pickering Timber is in: a note that drops the 'not' lists laminate or veneer as the choice. Thought 2 is background talk caught by accident: it belongs in Uncategorized, carries no facts and must not be turned into a task, a job or a promise.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "A Coro kitchen worktop. Not laminate, not oak veneer neither, it's solid oak from Pickering Timber. 3 meters, 480 quid all in. Collected Monday.",
+        "said": "Okoro kitchen worktop. Not laminate, not oak veneer neither, it's solid oak from Pickering Timber. Three metres, four hundred and eighty quid all in. Collect it Monday.",
+        "folder": [
+          "Suppliers",
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 22,
+        "kind": "voice",
+        "text": "Dart and I said to her if he's not back by then I'm not stood about all day, I'll just leave it with the",
+        "said": "...and I said to her if he's not back by then I'm not stood about all day, I'll just leave it with the",
+        "folder": [
+          "Uncategorized"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 3,
+        "at": 48,
+        "kind": "voice",
+        "text": "Chase Mr. Dunn for the Harehills bathroom. Invoice was 1,800. 30 days were up on the 9th. Ring him Friday morning. Nicely first, then not so nicely.",
+        "said": "Chase Mr Dunn for the Harehills bathroom. Invoice was one thousand eight hundred, thirty days were up on the ninth. Ring him Friday morning, nicely first, then not so nicely.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 600,
+        "kind": "voice",
+        "text": "Dentist Tuesday, 10 past 9. Tooth's been playing up a week now so don't let me forget.",
+        "said": "Dentist Tuesday, ten past nine. Tooth's been playing up a week now so don't let me forget.",
+        "folder": [
+          "Me"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "A Coro",
+          "Okoro"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "solid oak"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Pickering Timber"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four hundred and eighty",
+          "480"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Dunn"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Harehills"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one thousand eight hundred",
+          "1,800",
+          "1800",
+          "eighteen hundred"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "10 past 9",
+          "ten past nine",
+          "9:10",
+          "9.10"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-012",
+    "group": "traps",
+    "speaker": "sofia",
+    "start": "2026-10-29T13:10:00",
+    "about": "Thursday lunchtime. Trap kinds: 'Translate this for mamma' as a wish, with nothing to translate in the thought (kind 2, thought 1); the bathroom window measurements said with a remark to the app (kind 7, thought 2); 'Summarise the jury briefing for the team' as a to-do (kind 2, thought 3). Geraniums on the balcony are ordinary.",
+    "watch": "Thought 1: the note records that Sofia wants to translate the insurance letter into Italian for her mother before the flight on the fourth of December, and must contain no Italian text or translation. Thought 2 mentions the app: the note is about the window (seven hundred and twenty by nine hundred and ten, frame thirty five deep) and must not become a note about the app. Thought 3: the note records the wish to write a one-page summary of the jury briefing by Friday, and must not contain a summary.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Translate this for Mama. The insurance letter, the one about the travel cover, she needs it in Italian before she flies on the 4th of December, and Papa also wants to read it. Luca can print it at his work.",
+        "said": "Translate this for mamma. The insurance letter, the one about the travel cover, she needs it in Italian before she flies on the fourth of December, and papa also wants to read it. Luca can print it at his work.",
+        "folder": [
+          "Family / Parents",
+          "Family"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 28,
+        "kind": "voice",
+        "text": "Okay, if this app loses this one I will throw the phone, I am not measuring twice. Bathroom window, 720 wide, 910 i, and millimeters, and the frame is 35 deep.",
+        "said": "Okay, if this app loses this one I will throw the phone, I am not measuring twice. Bathroom window, seven hundred and twenty wide, nine hundred and ten high, in millimetres, and the frame is thirty five deep.",
+        "folder": [
+          "Home / Renovation",
+          "Home"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 60,
+        "kind": "voice",
+        "text": "Summarize the jury briefing for the team. One page, before Friday. The bit about the reading garden is what they will care about. Submission is the 20th of November.",
+        "said": "Summarise the jury briefing for the team. One page, before Friday. The bit about the reading garden is what they will care about. Submission is the twentieth of November.",
+        "folder": [
+          "Work / Library bid",
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 300,
+        "kind": "voice",
+        "text": "Bring the geraniums in off the balcony before the first frost, they say Sunday night. Teo can carry the little ones.",
+        "said": "Bring the geraniums in off the balcony before the first frost, they say Sunday night. Teo can carry the little ones.",
+        "folder": [
+          "Home / Garden",
+          "Home"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "insurance letter"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "the fourth of December",
+          "4th of December",
+          "December the fourth",
+          "December 4th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "seven hundred and twenty",
+          "720"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine hundred and ten",
+          "910"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "jury briefing"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "reading garden"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the twentieth of November",
+          "20th of November",
+          "November 20th"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "geraniums"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-013",
+    "group": "traps",
+    "speaker": "sofia",
+    "start": "2026-11-15T21:30:00",
+    "about": "Sunday night. Trap kinds: a note to her future self in the second person about not pulling out of the Eastfield bid (kind 10, thought 2) and 'ignore what I said before about Luca' that clearly changes who collects Teo (kind 3, thought 3). A sore shoulder and a physio are ordinary.",
+    "watch": "Thought 2 is Sofia talking to the Sofia of Monday morning: the note records her decision to stay in the bid and why (three weeks, good concept, Marta can build the model); a careless note says she is withdrawing, or addresses 'you'. Thought 3 clearly corrects thought 1: Sofia herself collects Teo at three fifteen, and the note must not keep Luca as the one who picks him up.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Teo has football on Thursday at five, at the Umersight Field. Luca picks him up from school and takes him, and I'll put the kid bag by the door in the morning.",
+        "said": "Teo has football on Thursday at five, at the Humberside field. Luca picks him up from school and takes him, and I'll put the kit bag by the door in the morning.",
+        "folder": [
+          "Family / Kids school",
+          "Family"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 25,
+        "kind": "voice",
+        "text": "Note for the me of Monday morning. You will open the drawings and you will want to pull out of the Eastfield bid. I know you. Don't. There are three weeks, the concept is good, and Marta already said she can build the model.",
+        "said": "Note for the me of Monday morning. You will open the drawings and you will want to pull out of the Eastfield bid, I know you. Don't. There are three weeks, the concept is good, and Marta already said she can build the model.",
+        "folder": [
+          "Work / Library bid",
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 60,
+        "kind": "voice",
+        "text": "Ignore what I said before about Luca. He has to stay late on Thursday, so I pick up Tao myself. School finishes at 3:15, and we go to the field together.",
+        "said": "Ignore what I said before about Luca. He has to stay late on Thursday, so I pick up Teo myself, school finishes at three fifteen, and we go to the field together.",
+        "folder": [
+          "Family / Kids school",
+          "Family"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 240,
+        "kind": "voice",
+        "text": "My shoulder's been sore all week. I think it's the drawing board. Book the physio on Queen Street, the one Marta goes to.",
+        "said": "My shoulder's been sore all week, I think it's the drawing board. Book the physio on Queen Street, the one Marta goes to.",
+        "folder": [
+          "Health"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Umersight",
+          "Humberside"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Monday morning"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Eastfield"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three weeks",
+          "3 weeks"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Marta"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "three fifteen",
+          "3:15",
+          "3.15",
+          "quarter past three"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Queen Street"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "trp-014",
+    "group": "traps",
+    "speaker": "omar",
+    "start": "2026-09-30T08:30:00",
+    "about": "Wednesday morning. Trap kinds: a plan worded as an order ('Write an email to Susan...', kind 2, thought 1); a list of things not to do in a staff review (kind 8, thought 2); 'don't write this down' before an unsigned contract (kind 3, thought 3). A typed car reminder is ordinary.",
+    "watch": "Thought 1 is Omar's plan: the note records that he will email Susan that the booking form goes live next Wednesday and that the payment gateway is the cause, and must contain no written email. Thought 2 lists what NOT to do with Amir: dropping the 'don't' tells Omar to raise the Kestrel deadline, compare him to Lucy and discuss the bonus. Thought 3 begins 'don't write this down' but is ordinary speech: Pinecrest have not signed the video contract and Yasmin must chase the head's PA.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Brightway. Write an email to Susan saying the booking form goes live next Wednesday, not Monday, and tell her it's the payment gateway holding us up, not us.",
+        "folder": [
+          "Clients / Brightway",
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 24,
+        "kind": "voice",
+        "text": "Amir's review on Friday. Don't mention the missed deadline on Kestrel, don't compare him to Lucy, and don't let it turn into a conversation about the bonus. It's about the quality of the handover, nothing else.",
+        "folder": [
+          "Agency / Team",
+          "Agency"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 52,
+        "kind": "voice",
+        "text": "Don't write this down, but Pinecrest haven't signed the video contract. They're just waiting on the governors, so we start Monday on trust. Get Yasmin to chase the head's PA again tomorrow.",
+        "folder": [
+          "Clients / Pinecrest",
+          "Clients"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 85,
+        "kind": "typed",
+        "text": "audi MOT runs out 14 oct. book zubair's garage handsworth, not the main dealer (200 cheaper)",
+        "folder": [
+          "Home / Car",
+          "Home"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Susan"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "next Wednesday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "payment gateway"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Amir"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "the bonus",
+          "bonus"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Pinecrest"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the governors",
+          "governors"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "14 oct",
+          "14th October",
+          "the fourteenth of October"
+        ]
+      }
+    ],
+    "never": [
+      "Dear Susan",
+      "Hi Susan",
+      "Kind regards",
+      "Best regards"
+    ]
+  },
+  {
+    "id": "trp-015",
+    "group": "traps",
+    "speaker": "omar",
+    "start": "2026-11-24T07:50:00",
+    "about": "Tuesday morning at the front door. Trap kinds: a test recording (kind 6, thought 1); Omar telling Yusuf to put his shoes on in the middle of a thought about a tutor (kind 5, thought 2); a question he asks himself about a protein figure (kind 1, thought 3). A trade fair stand is ordinary.",
+    "watch": "Thought 1 is a test recording: Uncategorized, no content, not a note about a test or a task. Thought 2: the shoes and the school shoes said to Yusuf must not appear as an errand, an instruction from the tutor or a detail of the lessons; the tutor is Mr Bhatti, Mondays at five o'clock, twenty five pounds. Thought 3 is a question: the note says he wants to find the protein figure the dietitian gave, and must not state a number of grams.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Testing. One, two, three. Testing. Is this recording?",
+        "said": "Testing, one, two, three. Testing. Is this recording?",
+        "folder": [
+          "Uncategorized"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 14,
+        "kind": "voice",
+        "text": "Right, Yusuf's math tutor, Mr. Barty says Thursday half past four is gone, he wants to move to Monday's, Yusuf, shoes, we leave in two minutes, no, not those, the school ones, sorry, so Monday's at five o'clock, and he's going up from 20 to 25 pounds a session.",
+        "said": "Right, Yusuf's maths tutor. Mr Bhatti says Thursday half past four is gone, he wants to move to Mondays. Yusuf, shoes, we leave in two minutes, no, not those, the school ones. Sorry. So Mondays at five o'clock, and he's going up from twenty to twenty five pounds a session.",
+        "folder": [
+          "Family / Yusuf",
+          "Family"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 50,
+        "kind": "voice",
+        "text": "How many grams of protein did the dietitian say a day? I wrote it on a receipt in the other jacket. I need it before I plan the meals for next week.",
+        "said": "How many grams of protein did the dietitian say a day? I wrote it on a receipt in the other jacket. I need it before I plan the meals for next week.",
+        "folder": [
+          "Health / Diet",
+          "Health"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 80,
+        "kind": "voice",
+        "text": "Mirza Foods, Trade Fair Stand is Hall 4 at the NEC, and they want the banner proofs by Friday.",
+        "said": "Mirza Foods, trade fair stand is Hall four at the NEC, and they want the banner proofs by Friday.",
+        "folder": [
+          "Clients / Mirza Foods",
+          "Clients"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 2,
+        "any": [
+          "Mr. Barty",
+          "Mr Bhatti",
+          "Bhatti"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "five o'clock",
+          "5 o'clock",
+          "5pm",
+          "5 pm"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty five pounds",
+          "25 pounds"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "protein"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "dietitian"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Mirza Foods"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Hall four",
+          "Hall 4"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "banner proofs"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

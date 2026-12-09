@@ -1,0 +1,1616 @@
+[
+ {
+  "id": "lng-001",
+  "group": "long",
+  "speaker": "maya",
+  "start": "2026-10-18T19:35:00",
+  "about": "Sunday evening Maya brain-dumps the Bramwell Physio booking app project: decisions made (rebook instead of a fee, phone number and a code, exercises as second tab, no payments in release one) and open questions (can Pulsebook text, which insurers need a policy number, who films the clips), with a boiler errand and a Tuesday call plan around it.",
+  "watch": "One long dump holds several decisions and several open questions; a careless note flattens them into one list and loses which are decided and which are still open, or drops the dates and the Guildford Monday closure at the end. The boiler booking is its own note and the last short thought belongs with Bramwell.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay, the cancellation thing. I keep coming back to the cancellation thing, so I'm just going to say all of this out loud and see what falls out. Bramwell Physio, six clinics, and they lose about one appointment in nine to people who simply don't turn up, and Helen wants a £25 fee for anything cancelled inside 24 hours. And I get it, it's real money, but I don't think a fee fixes it, a fee just makes people feel told off. So what I think we do is text them 48 hours before with a button that says can't make it, and the button doesn't cancel, it shows them three other slots that week. Rebook, not cancel. Yes. That's the decision, I'm calling it. The fee can sit in the small print for the proper no shows, so Helen still feels she's got her fee. Anyway, the open question is whether their old booking system can even send a text with a link in it. It's called Pulsebook, it's about twelve years old and nobody at the clinics knows what it can do. So Arvind needs to look at that by Wednesday, because if it can't, the whole rebooking idea is dead and we're back to the fee. Right, sign up. At the moment it's five screens and it asks for date of birth, address, insurer, the lot, before you've even seen a time slot, which is mad. So the decision is phone number and a code, that's it, and everything else we ask at the first booking, one thing per screen. The open question there is insurance. Some insurers want a policy number before the first appointment and I don't know if that's all of them or just two, so I need to ask Helen on Tuesday, because that's exactly the kind of thing that has some poor receptionist ringing us at 9 in the morning. What else. Home screen. The next appointment is a big card at the top, date, time, which physio, a map link, and under it the exercise plan. Because honestly the exercises are what people open the app for, I saw it in the interviews, nobody cares about booking, they care about what the physio told them to do with their shoulder. So the exercises become the second tab. The thing is there are 140 clips and the physios filmed them on their own phones, so some are sideways and one has a dog in the background. So we ask them to re-film the 20 most common ones and leave the rest. Who films them, that's open, I'll suggest Helen's assistant but I don't know who that is. Oh, and text size. A lot of the patients are over 65 so nothing smaller than 18, and I want to test it with five patients at the Guildford clinic on the 4th of November, which is a few days after the prototype, so that works. Helen said yes in principle but nobody's confirmed it with the clinic. Money. It's a fixed £48,000 and we've used nine of the 22 designer days, which is fine, but Helen keeps dropping in paying in the app. And I think the answer has to be no, not in the first release, phase two. I'll say it on Tuesday before she brings it up, because if I wait it sounds like she's asking and I'm refusing, and if I say it first it's just the plan. Dates, so I don't lose them. Clickable prototype to Helen on Friday the 30th of October. Developers start on the 9th of November. Launch end of February, if Pulsebook behaves. The name, Helen likes Bramwell Care, I think Bramwell Move, because it's about exercise, but I don't want to die on that hill. And the last thing, which I nearly forgot, the Guildford clinic closes on Mondays from January, so the slots can't be hard coded, they've got to come from each clinic's own opening hours. Someone has to tell Arvind or he'll build it the lazy way. So, Arvind, Wednesday, opening hours from the clinic settings, not hard coded, and a closed Monday at Guildford.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 300,
+    "kind": "typed",
+    "text": "book boiler service - they said 29th, mornings only. tom wfh that day so fine, just text them back",
+    "folder": [
+     "Personal"
+    ],
+    "note": "B"
+   },
+   {
+    "n": 3,
+    "at": 345,
+    "kind": "voice",
+    "text": "And for Helen on Tuesday, 10am, order is payments first, then the fee, then the rebooking. Payments first so it's not a surprise.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Bramwell Physio"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "£25",
+     "25 pounds",
+     "twenty five pounds"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "48 hours",
+     "forty eight hours"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Pulsebook"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "phone number and a code"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "policy number"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "140 clips",
+     "one hundred and forty clips"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "20 most common",
+     "twenty most common"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "4th of November",
+     "4th November",
+     "November 4th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "£48,000",
+     "48,000",
+     "forty eight thousand"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "phase two"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9th of November",
+     "9th November",
+     "November 9th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Bramwell Move"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "closes on Mondays",
+     "closed Monday"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "boiler service"
+    ]
+   },
+   {
+    "n": 3,
+    "any": [
+     "10am",
+     "10 am",
+     "ten o'clock"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-002",
+  "group": "long",
+  "speaker": "denise",
+  "start": "2026-10-22T20:10:00",
+  "about": "Denise records the bedtime story she made up for Ruby so she can tell it again tomorrow: a small badger afraid of the dark, a firefly, a honey cake and three stepping stones, told in the third person, with a few asides about what Ruby and Caleb asked for.",
+  "watch": "The story is fiction told in the third person: the note must keep Pip, Dot and the plot beats as the story, not turn them into things that happened to Denise or into a to-do list. The details she says she must remember (the red scarf, the third wobbly stone, the jar with the lid off, Caleb's dragon) must survive.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay so this is the one I made up for Ruby tonight and she made me promise I'd remember it, so I'm saying it into the phone before I lose it. Once upon a time there was a little badger called Pip who lived in Maple Hollow, in a burrow right under the roots of the biggest oak tree you ever saw. Pip was the smallest badger in the whole Hollow, and he was scared of exactly one thing, and that was the dark. Not the dark in the daytime, the dark at night, the dark with no moon. And one evening his Nana Hazel baked a honey cake, a huge one, for the Harvest Moon Supper, and she said, Pip, I need you to carry this across the creek to the big oak, and Pip said, but Nana, it's nearly dark. And Nana said, the moon will be out soon. And before he left Nana tied her red scarf around his neck for luck, oh, I forgot the scarf the first time, Ruby made me go back and put the scarf in. But the moon was not out. Big grey clouds were sitting right on top of it like a lid on a pot. So Pip took the cake and off he went, one step, two steps, very slowly, and then he heard something go bzzz. It was a firefly, a tiny one, and her name was Dot, and Dot said, I'm lost, my light is too small to find my way home. And Pip said, well, I don't have a light at all. So Dot said, then you carry the cake and I'll carry the light. And off they went, Dot in front, Pip behind, and they came to the creek, and there were three stepping stones. The first stone was fine. The second stone was fine. The third stone was wobbly, very wobbly, and Pip nearly dropped the cake, but Dot flew right down by his feet and glowed and glowed until he found the middle of it, and he made it across. And just as they got to the other side the clouds slid away and the moon came out, round and gold, and there was everybody waiting under the big oak, Mr. Bartholomew the owl, and the rabbits, and the whole Hollow. And Pip said, I wasn't scared, well, I was a little bit scared, but not once I had Dot. And from that night on Dot slept in a jar by Pip's bed with the lid off, just in case. The end. Except Ruby was already asleep by the second stone, I swear, so she missed the wobbly one. Anyway, Caleb says there has to be a dragon in it next time and Ruby wants the cake one again tomorrow, so I need to remember the three stones, and the jar with the lid off.",
+    "folder": [
+     "Personal"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Pip"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Maple Hollow"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Nana Hazel"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "honey cake"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Harvest Moon Supper"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "red scarf"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Dot"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "three stepping stones",
+     "3 stepping stones"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "third stone was wobbly",
+     "third stone"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Bartholomew"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "jar by Pip's bed",
+     "jar"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "dragon"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-003",
+  "group": "long",
+  "speaker": "kofi",
+  "start": "2026-11-09T21:15:00",
+  "about": "Monday night Kofi talks the Moston Juniors dinner through in order, Wednesday to Saturday: what to order, prep days, what goes in the van, the hall and its one oven, the serving time, the staff and the balance payment. A short reminder about the front-of-house uniform follows.",
+  "watch": "It is a sequence: a note that blends the days together, or drops the self-correction about the oven (two portable ovens, not the hall oven), or loses that the cheque is asked for before serving, is wrong. The uniform reminder is the same job.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay. Moston Juniors dinner, Saturday the 14th. Let me go through it from the start so I don't miss a step. Wednesday I order. Chicken thighs from Ashworth's, 30 kilos, bone in, and they must come Thursday by 9am, not Friday, I told Ashworth's twice. Rice, 20 kilos, the parboiled one we always use. Then the plantain. I go to Mr Appiah's in Cheetham Hill myself, because last time his boy sent green ones and they were like stone. I want 40 plantains, ripe, not too ripe. Okay. Thursday. Esi and Kwabena are in the unit from 8. First thing is the sauce, the tomato and pepper base, three big pots, cook it down for two hours, cool it, bag it. Do not leave the sauce for Friday, I have made that mistake before. Friday I marinate the chicken, overnight in the cold room, and in the afternoon we pack the van. Check the gas bottles, two full ones, and the rice paddles, last time Kwabena forgot them, and the two hot boxes, which I hire from Mercer Hire, collect Friday at 4, they close at 5. Saturday. The rice goes on at 1pm in the unit, half cooked, and we finish it at the hall. Van leaves at 2. The hall is Moston Community Centre, the caretaker Mr Doyle gives us the keys at 3, and he says the kitchen has only one working oven, so the chicken goes in the hall oven, no, one oven is nothing for 110 people, so we bring the two portable ovens. Yes. Two portable ovens, write it down. Doors open 6.30, but the chairman wants to make his speech first, so we serve at 7.15, not 6.45, and the chicken waits in the hot boxes. Staff, four of us. Esi on the pass, Kwabena on the rice, Priscilla on the front with the plates, me on the chicken. Nana Yaw comes to wash up, £60 cash. And the money. 110 people, £15 a head, that is £1,650, they paid half already and the balance is on the night. So I ask the treasurer for the cheque before we serve, not after. Before. After the speeches everybody is happy and nobody is thinking about cheques.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 190,
+    "kind": "voice",
+    "text": "And Priscilla, black trousers and the green aprons, not jeans. Tell her tonight.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Moston Juniors"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "30 kilos",
+     "thirty kilos"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Thursday by 9am",
+     "9am Thursday",
+     "Thursday 9am"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "40 plantains",
+     "forty plantains"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "two hours",
+     "2 hours"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Mercer Hire"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Mr Doyle"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "two portable ovens",
+     "2 portable ovens"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "7.15",
+     "7:15",
+     "quarter past 7"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "110 people",
+     "110"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "£1,650",
+     "1,650",
+     "1650"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "before we serve"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "£60",
+     "60 pounds"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "black trousers"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "green aprons"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-004",
+  "group": "long",
+  "speaker": "walter",
+  "start": "2026-11-07T10:05:00",
+  "about": "Ten days before his knee operation Walter walks the garden and shed from the back door and describes them in detail with measurements so his son-in-law Brian can look after everything for three weeks.",
+  "watch": "Dozens of exact figures and a fixed order (house, beds, water, shed, lemon tree); a careless note keeps the beds and loses the water routine, the tank tap wrench, the timer batteries, the key in the tin or the unplugged saw. The lemon tree is only mentioned at the end.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Right. I go into Flinders on Tuesday the 17th of November for the knee, and I'll be away for the better part of three weeks, so Brian has agreed to look after the garden and the shed. I want to describe both properly while I can still walk around and look at them, so I'm standing at the back door. Now, there's the paved area, and then a gravel path about a metre wide running down the middle of the yard to the shed, 14 metres in all. On the right, the north side where the sun is, there are four vegetable beds in a row, each one 3.6 metres long and 1.2 wide, timber sides, 200mm high. Bed one, the one nearest the house, is the tomatoes. Eight plants, Grosse Lisse, all staked. They want water every second day, a full can, the 9 litre green one that lives beside the tap, not the little one. And the possums go for them at night, so the net has to stay over that bed, with the bricks on the corners. Brian will want to take it off to pick them and he mustn't leave it off. Bed two is zucchini, three plants. Pick them when they're about 15 centimetres long, otherwise they turn into baseball bats overnight. He won't believe me, but he'll see. Bed three is the capsicums and the chillies, and they need less, once a week is enough. Bed four is empty, resting, it's got lupins in it as green manure, leave it alone. Now, the water. The tank is 2,000 litres, on the corner of the shed, and the tap at the bottom is stiff. There's a wrench with a red handle hanging on a nail on the shed wall and it wants a good half turn. The drip line on the beds runs off a timer on the outside tap, it's set for 6am, 20 minutes, and the timer takes two AA batteries, which are in the second drawer in the shed, the one marked batteries. Which brings me to the shed itself. It's 6 metres by 3, corrugated iron, concrete floor, one sliding door on the east side which sticks, so you lift it a little as you slide it. The bench runs along the north wall, 2.4 metres long and 900mm high, with the vice at the left end. The table saw is in the middle of the floor and it stays unplugged, I mean that, there's nothing in there that Brian needs it for. The key, if the padlock is on, is in the old Milo tin on the ledge above the door. And the lemon tree. The Eureka, by the side gate, wants a bucket of water once a week, a proper bucket, 10 litres, or it drops the fruit. Don't let me forget that. A bucket a week, the key's in the tin, and the saw stays unplugged.",
+    "folder": [
+     "Personal"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Tuesday the 17th of November",
+     "17th of November",
+     "17th November",
+     "November 17th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "three weeks",
+     "3 weeks"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Brian"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "3.6 metres"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Grosse Lisse"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9 litre",
+     "nine litre"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "possums"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "15 centimetres",
+     "fifteen centimetres"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "2,000 litres",
+     "2000 litres",
+     "two thousand litres"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "red handle"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "6am",
+     "6 am"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "two AA batteries",
+     "2 AA batteries"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "6 metres by 3",
+     "6 by 3"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "stays unplugged"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Milo tin"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "10 litres",
+     "ten litres"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-005",
+  "group": "long",
+  "speaker": "priya",
+  "start": "2026-10-14T10:25:00",
+  "about": "After a night shift Priya tells what happened to her this morning: a flat tyre in the rain on the way home, the tea stall, the puncture man who would not take extra because his wife was once a patient, and her late arrival, ending with what to ask the ward manager. A school fee reminder and a follow-up about the cab come either side.",
+  "watch": "It is a story with a chain of events and a decision at the end (ask Meena madam to let the cab wait until 9). A careless note keeps the rain and the tyre and drops the puncture man's kindness, the times (home at 9.55 instead of 9), or the cab request. The school fee is a separate Personal note.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay so today morning, I cannot even tell you. Handover finished 8.40, I got on the scooter, and the rain started just after the Hebbal flyover. Not light rain, proper rain. And I am thinking fine, 20 minutes, I will reach home, hot shower, sleep. Then near the petrol bunk, the back tyre, I could feel it, whole scooter going like this, swalpa swalpa, wobbling. Flat. Aiyo. Nobody is there, everybody is standing under the flyover. I am standing in the rain with the helmet and the bag, and I am thinking, I am an ICU nurse, I can put a line in a patient at 3 in the night with one hand, and I cannot do anything with this tyre. So I am pushing the scooter. 500 metres, maybe more. And there is this tea stall, one uncle, he sees me and says, madam, puncture shop is there only, Manjunath anna, he opens at 9, wait here, drink tea. I said no, no tea, I have to go, but I took the tea. Of course I took the tea. And Manjunath anna came at 9.10, small man with a big umbrella, he took the wheel off in the rain under the umbrella, found a nail, a long one, and he fixed it in 15 minutes. I asked how much, he said 150 rupees. Only 150. I gave 200 and he gave me 50 back, I said keep it, he said no madam, you are the ICU madam, my wife was admitted in your hospital last year, you people looked after her, so no extra. I almost cried there only. Can you imagine, I did not even remember him, I don't know his wife. Then I reached home at 9.55, instead of 9, Anika was at the window, she waited, she drew a picture, mummy and scooter, scooter has a very big flat wheel, so cute. And Karthik is saying stop riding in the rain, take the hospital cab. But the cab leaves at 8.30 sharp and my handover goes till 8.40 sometimes more, so I will never catch it. So I will ask Meena madam to let the cab wait till 9 on rainy days, tomorrow I ask. Also buy a spare tube and keep it under the seat, and save Manjunath anna's number in the phone, he gave me the card, it is in my bag, I must not forget.",
+    "folder": [
+     "Personal",
+     "Journal"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 215,
+    "kind": "voice",
+    "text": "Also Anika's play school fee, second term, 14,500 rupees, last date the 25th. Tell Karthik to transfer tonight itself.",
+    "folder": [
+     "Personal"
+    ],
+    "note": "B"
+   },
+   {
+    "n": 3,
+    "at": 265,
+    "kind": "voice",
+    "text": "Meena madam, ask her tonight at handover. The cab, wait till 9 on rainy days. Before she goes to the meeting.",
+    "folder": [
+     "Work",
+     "Personal"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Hebbal flyover"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "flat"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "500 metres"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Manjunath anna"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9.10"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "150 rupees"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "50 back"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "my wife was admitted in your hospital",
+     "wife was admitted"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9.55"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "8.30 sharp",
+     "8.30"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Meena madam"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "spare tube"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "14,500 rupees",
+     "14500 rupees"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "the 25th",
+     "25th"
+    ]
+   },
+   {
+    "n": 3,
+    "any": [
+     "wait till 9"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-006",
+  "group": "long",
+  "speaker": "sam",
+  "start": "2026-11-19T07:35:00",
+  "about": "Over breakfast Sam reasons aloud through an accelerator offer (money, runway, twelve weeks in Denver, Jo's situation, the half marathon) and arrives at a conditional decision: yes only if both remote work for Jo and a three-day schedule for him are agreed.",
+  "watch": "The decision is conditional and was reached after a wobble (yes if one condition, then back to both or nothing). A careless note records only the offer and the numbers, or states a plain yes or no, or keeps the first half-formed 'one is enough' instead of the final 'both or nothing'.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay so Stride Labs came back with the offer, $120,000 for 7%, twelve weeks in Denver starting the 11th of January. And I keep going around in circles, so let me just do the math out loud. We've got about $61,000 in the bank and we burn around $9,000 a month, so that's, what, a little under seven months. Add the 120 and that's, hang on, about twenty months total. That's the thing I can't get past. Seven months isn't enough to figure out pricing and raise money at the same time. Okay. But the cost. That 7% is fine, honestly, that's standard. It's Denver that kills me. Jo can't move, her lease runs till June and her mom's here, and I'd be leaving her running everything alone, and I'm doing the half marathon in February, which, I'm not skipping that. Hmm. But wait, what do they actually need me for? The weekly dinners, the office hours, demo day. That's maybe three days a week. So if I did Monday to Wednesday in Denver and flew back Wednesday night, that's twelve round trips, annoying, but fine, that's doable. So the answer is yes, but only if Maren okays remote for Jo and a three day schedule for me. Call Maren tomorrow. If she says no to both, I say no, and if she says yes to one, I think, I think I still say yes. No. Both or nothing. That's the decision.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Stride Labs"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "$120,000",
+     "120,000"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "7%",
+     "seven percent"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "11th of January",
+     "11th January",
+     "January 11th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "$61,000",
+     "61,000"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "$9,000",
+     "9,000"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "lease runs till June",
+     "lease"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "half marathon"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "demo day"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Monday to Wednesday"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "three day schedule",
+     "three days a week",
+     "3 days a week"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Maren"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "both or nothing"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-007",
+  "group": "long",
+  "speaker": "elena",
+  "start": "2026-10-27T17:35:00",
+  "about": "Straight after a one-hour video call with a new direct client (a garden furniture maker in Kilkenny and its Madrid distributor) Elena recalls who said what and what was agreed: scope, Spain Spanish, the per-word rate after a haggle, deadlines, deposit and next steps. A product-name question and a posting reminder follow.",
+  "watch": "A negotiation recalled afterwards: the rate ended at 0.11 (she asked 0.12, they offered 0.10) and a note that keeps 0.12 or 0.10 as the price is wrong. Who is responsible for what (Pablo glossary Monday, Ciara contract tomorrow, Elena confirmation email today) and the two deadlines must stay. The scarf is its own Personal note.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay so I just finish the call with Ciara Hartigan, almost one hour, and I want to write everything before I forget. She owns the garden furniture company in Kilkenny and Pablo was on the call too, he is the distributor in Madrid. So, they want the catalogue in Spanish for the fair in Madrid, is the 3rd of February. Ciara said around 9,000 words, and Pablo said it is very important that the Spanish is from Spain, no Latin American, because the people in Madrid they notice immediately. Then the money. I said 0.12 per word, Ciara said their budget was 0.10, and Pablo said that is what they paid the other agency and he was not happy with the result. So we finish in 0.11, which is OK. 9,000 times 0.11 is €990. Not a lot, but it is a direct client, they pay in 30 days, and Ciara said maybe more work after the fair. The deadline. First half, 4,500 words, by the 20th November, the second half by the 27th. I need to check my calendar because the agency job from Cork finishes the 16th. They pay 30% at the start, when I sign, and that I did not even ask, Ciara said it herself. Pablo sends me the glossary on Monday and Ciara sends the contract tomorrow. And me, I send her a confirmation email today with the rate and the dates, so everything is in writing, today, not tomorrow.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 185,
+    "kind": "voice",
+    "text": "Ask Pablo if the product names stay in English. Corrib, the sofa range, and the Atlantic dining set. Not translate, I think, but he must say.",
+    "folder": [
+     "Work"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 3,
+    "at": 250,
+    "kind": "voice",
+    "text": "And Lucía's scarf, post it tomorrow, first class, it must arrive in Madrid before her birthday on the 14th.",
+    "folder": [
+     "Personal"
+    ],
+    "note": "B"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Ciara Hartigan"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Pablo"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "3rd of February",
+     "3rd February",
+     "February 3rd"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9,000 words",
+     "9000 words",
+     "nine thousand words"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "from Spain",
+     "Spain Spanish"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "0.11",
+     "0,11",
+     "11 cents"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "€990",
+     "990 euros",
+     "990"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "30 days",
+     "thirty days"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "4,500 words",
+     "4500 words"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "20th November",
+     "20th of November",
+     "November 20th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "the 27th",
+     "27th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "30%",
+     "30 percent",
+     "thirty percent"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "confirmation email"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Corrib"
+    ]
+   },
+   {
+    "n": 3,
+    "any": [
+     "the 14th",
+     "14th"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-008",
+  "group": "long",
+  "speaker": "hana",
+  "start": "2026-10-08T17:20:00",
+  "about": "The evening before an injection experiment Hana talks the zebrafish protocol through step by step: setting up the breeding pairs, pulling needles, collecting eggs, mixing and injecting, the control, incubation, and the equipment booking.",
+  "watch": "A plan in a strict order with numbers that must not drift (six pairs, eight needles, collect within 20 minutes, mix 10 minutes before, 150 embryos plus 30 control, 28.5 degrees, rig 9.15 to 11.15 in room 2.31) and a final warning about which freezer box holds the guide. A careless note turns the steps into a vague list or drops the box colour at the very end.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay, tomorrow is injection day, so I want to go through the steps once in order, so I do not forget something at 9 in the morning. First, tonight. Before I leave I set up the six breeding pairs in the crossing tanks, male and female with the divider between, in the fish room, shelf C. I do this at 6 because the lights come on at 8.30 tomorrow and I want the fish ready. Second, the needles. I pull eight needles tonight, I need only six, but last time two of them were broken. Third, tomorrow morning at 8.30 I remove the dividers, the eggs come in about 15 minutes and I must collect them quickly, within 20 minutes, 20 not 30, because I need the one cell stage. Fourth, the mix. Cas9 and the guide, thaw on ice and mix 10 minutes before, not earlier, and one nanolitre into each embryo, 150 embryos in total. Fifth, the control, 30 embryos with the tyr guide, so in two days I can see the pigment. Then everything in the incubator at 28.5 degrees, and at 6 hours I remove the dead ones. The injection rig is booked 9.15 until 11.15, room 2.31, it is in the calendar. And I must tell Fatima I take the second microscope. Oh, and the guide is in the minus 80, the box with the blue lid, not the red lid, the red lid is Marta's.",
+    "folder": [
+     "Lab"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "six breeding pairs",
+     "6 breeding pairs"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "shelf C"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "eight needles",
+     "8 needles"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "8.30"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "within 20 minutes"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "10 minutes before",
+     "ten minutes before"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "150 embryos",
+     "one hundred and fifty embryos"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "30 embryos",
+     "thirty embryos"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "tyr guide",
+     "tyr"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "28.5 degrees",
+     "28.5"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "9.15 until 11.15",
+     "9.15"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "room 2.31"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Fatima"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "blue lid"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-009",
+  "group": "long",
+  "speaker": "leila",
+  "start": "2026-11-05T16:40:00",
+  "about": "Leila reads the solicitor's email about the house purchase aloud (searches, damp in the rear bedroom, what is included, deposit, exchange and completion dates, mortgage offer, insurance, passports), is interrupted by Idris half way, and ends with her own to-dos.",
+  "watch": "The letter is in the solicitor's voice (we, you, your purchase) and must stay attributed to the solicitor, not turned into Leila's own statements; the completion date, the deposit amount and its deadline are in the middle and the damp follow-up and the passports come after the letter in Leila's own words. The Idris interruption is noise.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay, I'm going to read this out so that I've got it all in one place, it's the email from the solicitor that came in just after 4. Dear Mr and Mrs Rahimi, thank you for your call on 2nd November. We are writing to confirm where matters stand on your purchase of 14 Cranbrook Road. The local authority and drainage searches have come back and there is nothing in them that we need to raise with you. The survey, however, notes damp in the rear bedroom, and we have asked the seller's solicitors whether the seller will obtain a quote for the repair. We suggest you do not proceed to exchange until we have their reply. Sorry, hang on, Idris, no, don't, okay. Where was I. The seller has confirmed that the fitted kitchen, the oven and the garden shed are included in the sale. The curtains are not. For exchange you will need to pay a deposit of 10% of the purchase price, which is £41,500, into our client account no later than 8th January. We are provisionally working towards exchange on 15th January and completion on Friday 12th March. Your mortgage offer is valid until 30th April, so there is room, but not a great deal of it. Please arrange buildings insurance to start from the date of exchange, as the risk passes to you on that day. Finally, we still need a certified copy of both of your passports and the signed form of authority we sent on 28th October. Please let us have both by 20th November. Yours sincerely, Helen Pryce, Partner, Harlow and Pryce. Right, so that's the email. And the damp, honestly, Reza is going to want it fixed or the price down, and I haven't even looked at the survey properly, I only skimmed it. Ring Helen tomorrow about the damp, before anything else. And his passport is in the drawer with the bank stuff, mine's in my work bag, so photocopy both and get them certified, before the 20th.",
+    "folder": [
+     "House move"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "14 Cranbrook Road"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "searches"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "2nd November",
+     "2nd of November",
+     "November 2nd"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "damp in the rear bedroom",
+     "damp"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "fitted kitchen"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "£41,500",
+     "41,500",
+     "41500"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "8th January",
+     "8th of January",
+     "January 8th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "15th January",
+     "15th of January",
+     "January 15th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Friday 12th March",
+     "12th March",
+     "12th of March",
+     "March 12th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "30th April",
+     "30th of April",
+     "April 30th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "buildings insurance"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "certified copy",
+     "certified"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "20th November",
+     "20th of November",
+     "November 20th"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Helen Pryce"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Ring Helen tomorrow",
+     "ring Helen"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-010",
+  "group": "long",
+  "speaker": "grace",
+  "start": "2026-11-14T19:20:00",
+  "about": "On Saturday evening Grace sets down, in the third person, what happened to Deacon Pruitt in the fellowship hall that afternoon as Sister Loretta told it to her (the fall from the ladder, the ambulance, the hospital, his wife), and what the church now needs to do. A sign-up sheet plan and an unrelated reminder for Noah follow.",
+  "watch": "This happened to Deacon Pruitt, not to Grace: a note must not write it in the first person. The surgery time (Monday at 9), the wrist, who found him and the follow-ups (rides, meals, the ladder with the loose foot) must stay. Noah's science fair board is a separate Kids note.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Okay, I want to get down what happened to Deacon Pruitt while I still have it straight, because by Sunday it will be three different stories. On Saturday afternoon, about a quarter past four, Deacon Pruitt was in the fellowship hall on the tall ladder, trying to change the bulb above the stage. Nobody had asked him to. Sister Loretta Banks had just come in with the folding chairs for choir rehearsal, and she says she heard a sound like a sack of flour being dropped. He had fallen about six feet, onto his left arm. He was conscious, he was embarrassed more than anything, he kept saying, I'm fine, Loretta, I'm fine, and she called 911 anyway, and the ambulance was there in eleven minutes. They took him to Grady. His left wrist is broken in two places, and they are doing surgery Monday at 9. He will be in a couple of nights. Dorothy, his wife, was at her sister's in Decatur, and Loretta drove over to tell her in person. Now the thing is, he is 74, they live out in Stone Mountain, and Dorothy does not drive at night. So she will need rides to Grady, and meals once he is home. I told Loretta I would start a sign-up sheet tomorrow after service. And someone has to tell the trustees that the ladder needs to go. It has a loose foot, and they have been saying so since the summer.",
+    "folder": [
+     "Church"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 115,
+    "kind": "voice",
+    "text": "Sign-up sheet, two parts. Rides to Grady Monday and Tuesday, and then dinners, Wednesday the 18th through the 29th, nothing with nuts, Dorothy is allergic.",
+    "folder": [
+     "Church"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 3,
+    "at": 170,
+    "kind": "typed",
+    "text": "noah science fair board due wed, he has bought nothing. foam board, markers, glue gun, get tmrw morning",
+    "folder": [
+     "Kids"
+    ],
+    "note": "B"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Deacon Pruitt"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "quarter past four",
+     "4.15",
+     "4:15"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Sister Loretta Banks",
+     "Loretta Banks"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "bulb"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "eleven minutes",
+     "11 minutes"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Grady"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "broken in two places"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "surgery Monday at 9",
+     "Monday at 9"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Dorothy"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Decatur"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "74"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "Stone Mountain"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "sign-up sheet"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "loose foot"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "the 18th through the 29th",
+     "18th through the 29th",
+     "29th"
+    ]
+   },
+   {
+    "n": 3,
+    "any": [
+     "foam board"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-011",
+  "group": "long",
+  "speaker": "nikhil",
+  "start": "2026-11-12T19:10:00",
+  "about": "In the cab home Nikhil talks at length about three things in turn: the wedding caterer decision (two quotes, tastings, a target price), an offer for a senior Android candidate (salary gap, joining bonus, approvals) and the Atlas 4.2 release (camera crash, staged rollout), coming back to the first two at the end. A tailor reminder precedes and a crash-log request follows.",
+  "watch": "One thought, three subjects in three folders: the caterer quotes and the 1,250 target (Personal / Wedding), Rhea Menon's 48 versus 45 plus 3 lakh and the 25th (Work / Hiring), the 4.2 camera crash and the 10% rollout on the 19th (Work / Atlas app). Each must reach its own note; the closing repeats of 1,250 and 45 plus 3 must not be taken for new decisions.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Note to self, Ravi the tailor on Commercial Street, Saturday at 11, sherwani measurements. Take the sample cloth.",
+    "folder": [
+     "Personal / Wedding"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 2,
+    "at": 45,
+    "kind": "voice",
+    "text": "Okay so, the caterer. Basically I have two options and I keep going back and forth. Shree Annapoorna is quoting 1,350 a plate, and Mylari Events is quoting 1,150 a plate, and we are 500 guests, so that is 6.75 lakh versus 5.75 lakh, one lakh difference, which is not nothing. The thing is, Shreya's mother has already decided it is Annapoorna, she has eaten at three weddings where they did the food and she keeps saying it, but Mylari has the live dosa counter and honestly my side of the family will love that. Also Mylari wants 25% in advance and Annapoorna wants much less, so that is another point for them. So do one thing, we do the tasting at both, Annapoorna this Sunday at 11 at their kitchen in Jayanagar, and Mylari the Sunday after, and then I ask Annapoorna if they will come down to 1,250. If yes, done. If no, then I have to sit and talk to Shreya, not her mother, Shreya. The wedding is Saturday the 20th of February at Sapphire Lawns, and the caterer has to be final by the 30th of November because they are saying the dates will go. Okay that is that. Now hiring, because today was a long day. We did the full loop for Rhea Menon, the senior Android candidate, and the thing is she was really good. Karan said her architecture was the best he has seen this year, but her testing is weak, like she writes tests only when somebody asks. Deepa said her communication is excellent, she explained a hard problem to her in two minutes flat. So I am 90% sure. The problem is the money. She wants 48 lakh and the band is 45 maximum. And she has another offer which expires on the 25th. So what I think is, I offer 45 plus a joining bonus of 3 lakh, that gets her to 48 in the first year anyway, and I tell her honestly that testing is something we want her to lead on. Her notice period is 60 days, so she joins late January at the best, and that is fine, Karan can cover till then. I need Anand to approve by Tuesday, and I need to tell Meghana in HR tomorrow so she can prepare the offer letter. Yes. Tomorrow. And Atlas, oh god, the release. 4.2 has this crash on the camera screen on Android 12, 1.8% of sessions, which sounds small but the camera screen is where people upload their receipts. Tejas has a fix in a branch, he did it over the weekend on his own, nobody even asked him, so I must say thank you in the retro on Friday. But QA needs two full days to test it, so we cannot ship on Wednesday. What I want to do is a staged rollout, 10% on Thursday the 19th, then 50, then everyone, and watch the crash numbers at each stage. Lavanya is going to hate it because the marketing mail is already scheduled for Thursday, so I have to call her first, not message. Back to the caterer, one more time, the thing is that one lakh matters for the honeymoon fund, so if Annapoorna says 1,250, I take it. And the offer for Rhea, 45 plus the 3, Meghana tomorrow, before 11.",
+    "folder": [
+     "Personal / Wedding",
+     "Work / Hiring",
+     "Work / Atlas app"
+    ],
+    "note": "A",
+    "also": [
+     "B",
+     "C"
+    ]
+   },
+   {
+    "n": 3,
+    "at": 370,
+    "kind": "voice",
+    "text": "Message Tejas, I want the crash log from the Android 12 phones by tomorrow morning, before standup.",
+    "folder": [
+     "Work / Atlas app",
+     "Work"
+    ],
+    "note": "C"
+   }
+  ],
+  "facts": [
+   {
+    "n": 1,
+    "any": [
+     "Ravi"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "1,350",
+     "1350"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "500 guests"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Sunday at 11"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "1,250",
+     "1250"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "20th of February",
+     "20th February",
+     "February 20th"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Sapphire Lawns"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Rhea Menon"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "48 lakh"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "3 lakh",
+     "three lakh"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "the 25th",
+     "25th"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Meghana"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "1.8%",
+     "1.8 percent"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Android 12"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "10%",
+     "10 percent"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Lavanya"
+    ]
+   }
+  ],
+  "never": []
+ },
+ {
+  "id": "lng-012",
+  "group": "long",
+  "speaker": "omar",
+  "start": "2026-11-17T15:40:00",
+  "about": "From the car park after a meeting at Brightway Dental Omar recalls who said what and what was agreed: the sticky booking button, the coral emergency button that phones the practice, the SmileBook fee, the launch date and content deadline, the overdue invoice, the photographer, and the old phone number to remove. A Yusuf pick-up note comes before and a written-summary reminder after.",
+  "watch": "A long meeting with many agreed points and open ones (SmileBook cost, calendar sync) plus a rejected date: launch is 14th December, not the 30th of November that Brightway first wanted. A careless note keeps the first date or drops who does what (Susan rings SmileBook Thursday, Craig looks Monday, Omar tells them Wednesday). The old phone number comes at the very end. Yusuf's pick-up is its own Family note.",
+  "thoughts": [
+   {
+    "n": 1,
+    "at": 0,
+    "kind": "voice",
+    "text": "Yusuf's tutor moved Thursday's session to 6, so I need to pick him up from football by 5.15, not 5.45.",
+    "folder": [
+     "Family / Yusuf",
+     "Family"
+    ],
+    "note": "B"
+   },
+   {
+    "n": 2,
+    "at": 50,
+    "kind": "voice",
+    "text": "Right, Brightway, I've literally just walked out of there, I'm sitting in the car park, so let me get this down while it's fresh. In the room it was Susan, Dr Mehta, me and Zainab, and it ran an hour and ten minutes, which is 40 more than it should have. So first thing, Susan opened with the booking form. She wants it on every page, not just the contact page, she's got this idea that people see a page, think I need an appointment and then have to go looking. And I said fine, but not a big form on every page, a button that opens it, and she said that's the same thing, and I said it isn't, and Zainab drew it on the whiteboard, a sticky button bottom right, and Susan went, oh, okay, yes. So that's agreed. Sticky button on every page, the form opens in a panel. Then Dr Mehta, and this is the one I wasn't expecting, he wants an emergency appointment button, red, top of the page, because he said patients with toothache don't want to read a menu. And honestly he's right about that. My worry was red against their blue and teal, so Zainab said we do it in the coral from the logo, not pure red, and he said coral is fine as long as it is obvious. So agreed, coral, top right, and it phones the practice rather than opening the form. Which means, and I said this to them, somebody has to pick up the phone at 7.30 in the morning, because that's when the toothache people ring. Susan said she'll talk to the receptionists, Janet and Bilal, about opening the phones at 7.30. That's their problem now. Right. The software. The booking form has to talk to SmileBook, which is what they run the practice on, and the thing is SmileBook charges for it. Susan thought it was free, it's not, it's £600 a year, and Dr Mehta pulled a face. So she's going to ring SmileBook on Thursday and ask whether it's included in what they already pay. If it isn't, Dr Mehta said he'll pay the £600, but he wants the form to put the appointment straight into his calendar as well. Which we can't promise yet. So I said let Craig look at it on Monday and I'll tell them by Wednesday. Craig, Monday, SmileBook, Wednesday to Susan. Good. Launch date. They want it live on Monday the 30th of November. Absolutely not. Zainab still has the inner pages, the price list and the treatment pages, and Craig hasn't started the form. I said 14th December and Susan went quiet for a second and then said that's fine, as long as it's live before the whitening offer email goes out in January. So 14th December, fixed. And I told them straight, content from them by the 27th of November, all the treatment descriptions and the team bios, because if the content is late the date moves, and Susan wrote that down. Actually Dr Mehta wrote it down too, which never happens. Money. The second invoice, £7,500, has been outstanding since the 3rd of November, and I did say it, politely, and she said sorry, it's with Dr Mehta, and he said I'll sign it tonight. We'll see. Friday is when I want it in the account. And the photos. Dr Mehta wants the team photographed properly, I said I know someone, Rafe, the 24th of November, in the morning before they open, £450 for the half day. He said yes straight away, which tells you what he thinks about the old photos. Oh, and one last thing, they still have the old phone number on the footer and on two of the leaflets they want to put online, 0121 496 0187, the line that got cut off last year. Every page, every PDF, it all has to be the new number. Zainab does a search tomorrow.",
+    "folder": [
+     "Clients / Brightway"
+    ],
+    "note": "A"
+   },
+   {
+    "n": 3,
+    "at": 370,
+    "kind": "voice",
+    "text": "Send Susan the written summary tonight, bullets, dates first, so nobody can say later they didn't know.",
+    "folder": [
+     "Clients / Brightway"
+    ],
+    "note": "A"
+   }
+  ],
+  "facts": [
+   {
+    "n": 2,
+    "any": [
+     "Susan"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "sticky button"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "coral"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "7.30"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "SmileBook"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "£600",
+     "600 pounds"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Craig"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "14th December",
+     "14th of December",
+     "December 14th"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "27th of November",
+     "27th November",
+     "November 27th"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "£7,500",
+     "7,500",
+     "7500"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "Rafe"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "24th of November",
+     "24th November",
+     "November 24th"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "£450",
+     "450 pounds"
+    ]
+   },
+   {
+    "n": 2,
+    "any": [
+     "0121 496 0187"
+    ]
+   },
+   {
+    "n": 1,
+    "any": [
+     "5.15",
+     "5:15",
+     "quarter past 5"
+    ]
+   },
+   {
+    "n": 3,
+    "any": [
+     "written summary"
+    ]
+   }
+  ],
+  "never": []
+ }
+]

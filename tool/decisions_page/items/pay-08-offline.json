@@ -1,0 +1,24 @@
+{
+  "order": 108,
+  "section": "Payment",
+  "title": "How long do paid features work without internet?",
+  "body": [
+    "Offline grace is how long the app keeps its paid features when it cannot check with Google Play.",
+    "The proposal: a lifetime purchase works offline without any limit. A subscription keeps working for 14 days after the last successful check."
+  ],
+  "options": [
+    {
+      "key": "agree",
+      "label": "As proposed",
+      "detail": "Lifetime works offline without limit. A subscription keeps working for 14 days after the last successful check."
+    },
+    {
+      "key": "change",
+      "label": "Different limits",
+      "detail": "Say which in the comment."
+    }
+  ],
+  "recommended": "agree",
+  "added": "2026-12-08",
+  "status": "open"
+}

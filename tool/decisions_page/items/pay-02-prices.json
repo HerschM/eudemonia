@@ -1,0 +1,29 @@
+{
+  "order": 102,
+  "section": "Payment",
+  "title": "What should the upgrade cost?",
+  "body": [
+    "The lifetime price on record is $39.99, with $29.99 at launch. The monthly price is not set yet.",
+    "The app reads prices from Google Play, so the monthly price does not hold up the code. You will need to give it when you create the products in Play Console."
+  ],
+  "options": [
+    {
+      "key": "recorded",
+      "label": "Keep the recorded lifetime prices",
+      "detail": "$39.99 list and $29.99 at launch. Write the monthly price in the comment."
+    },
+    {
+      "key": "change",
+      "label": "Change the lifetime prices",
+      "detail": "Write the new prices, and the monthly price, in the comment."
+    },
+    {
+      "key": "later",
+      "label": "Decide the monthly price later",
+      "detail": "Nothing is built against it, because prices come from Google Play."
+    }
+  ],
+  "recommended": "recorded",
+  "added": "2026-12-08",
+  "status": "open"
+}

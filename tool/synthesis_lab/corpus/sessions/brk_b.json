@@ -1,0 +1,1881 @@
+[
+  {
+    "id": "brk-016",
+    "group": "broken_language",
+    "speaker": "hana",
+    "start": "2026-09-15T17:40:00",
+    "about": "The evening before an injection day in the fish lab: the plan for tomorrow, the plate to prepare, a reagent order that must go today and a confocal booking. Mis-heard reagent and microscope names, a Korean exclamation, week/weak, a full stop in the middle of a sentence, a missing comma.",
+    "watch": "'More follow no' is morpholino, 'try cane' is tricaine (the fish anaesthetic) and 'Zice' is the Zeiss confocal; 'Gin ja' is the Korean jinjja (really). 'Next weak' is next week. 'Ask Ewan to sign. The form because Dr Whitlock is away' is one sentence: Ewan signs the order form because Dr Whitlock is away. The injection plan (thoughts 1 and 3) must not be mixed with the order and the booking.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Tomorrow morning I inject the more follow no into embryos at one cell stage, so I must be in the fish room by 8.30. Fiona say the fish lay about 9, after the lights come on. I need 150 embryos at least.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 57,
+        "kind": "voice",
+        "text": "Order try cane today, not next weak, the bottle is nearly empty and last time it took two weeks. Ask Ewan to sign. The form because Dr Whitlock is away.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "B1"
+      },
+      {
+        "n": 3,
+        "at": 124,
+        "kind": "voice",
+        "text": "Tonight I make the plate with 1.5% agarose the embryos stay in the grooves. Needles I pulled already, they are in the box with blue tape.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 205,
+        "kind": "voice",
+        "text": "Gin ja, last week somebody took my slot and I lost whole afternoon. Book the Zice confocal in the basement, Thursday 2 to 5, and write my name big.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "B2"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "more follow no",
+          "morpholino"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "8.30",
+          "8:30",
+          "half past 8",
+          "eight thirty"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "150 embryos",
+          "one hundred and fifty embryos"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "try cane",
+          "tricaine"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two weeks",
+          "2 weeks"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Ewan"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "1.5% agarose",
+          "1.5 percent agarose",
+          "one point five percent agarose"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "blue tape"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Zice",
+          "Zeiss"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Thursday 2 to 5",
+          "2 to 5",
+          "2-5",
+          "two to five"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-017",
+    "group": "broken_language",
+    "speaker": "hana",
+    "start": "2026-10-05T16:30:00",
+    "about": "On a Monday afternoon Hana plans Wednesday's first-year tutorial on Hox genes and sorts the marking of 14 lab reports, the two subjects interleaved; the last thought, about students who have not handed in, is cut off.",
+    "watch": "'Hocks genes' is Hox genes, 'Sid art' is the student Siddharth, 'mood le' is Moodle and 'Crumb loaf' is the author Krumlauf (the Hox review). 'Their going to need' means they are going to need, and 'from. 2019' has a full stop in the middle of a sentence. Thought 4 stops after 'by': the note must not invent a deadline or a penalty. Tutorial preparation (1, 3) and marking (2, 4) are two notes.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Tutorial for first year is on Wednesday at 11am, the topic is hocks genes and the body axis. I want the students to draw the zebrafish embryo and mark where each gene is expressed, not only listening to me. Maybe 20 minutes for drawing.",
+        "folder": [
+          "Teaching"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 63,
+        "kind": "voice",
+        "text": "Marking, I have 14 lab reports from the Thursday group, back on Friday. Sid art, the one always silent in tutorial, wrote a really good discussion, I should tell him.",
+        "folder": [
+          "Teaching"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 135,
+        "kind": "voice",
+        "text": "Upload the reading to mood le by tomorrow evening, their going to need the paper from. 2019 and the review by Crumb loaf.",
+        "folder": [
+          "Teaching"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 235,
+        "kind": "voice",
+        "text": "And three students did not submit yet, so I email them today and say that if the report is not here by",
+        "folder": [
+          "Teaching"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "hocks genes",
+          "Hox genes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Wednesday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "11am",
+          "11 am",
+          "11 o'clock",
+          "eleven in the morning"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "20 minutes",
+          "twenty minutes"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "14 lab reports",
+          "fourteen lab reports"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Sid art",
+          "Siddharth"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "mood le",
+          "Moodle"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Crumb loaf",
+          "Krumlauf"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "three students",
+          "3 students"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-018",
+    "group": "broken_language",
+    "speaker": "hana",
+    "start": "2026-10-27T20:05:00",
+    "about": "A letter about a rent rise and what it does to the stipend, a bank-app request for the electricity share, and a typed reminder about the green bin that was not collected. Money and flat matters in two folders; a Korean exclamation, a banking app mis-heard, a missing comma between two names in the typed thought.",
+    "watch": "'I go' is the Korean exclamation aigo (oh dear), not a fact. 'Mon so' is Monzo, the banking app the electricity request came through. 'He say' means he says. The typed thought has no comma between 'joe' and 'lorna': Joe is told that Lorna already phoned the council. The rent rise and the stipend (thought 1) are one note; the electricity share and the bin are loose flat matters and must not be written into it.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Letter from the landlord. Rent is going up from £620 to £660 from 1st January, and he say it is because of the new boiler. I go, £40 more every month, almost £500 in a year, and my stipend is only £1,850. I will ask Dr Whitlock if the department have some hardship fund, but I feel shy to ask.",
+        "folder": [
+          "Money",
+          "Home"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 74,
+        "kind": "voice",
+        "text": "Lorna sent a request on Mon so for the electricity, £38 each, I must pay tonight. The meter reading nobody wrote since September, so is estimated bill.",
+        "folder": [
+          "Money",
+          "Home"
+        ],
+        "note": "B1"
+      },
+      {
+        "n": 3,
+        "at": 125,
+        "kind": "typed",
+        "text": "green bin not collected for 2 weeks! tell joe lorna already phoned council on fri, i dont need to call again",
+        "folder": [
+          "Home"
+        ],
+        "note": "B2"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "£620",
+          "620",
+          "six hundred and twenty pounds"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "£660",
+          "660",
+          "six hundred and sixty pounds"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "1st January",
+          "1 January",
+          "January 1st",
+          "first of January"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "new boiler"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "£1,850",
+          "1,850",
+          "1850"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "hardship fund"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Mon so",
+          "Monzo"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "£38",
+          "38 pounds"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "2 weeks",
+          "two weeks"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fri",
+          "Friday"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-019",
+    "group": "broken_language",
+    "speaker": "hana",
+    "start": "2026-11-08T22:30:00",
+    "about": "A Sunday night of homesickness after a video call with her mother, a knee that hurts after a hill walk, a week of too little sleep that is cut off, and a plan for the next call. Korean words as heard, to/two, a literal translation ('faster' for ahead).",
+    "watch": "'Omma' is eomma (Korean for mum) and 'den jang chigae' is doenjang jjigae (a soybean paste stew); 'Arthur seat' is Arthur's Seat; 'to years old' is two years old. 'Nine hours faster' means nine hours ahead (a literal translation). Thought 3 stops after 'take the': the note must not guess what Fiona is asked to take. Homesickness and the call to omma (1, 4) are one note; the knee (2) and the lack of sleep (3) are two separate Health matters.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Today I talked with omma on video, she was cooking den jang chigae and she show me the pot, and I almost cried. Here it is dark already at 4.30, and this week I did not speak Korean with anybody. In Seoul I never feel alone like this, even when I am busy I hear Korean around me, in the bus, in the shop. Here I speak English the whole day and at night my head is tired.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 82,
+        "kind": "voice",
+        "text": "My right knee is hurting again after Arthur seat on Saturday, going down is the worst. Maybe I need new shoes, my old ones are to years old.",
+        "folder": [
+          "Health"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 154,
+        "kind": "voice",
+        "text": "And sleep, this week only five hours every night because the embryos must be checked at 6am, and next week is the same, so maybe I ask Fiona if she can take the",
+        "folder": [
+          "Health",
+          "Journal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 568,
+        "kind": "voice",
+        "text": "I should call omma on Wednesday. Seoul is nine hours faster than here, so I call at 10pm and for her it is 7am, breakfast time.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "omma",
+          "eomma"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "den jang chigae",
+          "doenjang jjigae"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "4.30",
+          "4:30",
+          "half past 4",
+          "half past four"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Arthur seat",
+          "Arthur's Seat"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "knee"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "five hours",
+          "5 hours"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "6am",
+          "6 am",
+          "six in the morning"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Wednesday"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "10pm",
+          "10 pm",
+          "22:00",
+          "ten at night"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "7am",
+          "7 am",
+          "seven in the morning"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-020",
+    "group": "broken_language",
+    "speaker": "tomas",
+    "start": "2026-09-23T11:20:00",
+    "about": "A morning on Lanternfall: a lighting flicker the speaker first blames on an engine upgrade, a boss that is too easy, the demo date with sprite work, and a late correction about the real cause that is cut off. Engine and pixel-art tool mis-heard, Czech interjections as heard, verb at the end.",
+    "watch": "'Go dough' is Godot, the game engine, and 'a sprite' is Aseprite, the pixel-art tool. 'Hella' is the Czech 'hele' (look, hey) and 'no yo' is the Czech 'no jo' (well, yes): neither is a fact. 'Nobody die there' means nobody dies there. Thought 4 narrows thought 1: the flicker happens only when two lights overlap and the shader adds them twice; it stops after 'is in', so the note must not name a cause beyond that.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the shadows around the lantern flicker when the player walks diagonal. I think it is the new go dough version, before the upgrade it was fine. I must test the old build first, then I know.",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 65,
+        "kind": "voice",
+        "text": "Hella, the boss on level 7 is too easy, nobody die there. I make the moth faster, 20% more speed, and the second phase starts earlier.",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 136,
+        "kind": "voice",
+        "text": "Demo build must be on itch dot io by the 12th of October, and the sprite sheets for the new keeper I must still finish in a sprite, six frames walking.",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 349,
+        "kind": "voice",
+        "text": "And the flicker, no yo, it is only when two lights overlap, the shader adds them twice, I think the problem is in",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "go dough",
+          "Godot"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "diagonal"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "level 7",
+          "level seven"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "20%",
+          "20 percent",
+          "twenty percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "moth"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "itch dot io",
+          "itch.io"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "12th of October",
+          "12th October",
+          "October 12th",
+          "12 October"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "a sprite",
+          "Aseprite"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "six frames",
+          "6 frames"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "two lights overlap"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-021",
+    "group": "broken_language",
+    "speaker": "tomas",
+    "start": "2026-10-08T15:40:00",
+    "about": "A sponsor offer from an audio brand and the reply to it, with a broken stream deck between them. Mis-heard brand, person and product names, a Czech phrase as heard, their/there, a missing comma that glues the contact's name to the next word.",
+    "watch": "'Anna Lisa Brent' at 'North Light Audio' are mis-heard names (the sponsor contact and brand, probably Anneliese Brandt at Nordlicht Audio). 'L got oh' is Elgato, the maker of the stream deck; 'dee key boh' is Czech 'díky Bohu' (thank God) and not a fact. 'There logo' is their logo. 'Reply to Anna Lisa Friday I ask for' lacks punctuation: reply on Friday and ask for €800. The sponsor deal (1, 3) is one note; the broken stream deck (2) is a separate Stream matter.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Email from Anna Lisa Brent at North Light Audio, they want three months, €600 a month and two mentions in every stream. Good money, but I must read the contract first, there is some clause about exclusivity and there logo must be in the corner of the overlay.",
+        "folder": [
+          "Sponsors"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "The stream deck from L got oh is dead, two buttons on the right, dee key boh it is still in warranty.",
+        "folder": [
+          "Stream"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 144,
+        "kind": "voice",
+        "text": "Reply to Anna Lisa Friday I ask for €800 and I accept €700 if she says no, but without exclusivity, this is the main thing.",
+        "folder": [
+          "Sponsors"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Anna Lisa Brent",
+          "Anneliese Brandt"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "North Light Audio",
+          "Nordlicht Audio"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three months",
+          "3 months"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "€600",
+          "600 euros",
+          "six hundred euros"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "exclusivity"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "L got oh",
+          "Elgato"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two buttons",
+          "2 buttons"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "warranty"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "€800",
+          "800 euros",
+          "eight hundred euros"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "€700",
+          "700 euros",
+          "seven hundred euros"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-022",
+    "group": "broken_language",
+    "speaker": "tomas",
+    "start": "2026-11-04T09:50:00",
+    "about": "Two tax matters (the quarterly VAT return and a microphone invoice in Ines's name) interleaved with two separate health matters (a sore back and new glasses); the last thought is cut off. Portuguese tax words as heard, a Czech exclamation, a literal translation, a full stop in the wrong place.",
+    "watch": "'Finance us' is Finanças (the Portuguese tax office) and 're see bos verdes' is recibos verdes (freelancer receipts); 'Yezish' is the Czech exclamation Ježíš and not a fact. 'On the name of Ines' means in Ines's name (a literal translation). 'I sit 10 hours. When I am coding.' is one sentence cut in two. Thought 4 stops at 'bring the old': do not complete it (old glasses? the prescription?). Tax (1, 3) is one note; back (2) and eyes (4) are two separate notes.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Finance us wants the IVA declaration for the quarter before the 15th of November and I still have three invoices without the re see bos verdes. The accountant Teresa say send everything by Friday, so she has time.",
+        "folder": [
+          "Taxes"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 66,
+        "kind": "voice",
+        "text": "My back is again terrible, I think it is the chair, I sit 10 hours. When I am coding. Yezish, I am 32 and I walk like old man. Book Dr Matos, the physio, on the 12th at 6pm.",
+        "folder": [
+          "Health"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 142,
+        "kind": "voice",
+        "text": "Microphone invoice is on the name of Ines, not mine. Teresa must tell me if I can use it. I think no.",
+        "folder": [
+          "Taxes"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 221,
+        "kind": "voice",
+        "text": "Eyes also, the optician say I need new glasses for the screen, appointment is Monday at 4pm and I must remember to bring the old",
+        "folder": [
+          "Health"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Finance us",
+          "Finanças"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "15th of November",
+          "15th November",
+          "November 15th",
+          "15 November"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three invoices",
+          "3 invoices"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "re see bos verdes",
+          "recibos verdes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Teresa"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Dr Matos"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "12th at 6pm",
+          "the 12th",
+          "12th",
+          "6pm",
+          "6 pm"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "microphone"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "name of Ines",
+          "on the name of Ines"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Monday at 4pm",
+          "Monday 4pm",
+          "4pm",
+          "4 pm"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-023",
+    "group": "broken_language",
+    "speaker": "tomas",
+    "start": "2026-11-15T17:30:00",
+    "about": "A Sunday-evening plan for Christmas in Prague: flights and luggage (one note), then his mother's Sunday lunch and a visit to his grandmother (family plans, interleaved). One typed thought. Czech dish and word as heard, an airline and a brother's name mis-heard, a missing full stop between two clauses.",
+    "watch": "'Ryan air' is Ryanair, 'sweet chicka' is svíčková (a Czech beef and cream-sauce dish) and 'Andre' is his brother Ondřej as the recogniser heard it. 'Doesnt always know me' in the typed thought means his grandmother does not always recognise him. 'Backpacks, 10 kilos each the presents I send by post' runs two sentences together: only backpacks of 10 kilos each, the presents go by post to mum. Flights and baggage (1, 4) belong together; the lunch and the grandmother (2, 3) are family plans.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Flights to Prague for Christmas, I found Ryan air on the 22nd of December at 7.40am from Lisbon, €189 each, return on the 29th. Ines wants to stay a week longer but must ask her boss.",
+        "folder": [
+          "Travel"
+        ],
+        "note": "A1"
+      },
+      {
+        "n": 2,
+        "at": 70,
+        "kind": "voice",
+        "text": "Mum called, on Sunday the 27th she makes sweet chicka for everybody and my brother Andre comes with the kids. She asked three times if Ines eats the meat. Ines eats everything.",
+        "folder": [
+          "Family"
+        ],
+        "note": "A2"
+      },
+      {
+        "n": 3,
+        "at": 143,
+        "kind": "typed",
+        "text": "babicka is 91 now, doesnt always know me - visit her alone on 23rd, bring the choc with nuts she likes",
+        "folder": [
+          "Family"
+        ],
+        "note": "A2"
+      },
+      {
+        "n": 4,
+        "at": 201,
+        "kind": "voice",
+        "text": "Baggage, Ryan air takes €35 for the small suitcase, so we take only backpacks, 10 kilos each the presents I send by post to mum already now.",
+        "folder": [
+          "Travel"
+        ],
+        "note": "A1"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Ryan air",
+          "Ryanair"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "22nd of December",
+          "22nd December",
+          "December 22nd",
+          "22 December"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "€189",
+          "189 euros",
+          "189"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "sweet chicka",
+          "svíčková"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Sunday the 27th",
+          "the 27th",
+          "27th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Andre",
+          "Ondrej",
+          "Ondřej"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "babicka",
+          "babička"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "23rd",
+          "the 23rd",
+          "23 December"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "€35",
+          "35 euros"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "10 kilos",
+          "10kg",
+          "10 kg",
+          "ten kilos"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-024",
+    "group": "broken_language",
+    "speaker": "nikhil",
+    "start": "2026-10-05T10:10:00",
+    "about": "A Monday morning with a release at risk: the crash rate of Atlas 4.2, tickets and logs to pull, a design review for the onboarding, and a go/no-go decision for the hotfix. Technical terms mis-heard (ANR, Sentry, Gradle, Figma), Indian English habits, two clauses run together.",
+    "watch": "'Any are' is ANR (Application Not Responding), 'century' is Sentry (the crash reporter), 'grade all' is Gradle and 'Fig ma' is Figma; 'ATL 482' is a ticket number. 'Only' after 'before' and 'Android 12 only' is Indian English emphasis. The Gradle upgrade 'was on the 28th' follows 'ATL 482' without a stop. The crash work (1, 2, 4) is one note and the design review (3) is another; the decision is: crash rate not below 1% by Wednesday evening, then hotfix 4.2.1 next week and 4.2 stays at 10% of users.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Basically the crash rate on 4.2 is 1.8% and last week it was only 0.6%. Pradeep is saying it is the any are on Samsung A series, Android 12 only. We cannot release on Thursday like this.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 60,
+        "kind": "voice",
+        "text": "Do one thing, ask Divya to pull the stack traces from century into ATL 482. The grade all upgrade was on the 28th see if it started after.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 122,
+        "kind": "voice",
+        "text": "Design review for the new onboarding moved to Tuesday 3pm. Meera is sending the Fig ma link, but build must be tested on low end phones before only.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 254,
+        "kind": "voice",
+        "text": "Decision, if crash is not below 1% by Wednesday evening we ship hotfix 4.2.1 next week and 4.2 stays at 10% of users. Tell Rahul also.",
+        "folder": [
+          "Work / Atlas app",
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "1.8%",
+          "1.8 percent"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "any are",
+          "ANR"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "century",
+          "Sentry"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ATL 482"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "grade all",
+          "Gradle"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "the 28th",
+          "28th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Tuesday 3pm",
+          "Tuesday at 3pm",
+          "3pm",
+          "3 pm"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "1%",
+          "1 percent",
+          "one percent"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "4.2.1"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "10%",
+          "10 percent",
+          "ten percent"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-025",
+    "group": "broken_language",
+    "speaker": "nikhil",
+    "start": "2026-10-14T19:20:00",
+    "about": "After a day of interviews: one strong Android candidate with an offer to prepare and a second round to arrange, and a separate shortlist for the QA lead role. Candidate and job-site names mis-heard, a Hindi word as heard, Indian English 'only', two clauses run together.",
+    "watch": "'Meena Kshi' is Meenakshi Subramanian, 'no Kerry' is Naukri (the job site) and 'Bus' is the Hindi 'bas' (enough, okay then), not a fact. 'Average only' and 'not working only' are Indian English emphasis. 'Talk to Anita tomorrow she will check budget' runs two clauses together. The candidate (1, 3, 4) is one note; the QA lead search (2) is another: the 40 profiles, six shortlisted and the 90-day notice filter belong to the QA role, not to Meenakshi.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Interview today with Meena Kshi Subramanian for the senior Android role, she is from Hyderabad, seven years experience, current salary 24 lakhs. The thing is her Kotlin is very strong, she explained the offline sync very clearly, but system design is average only. I asked her about the notification service and she was thinking too much, so I gave hints, she took them well. Basically good attitude, I like her.",
+        "folder": [
+          "Work / Hiring",
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 83,
+        "kind": "voice",
+        "text": "Second role is QA lead. HR sent 40 profiles from no Kerry, I shortlisted six. Acha, and Anita will call them Thursday, remove the people with notice period more than 90 days.",
+        "folder": [
+          "Work / Hiring",
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 156,
+        "kind": "voice",
+        "text": "For Meena Kshi offer 32 lakhs fixed plus 2 lakhs joining bonus, talk to Anita tomorrow she will check budget. Notice period 60 days.",
+        "folder": [
+          "Work / Hiring",
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 211,
+        "kind": "voice",
+        "text": "Bus, one more thing for Meena Kshi. Rahul should take second round on Friday at 11am, he is joining from Mumbai so keep the video link ready.",
+        "folder": [
+          "Work / Hiring",
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Meena Kshi Subramanian",
+          "Meenakshi Subramanian"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "24 lakhs",
+          "24 lakh"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "no Kerry",
+          "Naukri"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "40 profiles",
+          "forty profiles"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "shortlisted six",
+          "shortlisted 6",
+          "six shortlisted",
+          "6 shortlisted"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "90 days",
+          "ninety days"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "32 lakhs",
+          "32 lakh"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "2 lakhs",
+          "2 lakh"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "60 days",
+          "sixty days"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Friday at 11am",
+          "Friday 11am",
+          "11am"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-026",
+    "group": "broken_language",
+    "speaker": "nikhil",
+    "start": "2026-11-01T11:15:00",
+    "about": "A Sunday of wedding planning with Shreya's family: venue capacity against the guest list, the caterer's prices and the three days of functions, the budget with advances, and the groom's outfit fitting that is cut off. Wedding function words and an outfit as heard, Indian English, a missing comma.",
+    "watch": "'White field' is Whitefield (a Bengaluru suburb), 'Me handy' is mehendi and 'song eat' is sangeet (wedding functions), 'sure wani' is sherwani (the groom's outfit). 'Only' is Indian English emphasis and 'come down' means lower the price. 'The hall takes 450 people only we have 520' lacks a comma. The last thought stops at 'make the': the note must not guess what the tailor is asked to make. Numbers that must survive: hall 450, list 520 (300 + 220), cut 70; 1,400 and 900 rupees per plate; budget 25 lakhs with advances of 3 and 2 lakhs.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "We visited the venue in White field with Shreya and her father. The hall takes 450 people only we have 520 on the list, her side 300 and ours 220. So we must cut 70 names.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A1"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "Caterer is Sri Annapurna, they quoted 1,400 rupees per plate for dinner and 900 for lunch, I told them to come down. Me handy Thursday the 11th, song eat Friday, wedding Saturday the 13th.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A2"
+      },
+      {
+        "n": 3,
+        "at": 449,
+        "kind": "voice",
+        "text": "Budget I told Papa is 25 lakhs from our side. Venue advance 3 lakhs is paid, caterer will take 2 lakhs advance on Monday. Shreya is maintaining the Excel only.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A3"
+      },
+      {
+        "n": 4,
+        "at": 551,
+        "kind": "voice",
+        "text": "And my sure wani, first fitting Saturday 5pm, Rafiq bhai said bring the stole from mummy to match the colour, and also ask him if he can make the",
+        "folder": [
+          "Personal / Wedding",
+          "Personal"
+        ],
+        "note": "A4"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "White field",
+          "Whitefield"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "450"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "520"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "cut 70",
+          "70 names"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "1,400 rupees",
+          "1400 rupees",
+          "₹1,400"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Me handy",
+          "mehendi"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "song eat",
+          "sangeet"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Saturday the 13th",
+          "13th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "25 lakhs",
+          "25 lakh"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "sure wani",
+          "sherwani"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-027",
+    "group": "broken_language",
+    "speaker": "nikhil",
+    "start": "2026-11-19T23:05:00",
+    "about": "Late on a Thursday night: preparing tomorrow's quarterly planning meeting, a passport appointment for his mother (typed), a team member's promotion, how little he sleeps, and one more slide for the deck. Four different matters across Work, Personal and Journal. OKRs mis-heard, a Hindi interjection as heard, run-together clauses.",
+    "watch": "'O K ours' is OKRs and 'aray' is the Hindi 'arre' (an exclamation), not a fact. 'She deserve it' means she deserves it; 'do one thing' is his way of saying 'here is what to do'. 'Closed till April do one thing' lacks a full stop: the promotion budget is closed until April and the action is to ask Rahul for an exception. Planning preparation (1, 5) is one Work note, Divya's promotion (3) a second; the passport and the poor sleep are separate and must not be pulled in.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Q1 planning meeting with Rahul tomorrow at 10am, I have to present the roadmap, basically three things, the new onboarding, offline mode and the crash rate. The O K ours I will keep only four, last time we had nine and nobody remembered.",
+        "folder": [
+          "Work",
+          "Work / Atlas app"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 68,
+        "kind": "typed",
+        "text": "mummy passport renewal - sat 21st 11.30 Koramangala PSK. old passport + 2 photos white bg",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 3,
+        "at": 116,
+        "kind": "voice",
+        "text": "One on one with Divya, she wants to talk about promotion. She deserve it, the crash fix she did alone, but promotion budget is closed till April do one thing, ask Rahul for exception.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 190,
+        "kind": "voice",
+        "text": "Honestly I am not sleeping well, five hours only. Head is full with release, hiring and now wedding also. Shreya says take a break, she is right, but aray how?",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 5,
+        "at": 252,
+        "kind": "voice",
+        "text": "Put hiring status in the planning deck, one slide only.",
+        "folder": [
+          "Work",
+          "Work / Hiring"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "O K ours",
+          "OKRs"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "10am",
+          "10 am",
+          "ten in the morning"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "only four",
+          "only 4"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "sat 21st",
+          "21st",
+          "Saturday 21st"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "11.30",
+          "11:30",
+          "half past 11"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Koramangala"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Divya"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "April"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "five hours",
+          "5 hours"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "hiring status"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-028",
+    "group": "broken_language",
+    "speaker": "marcus",
+    "start": "2026-10-12T17:50:00",
+    "about": "A builder talks into the phone at the end of a day: a bathroom strip-out in Horsforth, a first-fix visit on a kitchen in Armley, the tanking and shower base done by the apprentice, and a flooring price that has gone up. Yorkshire words and trade names mis-heard, whole/hole, two sentences run together.",
+    "watch": "'Horse forth' is Horsforth (a Leeds suburb), 'now but' is Yorkshire 'nowt but' (nothing but), 'Column's' is Callum, the apprentice, 'wet room farmer' is a wet room former (the shower base), 'car Dean' is Karndean (flooring), 'sparkly' is the electrician (sparky) and 'hole' is whole. 'Stripped out today there's now but lathe and plaster' runs two sentences together. The floor price is £38 a square metre, not 32. The Armley job (2) is separate from the Horsforth bathroom (1, 3, 4).",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, Horse forth bathroom, Mrs Pickering's. Stripped out today there's now but lathe and plaster behind that wall, so need to board it out before tilers Thursday.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 56,
+        "kind": "voice",
+        "text": "Armley Wednesday, Mr Okoro's kitchen. Dave the sparkly's in at 8 for first fix, want to be there 7.30.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 114,
+        "kind": "voice",
+        "text": "Column's done all the tanking, two coats, needs 24 hours before tile goes on. Wet room farmer's in, 1200 by 900, check the fall on that tomorrow.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 195,
+        "kind": "voice",
+        "text": "Floor's car Dean, grey oak, and it's gone up, so tell Mrs Pickering £38 a square metre not 32. Hole bathroom needs nine square metres.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Horse forth",
+          "Horsforth"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "lathe and plaster",
+          "lath and plaster"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Armley"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "7.30",
+          "7:30",
+          "half past 7",
+          "half seven"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Column's",
+          "Callum"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "24 hours",
+          "twenty four hours"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "wet room farmer",
+          "wet room former"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "car Dean",
+          "Karndean"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "£38",
+          "38 quid",
+          "38 pounds"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "nine square metres",
+          "9 square metres",
+          "9 square meters"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-029",
+    "group": "broken_language",
+    "speaker": "marcus",
+    "start": "2026-11-09T07:35:00",
+    "about": "Monday morning in the van: a timber and ply order to a builders' merchant with a delivery instruction, a dead impact driver under warranty, a slipping clutch before the MOT, and a last instruction for the counter that belongs to the order. Merchant, brand, lorry type, garage and a Yorkshire word mis-heard, a word dropped.",
+    "watch": "'Jason's' is Jewson (the builders' merchant), 'arctic' is artic (articulated lorry), 'Mackie ta' is Makita and 'Kirk stall' is Kirkstall; 'some at' is Yorkshire 'summat' (something) and 'took a month to sorted' lost the word 'get'. Thought 4 continues the order in thought 1 (charge it to the Pickering job, not the account) and must go with the order; the impact driver (2) and the van clutch (3) are two separate Van & tools matters.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Ring Jason's first thing, order for Thursday. Six sheets of 18mm WBP ply, three lengths of 4 by 2 treated, box of 100mm screws. Deliver before 7.30, driveway's tight so no arctic.",
+        "folder": [
+          "Suppliers"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 68,
+        "kind": "voice",
+        "text": "Impact driver's dead again, the Mackie ta. Only two years old, should be under warranty.",
+        "folder": [
+          "Van & tools"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 119,
+        "kind": "voice",
+        "text": "Van's clutch is slipping going up Otley Road and there's some at burning. Wants doing before the MOT on the 27th. Ring Barry at Kirk stall garage, he did the last one for £480.",
+        "folder": [
+          "Van & tools"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 183,
+        "kind": "voice",
+        "text": "And tell lad on the counter put it on Pickering job, not the account. Last time they billed me for somebody's decking and it took a month to sorted.",
+        "folder": [
+          "Suppliers"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Jason's",
+          "Jewson"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six sheets",
+          "6 sheets"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "7.30",
+          "7:30",
+          "half past 7",
+          "half seven"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "arctic",
+          "artic"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Mackie ta",
+          "Makita"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "clutch"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "the 27th",
+          "27th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Kirk stall",
+          "Kirkstall"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "£480",
+          "480 pounds",
+          "480 quid"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Pickering"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-030",
+    "group": "broken_language",
+    "speaker": "marcus",
+    "start": "2026-11-21T12:25:00",
+    "about": "Saturday lunchtime: pricing a kitchen refit, a customer who has not paid for a bathroom, a birthday table booked for Dee, and the payment terms for the quote, which stop mid-sentence. Supplier, two Leeds places and a Yorkshire word mis-heard.",
+    "watch": "'How dens' is Howdens (the kitchen supplier), 'Round hey' is Roundhay and 'Chapel Alderton' is Chapel Allerton (both in Leeds); 'Mardi' is mardy (Yorkshire for sulky or grumpy). The last thought stops at 'the balance on': the note must not invent when the balance is due. The Hargreaves quote (1, 4) is one note, Mr Bashir's unpaid £1,250 a second and Dee's birthday a third; the debt must not be merged into the quote.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Quote for the Hargreaves in Pudsey, full kitchen refit. Labour 8,400, materials about 6,000, call it 14,400 all in. How dens units are the big bit, 4,200.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 66,
+        "kind": "voice",
+        "text": "Mr Bashir at Round hey still owes me £1,250 for the bathroom, that's six weeks now. Text him tonight, nicely, then ring Monday.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 121,
+        "kind": "voice",
+        "text": "Dee's birthday Saturday the 28th. She says don't make a fuss but I've booked the Italian in Chapel Alderton for 7.30, five of us with her mum. Don't tell her, kids know, and Ellie's been Mardi all week so keep her sweet.",
+        "folder": [
+          "Family"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 258,
+        "kind": "voice",
+        "text": "Send Hargreaves the quote Tuesday, 30% deposit up front, then stage payments after first fix and the balance on",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Hargreaves"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "14,400",
+          "14400",
+          "fourteen thousand four hundred"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "How dens",
+          "Howdens"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Bashir"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "£1,250",
+          "1,250",
+          "1250"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Saturday the 28th",
+          "the 28th",
+          "28th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Chapel Alderton",
+          "Chapel Allerton"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "7.30",
+          "7:30",
+          "half past 7",
+          "half seven"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "30%",
+          "30 percent",
+          "thirty percent"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Tuesday"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

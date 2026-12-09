@@ -1,0 +1,129 @@
+{
+ "add-008": {
+  "verdict": "great",
+  "comment": "good note will all the details captured in a crisp way with proper information structuring. it feels good and easy to consume. good note."
+ },
+ "b-english": {
+  "choice": "full",
+  "comment": "we need to go ahead with the correct english format itself, else how do we know when to choose which? A user might be lazy and expecting the app to do the clean up and which if does not happen feels like a failure. For cases where the user wants to preserve their original voice we already have a option of original text. Maybe we can introduce one more variant of restyling later which is lightly correcting. but we can come to that later. right now it needs to feel that we've done all things correctly."
+ },
+ "b-errands": {
+  "choice": "apart"
+ },
+ "b-journal": {
+  "choice": "prose",
+  "comment": "The reason why I'm choosing the last option is that it is more journal like, reflective. This should be controlled via different writing styles. if somebody wants bullet points like the other folders like work then they should be able to select it. we already have that setting available. My whole point is that while we're trying to nail the \"correct\" writing style, let's keep in mind that different style options that we're providing should and will have a different way of writing. This one belongs to journal entry style. Should we also do testing and confirm how each style will write each text differently? I think we need to do that since that test and fine tuning we've not done yet."
+ },
+ "b-oneline": {
+  "choice": "clean",
+  "comment": "the last one but it should have a checklist option since it's a todo."
+ },
+ "b-shape": {
+  "choice": "todo",
+  "comment": "let's see if we can nail \"Two notes, with a checklist\". that looks like dream come true. mention this in the north star ideal for the app in relevant md files."
+ },
+ "b-split": {
+  "choice": "divided"
+ },
+ "brk-016": {
+  "verdict": "great",
+  "comment": "1. On a side note, there was a task earlier mentioned earlier to introduce vocabulary so that user specific words would be known and can be transcribed better by STT. for example in this case it's saying inject the \"more follow no\", which most likely would have been some drug which the STT could not catch properly. with a vocabulary it might get fixed in the subsequent attempts.\n2. \"weak\" was converted to \"week\" correctly so that's good.\n3. introduced a new word \"Equipment\" in the title but looks to be correct. so not an issue i think.\n"
+ },
+ "brk-028": {
+  "verdict": "ok",
+  "tags": [
+   "folder"
+  ],
+  "comment": "1. Folder should have been \"Jobs\" instead of \"Suppliers\" I feel.\n2. \"farmer's in\" detail is missing. "
+ },
+ "c-about": {
+  "choice": "ask",
+  "comment": "I agree with getting details written down for each folder in it's description for better identification. In fact we should be nudging the user to do it in order to get better folder identification. We should also decide on how the user should ideally give the input. Would full formed sentences be required? Or only the keywords should do? If we only have keywords is better for both user and us. user would not have to add all descriptive details, just the names and keywords. and we'll save on tokens while parsing which in turn will save speed. however let's confirm if this keyword approach is actually better for folder classification. if it's off by only a little than I'd still prefer the keyword approach.\nAlso another point on folder creation with description, should we remove the pre created folders altogether so that the user is forced it create it themselves? This would ensure that the results are not bad unnecessarily. and instead of asking to put in the description they create the folder itself? This needs to be thought through though."
+ },
+ "c-levels": {
+  "choice": "now",
+  "comment": "Let's go ahead with the right approach itself from the start. yes you give me an estimate on how much effort would be required."
+ },
+ "c-small": {
+  "choice": "accept"
+ },
+ "c-speed": {
+  "choice": "try",
+  "comment": "sure but let's just try to be cognizant about the memory overhead. speed is a concern and let's fix it. do a thorough testing."
+ },
+ "evd-014": {
+  "verdict": "ok",
+  "tags": [
+   "mixed"
+  ],
+  "comment": "1. \"Weekend\" and \"School shoes\" are personal notes but they don't belong with \"Kojo's Parents Evening\" title notes."
+ },
+ "evd-026": {
+  "verdict": "ok",
+  "tags": [
+   "mixed"
+  ],
+  "comment": "1. \"Service center\" point should have been in \"Laptop Issues\" note.\n2. \"service center Monday after college\" got converted to \"The service center is Monday after college\". This I'm observing in multiple notes, the grammer itself is not being fixed properly. If the spoken words don't have the right grammer, the writing model is also not fixing it.\n3. \"The mummy says the gift...\". Adding \"The\" in the beginning is incorrect. \n4. Folder recognition is correct."
+ },
+ "evd-029": {
+  "verdict": "ok",
+  "tags": [
+   "mixed"
+  ],
+  "comment": "1. you mentioned in the voice note: \"irp thurs 5 nov\". But I don't think such short forms of text would be ever spoken and get converted by the speech model. Nobody speaks \"thurs\" and \"nov\". Later thought, although someone can write it down as well in which case it's a valid input.\n2. \"Nuria's Birthday\", \"Present\", \"Bicycle\" has been mixed into \"Residence Card Renewal\" note. There should have been 3 separate notes, all in personal folder itself. \"Residence Card Renewal\", \"Nuria's Birthday\", \"Bicycle\"."
+ },
+ "evd-045": {
+  "verdict": "ok",
+  "tags": [
+   "title"
+  ],
+  "comment": "1. \"down twelve percent, no, fifteen, sorry, wrong column\" correction is not done to just \"fifteen percent\".\n2. Heading could've been better like \"Campaign details\" instead of mentioning the people.\n3. English is polished up properly."
+ },
+ "fct-012": {
+  "verdict": "great",
+  "comment": "All the numbers are translated properly. good note."
+ },
+ "fee-005": {
+  "verdict": "great",
+  "comment": "I think this was a journal matter. but there was no way of knowing. so looks good."
+ },
+ "grp-002": {
+  "verdict": "great",
+  "comment": "\"I have tickets in my pocket, no, in my wallet.\" did not get corrected to \"I have tickets in my wallet\".\nGood notes creation overall."
+ },
+ "grp-023": {
+  "verdict": "great",
+  "comment": "1. very good titles: \"Bathroom Floor\" , \"Tile order\"\n2. good note with \"Baptiste Appointment\". \n3. date numbers are converted correctly.\n4. \"Mamma says it is only a check, but I want to know the numbers, I do not believe her when she says he is fine.\" got converted to \"I want to know the numbers, I do not believe her when she says he is fine.\". The context of mamma got lost. However it is being retained in the point below which is a subsequent point. should be fine i guess.\n5. Folder segregation is correct and to the point."
+ },
+ "msy-007": {
+  "verdict": "great",
+  "tags": [
+   "added"
+  ],
+  "comment": "1. Invented something but it was ambiguous so not sure if it's fine. \"tell them Monday\" became \"- I told them Monday to start.\".\n2. Similarly \"and I do not want to write the words a pleasure to have in class for the 14th time\" became \"- I do not want to write the report for the 14th time.\". It's very ambiguous so i think it should be fine. you can tell me your thoughts."
+ },
+ "msy-022": {
+  "verdict": "ok",
+  "tags": [
+   "lost"
+  ],
+  "comment": "1. Repeated the line twice: \"- I need to ask Anand to conduct a second round interview only for design with Mira Krishnan, 30 minutes, and then decide.\".\n2. Missed \"not replied for two days\" and \"Company\" in \"Hyderabad Company\". Kind of minor misses.\n3. \"Mira Krishnan\" has two sections: \"Mira Krishnan\" and \"Mea Interview\". while that was a spoken text error I'm not sure if this could be fixed or if we should target such edge cases. since in the first point her whole name Mira Krishnan was already mentioned hence I feel both of them could have been merged under \"Mira Krishnan\" title itself.\n4. Folder recognition is good."
+ },
+ "overall": {
+  "comment": "1. On a side note, there was a task earlier mentioned earlier to introduce vocabulary so that user specific words would be known and can be transcribed better by STT. for example in this case it's saying inject the \"more follow no\", which most likely would have been some drug which the STT could not catch properly. with a vocabulary it might get fixed in the subsequent attempts.\n2. Having more words is not an issue as long as the text is correct and organised.\n3. I agree with getting details written down for each folder in it's description for better identification. In fact we should be nudging the user to do it in order to get better folder identification. We should also decide on how the user should ideally give the input. Would full formed sentences be required? Or only the keywords should do? If we only have keywords is better for both user and us. user would not have to add all descriptive details, just the names and keywords. and we'll save on tokens while parsing which in turn will save speed. however let's confirm if this keyword approach is actually better for folder classification. if it's off by only a little than I'd still prefer the keyword approach.\n4. Also another point on folder creation with description, should we remove the pre created folders altogether so that the user is forced it create it themselves? This would ensure that the results are not bad unnecessarily. \n5. Reiterating the point from journal entry: The reason why I'm choosing the last option is that it is more journal like, reflective. This should be controlled via different writing styles. if somebody wants bullet points like the other folders like work then they should be able to select it. we already have that setting available. My whole point is that while we're trying to nail the \"correct\" writing style, let's keep in mind that different style options that we're providing should and will have a different way of writing. This one belongs to journal entry style. Should we also do testing and confirm how each style will write each text differently? I think we need to do that since that test and fine tuning of those we've not done yet.\n6. also it is okay if we cannot fine tune all the rewriting styles. but then we should give only those options to the users which we have thoroughly verified on our end. few key ones that are needed: \n\t1. bullet points (the one we're currently targetting) \n\t2. journal entry format, the one I selected in question 2 part B. \n\t3. The checklist variant for todos.\n7. One key point, I have 50% of fable model requests pending which are expiring tomorrow at 3:30 PM. so only for today till tomorrow limit time, I don't mind if you utilise extra token in paralleling the agents and getting more work done so that the tokens are also used up. \n8. You can create different branch and start working on the screen fix for multiple hierarchy of the folder as well."
+ },
+ "trp-003": {
+  "verdict": "ok",
+  "tags": [
+   "lost"
+  ],
+  "comment": "missing details: \"I should ask the accountant before I switch the pay tier on.\", \"first time over 9 and I didn't hate it.\". also 930 pace could have been made to \"9:30 pace\" since it was a running context but this should be fine. everyone might have a different way of writing."
+ },
+ "typ-020": {
+  "verdict": "ok",
+  "tags": [
+   "lost"
+  ],
+  "comment": "1. note has been created properly. only the address details are missing for Hockley Motors."
+ }
+}

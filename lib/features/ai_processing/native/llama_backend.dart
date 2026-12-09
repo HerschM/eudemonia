@@ -27,6 +27,16 @@ abstract class LlamaBackend {
   /// only when [logitsForLast]; [sample] reads them. Throws when llama.cpp reports a failure.
   void decode(List<int> tokens, int start, {required bool logitsForLast});
 
+  /// Writes the memory as it is now to the file at [path], together with [tokens], the tokens at
+  /// its positions `0 … tokens.length - 1`. The caller makes sure the memory holds exactly those.
+  /// Throws when llama.cpp reports a failure; the file may then be incomplete.
+  void saveReading(String path, List<int> tokens);
+
+  /// Replaces the memory with the one in the file at [path] and returns the tokens stored with
+  /// it. Throws when the file cannot be read or does not fit this model and context; the memory
+  /// is then undefined, so truncate it to position 0.
+  List<int> restoreReading(String path);
+
   /// Replaces the sampler with a fresh chain: the GBNF [grammar] (start symbol `root`) when
   /// given, then greedy. Throws [FormatException] when the grammar does not parse.
   void startSampler({String? grammar});
@@ -36,6 +46,10 @@ abstract class LlamaBackend {
 
   /// True for tokens that end the reply (end of turn, end of text).
   bool isEndOfGeneration(int token);
+
+  /// Whether [token] is a control token of the vocabulary, such as the turn markers of a chat
+  /// format.
+  bool isControl(int token);
 
   /// The UTF-8 bytes [token] adds to the reply text; control tokens add none. A character can
   /// span two tokens, so decode the bytes of a whole reply at once.
@@ -261,6 +275,41 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
   }
 
   @override
+  void saveReading(String path, List<int> tokens) {
+    _checkOpen();
+    final file = path.toNativeUtf8();
+    final ids = calloc<Int32>(tokens.length + 1);
+    try {
+      ids.asTypedList(tokens.length).setAll(0, tokens);
+      // Returns the bytes written, 0 when the file could not be written.
+      final written = _llama.llama_state_seq_save_file(_context, file.cast(), 0, ids, tokens.length);
+      if (written == 0) throw StateError('llama.cpp could not save the memory of ${tokens.length} tokens to $path.');
+    } finally {
+      calloc.free(ids);
+      calloc.free(file);
+    }
+  }
+
+  @override
+  List<int> restoreReading(String path) {
+    _checkOpen();
+    final file = path.toNativeUtf8();
+    final ids = calloc<Int32>(contextSize);
+    final count = calloc<Size>();
+    try {
+      // Returns the bytes read, 0 when the file is missing, cut short, of another format, holds
+      // more tokens than the context or does not fit the model.
+      final read = _llama.llama_state_seq_load_file(_context, file.cast(), 0, ids, contextSize, count);
+      if (read == 0) throw StateError('llama.cpp could not restore the memory from $path.');
+      return List<int>.of(ids.asTypedList(count.value));
+    } finally {
+      calloc.free(count);
+      calloc.free(ids);
+      calloc.free(file);
+    }
+  }
+
+  @override
   void startSampler({String? grammar}) {
     _checkOpen();
     _freeSampler();
@@ -296,6 +345,12 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
   bool isEndOfGeneration(int token) {
     _checkOpen();
     return _llama.llama_vocab_is_eog(_vocab, token);
+  }
+
+  @override
+  bool isControl(int token) {
+    _checkOpen();
+    return _llama.llama_vocab_is_control(_vocab, token);
   }
 
   @override

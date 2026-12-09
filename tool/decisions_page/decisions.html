@@ -1,0 +1,436 @@
+<title>Eudae decisions</title>
+<style>
+/* Layout: one column of question cards grouped by section. A waiting card shows its question, the options and a
+   comment box. An answered card folds to one line (title and chosen option) and opens again on a tap. A slim sticky
+   bar counts what is waiting and shows whether the last answer was saved. No external fonts or scripts. */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  --bg: #eef1ee; --sheet: #fbfcfa; --ink: #1b211d; --muted: #5d6860; --line: #d5dbd5;
+  --accent: #0f6e5c; --accent-ink: #ffffff; --accent-soft: #dcefe9;
+  --bad: #b23a2e; --chip: #e6ebe6;
+  --display: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: system-ui, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141815; --sheet: #1c211d; --ink: #e7ece7; --muted: #9aa69d; --line: #2f3731;
+    --accent: #56c2ab; --accent-ink: #0c1512; --accent-soft: #1d332d;
+    --bad: #ee8376; --chip: #262d28; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141815; --sheet: #1c211d; --ink: #e7ece7; --muted: #9aa69d; --line: #2f3731;
+  --accent: #56c2ab; --accent-ink: #0c1512; --accent-soft: #1d332d;
+  --bad: #ee8376; --chip: #262d28; color-scheme: dark;
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 12px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+.lede { max-width: 66ch; color: var(--muted); margin: 0 0 10px; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.jump a { color: var(--accent); font-weight: 700; text-decoration: none; padding-block: 4px; }
+.jump a:hover { text-decoration: underline; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; padding-block: 8px; font-size: 0.9rem; }
+#progress { font-weight: 700; font-variant-numeric: tabular-nums; }
+#saveState { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+#saveState.warn { color: var(--bad); }
+main { display: flex; flex-direction: column; gap: 28px; padding-block: 24px 64px; }
+#sections { display: flex; flex-direction: column; gap: 36px; }
+section { scroll-margin-top: 56px; }
+section > h2 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; margin: 0 0 12px; text-wrap: balance; }
+.count { font-family: var(--body); font-weight: 400; font-size: 0.9rem; color: var(--muted); margin-left: 10px; }
+.items { display: flex; flex-direction: column; gap: 14px; }
+.msg { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.msg.warn { border-color: var(--bad); }
+.msg p { margin: 0; max-width: 66ch; overflow-wrap: anywhere; }
+.item { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.item.answered { border-color: var(--accent); }
+.item > h3 { margin: 0; font: inherit; }
+button { font: inherit; color: inherit; }
+.summary { display: grid; grid-template-columns: 1.2em minmax(0, 1fr); column-gap: 6px; align-items: baseline; width: 100%; min-height: 48px; text-align: left; cursor: pointer; background: none; border: 0; border-radius: 10px; padding: 12px 16px; }
+.chev { grid-row: 1 / span 2; display: inline-block; color: var(--muted); font-size: 1.15rem; line-height: 1.3; }
+@media (prefers-reduced-motion: no-preference) { .chev { transition: transform 0.15s; } .pick { transition: border-color 0.15s, background-color 0.15s; } }
+.summary[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.ttl { font-family: var(--display); font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.ans { grid-column: 2; color: var(--accent); font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.ans:empty { display: none; }
+.detail { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.body p { margin: 0 0 8px; max-width: 66ch; overflow-wrap: anywhere; }
+.body p:last-child { margin-bottom: 0; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.evidence { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+th, td { text-align: left; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { font-weight: 700; color: var(--muted); }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.pick { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; min-height: 48px; text-align: left; cursor: pointer; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 10px; padding: 12px; }
+.pick:hover { border-color: var(--accent); }
+.pick:disabled { cursor: default; }
+.pick:disabled:hover { border-color: var(--line); }
+.pick[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pick:disabled[aria-pressed="true"]:hover { border-color: var(--accent); }
+.mark { width: 1.3em; height: 1.3em; margin-top: 0.1em; border: 2px solid var(--muted); border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; line-height: 1; }
+.pick[aria-pressed="true"] .mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pick[aria-pressed="true"] .mark::after { content: "\2713"; }
+.pick-text { min-width: 0; }
+.pick-label { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; overflow-wrap: anywhere; }
+.pick-detail { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; overflow-wrap: anywhere; }
+.tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: var(--chip); border-radius: 999px; padding: 1px 9px; }
+.comment { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.comment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.note.warn { color: var(--bad); }
+textarea { font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 3.2em; resize: vertical; }
+textarea:disabled { opacity: 0.7; }
+.small { cursor: pointer; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 16px; min-height: 40px; font-weight: 700; }
+.small:hover { border-color: var(--accent); }
+#closedToggle { align-self: flex-start; }
+#closed-area > h2 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; margin: 0 0 12px; }
+button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) { h1 { font-size: 1.55rem; } }
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<header class="top"><div class="wrap">
+  <h1>Eudae decisions</h1>
+  <p class="lede">Every open question waits here. Tap an option to answer, and add a comment if you want to. Answers save as you tap, so you can stop and come back. Your engineer reads them from this page.</p>
+  <nav class="jump" id="jump" aria-label="Sections" hidden></nav>
+</div></header>
+<div class="bar"><div class="wrap">
+  <span id="progress">Loading…</span>
+  <span id="saveState" role="status" aria-live="polite">Connecting…</span>
+</div></div>
+<main class="wrap">
+  <div class="msg" id="message" role="status" hidden>
+    <p id="messageText"></p>
+    <button type="button" class="small" id="retry">Try again</button>
+  </div>
+  <div id="sections"></div>
+  <button type="button" class="small" id="closedToggle" aria-expanded="false" aria-controls="closed-area" hidden>Show closed</button>
+  <section id="closed-area" hidden>
+    <h2>Closed</h2>
+    <div class="items" id="closed-items"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var LOCAL_KEY = "eudae-decisions-unsent";   // answers whose last write failed; kept only until they are written
+  var TIMEOUT_MS = 10000;
+
+  function bare() { return Object.create(null); }
+  var db = null, items = [], closedItems = [], sectionViews = [];
+  var answers = bare();      // item id -> {choice, comment, at}: what the page shows now, including unsaved edits
+  var written = bare();      // item id -> {choice, comment}: what the database last confirmed
+  var saving = bare(), dirty = bare();   // one write at a time per document
+  var views = bare(), expanded = bare();
+  var showClosed = false, loadToken = 0, wired = false;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function str(v) { return typeof v === "string" ? v : ""; }
+  function cell(v) { return v == null ? "" : String(v); }
+  function reason(err) { var m = err && err.message ? String(err.message) : (err ? String(err) : "unknown error"); return m.length > 160 ? m.slice(0, 157) + "…" : m; }
+  function byOrder(a, b) { return (a.order - b.order) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }
+
+  // ---- browser storage: only a safety net for answers whose write failed -------------------------------------
+  function readUnsent() { try { var v = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
+  function writeUnsent(m) { try { if (Object.keys(m).length) localStorage.setItem(LOCAL_KEY, JSON.stringify(m)); else localStorage.removeItem(LOCAL_KEY); } catch (e) { /* storage may be blocked */ } }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function markUnsent(id, data) { var m = readUnsent(); m[id] = data; writeUnsent(m); }
+  function clearUnsent(id) { var m = readUnsent(); if (has(m, id)) { delete m[id]; writeUnsent(m); } }
+
+  // ---- status line and message box -----------------------------------------------------------------------------
+  function status(text, warn) { var s = $("saveState"); s.textContent = text; s.classList.toggle("warn", !!warn); }
+  function showMessage(text, buttonLabel, warn) {
+    $("messageText").textContent = text;
+    var b = $("retry"); b.hidden = !buttonLabel; if (buttonLabel) b.textContent = buttonLabel;
+    var m = $("message"); m.classList.toggle("warn", !!warn); m.hidden = false;
+  }
+  function hideMessage() { $("message").hidden = true; }
+
+  // ---- reading what the database holds -------------------------------------------------------------------------
+  function docsOf(snap) {
+    var out = [];
+    if (!snap) return out;
+    if (snap.docs && snap.docs.length) { for (var i = 0; i < snap.docs.length; i++) out.push({ id: snap.docs[i].id, data: snap.docs[i].data() || {} }); }
+    else if (!snap.docs && typeof snap.forEach === "function") snap.forEach(function (d) { out.push({ id: d.id, data: d.data() || {} }); });
+    return out;
+  }
+  function normaliseItem(id, d) {
+    var options = (Array.isArray(d.options) ? d.options : []).filter(function (o) { return o && typeof o.key === "string" && o.key; })
+      .map(function (o) { return { key: o.key, label: str(o.label) || o.key, detail: str(o.detail) }; });
+    var body = Array.isArray(d.body) ? d.body.map(str).filter(Boolean) : (str(d.body) ? [str(d.body)] : []);
+    var table = null;
+    if (d.table && Array.isArray(d.table.head) && Array.isArray(d.table.rows)) {
+      table = { head: d.table.head.map(cell), rows: d.table.rows.filter(Array.isArray).map(function (r) { return r.map(cell); }) };
+    }
+    return {
+      id: id, order: typeof d.order === "number" && isFinite(d.order) ? d.order : 1e9, section: str(d.section) || "Other",
+      title: str(d.title) || id, body: body, table: table, options: options, recommended: str(d.recommended) || null,
+      added: str(d.added), closed: d.status === "closed", startedAnswered: false
+    };
+  }
+  function normaliseAnswer(d) {
+    d = d || {};
+    return { choice: typeof d.choice === "string" && d.choice ? d.choice : null, comment: str(d.comment), at: str(d.at) };
+  }
+  async function fetchAll() {
+    var found = window.claude && typeof window.claude.use === "function" ? await window.claude.use("db") : null;
+    if (!found) return null;
+    var snaps = await Promise.all([found.collection("items").get(), found.collection("answers").get()]);
+    return { db: found, items: docsOf(snaps[0]), answers: docsOf(snaps[1]) };
+  }
+
+  // ---- answer state ------------------------------------------------------------------------------------------------
+  function entry(id) { if (!answers[id]) answers[id] = { choice: null, comment: "", at: "" }; return answers[id]; }
+  function isAnswered(id) { var a = answers[id]; return !!(a && a.choice); }
+  function needsSave(id) {
+    var a = answers[id] || { choice: null, comment: "" }, w = written[id] || { choice: null, comment: "" };
+    return a.choice !== w.choice || a.comment !== w.comment;
+  }
+
+  // ---- drawing -------------------------------------------------------------------------------------------------------
+  function buildTable(t) {
+    var wrap = el("div", "evidence"), table = el("table"), thead = el("thead"), tr = el("tr");
+    t.head.forEach(function (h) { var th = el("th", null, h); th.scope = "col"; tr.appendChild(th); });
+    thead.appendChild(tr); table.appendChild(thead);
+    var tb = el("tbody");
+    t.rows.forEach(function (r) { var row = el("tr"); r.forEach(function (c) { row.appendChild(el("td", null, c)); }); tb.appendChild(row); });
+    table.appendChild(tb); wrap.appendChild(table); return wrap;
+  }
+
+  function buildItem(item) {
+    var id = item.id;
+    var art = el("article", "item"); art.id = "item-" + id;
+    var h = el("h3");
+    var toggle = el("button", "summary"); toggle.type = "button"; toggle.setAttribute("aria-controls", "detail-" + id);
+    var chev = el("span", "chev", "▸"); chev.setAttribute("aria-hidden", "true");
+    var ans = el("span", "ans");
+    toggle.appendChild(chev); toggle.appendChild(el("span", "ttl", item.title)); toggle.appendChild(ans);
+    h.appendChild(toggle); art.appendChild(h);
+
+    var detail = el("div", "detail"); detail.id = "detail-" + id;
+    var meta = [];
+    if (item.closed) meta.push(item.section);
+    if (item.added) meta.push("Added " + item.added);
+    if (meta.length) detail.appendChild(el("p", "hint", meta.join(" · ")));
+    if (item.body.length) { var body = el("div", "body"); item.body.forEach(function (p) { body.appendChild(el("p", null, p)); }); detail.appendChild(body); }
+    if (item.table) detail.appendChild(buildTable(item.table));
+
+    var group = el("div", "choices"); group.setAttribute("role", "group"); group.setAttribute("aria-label", "Options for: " + item.title);
+    var picks = [];
+    item.options.forEach(function (o) {
+      var b = el("button", "pick"); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.disabled = item.closed;
+      var mark = el("span", "mark"); mark.setAttribute("aria-hidden", "true");
+      var txt = el("span", "pick-text"), line = el("span", "pick-label");
+      line.appendChild(el("strong", null, o.label));
+      if (o.key === item.recommended) line.appendChild(el("span", "tag", "suggested"));
+      txt.appendChild(line);
+      if (o.detail) txt.appendChild(el("span", "pick-detail", o.detail));
+      b.appendChild(mark); b.appendChild(txt);
+      b.addEventListener("click", function () {
+        var a = entry(id); a.choice = a.choice === o.key ? null : o.key;
+        expanded[id] = true; paint(id); save(id);
+      });
+      picks.push({ key: o.key, label: o.label, btn: b }); group.appendChild(b);
+    });
+    detail.appendChild(group);
+
+    var comment = el("div", "comment");
+    var ta = el("textarea"); ta.rows = 2; ta.placeholder = "Comment (optional)"; ta.setAttribute("aria-label", "Comment on: " + item.title); ta.disabled = item.closed;
+    ta.addEventListener("input", function () { entry(id).comment = ta.value; setNote(id, needsSave(id) ? "Not saved yet" : ""); });
+    ta.addEventListener("blur", function () { saveIfChanged(id, false); });
+    comment.appendChild(ta);
+    var note = el("span", "hint note");
+    if (!item.closed) {
+      var row = el("div", "comment-row");
+      var sb = el("button", "small", "Save"); sb.type = "button"; sb.setAttribute("aria-label", "Save comment on: " + item.title);
+      sb.addEventListener("click", function () { saveIfChanged(id, true); });
+      row.appendChild(sb); row.appendChild(note); comment.appendChild(row);
+    }
+    detail.appendChild(comment);
+    art.appendChild(detail);
+
+    expanded[id] = !item.closed && !item.startedAnswered;
+    toggle.addEventListener("click", function () { expanded[id] = !expanded[id]; paintItem(id); });
+    views[id] = { item: item, art: art, toggle: toggle, detail: detail, ans: ans, ta: ta, note: note, picks: picks };
+    paintItem(id);
+    return art;
+  }
+
+  function setNote(id, text, warn) { var v = views[id]; if (!v) return; v.note.textContent = text; v.note.classList.toggle("warn", !!warn); }
+
+  function paintItem(id) {
+    var v = views[id]; if (!v) return;
+    var a = answers[id] || { choice: null, comment: "" }, label = null;
+    v.picks.forEach(function (p) { var on = a.choice === p.key; if (on) label = p.label; p.btn.setAttribute("aria-pressed", String(on)); });
+    if (a.choice && label === null) label = a.choice;
+    var parts = [];
+    if (v.item.closed) parts.push("Closed");
+    if (a.choice) parts.push("Answer: " + label + (a.comment ? " (with a comment)" : ""));
+    else if (v.item.closed) parts.push("No answer");
+    else if (a.comment) parts.push("Comment only, no option chosen");
+    v.ans.textContent = parts.join(" · ");
+    v.art.classList.toggle("answered", !!a.choice);
+    var open = !!expanded[id];
+    v.toggle.setAttribute("aria-expanded", String(open)); v.detail.hidden = !open;
+    if (document.activeElement !== v.ta && v.ta.value !== a.comment) v.ta.value = a.comment;
+  }
+  function paint(id) { paintItem(id); count(); }
+
+  function count() {
+    var waiting = 0, answered = 0;
+    items.forEach(function (it) { if (it.closed) return; if (isAnswered(it.id)) answered++; else waiting++; });
+    $("progress").textContent = waiting + " waiting · " + answered + " answered";
+    sectionViews.forEach(function (s) {
+      var w = 0; s.items.forEach(function (it) { if (!isAnswered(it.id)) w++; });
+      s.count.textContent = w ? w + " waiting" : "all answered";
+    });
+    var btn = $("closedToggle"), n = closedItems.length;
+    btn.hidden = n === 0;
+    btn.textContent = (showClosed ? "Hide closed" : "Show closed") + " (" + n + ")";
+    btn.setAttribute("aria-expanded", String(showClosed));
+    $("closed-area").hidden = !(showClosed && n);
+  }
+
+  // Waiting items first, answered ones after them (as they stood when the page loaded, so a card does not jump
+  // away from under a tap); sections that still have something waiting come first; everything in `order`.
+  function render() {
+    var root = $("sections"), jump = $("jump"), closedRoot = $("closed-items");
+    root.textContent = ""; jump.textContent = ""; closedRoot.textContent = "";
+    views = bare(); expanded = bare(); sectionViews = [];
+    var open = items.filter(function (i) { return !i.closed; });
+    closedItems = items.filter(function (i) { return i.closed; });
+
+    var groups = bare(), list = [];
+    open.forEach(function (it) {
+      var g = groups[it.section];
+      if (!g) { g = groups[it.section] = { name: it.section, items: [], min: it.order, waiting: false }; list.push(g); }
+      it.startedAnswered = isAnswered(it.id);
+      g.items.push(it);
+      if (it.order < g.min) g.min = it.order;
+      if (!it.startedAnswered) g.waiting = true;
+    });
+    list.sort(function (a, b) {
+      return (a.waiting ? 0 : 1) - (b.waiting ? 0 : 1) || a.min - b.min || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    });
+    list.forEach(function (g, n) {
+      g.items.sort(function (a, b) { return (a.startedAnswered ? 1 : 0) - (b.startedAnswered ? 1 : 0) || byOrder(a, b); });
+      var sec = el("section"); sec.id = "sec-" + n;
+      var h2 = el("h2"), cnt = el("span", "count");
+      h2.appendChild(el("span", null, g.name)); h2.appendChild(cnt); sec.appendChild(h2);
+      var wrap = el("div", "items");
+      g.items.forEach(function (it) { wrap.appendChild(buildItem(it)); });
+      sec.appendChild(wrap); root.appendChild(sec);
+      var link = el("a", null, g.name); link.href = "#sec-" + n; jump.appendChild(link);
+      sectionViews.push({ items: g.items, count: cnt });
+    });
+    if (list.length > 1) jump.insertBefore(el("span", "hint", "Jump to:"), jump.firstChild);
+    jump.hidden = list.length < 2;
+    closedItems.sort(byOrder).forEach(function (it) { closedRoot.appendChild(buildItem(it)); });
+  }
+
+  // ---- saving: one write at a time per document, immediately on a tap, on blur and on Save for the comment ------
+  function saveIfChanged(id, explicit) {
+    if (needsSave(id)) { save(id); return; }
+    if (explicit && !saving[id]) { status("Already saved."); setNote(id, "Saved"); }
+  }
+  function save(id) {
+    if (!db) { status("Not saved: the database could not be reached.", true); setNote(id, "Not saved", true); return; }
+    if (saving[id]) { dirty[id] = true; return; }
+    var a = entry(id), sent = { choice: a.choice, comment: a.comment, at: new Date().toISOString() };
+    saving[id] = true; status("Saving…"); setNote(id, "Saving…");
+    var write;
+    try { write = Promise.resolve(db.collection("answers").doc(id).set(sent)); } catch (e) { write = Promise.reject(e); }
+    write.then(function () {
+      written[id] = { choice: sent.choice, comment: sent.comment }; entry(id).at = sent.at;
+      if (!needsSave(id)) clearUnsent(id);
+      status("Saved.");
+      setNote(id, needsSave(id) ? "Not saved yet" : "Saved");
+    }, function (err) {
+      markUnsent(id, sent);
+      status("Could not save: " + reason(err) + ". Your answer is kept in this browser; tap again to retry.", true);
+      setNote(id, "Not saved", true);
+    }).then(function () {
+      saving[id] = false;
+      if (dirty[id]) { dirty[id] = false; if (needsSave(id)) save(id); }
+    }, function () { saving[id] = false; });
+  }
+
+  // ---- loading -------------------------------------------------------------------------------------------------------
+  function restoreUnsent() {
+    var kept = readUnsent(), again = [], changed = false;
+    items.forEach(function (it) {
+      if (!has(kept, it.id)) return;
+      var mine = normaliseAnswer(kept[it.id]), cur = answers[it.id];
+      if (!it.closed && (!cur || mine.at > cur.at)) {
+        answers[it.id] = mine;
+        if (needsSave(it.id)) { again.push(it.id); return; }
+      }
+      delete kept[it.id]; changed = true;
+    });
+    if (changed) writeUnsent(kept);
+    return again;
+  }
+  function clearScreen() {
+    db = null; items = []; answers = bare(); written = bare(); saving = bare(); dirty = bare();
+    render(); count();
+  }
+  function unavailable() {
+    clearScreen();
+    $("progress").textContent = "No questions to show";
+    status("Not connected.", true);
+    showMessage("The database could not be reached, so no questions can be shown. Tap Try again, or open the page again later.", "Try again", true);
+  }
+  function failed(err) {
+    clearScreen();
+    $("progress").textContent = "No questions to show";
+    status("Could not load.", true);
+    if (err && err.message === "timeout") showMessage("The database did not answer within 10 seconds, so no questions can be shown. Check the connection, then tap Try again.", "Try again", true);
+    else showMessage("The questions could not be loaded (" + reason(err) + "). Tap Try again.", "Try again", true);
+  }
+  function show(result) {
+    db = result.db;
+    items = result.items.map(function (d) { return normaliseItem(d.id, d.data); });
+    answers = bare(); written = bare(); saving = bare(); dirty = bare();
+    result.answers.forEach(function (d) {
+      var a = normaliseAnswer(d.data); answers[d.id] = a; written[d.id] = { choice: a.choice, comment: a.comment };
+    });
+    var again = restoreUnsent();
+    render(); count();
+    if (!items.some(function (i) { return !i.closed; })) showMessage("Nothing is waiting. New questions appear here when your engineer adds them.", "Check again", false);
+    if (again.length) status("Connected. Saving answers that were not saved earlier…");
+    else status("Connected. Answers save as you tap.");
+    again.forEach(save);
+  }
+  function load() {
+    var token = ++loadToken, timer = null;
+    hideMessage(); status("Connecting…"); $("progress").textContent = "Loading…";
+    var timeout = new Promise(function (resolve, reject) { timer = setTimeout(function () { reject(new Error("timeout")); }, TIMEOUT_MS); });
+    Promise.race([fetchAll(), timeout]).then(function (result) {
+      clearTimeout(timer);
+      if (token !== loadToken) return;
+      if (!result) unavailable(); else show(result);
+    }, function (err) {
+      clearTimeout(timer);
+      if (token !== loadToken) return;
+      failed(err);
+    });
+  }
+
+  function start() {
+    if (!wired) {
+      wired = true;
+      $("retry").addEventListener("click", load);
+      $("closedToggle").addEventListener("click", function () { showClosed = !showClosed; count(); });
+    }
+    load();
+  }
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start();
+})();
+</script>

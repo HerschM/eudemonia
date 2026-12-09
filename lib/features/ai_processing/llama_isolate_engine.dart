@@ -6,10 +6,13 @@ import 'cpu_thread_policy.dart';
 import 'llm_generation_loop.dart';
 import 'llm_service.dart';
 import 'native/llama_backend.dart';
+import 'prompt_reading_store.dart';
 
 /// [LlmEngine] that owns a [NativeLlamaBackend] and its [LlmGenerationLoop] on one long-lived
 /// worker isolate. The loop returns to the worker's event loop after every prompt chunk and every
-/// generated token, so stop and dispose take effect within one of them.
+/// generated token, so stop and dispose take effect within one of them. With
+/// [LLMConfig.promptReadingsDirectory] set, the worker also gives the loop a [PromptReadingStore]
+/// for this model, context and app build; all its file work happens on the worker.
 class LlamaIsolateEngine implements LlmEngine {
   static const Duration disposeTimeout = Duration(seconds: 5);
 
@@ -67,6 +70,10 @@ class LlamaIsolateEngine implements LlmEngine {
         config.kvCacheMaxSize,
         config.promptChunkTokens,
         config.reusePromptPrefix,
+        config.promptReadingsDirectory,
+        config.promptReadingMinTokens,
+        config.promptReadingsMaxBytes,
+        config.promptReadingsBuildTag,
       ]);
       final error = await loaded.future.timeout(config.modelLoadTimeout);
       if (error != null) throw Exception('The language model failed to load: $error');
@@ -98,6 +105,8 @@ class LlamaIsolateEngine implements LlmEngine {
       case _Reply.disposed:
         final ack = _disposeAck;
         if (ack != null && !ack.isCompleted) ack.complete();
+      case _Reply.warning:
+        _logger?.warning('[LLMService] ${reply[1]}');
     }
   }
 
@@ -127,6 +136,15 @@ class LlamaIsolateEngine implements LlmEngine {
     final session = _current = _IsolatePromptSession(id, () => commands.send(<Object?>[_Op.stop.index, id]));
     commands.send(<Object?>[_Op.prompt.index, id, prompt, maxOutputTokens, grammar]);
     return session;
+  }
+
+  @override
+  void setFixedPromptStarts(Set<String> starts) {
+    final commands = _commands;
+    if (commands == null || _isolate == null) {
+      throw StateError('LlamaIsolateEngine.setFixedPromptStarts called before load.');
+    }
+    commands.send(<Object?>[_Op.fixedStarts.index, starts.toList()]);
   }
 
   @override
@@ -199,13 +217,14 @@ class _IsolatePromptSession implements LlmPromptSession {
   }
 }
 
-enum _Op { load, prompt, stop, dispose }
+enum _Op { load, prompt, stop, dispose, fixedStarts }
 
 /// Sent to the worker by the Dart VM when the isolate that owns it exits without disposing (the
 /// Flutter engine was destroyed). A plain string: exit-listener responses must be simple values.
 const String llamaOwnerGone = 'llama-owner-gone';
 
-enum _Reply { loaded, done, disposed }
+/// [warning] carries one line for the log: a kept reading that could not be saved or restored.
+enum _Reply { loaded, done, disposed, warning }
 
 /// Worker isolate: owns the backend and the loop, one prompt at a time. The thread counts are
 /// chosen again before every prompt because the allowed cores change with the app's state.
@@ -239,6 +258,7 @@ void _llamaWorkerMain(SendPort replies) {
           stopped: r.stopped,
           promptTokens: r.promptTokens,
           reusedPromptTokens: r.reusedPromptTokens,
+          restoredPromptTokens: r.restoredPromptTokens,
           outputTokens: r.outputTokens,
           readMs: r.readMs,
           writeMs: r.writeMs,
@@ -277,7 +297,33 @@ void _llamaWorkerMain(SendPort replies) {
             contextSize: request[3] as int,
             batchSize: request[4] as int,
           );
-          loop = LlmGenerationLoop(loaded, reusePromptPrefix: request[5] as bool);
+          void warn(String message) => replies.send(<Object?>[_Reply.warning.index, message]);
+          final readingsDirectory = request[6] as String?;
+          PromptReadingStore? readings;
+          if (readingsDirectory != null) {
+            // Without the store the model works as before, so its failure does not fail the load.
+            try {
+              readings = PromptReadingStore(
+                root: readingsDirectory,
+                modelKey: PromptReadingStore.modelKeyFor(
+                  modelPath: request[2] as String,
+                  contextSize: loaded.contextSize,
+                  chunkTokens: loaded.batchSize,
+                  buildTag: request[9] as String,
+                ),
+                maxBytes: request[8] as int,
+              );
+            } catch (e) {
+              warn('Readings of fixed prompt starts are not kept for this load: $e');
+            }
+          }
+          loop = LlmGenerationLoop(
+            loaded,
+            reusePromptPrefix: request[5] as bool,
+            readings: readings,
+            readingMinTokens: request[7] as int,
+            onWarning: warn,
+          );
           replies.send(<Object?>[_Reply.loaded.index, null]);
         } catch (e) {
           replies.send(<Object?>[_Reply.loaded.index, e.toString()]);
@@ -294,6 +340,9 @@ void _llamaWorkerMain(SendPort replies) {
             .whenComplete(() => runningId = null);
       case _Op.stop:
         if (runningId != null && runningId == request[1]) stopRequested = true;
+      case _Op.fixedStarts:
+        // Read by the loop when a prompt starts; a prompt in progress keeps the ones it began with.
+        loop?.setFixedPromptStarts((request[1] as List<dynamic>).cast<String>().toSet());
       case _Op.dispose:
         stopRequested = true;
         await running;

@@ -28,6 +28,10 @@ String folderDefaultStyle(List<FolderDefinition> folders, String name) {
 /// The folder that always exists, always last, for text that fits no other folder.
 const String uncategorizedFolderName = 'Uncategorized';
 
+/// The name of the default folder for how the speaker feels (see [defaultFolders]); its notes are
+/// diary entries.
+const String journalFolderName = 'Journal';
+
 /// The folders offered to the model when organising thoughts until the user changes them.
 /// Order is the order shown in the prompt.
 const List<FolderDefinition> defaultFolders = [
@@ -42,8 +46,10 @@ const List<FolderDefinition> defaultFolders = [
         'places and things to remember.',
   ),
   FolderDefinition(
-    name: 'Journal',
+    name: journalFolderName,
     description: 'how the speaker feels; mood, sleep, health, exercise, reflections on the day.',
+    // User decision 2026-12-07 (`b-journal`): the notes of the Journal folder are diary entries.
+    defaultStyleId: 'journal',
   ),
   FolderDefinition(
     name: 'Uncategorized',

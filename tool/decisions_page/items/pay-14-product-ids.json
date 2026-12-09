@@ -1,0 +1,32 @@
+{
+  "order": 114,
+  "section": "Payment",
+  "title": "Permanent names for the products in Google Play",
+  "body": [
+    "Each product in Google Play has an id, and the ids are permanent: once created, they cannot be changed. This question also covers the paid plan's name.",
+    "The proposal is below."
+  ],
+  "table": {
+    "head": ["What it is", "Proposed id"],
+    "rows": [
+      ["The one-time lifetime purchase", "synthesis_unlimited_lifetime"],
+      ["The subscription", "synthesis_unlimited"],
+      ["The subscription's base plan", "monthly"]
+    ]
+  },
+  "options": [
+    {
+      "key": "agree",
+      "label": "Use these names",
+      "detail": "synthesis_unlimited_lifetime, synthesis_unlimited and the base plan monthly."
+    },
+    {
+      "key": "change",
+      "label": "Choose different names",
+      "detail": "Write the names you want, including the plan's name, in the comment."
+    }
+  ],
+  "recommended": "agree",
+  "added": "2026-12-08",
+  "status": "open"
+}

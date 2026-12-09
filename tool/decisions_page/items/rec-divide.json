@@ -1,0 +1,37 @@
+{
+  "order": 10,
+  "section": "Notes",
+  "title": "One recording about two things: how far to go",
+  "body": [
+    "You decided that a recording which talks about two matters should be divided between two notes. The question now is how far to go with that, and when.",
+    "We measured it on 48 invented recordings that switch subject and 78 that do not. The best method asks the model, sentence by sentence, whether the next sentence is still the same matter. It keeps only parts of at least two sentences and 25 words, and asks again to confirm each cut. With it, 46 of 63 switches were found.",
+    "The cost is about 5 to 8 extra questions for every recording of 40 words or more. That is roughly one to one and a half minutes of extra processing each, on the phone with the screen off. It also needs a change to stored data, because one recording would belong to two notes. Deleting, editing and moving a thought out would all have to handle parts."
+  ],
+  "table": {
+    "head": ["Method", "Divided exactly right (of 48)", "Single-subject recordings wrongly cut (of 78)"],
+    "rows": [
+      ["Sentence by sentence, then confirm each cut (best)", "34 (71%)", "5 (6%)"],
+      ["The same, without the confirming question", "39 (81%)", "19 (24%)"]
+    ]
+  },
+  "options": [
+    {
+      "key": "later",
+      "label": "After launch",
+      "detail": "Ship everything else first. Build this as its own piece when the rest is stable."
+    },
+    {
+      "key": "now",
+      "label": "Build it for launch",
+      "detail": "Accept the extra processing time and about 6% wrongly cut recordings. Adds several days of work, as an estimate."
+    },
+    {
+      "key": "drop",
+      "label": "Leave recordings whole",
+      "detail": "A recording stays on one note. You can move a thought out by hand."
+    }
+  ],
+  "recommended": "later",
+  "added": "2026-12-08",
+  "status": "open"
+}

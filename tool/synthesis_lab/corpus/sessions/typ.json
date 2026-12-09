@@ -1,0 +1,493 @@
+[
+  {
+    "id": "typ-001",
+    "group": "typed",
+    "speaker": "maya",
+    "start": "2026-10-20T12:40:00",
+    "about": "At lunch Maya pastes the estate agent's confirmation for a Saturday flat viewing, says aloud that she will go without Tom, then types the questions to ask. Tests keeping address, time and phone number from a pasted message, in a typed, spoken, typed mix.",
+    "watch": "The pasted confirmation carries what matters: Flat 3, 41 Ashgrove Road, Saturday the 24th at 10.15, Dani, and the agent's number. The damp patch is something to photograph, and the typed questions are for Dani, not facts about the flat.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "pasted from the agent:\nHi Maya, confirming Sat 24th at 10.15 for Flat 3, 41 Ashgrove Road, London E8 4QT. Ask for Dani on arrival & bring photo ID. Any problems call 020 7946 0318. Whitlock & Rae", "folder": ["Personal"], "note": "A"},
+      {"n": 2, "at": 20, "kind": "voice", "text": "Tom can't do Saturday, he's got the football thing, but I'm not pushing the viewing back, the agent said this one has had loads of interest. So I'll go on my own and take photos of the bathroom, and of that damp patch they mentioned in the listing.", "folder": ["Personal"], "note": "A"},
+      {"n": 3, "at": 120, "kind": "typed", "text": "qs for dani:\n- service charge + ground rent??\n- how many yrs left on the lease\n- any plans for the roof 🤞\n- wether the carpets stay\n- council tax band", "folder": ["Personal"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["41 Ashgrove Road"]},
+      {"n": 1, "any": ["E8 4QT"]},
+      {"n": 1, "any": ["10.15", "10:15", "quarter past ten"]},
+      {"n": 1, "any": ["Dani"]},
+      {"n": 1, "any": ["020 7946 0318"]},
+      {"n": 1, "any": ["24th", "Saturday the 24th"]},
+      {"n": 2, "any": ["on my own", "by myself"]},
+      {"n": 2, "any": ["damp patch"]},
+      {"n": 3, "any": ["service charge"]},
+      {"n": 3, "any": ["lease"]},
+      {"n": 3, "any": ["council tax band"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-002",
+    "group": "typed",
+    "speaker": "maya",
+    "start": "2026-09-15T08:25:00",
+    "about": "One typed line over breakfast: ring the dentist tomorrow about a filling before reception shuts. A session of a single typed line with an abbreviation, a typo and a phone number.",
+    "watch": "A careless note drops the phone number or the closing time, or turns a reminder to ring into a booked appointment.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "ring dentist tmrw re the filling, recpetion shuts at 5 - 020 7946 0871", "folder": ["Personal"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["020 7946 0871"]},
+      {"n": 1, "any": ["dentist"]},
+      {"n": 1, "any": ["filling"]},
+      {"n": 1, "any": ["shuts at 5", "closes at 5", "5pm", "five"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-003",
+    "group": "typed",
+    "speaker": "maya",
+    "start": "2026-11-03T16:10:00",
+    "about": "A client's feedback is pasted in with the prototype link, Maya answers it aloud, then types her list for Friday. All one Work matter in three thoughts, typed, spoken, typed.",
+    "watch": "The 2pm cut-off is Gwen's request and goes to Ravi, while the logo ratio is Maya's own quick fix. The prototype link must be kept exactly, and the list must not make Ravi responsible for both.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "pemberton tea - feedback from gwen\n\"Hi Maya, love the new checkout! Two things: our logo looks squashed on mobile, and can the delivery picker only offer next day delivery if the order is in before 2pm? Thanks, Gwen\"\nproto: https://www.figma.com/proto/Qm7xK2tVb9/pemberton-checkout-v3", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 20, "kind": "voice", "text": "So the logo thing is a quick fix, I just exported it with the wrong ratio, but the 2pm cut off is a proper question for Ravi, whether it can come from the shop settings or whether it's hard coded.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 90, "kind": "typed", "text": "to do before fri\n- fix logo ratio on <375px screens\n- picker cutoff 2pm (ask ravi)\n- new icons to dev asap\n- send gwen the v3 link w/ comments on\n- update the handof doc", "folder": ["Work"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Pemberton"]},
+      {"n": 1, "any": ["Gwen"]},
+      {"n": 1, "any": ["https://www.figma.com/proto/Qm7xK2tVb9/pemberton-checkout-v3", "figma.com/proto/Qm7xK2tVb9/pemberton-checkout-v3"]},
+      {"n": 1, "any": ["2pm", "2 pm", "14:00"]},
+      {"n": 2, "any": ["Ravi"]},
+      {"n": 2, "any": ["hard coded", "hard-coded"]},
+      {"n": 3, "any": ["375px", "375 px"]},
+      {"n": 3, "any": ["fri", "Friday"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-004",
+    "group": "typed",
+    "speaker": "arjun",
+    "start": "2026-10-09T22:10:00",
+    "about": "Arjun pastes the placement cell's notice for a company aptitude test, talks through his revision plan, then types the revision list. Typed, spoken, typed, one matter.",
+    "watch": "The notice holds the facts: Bharat Gears Ltd, 14 Oct at 10 AM, Seminar Hall 2, registration by 12 Oct at the exact link. Rohan is only the source of notes on strength of materials.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "pasted from placement cell:\nDear students, aptitude test for Bharat Gears Ltd on 14 Oct, 10 AM, Seminar Hall 2. Carry college ID and 2 passport photos. Register by 12 Oct at https://placements.sahyadri-tech.edu.in/register/bgl26", "folder": ["Work", "Personal"], "note": "A"},
+      {"n": 2, "at": 25, "kind": "voice", "text": "The test is on 14th October only and still I am not finished with thermodynamics revision, yaar. Tomorrow I am doing gear trains and the numericals, and I have to ask Rohan for his notes on strength of materials, he is having very neat handwriting, na.", "folder": ["Work", "Personal"], "note": "A"},
+      {"n": 3, "at": 100, "kind": "typed", "text": "revise list\n- gear trains numericals\n- thermo 2nd law\n- mohr circle (rohan's notes)\n- strenght of materials\n- aptitude, rs agarwal ch 4-8\n- photos x2 pls dont forget", "folder": ["Work", "Personal"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Bharat Gears"]},
+      {"n": 1, "any": ["14 Oct"]},
+      {"n": 1, "any": ["10 AM", "10am", "10:00"]},
+      {"n": 1, "any": ["Seminar Hall 2"]},
+      {"n": 1, "any": ["12 Oct"]},
+      {"n": 1, "any": ["https://placements.sahyadri-tech.edu.in/register/bgl26", "placements.sahyadri-tech.edu.in/register/bgl26"]},
+      {"n": 2, "any": ["Rohan"]},
+      {"n": 3, "any": ["mohr circle"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-005",
+    "group": "typed",
+    "speaker": "arjun",
+    "start": "2026-09-28T17:45:00",
+    "about": "Arjun notes how to reach a professor for a recommendation letter, types the polite request in full sentences, then adds an unrelated reminder to return lab equipment. Two matters, all typed.",
+    "watch": "The multimeter and Mr Kamble's fine have nothing to do with the recommendation letter. The professor's email address, room number and the 'not Wednesday' rule must survive.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "LOR - prof deshmukh\nmail: s.deshmukh@sahyadri-tech.edu.in\nroom 214 mech dept, free after 3 (not wed)\ntake CV + marks card, he will ask abt project", "folder": ["Work", "Personal"], "note": "A"},
+      {"n": 2, "at": 30, "kind": "typed", "text": "Dear Sir, I hope you are doing well. I am a final year mechanical student and I attended your Thermodynamics course in second year. I am applying to a few companies through campus placement and would be grateful if you could write a letter of recommendation for me. I can come to your office any day after 3 pm. Thank you for your time. Regards, Arjun", "folder": ["Work", "Personal"], "note": "A"},
+      {"n": 3, "at": 90, "kind": "typed", "text": "return the multimeter to mr kamble (mech lab) b4 fri or 200 rs fine, sid already got fined once", "folder": ["Personal"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Deshmukh"]},
+      {"n": 1, "any": ["s.deshmukh@sahyadri-tech.edu.in"]},
+      {"n": 1, "any": ["room 214"]},
+      {"n": 1, "any": ["marks card"]},
+      {"n": 2, "any": ["letter of recommendation"]},
+      {"n": 2, "any": ["Thermodynamics"]},
+      {"n": 3, "any": ["multimeter"]},
+      {"n": 3, "any": ["Kamble"]},
+      {"n": 3, "any": ["200 rs", "200 rupees"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-006",
+    "group": "typed",
+    "speaker": "sam",
+    "start": "2026-09-23T14:20:00",
+    "about": "A gym owner's pilot offer is pasted in, Sam reacts aloud (first business customer, dashboard not built), then types his prep list for the call. Typed, spoken, typed.",
+    "watch": "Phone number and email address of Tanya Reyes at Iron Oak Gym must stay exact. Jo's three-week estimate is for the group dashboards, which Sam must not promise before she sizes them.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "from tanya reyes @ iron oak gym (round rock):\nHi Sam, Tanya here. We have about 40 members who would try your app as a pilot if the price is right. Could we do a call Tue 3pm? My cell is 512-555-0134 or tanya@ironoakgym.com", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 25, "kind": "voice", "text": "First gym, like an actual business customer, which is exciting, and honestly I'm not sure the app can do group dashboards yet. Jo says it's about three weeks of work, so basically all of October.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 80, "kind": "typed", "text": "prep for tue call\n- what do they want to see? who skipped workouts?\n- price idea $4 per member/mo\n- how do they track members now (spreadsheet??)\n- dont promise the dashboard b4 jo sizes it", "folder": ["Work"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Iron Oak"]},
+      {"n": 1, "any": ["Tanya"]},
+      {"n": 1, "any": ["40 members", "forty members"]},
+      {"n": 1, "any": ["Tue 3pm", "Tuesday at 3pm", "Tuesday 3pm"]},
+      {"n": 1, "any": ["512-555-0134"]},
+      {"n": 1, "any": ["tanya@ironoakgym.com"]},
+      {"n": 2, "any": ["group dashboards"]},
+      {"n": 2, "any": ["three weeks", "3 weeks"]},
+      {"n": 3, "any": ["$4 per member", "4 dollars per member"]},
+      {"n": 3, "any": ["spreadsheet"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-007",
+    "group": "typed",
+    "speaker": "sam",
+    "start": "2026-10-11T07:50:00",
+    "about": "Sunday morning after a long run Sam types a short recap in neat full sentences, a note on race-day fuel, and the next two weeks of training with the race page link.",
+    "watch": "The recap and the gel test are loose kin and may sit together or apart, but the training plan must keep its numbers (6x800 at 7:15) and the race page link exactly. Orange is the gel to avoid.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "Ran nine miles this morning and did not walk a single hill on Enfield 🎉 Average pace was 9:12 per mile, my fastest at that distance.", "folder": ["Journal"], "note": "A1"},
+      {"n": 2, "at": 30, "kind": "typed", "text": "gel test: lemon one at mile 5 was fine, orange = never again. buy 6 lemon for race day", "folder": ["Journal"], "note": "A1"},
+      {"n": 3, "at": 70, "kind": "typed", "text": "next 2 wks\n- tue 6x800 @ 7:15\n- thurs easy 5\n- sat 3 shakeout\n- sun 11 mi\nrace page https://www.lakeaustinhalf.org/runners (bib pickup fri jan 22)", "folder": ["Journal", "Personal"], "note": "A2"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["nine miles", "9 miles"]},
+      {"n": 1, "any": ["Enfield"]},
+      {"n": 1, "any": ["9:12", "9.12"]},
+      {"n": 2, "any": ["lemon"]},
+      {"n": 2, "any": ["6 lemon", "six lemon"]},
+      {"n": 3, "any": ["6x800", "6 x 800"]},
+      {"n": 3, "any": ["7:15", "7.15"]},
+      {"n": 3, "any": ["https://www.lakeaustinhalf.org/runners", "lakeaustinhalf.org/runners"]},
+      {"n": 3, "any": ["jan 22", "22 jan", "January 22"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-008",
+    "group": "typed",
+    "speaker": "sam",
+    "start": "2026-11-12T09:35:00",
+    "about": "Sam types a bug list for Jo's stand-up with the beta build link, and adds an unrelated reminder about a domain renewal. Two Work matters, all typed.",
+    "watch": "The domain renewal (nov 20, update the card on namecheap) is its own note and must not be dropped into the bug list. The apple rejection is about build 47 and guideline 5.1.1, the TestFlight link is build 48.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "for jo, tmrw standup\n- crash on workout end when offline (airplane mode repro)\n- timer drifts after ~20 min\n- push goes out at 3am for ppl in NZ, need tz\n- apple rejected build 47, guideline 5.1.1", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 30, "kind": "typed", "text": "testflight build 48 https://testflight.apple.com/join/xT4kQ9ZpLm", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 60, "kind": "typed", "text": "domain renews nov 20, autopay card expired. update card on namecheap asap", "folder": ["Work"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["airplane mode"]},
+      {"n": 1, "any": ["3am", "3 am"]},
+      {"n": 1, "any": ["NZ", "New Zealand"]},
+      {"n": 1, "any": ["build 47"]},
+      {"n": 1, "any": ["5.1.1"]},
+      {"n": 2, "any": ["build 48"]},
+      {"n": 2, "any": ["https://testflight.apple.com/join/xT4kQ9ZpLm", "testflight.apple.com/join/xT4kQ9ZpLm"]},
+      {"n": 3, "any": ["nov 20", "20 nov", "November 20"]},
+      {"n": 3, "any": ["namecheap"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-009",
+    "group": "typed",
+    "speaker": "grace",
+    "start": "2026-10-14T21:10:00",
+    "about": "Grace types in whole sentences how to reschedule a client's mediation, adds the client's direct line, then pastes his text reply. One client matter, all typed.",
+    "watch": "The mediation can be Nov 4 or Nov 6 in the afternoon; Mr. Delgado's reply says Nov 6 but not before 2. His question about the lake house is a worry to raise, not a decision. Phone number and the other lawyer's email must be exact.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "Reschedule the Delgado mediation. Opposing counsel, Ms. Whitaker, can do Nov 4 or Nov 6, both afternoons. Please confirm with Mr. Delgado before I reply to her at rwhitaker@whitakerhale.com.", "folder": ["Clients", "Court dates"], "note": "A"},
+      {"n": 2, "at": 20, "kind": "typed", "text": "delgado direct: 404-555-0142 (cell, after 6 only)", "folder": ["Clients"], "note": "A"},
+      {"n": 3, "at": 40, "kind": "typed", "text": "text from mr d just now:\n\"nov 6 works but not before 2, i have to get my daughter from scool. also is it true they want the lake house??\"", "folder": ["Clients"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Delgado"]},
+      {"n": 1, "any": ["Whitaker"]},
+      {"n": 1, "any": ["Nov 4", "November 4"]},
+      {"n": 1, "any": ["rwhitaker@whitakerhale.com"]},
+      {"n": 2, "any": ["404-555-0142"]},
+      {"n": 2, "any": ["after 6"]},
+      {"n": 3, "any": ["Nov 6", "November 6"]},
+      {"n": 3, "any": ["not before 2"]},
+      {"n": 3, "any": ["lake house"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-010",
+    "group": "typed",
+    "speaker": "grace",
+    "start": "2026-10-25T19:30:00",
+    "about": "Grace types the supply list for Ella's science fair project, says aloud what she will and will not do for her, then types a separate reminder about Noah's orthodontist. Two Kids matters, typed, spoken, typed.",
+    "watch": "The orthodontist appointment is Noah and must not land on the science fair note. Ella's hypothesis is hers to write, Grace is not doing the poster.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "ella science fair - due fri nov 13\n- trifold board (micheals or target)\n- 2 lb baking soda + big bottle of vinegar\n- red food coloring + dish soap\n- photos of every trial\n- practice her 2 min talk on sun", "folder": ["Kids"], "note": "A"},
+      {"n": 2, "at": 25, "kind": "voice", "text": "Ella wants the volcano to erupt three different ways and honestly I think that's too ambitious for a third grader, but she is very set on it. I'll let her pick two and write the hypothesis in her own words, I'm not doing the poster for her.", "folder": ["Kids"], "note": "A"},
+      {"n": 3, "at": 70, "kind": "typed", "text": "noah ortho appt thurs 3:40, dr patel, 404-555-0119 - leave the office by 3:10!!", "folder": ["Kids"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["nov 13", "november 13"]},
+      {"n": 1, "any": ["trifold board"]},
+      {"n": 1, "any": ["baking soda"]},
+      {"n": 1, "any": ["2 min", "two minutes"]},
+      {"n": 2, "any": ["three different ways", "3 different ways"]},
+      {"n": 2, "any": ["hypothesis"]},
+      {"n": 3, "any": ["3:40", "3.40", "twenty to four"]},
+      {"n": 3, "any": ["dr patel"]},
+      {"n": 3, "any": ["404-555-0119"]},
+      {"n": 3, "any": ["3:10", "3.10"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-011",
+    "group": "typed",
+    "speaker": "grace",
+    "start": "2026-11-09T12:20:00",
+    "about": "Grace types her hosting list for book club, pastes a member's request to move the date, and decides to keep it. All one Book club matter, typed, ending in a decision.",
+    "watch": "The decision is the last thought: the 19th stays, six of eight confirmed. The 18th was only Dina's suggestion. Margaret brings dessert and Grace makes the soup.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "book club - my house thurs nov 19, 7pm\n- soup (butternut) + bread\n- margaret = dessert\n- wine: 2 red 1 white + sparkling water\n- chairs from church hall?? ask pastor jim 🍷", "folder": ["Book club"], "note": "A"},
+      {"n": 2, "at": 30, "kind": "typed", "text": "dina in group chat: \"can't make the 19th :( could we do the 18th instead? sheila said she's flexible\"", "folder": ["Book club"], "note": "A"},
+      {"n": 3, "at": 60, "kind": "typed", "text": "no, definately keeping the 19th, 6 of 8 confirmed. tell dina to send her notes ahead. book is Lessons in Chemistry, 40 pages left for me", "folder": ["Book club"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["nov 19", "november 19"]},
+      {"n": 1, "any": ["7pm", "7 pm", "19:00"]},
+      {"n": 1, "any": ["butternut"]},
+      {"n": 1, "any": ["margaret"]},
+      {"n": 1, "any": ["pastor jim"]},
+      {"n": 2, "any": ["dina"]},
+      {"n": 2, "any": ["the 18th", "18th"]},
+      {"n": 3, "any": ["6 of 8", "six of eight"]},
+      {"n": 3, "any": ["Lessons in Chemistry"]},
+      {"n": 3, "any": ["40 pages"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-012",
+    "group": "typed",
+    "speaker": "leila",
+    "start": "2026-10-06T13:15:00",
+    "about": "Leila pastes the solicitor's update on the house purchase, types three removal quotes, then a question for the solicitor. Two House move matters (the purchase and the removals) with the question returning to the first.",
+    "watch": "The removal quotes are their own note and must not be mixed into the solicitor's timeline. The question about buildings insurance belongs with the solicitor note. Dates, phone number and email must be exact.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "from the solicitor (hannah brook, brook & pell):\nSearches are back and clear. Exchange pencilled for 5 Feb, completion Fri 12 March. Please confirm your removals firm by 31 Jan. Hannah\n0117 496 0452 / hannah.brook@brookpell.co.uk", "folder": ["House move"], "note": "A"},
+      {"n": 2, "at": 35, "kind": "typed", "text": "removal quotes\n- Bristol Bear Removals £680 (2 men + van, we pack)\n- Avon Man & Van £540, no packing\n- SafeMove £910 incl boxes + wraping\ncall bear again, ask if £680 is fixed", "folder": ["House move"], "note": "B"},
+      {"n": 3, "at": 90, "kind": "typed", "text": "ask hannah - do we need buildings insurance from exchange?? reza thinks yes", "folder": ["House move"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["5 Feb"]},
+      {"n": 1, "any": ["12 March"]},
+      {"n": 1, "any": ["31 Jan"]},
+      {"n": 1, "any": ["0117 496 0452"]},
+      {"n": 1, "any": ["hannah.brook@brookpell.co.uk"]},
+      {"n": 2, "any": ["Bristol Bear Removals"]},
+      {"n": 2, "any": ["£680", "680"]},
+      {"n": 2, "any": ["£540", "540"]},
+      {"n": 2, "any": ["£910", "910"]},
+      {"n": 3, "any": ["buildings insurance"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-013",
+    "group": "typed",
+    "speaker": "leila",
+    "start": "2026-10-27T20:10:00",
+    "about": "While Idris sleeps Leila says aloud how the first foods went, types the list of what he has tried, then the health visitor appointment. Spoken, typed, typed, all Baby.",
+    "watch": "The list of foods must keep what he loved and what he hated, and that egg and peanut wait for the health visitor's say-so. The appointment details (Thursday the 29th, 10.40, Bishopston clinic, the red book) are a loose neighbour of the list.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Right, avocado tonight, he loved it, and then the banana, which he hated, face like a lemon. I really need to write down what we've tried because the health visitor will ask on Thursday and I will not remember any of it.", "folder": ["Baby"], "note": "A1"},
+      {"n": 2, "at": 30, "kind": "typed", "text": "idris - new foods so far\n- avocado (loved it)\n- banana (hated 😂)\n- pear puree ok\n- sweet potato x3, fine\n- porridge w/ his usual milk, half a bowl\nNO egg or peanut til hv says ok", "folder": ["Baby"], "note": "A1"},
+      {"n": 3, "at": 80, "kind": "typed", "text": "hv appt thurs 29th 10.40, bishopston clinic, bring the red book + his wieght chart", "folder": ["Baby"], "note": "A2"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["avocado"]},
+      {"n": 1, "any": ["banana"]},
+      {"n": 1, "any": ["health visitor"]},
+      {"n": 2, "any": ["pear puree"]},
+      {"n": 2, "any": ["sweet potato"]},
+      {"n": 2, "any": ["porridge"]},
+      {"n": 2, "any": ["peanut"]},
+      {"n": 3, "any": ["10.40", "10:40"]},
+      {"n": 3, "any": ["bishopston clinic"]},
+      {"n": 3, "any": ["29th"]},
+      {"n": 3, "any": ["red book"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-014",
+    "group": "typed",
+    "speaker": "leila",
+    "start": "2026-11-17T11:05:00",
+    "about": "One typed line at work about an agency's quote for the spring launch, the figure to push for, and who to call before Thursday's budget meeting.",
+    "watch": "The two figures must not be swapped: 14k is the quote, 11k the target, and the social cutdowns are included in that target. Marta is called tomorrow, before the meeting with Colm.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "spring launch agency quote £14k, push for £11k incl the social cutdowns. call marta tmrw b4 the budget mtg w/ colm thurs", "folder": ["Work"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["14k", "14,000", "fourteen thousand"]},
+      {"n": 1, "any": ["11k", "11,000", "eleven thousand"]},
+      {"n": 1, "any": ["Marta"]},
+      {"n": 1, "any": ["social cutdowns"]},
+      {"n": 1, "any": ["Colm"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-015",
+    "group": "typed",
+    "speaker": "sofia",
+    "start": "2026-10-22T10:30:00",
+    "about": "A client's text about changing the stair rail is pasted in, Sofia thinks it through aloud, then types her checklist for tomorrow's site visit. Two Riverside house matters, typed, spoken, typed.",
+    "watch": "The stair rail change (Ngozi wants black steel, price first) and the site-visit checklist are two notes, though both are the Riverside house. Chidi's phone number and Dmitri's number must not be swapped, and the 2400 against 2100 window height is a question, not a fact.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "text from chidi okafor:\nHi Sofia, Ngozi saw a black steel stair rail at a friend's house and now wants that instead of the oak. Can you call me today? 416-555-0166", "folder": ["Work / Riverside house", "Work"], "note": "A"},
+      {"n": 2, "at": 25, "kind": "voice", "text": "Hmm, black steel instead of oak, that changes the detail at the landing, the balusters would probably be 35 by 10mm flat bar and we need the fabricator involved earlier, so I can't say yes until I have a price.", "folder": ["Work / Riverside house", "Work"], "note": "A"},
+      {"n": 3, "at": 90, "kind": "typed", "text": "riverside - site visit fri\n- kitchen window head height 2400 on site vs 2100 on dwg??\n- dmitri says slab pour moved to oct 29 (416-555-0187)\n- manifold for radiant floor: utility rm or under stair?\n- photos of the north wall before drywal", "folder": ["Work / Riverside house", "Work"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Chidi"]},
+      {"n": 1, "any": ["Ngozi"]},
+      {"n": 1, "any": ["black steel"]},
+      {"n": 1, "any": ["416-555-0166"]},
+      {"n": 2, "any": ["35 by 10mm", "35 by 10 mm", "35 x 10"]},
+      {"n": 2, "any": ["fabricator"]},
+      {"n": 3, "any": ["2400"]},
+      {"n": 3, "any": ["2100"]},
+      {"n": 3, "any": ["oct 29", "october 29"]},
+      {"n": 3, "any": ["dmitri"]},
+      {"n": 3, "any": ["416-555-0187"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-016",
+    "group": "typed",
+    "speaker": "sofia",
+    "start": "2026-11-04T21:15:00",
+    "about": "Sofia types her Japanese homework with the new class time, then the link to the flashcards. One Japanese matter, two typed thoughts with romanised words and a link.",
+    "watch": "The class time changed to 6.30, not 7. The romanised vocabulary (toshokan, eki, densha, kippu) is part of the homework, and the sentences use ni ikimasu.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "japanese hw for thurs (mori sensei)\n- workbook p.54 ex 3 + 4\n- learn: toshokan = library, eki = station, densha = train, kippu = ticket\n- write 5 sentances w/ ~ni ikimasu\nclass starts 6.30 now not 7 !!", "folder": ["Learning / Japanese", "Learning"], "note": "A"},
+      {"n": 2, "at": 40, "kind": "typed", "text": "flashcards for lesson 8: https://quizlet.com/815203947/lesson-8-travel-words-flash-cards/", "folder": ["Learning / Japanese", "Learning"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Mori"]},
+      {"n": 1, "any": ["p.54", "page 54"]},
+      {"n": 1, "any": ["toshokan"]},
+      {"n": 1, "any": ["densha"]},
+      {"n": 1, "any": ["6.30", "6:30", "half past six"]},
+      {"n": 1, "any": ["ni ikimasu"]},
+      {"n": 2, "any": ["https://quizlet.com/815203947/lesson-8-travel-words-flash-cards/", "quizlet.com/815203947/lesson-8-travel-words-flash-cards"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-017",
+    "group": "typed",
+    "speaker": "sofia",
+    "start": "2026-09-19T09:40:00",
+    "about": "Saturday morning Sofia pastes a tile showroom's address and hours from an email, types the quantities she needs for the bathroom, then the tiler's schedule that sets the order date.",
+    "watch": "The order deadline (sep 30) follows from the tiler starting Monday oct 26 and tile on site by oct 16. The quantities include 10% waste. Luca's preference for the green tile is something Sofia disagrees with, not a decision.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "tile showroom (from their email):\nTilebarn Toronto\n220 Lansdowne Ave, Unit 4\nToronto, ON M6K 2V9\nopen Mon-Sat 9-6, ask for Gina\n416-555-0128", "folder": ["Home / Renovation", "Home"], "note": "A"},
+      {"n": 2, "at": 35, "kind": "typed", "text": "bathroom tile\n- floor 3.6 m2 + 10% = 4 m2\n- wall 14 m2 + 10% = 15.4 m2\n- porcelain 600x300 matte grey (sampel no. TB-2207)\n- grout warm grey, NOT white\nluca likes the green one, i dont", "folder": ["Home / Renovation", "Home"], "note": "A"},
+      {"n": 3, "at": 80, "kind": "typed", "text": "tile guy marco can start mon oct 26, tile has to be on site by fri oct 16 so order by sep 30 at the latest", "folder": ["Home / Renovation", "Home"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["220 Lansdowne Ave"]},
+      {"n": 1, "any": ["M6K 2V9"]},
+      {"n": 1, "any": ["Gina"]},
+      {"n": 1, "any": ["416-555-0128"]},
+      {"n": 2, "any": ["15.4 m2", "15.4 square"]},
+      {"n": 2, "any": ["600x300", "600 x 300"]},
+      {"n": 2, "any": ["TB-2207"]},
+      {"n": 3, "any": ["marco"]},
+      {"n": 3, "any": ["oct 26", "october 26"]},
+      {"n": 3, "any": ["sep 30", "september 30"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-018",
+    "group": "typed",
+    "speaker": "omar",
+    "start": "2026-11-10T08:45:00",
+    "about": "Omar pastes a client manager's complaint about a double confirmation email, types who is on it and the deadline, and adds the staging link to test. One Brightway matter, all typed.",
+    "watch": "Susan's message is the problem, and Aisha owns the fix by 12; Omar rings Susan himself. The staging link must be kept exactly and is for testing the fix, not a live page.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "susan @ brightway 8.12 this morning:\nHi Omar, the booking form is sending patients their confirmation email twice and Dr Lal is not happy. Can someone look today please? Susan 0121 496 0733", "folder": ["Clients / Brightway", "Clients"], "note": "A"},
+      {"n": 2, "at": 25, "kind": "typed", "text": "aisha to look - double triger on the webhook?? fix by 12, then i ring susan myself", "folder": ["Clients / Brightway", "Clients"], "note": "A"},
+      {"n": 3, "at": 50, "kind": "typed", "text": "staging to test: https://staging.brightwaydental.co.uk/book", "folder": ["Clients / Brightway", "Clients"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Susan"]},
+      {"n": 1, "any": ["Dr Lal"]},
+      {"n": 1, "any": ["0121 496 0733"]},
+      {"n": 1, "any": ["twice"]},
+      {"n": 2, "any": ["Aisha"]},
+      {"n": 2, "any": ["webhook"]},
+      {"n": 2, "any": ["by 12", "by noon", "by midday"]},
+      {"n": 3, "any": ["https://staging.brightwaydental.co.uk/book", "staging.brightwaydental.co.uk/book"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-019",
+    "group": "typed",
+    "speaker": "omar",
+    "start": "2026-11-23T17:30:00",
+    "about": "Omar types in whole sentences how a new freelancer's first day is to be prepared, then, in fragments, the Christmas cover list. Two Agency / Team matters in one sitting.",
+    "watch": "Kasia's start (Monday 7 December) and the Christmas cover rota are two notes. The rota dates must stay with the right person and the support gap is on 29 and 30 dec.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "Kasia starts on Monday 7 December. Her laptop needs the Adobe licence and access to the shared drive before 9. Aisha is her buddy for the first week. Send the welcome pack to kasia@wojcikdesign.co.uk.", "folder": ["Agency / Team", "Agency"], "note": "A"},
+      {"n": 2, "at": 40, "kind": "typed", "text": "xmas cover\n- aisha off 21-31 dec\n- tariq (freelance) booked 15-18 dec\n- me off 24 dec - 4 jan\n- need someone on support 29 + 30 dec\n- ask the 2 juinors if they want toil", "folder": ["Agency / Team", "Agency"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Monday 7 December", "7 December", "7 Dec"]},
+      {"n": 1, "any": ["Adobe licence"]},
+      {"n": 1, "any": ["kasia@wojcikdesign.co.uk"]},
+      {"n": 1, "any": ["Aisha"]},
+      {"n": 2, "any": ["21-31 dec"]},
+      {"n": 2, "any": ["tariq"]},
+      {"n": 2, "any": ["15-18 dec"]},
+      {"n": 2, "any": ["24 dec"]},
+      {"n": 2, "any": ["29 + 30 dec", "29 and 30 dec"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "typ-020",
+    "group": "typed",
+    "speaker": "omar",
+    "start": "2026-09-30T18:05:00",
+    "about": "Omar pastes a garage's quote with its address, grumbles about the price with an emoji, and types what to ask them. One car matter, all typed.",
+    "watch": "The MOT is due 14 dec and the quote is 260 for front discs and pads plus 54.85 for the MOT. Omar wants a second quote before Friday. The garage's address and phone number must be exact.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "typed", "text": "MOT due 14 dec + front brakes squeeling\nhockley motors quote (pasted):\nFront discs and pads, parts + labour £260. MOT £54.85. Courtesy car available if booked 3 days ahead. Hockley Motors, Unit 7, Warstone Lane, Birmingham B18 6JJ. 0121 496 0185", "folder": ["Home / Car", "Home"], "note": "A"},
+      {"n": 2, "at": 40, "kind": "typed", "text": "£260 for brakes 🙄 get a second quote b4 fri", "folder": ["Home / Car", "Home"], "note": "A"},
+      {"n": 3, "at": 70, "kind": "typed", "text": "ask hockley\n- courtesy car (3 days notice!)\n- tyre depth front left\n- aircon smells like wet dog", "folder": ["Home / Car", "Home"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["14 dec", "14 december"]},
+      {"n": 1, "any": ["£260", "260"]},
+      {"n": 1, "any": ["£54.85", "54.85"]},
+      {"n": 1, "any": ["Unit 7, Warstone Lane", "Unit 7 Warstone Lane"]},
+      {"n": 1, "any": ["B18 6JJ"]},
+      {"n": 1, "any": ["0121 496 0185"]},
+      {"n": 2, "any": ["second quote"]},
+      {"n": 3, "any": ["courtesy car"]},
+      {"n": 3, "any": ["aircon"]}
+    ],
+    "never": []
+  }
+]

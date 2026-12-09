@@ -369,14 +369,15 @@ void main() {
 
       await tapAndSettle(tester, find.byKey(const Key('style_button_a')));
       expect(find.text('AI Style Re-Writer'), findsOneWidget);
-      await tester.tap(find.text('Key points'));
+      // User decision 2026-12-07 (styles): this picked 'Key points', which is hidden now; it picks 'Journal entry'.
+      await tester.tap(find.text('Journal entry'));
       await tester.pumpAndSettle();
 
-      expect(stored('a').appliedStyleId, 'bullets');
+      expect(stored('a').appliedStyleId, 'journal');
       expect(stored('a').isReprocessing, isTrue);
       expect(runner.runs, 1);
-      expect(find.text('Applying style "Key points" to #S-01...'), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.text('Key points')), findsOneWidget);
+      expect(find.text('Applying style "Journal entry" to #S-01...'), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.text('Journal entry')), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });
@@ -399,9 +400,11 @@ void main() {
       await tester.tap(find.byKey(const Key('rewrite_confirm_button')));
       await tester.pumpAndSettle();
       expect(find.text('AI Style Re-Writer'), findsOneWidget);
-      await tester.tap(find.text('Casual note'));
+      // User decision 2026-12-07 (styles): this picked 'Casual note', which is hidden now; it picked
+      // 'Actionable next steps'. User decision 2026-12-09 (`style-actionable`): that is hidden too; it picks 'Journal entry'.
+      await tester.tap(find.text('Journal entry'));
       await tester.pumpAndSettle();
-      expect(stored('a').appliedStyleId, 'casual');
+      expect(stored('a').appliedStyleId, 'journal');
       expect(runner.runs, 1);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
 import 'package:eudaemonia/features/models/domain/model_availability.dart';
@@ -241,9 +242,12 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
 
   /// Removes every file of [modelId]; a deleted model stops being the selected one. A deleted
   /// speech model is unloaded first, so no file is removed under a model that is in memory.
+  /// With a language model the kept readings of its instruction texts go too (all of them: the
+  /// ones of a model that stays are made again by its next run).
   Future<void> delete(String modelId) async {
     final spec = ModelCatalogue.byId(modelId);
     if (spec == null) return;
+    final deletePromptReadings = ref.read(promptReadingsCleanerProvider);
     final speechWasReady = _isSpeechReady();
     if (spec.kind == ModelKind.speech && ref.read(modelSettingsProvider).selectedSpeechModelId == modelId) {
       _setSpeechSelection(null);
@@ -251,6 +255,7 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
     for (final file in spec.files) {
       await _channel.delete(file.relativePath);
     }
+    if (spec.kind == ModelKind.language) await deletePromptReadings();
     // Read the files first: clearing the choice re-runs the automatic choice, which must see the model gone.
     await _refreshStatus();
     if (!ref.mounted) return;

@@ -1,0 +1,1848 @@
+[
+  {
+    "id": "div-001",
+    "group": "divided",
+    "speaker": "maya",
+    "start": "2026-09-14T19:10:00",
+    "about": "One recording moves from a usability test for a garden-shop client (Work) straight into a tight hip after a long run (Journal), with no word at the switch. Around it: a follow-up on the usability test, an errand list and a long dinner plan with a passing remark about the passport.",
+    "watch": "The hip and the massage must not land on the Fernhill note, and the postcode finding must not be lost to a Journal note. The passport remark must not become a note of its own, and the errand list stays one note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the usability test for the Fernhill garden shop went better than I expected, four out of six people found the filters straight away. The two who didn't both got stuck on the delivery postcode box, because the label is a grey placeholder that vanishes once you start typing, so I need to rewrite that before the client call on Thursday. Eleven miles yesterday and my left hip was tight from about mile six, nothing sharp, just there, and it's the third long run in a row it's shown up. I don't think I should push the pace next weekend, and maybe I should finally book the sports massage Tom keeps going on about.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "So the usability test for the Fernhill garden shop went better than I expected, four out of six people found the filters straight away. The two who didn't both got stuck on the delivery postcode box, because the label is a grey placeholder that vanishes once you start typing, so I need to rewrite that before the client call on Thursday.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Eleven miles yesterday and my left hip was tight from about mile six, nothing sharp, just there, and it's the third long run in a row it's shown up. I don't think I should push the pace next weekend, and maybe I should finally book the sports massage Tom keeps going on about.",
+            "note": "B",
+            "folder": [
+              "Journal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 186,
+        "kind": "voice",
+        "text": "Fernhill, one more thing from the tests, the filter drawer needs a clear all button, two people asked how to undo a filter and one just refreshed the whole page. And the sort order should stick when you change the filters, it keeps jumping back to newest first.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 626,
+        "kind": "voice",
+        "text": "Saturday jobs, bin bags, a lightbulb for the hallway, the smoked paprika, take Tom's jumper back to the shop, drop the keys round to Priti, and ring the dentist about a check-up.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 899,
+        "kind": "voice",
+        "text": "Tom's mum is coming up for the weekend of the tenth of October and I want to do the Sunday roast properly, so I'm thinking shoulder of lamb, slow cooked for about five hours, with the white beans and rosemary because she said last time she loved those, which reminds me my passport runs out in March but anyway, the lamb has to go in by lunchtime, so the potatoes should be parboiled and the beans done the night before. And I should ask Tom if she still avoids garlic, because I can't remember if that was a real thing or just a mood that day.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "four out of six",
+          "4 out of 6"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "left hip"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "sports massage"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "clear all"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "smoked paprika"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "dentist"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "tenth of October",
+          "10th of October",
+          "October 10th"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "five hours",
+          "5 hours"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-002",
+    "group": "divided",
+    "speaker": "arjun",
+    "start": "2026-10-06T21:40:00",
+    "about": "Two divided recordings. The first moves, with 'Anyway', from the flat's broadband split to the Diwali train ticket (both Personal). The second goes from an interview to a pair of worn shoes and back to the interview, with no marker. Around them: a typed ticket check, a reflection on bad sleep and a follow-up on the broadband.",
+    "watch": "Broadband and train ticket are two notes, and the shoes are not part of the interview note although the speaker returns to the interview after them. The datum page and the mock interview belong with the interview, not with the shoes. The sleep reflection stays one Journal note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Rohan is saying the broadband is going up to eleven hundred rupees a month from November only, and he wants to split three ways like always. I am telling him Kabir should pay little more, because he is sitting at home on calls the whole day and we two are in college. Anyway, the Diwali ticket to Nagpur, third AC is already waitlisted on the Friday train, so I am thinking of the Thursday night one only. Mummy wants me to reach early so I can help with the cleaning and the lights, and Papa is saying he will pick me from the station himself, which I am not wanting because of his back.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "Rohan is saying the broadband is going up to eleven hundred rupees a month from November only, and he wants to split three ways like always. I am telling him Kabir should pay little more, because he is sitting at home on calls the whole day and we two are in college.",
+            "note": "A",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "Anyway, the Diwali ticket to Nagpur, third AC is already waitlisted on the Friday train, so I am thinking of the Thursday night one only. Mummy wants me to reach early so I can help with the cleaning and the lights, and Papa is saying he will pick me from the station himself, which I am not wanting because of his back.",
+            "note": "B",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 246,
+        "kind": "typed",
+        "text": "irctc again - thu night 3AC wl 9, fri train wl 21. sleeper has seats on thu tho. check again 8am tmrw, tell mummy by sat",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 587,
+        "kind": "voice",
+        "text": "The Vanguard Tooling interview is on Friday at ten thirty, and they are saying the first round is technical only, so I must revise tolerance stack-up and the GD and T problems from the lab notes. I am not so comfortable with datum references, yaar, I always mix up the primary and the secondary. My formal shoes are coming apart at the front, the sole is opening like a mouth, so tomorrow after college I must go to the shop near Deccan and buy new pair. Budget is two thousand rupees maximum, black only, and I should wear them one full day before Friday so they are not biting. For the datums I will make one page with the three plane example and stick it on the wall near my bed. I am also asking Meera to take a mock interview on Wednesday evening, she was in the placement cell last year and knows what they ask.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C",
+        "also": [
+          "D"
+        ],
+        "parts": [
+          {
+            "text": "The Vanguard Tooling interview is on Friday at ten thirty, and they are saying the first round is technical only, so I must revise tolerance stack-up and the GD and T problems from the lab notes. I am not so comfortable with datum references, yaar, I always mix up the primary and the secondary.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "My formal shoes are coming apart at the front, the sole is opening like a mouth, so tomorrow after college I must go to the shop near Deccan and buy new pair. Budget is two thousand rupees maximum, black only, and I should wear them one full day before Friday so they are not biting.",
+            "note": "D",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "For the datums I will make one page with the three plane example and stick it on the wall near my bed. I am also asking Meera to take a mock interview on Wednesday evening, she was in the placement cell last year and knows what they ask.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "at": 1030,
+        "kind": "voice",
+        "text": "Not sleeping properly this week and I am noticing three things. One, I am checking the placement portal first thing in the morning and again at night only, so my head is already in job mode before I sleep. Two, when Papa calls he is asking about interviews before even asking how I am, and I am getting irritated and then feeling guilty for being irritated. Three, I am eating late dinner, maggi at midnight, and waking up tired. I think I should fix the phone thing first, keep it outside the room and see whether it helps.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 5,
+        "at": 1770,
+        "kind": "voice",
+        "text": "Kabir agreed to pay five hundred of the eleven hundred, he said it himself, no fight, so me and Rohan are three hundred each.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "eleven hundred",
+          "1,100",
+          "1100"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Kabir"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday night"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "wl 9"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Vanguard Tooling"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "ten thirty",
+          "10:30",
+          "10.30"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "two thousand",
+          "2,000"
+        ],
+        "part": 1
+      },
+      {
+        "n": 3,
+        "any": [
+          "Wednesday evening"
+        ],
+        "part": 2
+      },
+      {
+        "n": 4,
+        "any": [
+          "placement portal"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "five hundred",
+          "500"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-003",
+    "group": "divided",
+    "speaker": "denise",
+    "start": "2026-10-18T20:10:00",
+    "about": "One long Sunday-evening recording runs through three matters: the Halloween block party, school parent conferences and Caleb's soccer carpool. The first switch has no marker, the second is 'Oh and'. Around it: a hay-bale follow-up, a story about Ruby's loose tooth with a passing remark about library books, and a soccer follow-up.",
+    "watch": "The conferences (Work) must not end up on the block-party note, and the carpool must be a note of its own although it is also Personal. The library books are only a passing remark and need no note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "For the Halloween block party I've got the Hendersons doing the hot cider and the Parks bringing the fire pit, but I still need somebody with a truck for the hay bales. The farm stand wants them picked up Friday the thirtieth by five, so I'll ask Marcus tonight. Conferences are the week of the twenty-sixth and I have nineteen families but only eighteen slots, so the sign-up sheet has to go home Monday. I'll fit the Alvarez parents in before school one morning, since Alvarez's mom can only do seven forty-five. Oh and Caleb's soccer, it's our turn for carpool this Saturday, which means four boys in the minivan by eight fifteen. And the orange slices, I always forget the orange slices, so that goes on the list for Friday night.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A",
+        "also": [
+          "B",
+          "C"
+        ],
+        "parts": [
+          {
+            "text": "For the Halloween block party I've got the Hendersons doing the hot cider and the Parks bringing the fire pit, but I still need somebody with a truck for the hay bales. The farm stand wants them picked up Friday the thirtieth by five, so I'll ask Marcus tonight.",
+            "note": "A",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "Conferences are the week of the twenty-sixth and I have nineteen families but only eighteen slots, so the sign-up sheet has to go home Monday. I'll fit the Alvarez parents in before school one morning, since Alvarez's mom can only do seven forty-five.",
+            "note": "B",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Oh and Caleb's soccer, it's our turn for carpool this Saturday, which means four boys in the minivan by eight fifteen. And the orange slices, I always forget the orange slices, so that goes on the list for Friday night.",
+            "note": "C",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 213,
+        "kind": "voice",
+        "text": "Hay bales, the farm stand is Delaney's out on Route 33, cash only, and they said twelve bales is the most they'll hold for us.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 523,
+        "kind": "voice",
+        "text": "Ruby's front tooth is hanging by a thread now, she wiggles it with her tongue through the whole dinner and won't let anybody touch it, and she's terrified it's going to come out at school in front of everybody. I told her the nurse has a little treasure chest for lost teeth and that helped. We also have to find the tooth fairy a dollar bill, which reminds me the library books are due Tuesday but anyway, I have nothing smaller than a twenty, so Marcus has to stop at the bank or I'm raiding Caleb's piggy bank again, which is exactly how we got into this mess last time.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 4,
+        "at": 807,
+        "kind": "voice",
+        "text": "Soccer, text Jen Bell tonight about Mateo's shin guards, last week he forgot them again and Coach was not happy.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Friday the thirtieth",
+          "Friday the 30th",
+          "30th"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "nineteen families",
+          "19 families"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven forty five",
+          "7:45",
+          "7.45"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "eight fifteen",
+          "8:15",
+          "8.15"
+        ],
+        "part": 2
+      },
+      {
+        "n": 1,
+        "any": [
+          "orange slices"
+        ],
+        "part": 2
+      },
+      {
+        "n": 2,
+        "any": [
+          "Route 33"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twelve bales",
+          "12 bales"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "treasure chest"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "piggy bank"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "shin guards"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-004",
+    "group": "divided",
+    "speaker": "kofi",
+    "start": "2026-10-08T15:20:00",
+    "about": "A caterer talks first about a sixtieth-birthday order and then about the grinding van brakes, both Work, with no word at the switch. Around it: a cash-and-carry list, a long reflection about a new kitchen assistant with three sub-points, and a vegetarian add-on for the birthday order.",
+    "watch": "The van repair is a different matter from the Mensah order although both are the business; its quote and the school-delivery clash must not be filed on the Mensah note. The list stays one note and the assistant reflection stays one note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The Mensah sixtieth is on the twenty-fourth and they have confirmed eighty guests, not seventy. That means two more big trays of jollof, and I must tell Yaw at the butcher to push the chicken up, thirty kilos, not twenty-five. The deposit of five hundred pounds is still not in, so I ring Mrs Mensah tomorrow. The van is grinding at the front left when I brake. Ashton garage can take it Tuesday morning, they say about four hundred and eighty with pads and discs, but Tuesday is the school lunch delivery so somebody has to cover it. Maybe Kwame does the run in his own car.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "The Mensah sixtieth is on the twenty-fourth and they have confirmed eighty guests, not seventy. That means two more big trays of jollof, and I must tell Yaw at the butcher to push the chicken up, thirty kilos, not twenty-five. The deposit of five hundred pounds is still not in, so I ring Mrs Mensah tomorrow.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "The van is grinding at the front left when I brake. Ashton garage can take it Tuesday morning, they say about four hundred and eighty with pads and discs, but Tuesday is the school lunch delivery so somebody has to cover it. Maybe Kwame does the run in his own car.",
+            "note": "B",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 223,
+        "kind": "voice",
+        "text": "Cash and carry on Monday, plantain, ginger, scotch bonnets, foil trays, the big bin liners, and swap the gas bottle, then ring the council about the market stall permit.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 3,
+        "at": 555,
+        "kind": "voice",
+        "text": "Ama is a good worker but we need to talk. Three things. She has been late four times this month, ten minutes, fifteen minutes, nothing big, but the others notice. The customers love her, she remembers names, and that is worth a lot to me. And she is still not confident on the allergen labels, she asked me yesterday if sesame counts, so she needs training this week and not later. I will speak to her Friday after lunch, kind but straight, and give her the allergen sheet to learn.",
+        "folder": [
+          "Work"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 4,
+        "at": 851,
+        "kind": "voice",
+        "text": "Mensah order, chale, they want a vegetarian option for about ten people, so kontomire stew with rice and fried plantain, no meat stock in it, and I must write that on the label.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Mensah"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighty",
+          "80"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirty kilos",
+          "30 kilos",
+          "30kg"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "front left"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "four hundred and eighty",
+          "480"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "Kwame"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "scotch bonnets"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "allergen"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "kontomire"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-005",
+    "group": "divided",
+    "speaker": "elena",
+    "start": "2026-10-14T11:20:00",
+    "about": "Two divided recordings. The first goes from an agency contract (Work) to the landlord's radiator visit (Personal) with 'Totally different thing'. The second stays in Personal and is about one person, Elena's sister Marta, but two matters: her visit to Dublin and the money Elena owes her. Around them: a glossary reminder, a typed shopping list for the visit and a long thought about a brochure with a passing tax remark.",
+    "watch": "The radiator visit must not be filed under the contract. Marta's flight and camp bed and the repayment plan are two notes although both are about Marta and both Personal; the repayment figures must not be lost on the visit note. The tax return remark is only a passing aside to the brochure thought.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The agency Lexa sent me a supplier contract, from Spanish to English, four thousand two hundred words, and the deadline is next Tuesday at noon. The rate is nine cents a word, not great, but they pay in thirty days so I take it. Totally different thing, the landlord is sending a man about the radiator in the bedroom on Thursday between nine and one. I must be at home all morning, and I hope he can fix that knocking noise at night because I do not sleep with it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "The agency Lexa sent me a supplier contract, from Spanish to English, four thousand two hundred words, and the deadline is next Tuesday at noon. The rate is nine cents a word, not great, but they pay in thirty days so I take it.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Totally different thing, the landlord is sending a man about the radiator in the bedroom on Thursday between nine and one. I must be at home all morning, and I hope he can fix that knocking noise at night because I do not sleep with it.",
+            "note": "B",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 186,
+        "kind": "voice",
+        "text": "For the Lexa contract, remember the glossary they sent says Partes must be the Parties in English, with capital, and not the sides, so I have to check the termbase before I start.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 400,
+        "kind": "voice",
+        "text": "Marta lands in Dublin on the twentieth of November, the early flight at seven fifteen, so I need to go to the airport myself because she will not manage with the bus and the big suitcase. She stays four nights and I am thinking to borrow the camp bed from Aoife downstairs. I still owe Marta fifteen hundred euros from the deposit when I moved here, and this month I can send only two hundred. She never asks, which makes it worse, so I want to write her a little plan with dates, maybe three hundred a month after the invoices come in.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C",
+        "also": [
+          "D"
+        ],
+        "parts": [
+          {
+            "text": "Marta lands in Dublin on the twentieth of November, the early flight at seven fifteen, so I need to go to the airport myself because she will not manage with the bus and the big suitcase. She stays four nights and I am thinking to borrow the camp bed from Aoife downstairs.",
+            "note": "C",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "I still owe Marta fifteen hundred euros from the deposit when I moved here, and this month I can send only two hundred. She never asks, which makes it worse, so I want to write her a little plan with dates, maybe three hundred a month after the invoices come in.",
+            "note": "D",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "at": 722,
+        "kind": "voice",
+        "text": "Dunne and Reilly want their brochure into Spanish, twelve pages, and the problem is the English is full of puns, building bridges, foundations of trust, that just do not work in Spanish. I think I should propose an adapted text, not a literal one, and charge a bit more, which reminds me the tax return is due the thirty-first but anyway, I will call it transcreation so sounds like a service and not like an excuse. I want to send two sample paragraphs first, so they see the difference before the quote, and the quote must say clearly it is per page, not per word.",
+        "folder": [
+          "Work"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 5,
+        "at": 1264,
+        "kind": "typed",
+        "text": "marta: camp bed from aoife (ask tmrw), clean sheets x2, oat milk, check which terminal she lands",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Lexa"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "four thousand two hundred",
+          "4,200",
+          "4200"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "radiator"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "Parties"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "twentieth of November",
+          "20th of November",
+          "20 November"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "seven fifteen",
+          "7:15",
+          "7.15"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "fifteen hundred",
+          "1,500",
+          "1500"
+        ],
+        "part": 1
+      },
+      {
+        "n": 4,
+        "any": [
+          "transcreation"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "camp bed"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-006",
+    "group": "divided",
+    "speaker": "maya",
+    "start": "2026-10-03T10:05:00",
+    "about": "A Saturday-morning recording about three matters: the mortgage broker call (Personal), waking at four in the morning (Journal) and a file-naming proposal for the Monday retro (Work). The first switch has no marker, the second is 'Other thing'. Around it: a long thought about a colleague, a broker follow-up and a typed naming example.",
+    "watch": "The broken sleep belongs on no note about the flat or the retro, and the retro proposal is not part of the colleague note (Jonas) although both are about work and the team. The colleague reflection stays one note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The mortgage broker is Tuesday at six, on a video call, and she wants three months of payslips and Tom's P60 uploaded beforehand. We're looking at somewhere around three hundred and fifty thousand, which still feels absurd to say out loud. I've woken at four in the morning three nights this week, wide awake, mind going round about nothing in particular, and then I'm wrecked by the afternoon. I think it's the screen before bed, so tonight the phone charges in the kitchen and I'll read an actual paper book. Other thing, for the Monday retro I want to propose we stop naming Figma files by date and start naming them by client and feature, because last week I spent twenty minutes hunting for one file. I'll put it on the board as a five minute item, not a speech.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A",
+        "also": [
+          "B",
+          "C"
+        ],
+        "parts": [
+          {
+            "text": "The mortgage broker is Tuesday at six, on a video call, and she wants three months of payslips and Tom's P60 uploaded beforehand. We're looking at somewhere around three hundred and fifty thousand, which still feels absurd to say out loud.",
+            "note": "A",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "I've woken at four in the morning three nights this week, wide awake, mind going round about nothing in particular, and then I'm wrecked by the afternoon. I think it's the screen before bed, so tonight the phone charges in the kitchen and I'll read an actual paper book.",
+            "note": "B",
+            "folder": [
+              "Journal"
+            ]
+          },
+          {
+            "text": "Other thing, for the Monday retro I want to propose we stop naming Figma files by date and start naming them by client and feature, because last week I spent twenty minutes hunting for one file. I'll put it on the board as a five minute item, not a speech.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 356,
+        "kind": "voice",
+        "text": "Jonas is lovely, and he's very good, but three things are driving me mad. He never writes decisions down, so we have the same conversation again two weeks later. He gives feedback out loud in the meeting rather than in the file, so I'm scribbling and missing half of it. And he promises dates to clients on my behalf, which I only find out afterwards. I think I should have a straight conversation Thursday after stand-up, and offer a shared decisions doc, so it feels like a fix and not a complaint.",
+        "folder": [
+          "Work"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 3,
+        "at": 753,
+        "kind": "voice",
+        "text": "Broker, ask about the lifetime ISA, whether we lose the bonus on anything over four hundred and fifty thousand, and whether Tom's one counts as well.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 1004,
+        "kind": "typed",
+        "text": "retro: file naming idea - client_feature_v3, e.g. harbour_checkout_v3. drop the dates, figma has version history anyway",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Tuesday at six"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "P60"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "four in the morning"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "phone charges in the kitchen"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "Monday retro"
+        ],
+        "part": 2
+      },
+      {
+        "n": 1,
+        "any": [
+          "Figma"
+        ],
+        "part": 2
+      },
+      {
+        "n": 2,
+        "any": [
+          "Jonas"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "decisions doc"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "lifetime ISA"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "client_feature_v3",
+          "client feature v3"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-007",
+    "group": "divided",
+    "speaker": "arjun",
+    "start": "2026-10-19T18:45:00",
+    "about": "A student's evening recording goes from a drifting thermocouple in the project lab (Work) to feeling flat all day (Journal), with no marker. Around it: a probe follow-up, a story about his mother's birthday present with a passing remark about his debit card, and a list of errands for tomorrow.",
+    "watch": "The flat mood must stay off the thermocouple note and the deadline of the report must stay on the lab note. The debit card is only a passing remark on the present and the errand list stays one note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Today in the lab thermocouple number three is drifting again, it is reading four degrees higher than the other two even in the ice water test, so I think the junction is loose only. Professor Deshmukh wants the first draft of the project report by the thirtieth, and I am not having even the methodology section ready. I am feeling very flat since morning, no particular reason. Woke up late, skipped the gym, maggi for lunch, and in the lab I was just staring at the screen, so maybe it is the semester only, na.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "Today in the lab thermocouple number three is drifting again, it is reading four degrees higher than the other two even in the ice water test, so I think the junction is loose only. Professor Deshmukh wants the first draft of the project report by the thirtieth, and I am not having even the methodology section ready.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "I am feeling very flat since morning, no particular reason. Woke up late, skipped the gym, maggi for lunch, and in the lab I was just staring at the screen, so maybe it is the semester only, na.",
+            "note": "B",
+            "folder": [
+              "Journal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 248,
+        "kind": "voice",
+        "text": "Thermocouple, ask Sagar sir for a spare K-type probe, and redo the ice bath calibration before the next run, otherwise all my readings are useless.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 558,
+        "kind": "voice",
+        "text": "Mummy's birthday is on the second of November and I want to send something proper this time, not just the call. I am thinking of the steel pressure cooker she was looking at on her phone when I was home, five litre, around two thousand eight hundred on the site, and if I order now it reaches Nagpur directly, which reminds me my debit card is expiring this month but anyway, I will use Rohan's card and give him cash, he is getting some cashback offer. Only worry is she will say it is waste of money and refuse to use it.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 779,
+        "kind": "voice",
+        "text": "Tomorrow, return the library book, print the report cover page at the xerox shop, collect the lab coat from Ganesh, recharge the phone, and buy one notebook for the viva.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "thermocouple number three",
+          "thermocouple 3"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Deshmukh"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirtieth",
+          "30th"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "skipped the gym"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "K-type",
+          "K type"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "second of November",
+          "2nd of November",
+          "November 2nd"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "five litre",
+          "5 litre"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two thousand eight hundred",
+          "2,800",
+          "2800"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "xerox"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "lab coat"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-008",
+    "group": "divided",
+    "speaker": "denise",
+    "start": "2026-11-05T21:05:00",
+    "about": "Two divided recordings. The first runs from Thanksgiving hosting into a leaking gutter, both Personal, with no marker. The second is a school-night thought about a fractions quiz, then the planetarium field trip ('Oh and'), then back to the quiz ('Anyway'). Around them: a pie follow-up and an errand list.",
+    "watch": "Thanksgiving and the gutter are two notes in the same folder. The field trip must not end on the quiz note although the speaker comes back to the quiz afterwards; the quiz note needs the retest plan from the end of the recording as well as the first findings.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "We're hosting Thanksgiving this year, fourteen people, which means the leaf goes in the table and we borrow the folding tables from the church basement. I ordered an eighteen pound turkey from the farm co-op and it has to be picked up Wednesday the twenty-fifth before noon, and I'm doing two kinds of stuffing because Marcus's mom will not touch the one with sausage. The gutter over the back door is pulling away from the house again, so every time it rains the water pours right onto the step. The gutter guy said he'd come Monday to look at it, but he charges a hundred and fifty dollars just to come look and doesn't do estimates over the phone.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "We're hosting Thanksgiving this year, fourteen people, which means the leaf goes in the table and we borrow the folding tables from the church basement. I ordered an eighteen pound turkey from the farm co-op and it has to be picked up Wednesday the twenty-fifth before noon, and I'm doing two kinds of stuffing because Marcus's mom will not touch the one with sausage.",
+            "note": "A",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "The gutter over the back door is pulling away from the house again, so every time it rains the water pours right onto the step. The gutter guy said he'd come Monday to look at it, but he charges a hundred and fifty dollars just to come look and doesn't do estimates over the phone.",
+            "note": "B",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 198,
+        "kind": "voice",
+        "text": "Thanksgiving, text Marcus's mom about the pie, she said she'd bring pecan, so ask her to bring two and then I don't have to bake at all.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 449,
+        "kind": "voice",
+        "text": "The fractions quiz did not go the way I hoped, eleven of my twenty-four kids missed the number line question. It was the same mistake almost every time, they count the tick marks instead of the spaces. Oh and the field trip, the permission slips for the planetarium are due Friday and I only have sixteen back, so I'm sending a reminder home in the folders and I'll text the room parents too. The bus is booked for nine fifteen on the eighteenth and it can't wait for stragglers. Anyway for the quiz, tomorrow I'm pulling a small group and we're doing the number line with string and clothespins along the whiteboard rail, because I think they need to feel the spaces. Then a quick retest next Wednesday, just that one question.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C",
+        "also": [
+          "D"
+        ],
+        "parts": [
+          {
+            "text": "The fractions quiz did not go the way I hoped, eleven of my twenty-four kids missed the number line question. It was the same mistake almost every time, they count the tick marks instead of the spaces.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Oh and the field trip, the permission slips for the planetarium are due Friday and I only have sixteen back, so I'm sending a reminder home in the folders and I'll text the room parents too. The bus is booked for nine fifteen on the eighteenth and it can't wait for stragglers.",
+            "note": "D",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Anyway for the quiz, tomorrow I'm pulling a small group and we're doing the number line with string and clothespins along the whiteboard rail, because I think they need to feel the spaces. Then a quick retest next Wednesday, just that one question.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "at": 762,
+        "kind": "voice",
+        "text": "Tomorrow, return the roasting pan to Jen, buy poster board and glue sticks for Caleb's project, get gas, drop the check at the church office, and call the pharmacy about Ruby's refill.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "fourteen people",
+          "14 people"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighteen pound",
+          "18 pound"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "hundred and fifty dollars",
+          "$150",
+          "150 dollars"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "pecan"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eleven of my twenty four",
+          "11 of my 24"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "planetarium"
+        ],
+        "part": 1
+      },
+      {
+        "n": 3,
+        "any": [
+          "nine fifteen",
+          "9:15",
+          "9.15"
+        ],
+        "part": 1
+      },
+      {
+        "n": 3,
+        "any": [
+          "string and clothespins",
+          "clothespins"
+        ],
+        "part": 2
+      },
+      {
+        "n": 4,
+        "any": [
+          "roasting pan"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "refill"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-009",
+    "group": "divided",
+    "speaker": "kofi",
+    "start": "2026-11-12T14:40:00",
+    "about": "A caterer thinks aloud about three business matters in a row with no marker anywhere: a supplier price rise, a staff gap for weekend shifts and the council hygiene re-check (all Work). Around it: a long thought about a set Christmas menu with a passing remark about the freezer seal, a fridge-sheet follow-up and a hygiene-course follow-up.",
+    "watch": "The price rise, the staffing gap and the hygiene re-check are three notes in one folder; the hygiene course for Abena belongs to the staffing note, and the fridge sheets to the re-check. The freezer seal is only a passing remark in the menu thought.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The wholesaler is putting up the long grain rice and the palm oil from the first of December, twelve percent, they sent the email this morning. Either I pass it on to the clients or I switch the oil to the other supplier in Cheetham Hill, so I will get both quotes this week. Esi's last day is Friday and I still have nobody for weekend shifts. Her cousin Abena says she will try one Saturday, but she has no food hygiene certificate yet, so she can only do the packing and the bread, nothing near the raw chicken. The council hygiene re-check is booked for the nineteenth, a Thursday morning, and last time we lost points for the fridge log. I want the temperature sheets filled in properly every four hours from now, with initials, and the label printer fixed before the inspector walks in.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B",
+          "C"
+        ],
+        "parts": [
+          {
+            "text": "The wholesaler is putting up the long grain rice and the palm oil from the first of December, twelve percent, they sent the email this morning. Either I pass it on to the clients or I switch the oil to the other supplier in Cheetham Hill, so I will get both quotes this week.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Esi's last day is Friday and I still have nobody for weekend shifts. Her cousin Abena says she will try one Saturday, but she has no food hygiene certificate yet, so she can only do the packing and the bread, nothing near the raw chicken.",
+            "note": "B",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "The council hygiene re-check is booked for the nineteenth, a Thursday morning, and last time we lost points for the fridge log. I want the temperature sheets filled in properly every four hours from now, with initials, and the label printer fixed before the inspector walks in.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 339,
+        "kind": "voice",
+        "text": "Christmas party orders are starting to come in, three already, and I want a set menu so I stop doing custom quotes every time. I am thinking jollof, grilled chicken or tilapia, kelewele, a vegetable stew and rice pudding to finish, twenty-two pounds a head with a minimum of twenty guests, drinks extra, which reminds me the walk-in freezer door seal is going but anyway, I would put the menu on one page with photos so clients can just tick boxes. And the deposit is thirty percent, no exceptions, because December cancellations kill me.",
+        "folder": [
+          "Work"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 3,
+        "at": 617,
+        "kind": "voice",
+        "text": "Hygiene check, tell all four on Monday morning, Kwame has the morning fridge sheet and Efua the closing one, and nobody leaves without initialling, eh.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 827,
+        "kind": "voice",
+        "text": "Abena, send her the link for the level two food hygiene course online, it is about twenty pounds and takes one afternoon.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "twelve percent",
+          "12 percent",
+          "12%"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Cheetham Hill"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "weekend shifts"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "Abena"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "nineteenth",
+          "19th"
+        ],
+        "part": 2
+      },
+      {
+        "n": 1,
+        "any": [
+          "fridge log"
+        ],
+        "part": 2
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty two pounds",
+          "£22",
+          "22 pounds"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "thirty percent",
+          "30 percent",
+          "30%"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Kwame"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "level two",
+          "level 2"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-010",
+    "group": "divided",
+    "speaker": "elena",
+    "start": "2026-11-09T17:30:00",
+    "about": "A translator's recording goes from a late agency invoice (Work) to feeling low in the dark evenings (Journal), with no marker. Around it: a typed invoice reference, a long weighing of the rent rise with three options and an errand list.",
+    "watch": "The low mood must not be filed with the invoice, and the invoice amount and plan must not be lost. The rent reflection stays one note and the errand list stays one note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The agency in Hamburg still has not paid the invoice from September, twelve hundred and sixty euros, and the sixty days finish on Friday. I will send the reminder Thursday morning with the invoice attached again, and if nothing, I call the project manager, Katrin, directly, not the general address. It gets dark now at half past four and I notice my mood goes down with the light. Yesterday I stayed in bed until noon and I did not speak with anybody, only the cashier, and this is not the life I imagined when I came to Dublin. Maybe I should join something, a choir or the swimming, because the translating is very solitary.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "The agency in Hamburg still has not paid the invoice from September, twelve hundred and sixty euros, and the sixty days finish on Friday. I will send the reminder Thursday morning with the invoice attached again, and if nothing, I call the project manager, Katrin, directly, not the general address.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "It gets dark now at half past four and I notice my mood goes down with the light. Yesterday I stayed in bed until noon and I did not speak with anybody, only the cashier, and this is not the life I imagined when I came to Dublin. Maybe I should join something, a choir or the swimming, because the translating is very solitary.",
+            "note": "B",
+            "folder": [
+              "Journal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 226,
+        "kind": "typed",
+        "text": "invoice 2026-041 - 1,260 eur - sent 14 sept - 60 days = fri 13 nov. katrin has a direct line in the old email from june, search her name",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 498,
+        "kind": "voice",
+        "text": "The landlord's letter says the rent goes from fourteen fifty to sixteen hundred in January, and I need to think about it properly. First, I can accept it, but that is one thousand eight hundred euros more a year and my income is not stable. Second, I can negotiate, because I have been a good tenant, always on time, and I know the flat next door was empty for two months. Third, I move, maybe Phibsborough, cheaper, but then the deposit and the van and the stress. I think I write to him this week and ask for fifteen hundred.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 838,
+        "kind": "voice",
+        "text": "Tomorrow, ring the dentist, top up the Leap card, wash the white sheets, send the passport scan to the accountant, and buy eggs, onions and potatoes for the tortilla on Friday.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "twelve hundred and sixty",
+          "1,260",
+          "1260"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Katrin"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "half past four",
+          "4:30",
+          "4.30"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "choir"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "2026-041",
+          "2026 041"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fourteen fifty",
+          "1,450",
+          "1450"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "sixteen hundred",
+          "1,600",
+          "1600"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Phibsborough"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Leap card"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "accountant"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-011",
+    "group": "divided",
+    "speaker": "maya",
+    "start": "2026-11-21T11:50:00",
+    "about": "Two divided recordings made after parkrun. The first stays in Personal: Tom's thirtieth dinner, then ('Oh, before I forget') the letting agent's inspection. The second goes from facilitating a workshop (Work) to a personal best at parkrun (Journal) with no marker. Around them: a cake follow-up, a typed workshop checklist and a long weighing of three ideas for her mum's sixtieth.",
+    "watch": "The inspection is not part of the birthday note, and the parkrun result must not end on the workshop note. The three options for the sixtieth stay on one note. The cake follow-up belongs to the dinner, the checklist to the workshop.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Tom's thirtieth is next Saturday, the twenty-eighth, and I've booked Mangal in Dalston for eight people at seven thirty, but I still have to confirm numbers by Wednesday and Priti and Sam haven't replied. If they can't come it's six, which is fine, but I want to know before I pay the deposit. Oh, before I forget, the letting agent's annual inspection is Tuesday morning between ten and twelve, so I need to hoover, hide the clothes airer and finally deal with the mould patch in the bathroom I've been ignoring for a month. I'll text the agent that Tuesday is fine.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "Tom's thirtieth is next Saturday, the twenty-eighth, and I've booked Mangal in Dalston for eight people at seven thirty, but I still have to confirm numbers by Wednesday and Priti and Sam haven't replied. If they can't come it's six, which is fine, but I want to know before I pay the deposit.",
+            "note": "A",
+            "folder": [
+              "Personal"
+            ]
+          },
+          {
+            "text": "Oh, before I forget, the letting agent's annual inspection is Tuesday morning between ten and twelve, so I need to hoover, hide the clothes airer and finally deal with the mould patch in the bathroom I've been ignoring for a month. I'll text the agent that Tuesday is fine.",
+            "note": "B",
+            "folder": [
+              "Personal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 161,
+        "kind": "voice",
+        "text": "Tom's birthday, ask Priti if she can bring a cake, the one from the Polish bakery on Kingsland Road and not a supermarket one, and nobody tells Tom.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 433,
+        "kind": "voice",
+        "text": "The workshop with the Wexcombe team is Wednesday at ten and I'm facilitating for the first time, and I've got slides for the first three hours but no plan for the last one. I think I'll end with dot voting on the three biggest problems and a quick round where everyone commits to one thing, not another open discussion. I ran parkrun in twenty-six forty this morning, a personal best by almost a minute, and I cried a bit at the finish which is ridiculous. It felt like the first thing in weeks that went my way, and I want to remember that before the work week eats it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C",
+        "also": [
+          "D"
+        ],
+        "parts": [
+          {
+            "text": "The workshop with the Wexcombe team is Wednesday at ten and I'm facilitating for the first time, and I've got slides for the first three hours but no plan for the last one. I think I'll end with dot voting on the three biggest problems and a quick round where everyone commits to one thing, not another open discussion.",
+            "note": "C",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "I ran parkrun in twenty-six forty this morning, a personal best by almost a minute, and I cried a bit at the finish which is ridiculous. It felt like the first thing in weeks that went my way, and I want to remember that before the work week eats it.",
+            "note": "D",
+            "folder": [
+              "Journal"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "at": 677,
+        "kind": "typed",
+        "text": "workshop wed: print 12 problem cards, buy dot stickers (red + green), book the small meeting room til 1",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 5,
+        "at": 985,
+        "kind": "voice",
+        "text": "Mum's sixtieth is in January and I keep going round in circles. Option one, dinner at home, cheap, but she'll end up in the kitchen anyway. Option two, a weekend in Lisbon with just her and my sister, about six hundred pounds each, and she's never been. Option three, a big party in the function room at the rugby club with everyone, which she'd pretend to hate and secretly love, but it's forty cousins. I'm leaning to Lisbon, if my sister can get the days off, and I need to ask Dad before anything is booked.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Mangal"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty eighth",
+          "28th"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "Tuesday morning"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "mould"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "Polish bakery"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Wexcombe"
+        ],
+        "part": 0
+      },
+      {
+        "n": 3,
+        "any": [
+          "twenty six forty",
+          "26:40",
+          "26.40"
+        ],
+        "part": 1
+      },
+      {
+        "n": 4,
+        "any": [
+          "dot stickers"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "Lisbon"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "six hundred pounds",
+          "600"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "div-012",
+    "group": "divided",
+    "speaker": "arjun",
+    "start": "2026-11-26T12:40:00",
+    "about": "A final-year student's lunch-time recording moves from a job offer with a bond clause to the date of the project viva, both Work, with no marker. Around it: a typed note about the bond and a story about a flatmate's surprise birthday with a passing remark about a leaking geyser.",
+    "watch": "The offer and its bond are one note and the viva another, both Work. The viva copies and the Bombay examiner must not end on the offer note. The geyser is only a passing remark in the birthday story.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "The offer letter from Kavacha Gears came on mail, five point two lakh CTC and joining on the fourth of January, and they want my reply by the third of December. The thing I am not liking is the bond, two years with one lakh penalty if I leave, so I will ask the HR whether it can be reduced to one year only. Project viva is fixed for the fourteenth of December and the external examiner is coming from IIT Bombay, so Professor Deshmukh says we must print three hard copies of the report with spiral binding. I am finishing the results chapter by Sunday and giving to Sagar sir for checking on Monday itself.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A",
+        "also": [
+          "B"
+        ],
+        "parts": [
+          {
+            "text": "The offer letter from Kavacha Gears came on mail, five point two lakh CTC and joining on the fourth of January, and they want my reply by the third of December. The thing I am not liking is the bond, two years with one lakh penalty if I leave, so I will ask the HR whether it can be reduced to one year only.",
+            "note": "A",
+            "folder": [
+              "Work"
+            ]
+          },
+          {
+            "text": "Project viva is fixed for the fourteenth of December and the external examiner is coming from IIT Bombay, so Professor Deshmukh says we must print three hard copies of the report with spiral binding. I am finishing the results chapter by Sunday and giving to Sagar sir for checking on Monday itself.",
+            "note": "B",
+            "folder": [
+              "Work"
+            ]
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "at": 197,
+        "kind": "typed",
+        "text": "kavacha offer - ask vikram bhaiya how the bond works in his company, did his seniors leave after 1 yr?",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 465,
+        "kind": "voice",
+        "text": "Rohan's birthday is on Saturday and we are planning a surprise at the dhaba on Sinhagad road, eight of us, Kabir is booking the table for eight thirty and I am taking care of the cake, eggless because two of the guys are pure veg, which reminds me the geyser in my bathroom is leaking again but anyway, the cake I am ordering from the bakery near the college itself, small one, one kilo, with Rohan's name spelled right this time because last year it came as Rohun and he is still telling everyone.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Kavacha Gears"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourth of January",
+          "4th of January",
+          "January 4th"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "bond"
+        ],
+        "part": 0
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourteenth of December",
+          "14th of December"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "IIT Bombay"
+        ],
+        "part": 1
+      },
+      {
+        "n": 1,
+        "any": [
+          "three hard copies",
+          "3 hard copies"
+        ],
+        "part": 1
+      },
+      {
+        "n": 2,
+        "any": [
+          "vikram"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Sinhagad"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eggless"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "order": 113,
+  "section": "Payment",
+  "title": "Google's libraries inside the app",
+  "body": [
+    "To sell the upgrade through Google Play, the app needs Google's billing library. That library brings Google Play services components and a log transport (a component that carries log records) into the app.",
+    "The app's privacy statement currently says the only network use is the model download. With these libraries that sentence would no longer be true, so the privacy statement in the product specification must be amended.",
+    "The proposal is to accept the libraries after the engineer has read the manifest difference of the first build. The manifest is the list of components and permissions the app declares, so the difference shows exactly what Google's libraries add."
+  ],
+  "options": [
+    {
+      "key": "accept",
+      "label": "Accept, after the manifest difference of the first build has been read",
+      "detail": "The privacy statement is then amended to match what the first build really adds."
+    },
+    {
+      "key": "refuse",
+      "label": "Do not accept Google's libraries",
+      "detail": "The upgrade through Google Play depends on the billing library, so this would stop that plan."
+    }
+  ],
+  "recommended": "accept",
+  "added": "2026-12-08",
+  "status": "open"
+}

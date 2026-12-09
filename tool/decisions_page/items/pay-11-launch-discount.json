@@ -1,0 +1,23 @@
+{
+  "order": 111,
+  "section": "Payment",
+  "title": "How to run the launch discount",
+  "body": [
+    "The lifetime purchase is on record at $39.99, and $29.99 at launch. The proposal is to treat the launch discount as a plain price change: the lower price at launch, then the list price later."
+  ],
+  "options": [
+    {
+      "key": "plain",
+      "label": "A plain price change",
+      "detail": "Launch at $29.99, then change the price to $39.99."
+    },
+    {
+      "key": "other",
+      "label": "Something else",
+      "detail": "Say what you have in mind in the comment."
+    }
+  ],
+  "recommended": "plain",
+  "added": "2026-12-08",
+  "status": "open"
+}

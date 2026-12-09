@@ -1,0 +1,24 @@
+{
+  "order": 103,
+  "section": "Payment",
+  "title": "How exactly does the free weekly pass work?",
+  "body": [
+    "The proposal is one free pass in every rolling 7 days. A pass covers everything that is waiting at the moment you use it.",
+    "You spend the pass yourself, by tapping. The only exception is the very first Synthesis, which happens automatically. \"Rolling\" means any seven days in a row, not a fixed week."
+  ],
+  "options": [
+    {
+      "key": "agree",
+      "label": "As proposed",
+      "detail": "One pass per rolling 7 days, covering everything waiting, spent by your tap. The very first Synthesis is automatic."
+    },
+    {
+      "key": "change",
+      "label": "Change the rule",
+      "detail": "Say what to change in the comment."
+    }
+  ],
+  "recommended": "agree",
+  "added": "2026-12-08",
+  "status": "open"
+}

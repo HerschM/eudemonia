@@ -1,0 +1,226 @@
+{
+ "overall": {
+  "comment": "Overall I see significant improvement in the quality of the response and I'm really really happy with the progress that has been made. There are a few minor issues here and there that you can check, however ENSURE that we do not end up regressing in order to solve those minor issues. I'm also fine letting go of some of those minor issues if it becomes too difficult to solve."
+ },
+ "evd-026": {
+  "verdict": "ok",
+  "tags": [
+   "lost",
+   "added"
+  ],
+  "comment": "Overall structure of the notes is really good. The action items are correctly identified and the notes are split correctly into different notes. However one key information is missing: \"Pallavidi Di's\". Also one new piece of information was added: \"euros\" when no currency was mentioned. Langauge correction also not done properly for \"I have no proper kurta\". It became \"no proper kurta available\". I think language on this is a bit off but I guess it's subjective and it might pass."
+ },
+ "evd-045": {
+  "verdict": "great",
+  "comment": "Overall looks good. Notes split correctly and action items identified correctly. Only one minor formatting issue is that \"tonight: dal\" is not marked as a point like the information below. But not a major issue."
+ },
+ "evd-014": {
+  "verdict": "great",
+  "comment": "Again the note creation, folder selection, task identification and note splitting is great. Just one point seems to be slightly inferred. \"His school shoes\" became \"kojo's school shoes\". Should be fine I think considering the context. Journal style of writing also looks good."
+ },
+ "evd-029": {
+  "verdict": "great",
+  "comment": "Again same points for good structure and note split, good task identification, good combining of right notes for items needed for card renewal. But again problem is also similar regarding to the language, \"present fulnaria\" became \"present is fulnaria\". Again I think it can be ignored since there is an ambiguous word \"fulnuria\" which probably was originally meant as \"for nuria\"."
+ },
+ "msy-007": {
+  "verdict": "bad",
+  "tags": [
+   "taskmissed",
+   "nottask",
+   "added"
+  ],
+  "comment": "While the split and all is good, first task is not really a task \"posters are being made by the kids...\". The cashbox point was a task which needed to have a reminder for a day before. More importantly that progress report has a wrong number mentioned. 14th time became tenth time. This number errors were not happening before."
+ },
+ "msy-022": {
+  "verdict": "great",
+  "comment": "Perfect."
+ },
+ "brk-028": {
+  "verdict": "great",
+  "tags": [
+   "folder"
+  ],
+  "comment": "Even though the input was ambiguous the notes grouping and clean up looks good. Only the folder identification seems to be wrong. It should have been jobs I think. "
+ },
+ "brk-016": {
+  "verdict": "great",
+  "tags": [
+   "lost"
+  ],
+  "comment": "There was a minor miss of information in the task \"make the plate with 1.5%.....\". The user mentioned \"tonight\" and that's missing. Another piece missing was inject \"more follow no\". However since that is already ambiguous I think it's fine that it's skipped. If the user wants they can edit the note. Overall good."
+ },
+ "grp-023": {
+  "verdict": "bad",
+  "tags": [
+   "mixed",
+   "split",
+   "taskmissed"
+  ],
+  "comment": "The point \"get baptiste to confirm the 23rd....\" Got merged in the wrong note. It was supposed to be in the over circuit note. The japanese class point could have been a task. "
+ },
+ "grp-002": {
+  "verdict": "great",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"I need a victor version....\" Point could have been a task. Overall great structure."
+ },
+ "typ-020": {
+  "verdict": "great",
+  "comment": "Information is kept intact this time. Even the emoji was parsed into text with context correctly. "
+ },
+ "fct-012": {
+  "verdict": "bad",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "Overall structure is good. However none of the tasks were identified. \"Dr. Hollis the custody evaluator must deliver.....\" Was a task. Whitaker note point \".... Report must be filed...\" Was also a task. \"Financial affidavits must be exchanged....\" Was also a task. Somehow all the tasks from this notes got missed."
+ },
+ "fee-005": {
+  "verdict": "great",
+  "comment": "This was however a journal note since there is a hidden context of emotion that something had happened to joan. However that is too much to infer unnecessarily so let's not try to solve that problem. If the user wants they can choose to change the folder. You can give me your thoughts. We however do plan to have an insights feature in the future where we do understand the emotions of the user. Maybe that is where this will fall short. "
+ },
+ "trp-003": {
+  "verdict": "great",
+  "comment": "Perfect. Everything done correctly."
+ },
+ "add-008": {
+  "verdict": "bad",
+  "tags": [
+   "taskmissed",
+   "nottask"
+  ],
+  "comment": "\"Stream on Friday, I show the fix live. Title could be, I broke my own boss. Chad will love it.\" was a task but was missed.\n\"It only happens when the swoop starts within half a second of the dash, so the wall check runs before the boss has moved. Fixes: do the check after the movement in the update.\" was a task which is recorded but the subsequent point mentions that it was completed. not sure if we should be solving or can solve at this depth. \"Rumble Snyder defaulted 70%.\" should have been part of \"Controller rumble\" note. but i guess since the word was not deciphered correctly this is fine. the user can merge it manually."
+ },
+ "evd-034": {
+  "verdict": "ok",
+  "comment": "\"Swam in the Sea\" journal is written properly. however, \"Sea swimming\" and \"Swam in the Sea\" should have been one note itself both as part of the journal. and \"Neoprene gloves. I must buy. My fingers were dead.\" should have been extracted out into separate note and marked as a task. The only reason I'm saying it to be as a separate note is that I don't think it makes sense to have tasks in journal. journal should be reflective style the way we've currently configured. "
+ },
+ "evd-025": {
+  "verdict": "great",
+  "comment": "\"I pulled only six needles last week and broke three. I need to pull more tomorrow afternoon.\" should have been part of \"Fish room setup\" note. but i think there is a lack of context so could be fine. rest all looks good. good folder identification as well."
+ },
+ "evd-009": {
+  "verdict": "ok",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"Ask Rob for the folding tables.\" could have been a separate task. \"Plus glow sticks for the little ones.\" was also a task i think because it was in context with \"I need\" and not \"Marcus has\". \"Rain plan, the garage at number 12, they said yes already.\" was already very ambiguous so I guess it's fine that it was merged with the journal note. could have been a separate note as well."
+ },
+ "evd-057": {
+  "verdict": "great",
+  "comment": "overall good. The \"Great Aisle\" note was actually \"grey tile\" and should've been merged with \"Bathroom tiling\" but again with ambiguity and lack of context not much we can do."
+ },
+ "evd-016": {
+  "verdict": "great"
+ },
+ "evd-019": {
+  "verdict": "great"
+ },
+ "msy-011": {
+  "verdict": "great",
+  "tags": [
+   "added"
+  ],
+  "comment": "there is an added point which was not said: \"She will bring the cloth.\". it was probably meant as \"she will bring the photo\". but again ambiguous."
+ },
+ "msy-005": {
+  "verdict": "great"
+ },
+ "msy-030": {
+  "verdict": "great",
+  "comment": "good job. just one thing, it seems as if Lawson and gray is a new client. just confirm clients folder does not have lawson and gray."
+ },
+ "brk-011": {
+  "verdict": "great"
+ },
+ "brk-002": {
+  "verdict": "ok",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"If the fever is still there on Sunday, take her to Dr Prakash at 10:30 at the clinic. He will do the blood test.\" should have been a task. \"Anika is not coming to play school today.\" is mentioned as a separate point however it was in continuation with \"Message Sheela madam also, Anika is not coming to play school today\"."
+ },
+ "brk-006": {
+  "verdict": "great",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"I always mix this order and write it five times tonight.\" should have been a point. also \"and\" in between seems a wrong addition. but a very minor issue. also \"levels\" might be a wrong addition in \"Lactate levels should be repeated\" but \"fluid resuscitation\" was correct. so should be fine for normal interpretation addition."
+ },
+ "grp-018": {
+  "verdict": "bad",
+  "tags": [
+   "added",
+   "taskmissed"
+  ],
+  "comment": "\"the festival starts on the 6th\" is probably a wrong interpretation. The input voice text is \"Sorry, I said the 9th, but the upload is by the 6th of November. I mixed it with the day the festival starts. \" which means that the festival starts on 9th i think. \"Before the upload, I must fix the lantern door in the cave level. When two lanterns are lit in the same frame, the door stays closed. It’s a race condition, very annoying.\" should have also been a task in my opinion. \"Do not call before 3\" is also a wrong interpretation. because the input says: \"Call the physio for the back afternoon slot only, not before 3,\". it is in continuation with the previous sentence, so the slot should not be booked before 3 and not the call."
+ },
+ "grp-012": {
+  "verdict": "great",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"Run the simulation again tonight with a finer mesh, maybe 1 lakh elements. It will take the whole night.\" should have been a task. \"Railway exam application\" heading also could've been different. the note is discussing more of stress and issues and railway exam is just an additional stressor point. "
+ },
+ "grp-007": {
+  "verdict": "ok",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"We only have two folding tables, so I'm going to ask the Pattersons if we can borrow theirs.\nI need the long ones, not the round ones.\" both of these points should have been one task together. \"I need at least 200 pieces of candy, the big bags from Costco, and something nut free for the Delaney twins.\" this should also have been a task. "
+ },
+ "fct-019": {
+  "verdict": "bad",
+  "tags": [
+   "mixed"
+  ],
+  "comment": "entire \"QA lead interviews, Thursday the 19th, 10 o'clock, Mira does the screening call, 11 Kiran does the test automation round, 12.30 lunch with the team, 2 o'clock is me, the managerial round. And 3.30 with Ritu from HR for compensation.\" message was merged to \"Atlas 4.12.0 Release Plan\" which was wrong. should have been a separate note."
+ },
+ "fct-014": {
+  "verdict": "ok",
+  "comment": "I don't know if we should be creating detailed tasks for the input: \"Ibuprofen: 400 milligrams every 8 hours with food, for 5 days only, starting tonight. The last dose is Monday night.\". that would be a good user experience though. similarly for \"Exercises: pendulum swings, wall slides, and band rows, 3 sets of 12, twice a day.\". "
+ },
+ "typ-001": {
+  "verdict": "great"
+ },
+ "typ-019": {
+  "verdict": "ok",
+  "tags": [
+   "folder"
+  ],
+  "comment": "I think \"Kasia's Start Date\" got probably assigned to the wrong folder: \"Clients / Kestrel\". there is not mention of clients let alone that specific client. should've been in the team folder."
+ },
+ "fee-007": {
+  "verdict": "ok",
+  "comment": "this was supposed to be a journal thought i think. and that is why the emotions got left out like \"...avoid disruption, that was the word, disruption.\". From our bullet notes standpoint this is a good note, but I think the user wanted a more journal kind of experience here. to be able to vent out."
+ },
+ "fee-006": {
+  "verdict": "great"
+ },
+ "trp-006": {
+  "verdict": "ok",
+  "tags": [
+   "folder",
+   "lost"
+  ],
+  "comment": "\"Ofori funeral lunch\" note should have been in work folder. \"decathlon wed after school\" wednesday information is missing."
+ },
+ "lng-005": {
+  "verdict": "ok",
+  "tags": [
+   "taskmissed"
+  ],
+  "comment": "\"Rainy Day Scooter Incident\" scooter incident felt like a journal thought and not work thought. and the task which was separately spoken that was also not registered: \"Meena madam, ask her tonight at handover. The cab, wait till 9 on rainy days. Before she goes to the meeting.\"."
+ },
+ "add-009": {
+  "verdict": "great",
+  "tags": [
+   "lost"
+  ],
+  "comment": "the \"last time\" information got lost in \"last time he said Monday...\"."
+ },
+ "add-002": {
+  "verdict": "great"
+ }
+}

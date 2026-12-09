@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
@@ -70,6 +71,9 @@ final folderStoreProvider = Provider<FolderStore>((ref) => SharedPreferencesFold
 
 final FolderDefinition _uncategorized = defaultFolders.firstWhere((f) => f.name == uncategorizedFolderName);
 
+/// The style the default Journal folder starts with (user decision 2026-12-07, `Journal`).
+final String _journalDefaultStyle = defaultFolders.firstWhere((f) => f.name == journalFolderName).defaultStyleId;
+
 /// The folders Synthesis files thoughts under, edited by the user and persisted. Starts with
 /// [defaultFolders] and loads the stored list asynchronously; every change waits for [loaded].
 /// [uncategorizedFolderName] always exists and is always last; only its default style can change.
@@ -87,10 +91,45 @@ class FolderSettingsNotifier extends Notifier<List<FolderDefinition>> {
 
   Future<void> _load() async {
     try {
-      final stored = await ref.read(folderStoreProvider).load();
+      final store = ref.read(folderStoreProvider);
+      final stored = await _withJournalSwitched(store, await store.load());
       if (stored != null) state = _normalized(stored);
     } catch (e) {
       ref.read(appLoggerProvider).warning('[Synthesis] Could not load folders; using defaults: $e');
+    }
+  }
+
+  /// Once per install (user decision 2026-12-07, `Journal`: "let's switch and make journal entry as
+  /// default for journal folder"): a stored folder named exactly [journalFolderName] whose style is
+  /// organised becomes the style of the default Journal folder (journal entry), and the stored list
+  /// is saved with that change alone. The user can change it back; the flag keeps it from being
+  /// switched again. Notes already in the folder are not rewritten (a folder's default is for new
+  /// notes). A list that was never stored needs nothing: it starts with the defaults. When the flag
+  /// or the store cannot be used the list loads as it is and the switch is tried at the next launch.
+  Future<List<FolderDefinition>?> _withJournalSwitched(FolderStore store, List<FolderDefinition>? stored) async {
+    try {
+      final flag = ref.read(journalDefaultFlagStoreProvider);
+      if (await flag.isJournalSwitched()) return stored;
+      var next = stored;
+      if (stored != null) {
+        final switched = [
+          for (final f in stored)
+            if (f.name == journalFolderName && f.defaultStyleId == defaultNoteStyleId)
+              f.copyWith(defaultStyleId: _journalDefaultStyle)
+            else
+              f,
+        ];
+        if (switched.indexed.any((e) => !identical(e.$2, stored[e.$1]))) {
+          await store.save(switched);
+          next = switched;
+          ref.read(appLoggerProvider).info('[Synthesis] Switched the $journalFolderName folder to its default style.');
+        }
+      }
+      await flag.markJournalSwitched();
+      return next;
+    } catch (e) {
+      ref.read(appLoggerProvider).warning('[Synthesis] Could not switch the $journalFolderName folder\'s style: $e');
+      return stored;
     }
   }
 

@@ -1,0 +1,34 @@
+{
+  "order": 21,
+  "section": "Folders",
+  "title": "Folder descriptions: keywords are enough",
+  "body": [
+    "The same measurements, on 893 invented thoughts, show that keywords did as well as sentences. Folders described with keywords were filed correctly 79% and 84% of the time, against 83% for sentences. A folder with no description managed only 63%.",
+    "So the app will ask for a few keywords (names, projects, kinds of things) when a folder is created, as you preferred. Tell me if you would rather it asked for a sentence."
+  ],
+  "table": {
+    "head": ["Folder descriptions", "Right folder chosen"],
+    "rows": [
+      ["Today's built-in descriptions", "78%"],
+      ["Keywords, written as a user would (one set)", "79%"],
+      ["Keywords, written as a user would (the other set)", "84%"],
+      ["Sentences (the same in both sets)", "83%"],
+      ["Names only, no description", "63%"]
+    ]
+  },
+  "options": [
+    {
+      "key": "ok",
+      "label": "Agreed",
+      "detail": "Creating a folder asks for a few keywords."
+    },
+    {
+      "key": "sentences",
+      "label": "Ask for a sentence instead",
+      "detail": "Creating a folder asks for a short description in a sentence."
+    }
+  ],
+  "recommended": "ok",
+  "added": "2026-12-08",
+  "status": "open"
+}

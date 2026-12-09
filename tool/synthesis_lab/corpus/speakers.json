@@ -1,0 +1,200 @@
+{
+  "maya": {
+    "who": "Product designer at a small software agency in London, early thirties. Lives with her partner Tom, no children. Runs, cooks, is saving for a flat.",
+    "speech": "Quick British English, mostly tidy, restarts a sentence now and then.",
+    "accent": "en_GB",
+    "folders": "default"
+  },
+  "arjun": {
+    "who": "Final-year mechanical engineering student in Pune, looking for his first job. Shares a flat with two friends. His family lives in Nagpur.",
+    "speech": "Indian English with dropped articles and present-continuous habits (I am having, we are discussing). Says 'only', 'itself', 'na' and 'yaar' now and then.",
+    "accent": "en_IN",
+    "folders": "default"
+  },
+  "denise": {
+    "who": "Primary school teacher in Columbus, Ohio, mother of two (Caleb, 9, and Ruby, 6), married to Marcus. Organises half the neighbourhood.",
+    "speech": "Warm American English, long run-on sentences when she is busy.",
+    "accent": "en_US",
+    "folders": "default"
+  },
+  "kofi": {
+    "who": "Runs a small catering business in Manchester with four staff; grew up in Accra. Work means the business: clients, menus, suppliers, staff, the van.",
+    "speech": "Direct and practical, short sentences, British English with West African turns of phrase.",
+    "accent": "en_GB",
+    "folders": "default"
+  },
+  "elena": {
+    "who": "Freelance translator from Madrid living in Dublin, late thirties, single. Works with agencies and a few direct clients; struggles with irregular income.",
+    "speech": "Fluent but non-native English: now and then a wrong preposition, a missing 'it', 'the people' for 'people'.",
+    "accent": "en_GB",
+    "folders": "default"
+  },
+  "walter": {
+    "who": "Retired civil engineer, 68, in Adelaide. Widower. Woodworking in the shed, a vegetable garden, medical appointments, two grandchildren, the bowls club.",
+    "speech": "Slow and precise Australian English, complete sentences, likes exact measurements.",
+    "accent": "en_AU",
+    "folders": "default"
+  },
+  "priya": {
+    "who": "Intensive-care nurse on rotating night shifts in Bengaluru, mid-thirties. Married to Karthik, one daughter (Anika, 4). Studying for a critical-care certificate.",
+    "speech": "Fast Indian English, tired after shifts, drops small words, mixes in a Kannada or Hindi word occasionally.",
+    "accent": "en_IN",
+    "folders": "default"
+  },
+  "sam": {
+    "who": "Founder of a two-person startup building a fitness coaching app, in Austin, Texas. Work means the startup: product, code, investors, the one employee (Jo), users. Also training for a half marathon.",
+    "speech": "American English, thinks aloud in bursts, jumps between ideas.",
+    "accent": "en_US",
+    "folders": "default"
+  },
+  "hana": {
+    "who": "PhD student in developmental biology in Edinburgh, from Seoul, third year. Works with zebrafish, teaches undergraduate tutorials, lives in a shared flat.",
+    "speech": "Careful non-native English, sometimes drops articles or plurals.",
+    "accent": "en_GB",
+    "folders": [
+      {"name": "Thesis", "description": "writing the thesis, chapters, figures, supervisor comments"},
+      {"name": "Lab", "description": "experiments, protocols, zebrafish, ordering reagents, equipment bookings"},
+      {"name": "Teaching", "description": "tutorials I teach, marking, students"},
+      {"name": "Money", "description": "stipend, rent, bills, budget"},
+      {"name": "Health", "description": "doctor, sleep, running, how my body is doing"},
+      {"name": "Home", "description": "flat, flatmates, groceries, cleaning"},
+      {"name": "Journal", "description": "how I feel, homesickness, thoughts about my life"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "marcus": {
+    "who": "Self-employed builder in Leeds doing kitchen and bathroom refits, with one apprentice (Callum). Partner Dee, two teenagers. Wrote his folder descriptions in a hurry.",
+    "speech": "Blunt Yorkshire English, short, drops 'the', says 'right' and 'so' a lot.",
+    "accent": "en_GB",
+    "folders": [
+      {"name": "Jobs", "description": "stuff for jobs"},
+      {"name": "Quotes & invoices", "description": "quotes, invoices, who owes me"},
+      {"name": "Suppliers", "description": "timber yard, tile shop, orders, deliveries"},
+      {"name": "Van & tools", "description": "van, tools, repairs"},
+      {"name": "Family", "description": "Dee and the kids"},
+      {"name": "Me", "description": "my own stuff"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "leila": {
+    "who": "Marketing manager at a drinks company called Northwind, in Bristol, back from maternity leave. Son Idris is seven months old. She and her husband Reza are moving house in March.",
+    "speech": "Articulate British English, often interrupted, loses her thread and picks it up again.",
+    "accent": "en_GB",
+    "folders": [
+      {"name": "Work", "description": "my job at Northwind, campaigns, team, agency, budgets"},
+      {"name": "Baby", "description": "Idris: feeding, sleep, doctor, milestones, things to buy for him"},
+      {"name": "House move", "description": "the move to the new house in March, solicitor, movers, packing, utilities"},
+      {"name": "Money", "description": "bills, savings, mortgage, taxes"},
+      {"name": "Recipes", "description": "things to cook, meal plans"},
+      {"name": "Journal", "description": "how I am doing, feelings, tired days and good days"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "tomas": {
+    "who": "Independent game developer and streamer in Lisbon, from Prague. Making a game called Lanternfall, streams three evenings a week, lives with his girlfriend Ines.",
+    "speech": "Good non-native English with Czech habits: missing articles, 'I must' for 'I have to', sometimes the verb at the end.",
+    "accent": "en_GB",
+    "folders": [
+      {"name": "Game dev", "description": "my game Lanternfall: code, bugs, levels, art, builds"},
+      {"name": "Stream", "description": "Twitch stream: schedule, ideas for streams, overlays, gear"},
+      {"name": "Community", "description": "Discord, mods, fan stuff, events"},
+      {"name": "Sponsors", "description": "sponsor deals, emails with brands, contracts"},
+      {"name": "Taxes", "description": "invoices, accountant, VAT, receipts"},
+      {"name": "Health", "description": "doctor, back, eyes, sleep"},
+      {"name": "Gym", "description": "workouts, weights, numbers"},
+      {"name": "Reading", "description": "books and articles, notes on what I read"},
+      {"name": "Travel", "description": "trips, flights, conventions"},
+      {"name": "Family", "description": "mum, my brother, Ines"},
+      {"name": "Journal", "description": "my head, mood, doubts"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "grace": {
+    "who": "Family lawyer and partner at a small firm in Atlanta. Married to David, two children (Noah, 12, and Ella, 8). Sings in the church choir, hosts a book club.",
+    "speech": "Measured American English, complete sentences, dictates like someone used to dictating.",
+    "accent": "en_US",
+    "folders": [
+      {"name": "Clients", "description": "client matters: calls, facts, next steps for each case"},
+      {"name": "Court dates", "description": "hearings, filings, deadlines"},
+      {"name": "Firm admin", "description": "billing, staff, office, partners meeting"},
+      {"name": "Pro bono", "description": "legal aid clinic cases"},
+      {"name": "Kids", "description": "Noah and Ella: school, activities, pickups"},
+      {"name": "House", "description": "repairs, cleaning, things to buy for the house"},
+      {"name": "Finances", "description": "our money: bills, college fund, taxes"},
+      {"name": "Health", "description": "my appointments, medication, exercise"},
+      {"name": "Church", "description": "choir, volunteering, events"},
+      {"name": "Book club", "description": "what we are reading, my notes, hosting"},
+      {"name": "Journal", "description": "private reflections"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "nikhil": {
+    "who": "Engineering manager at a software company in Bengaluru, leading the team that builds a mobile app called Atlas. Hiring for two roles. Getting married to Shreya in February.",
+    "speech": "Fluent Indian English, says 'basically' and 'the thing is', sometimes 'do one thing'.",
+    "accent": "en_IN",
+    "folders": [
+      {"name": "Work", "description": "my job: team, meetings, planning, anything not about one project"},
+      {"name": "Work / Atlas app", "description": "the Atlas mobile app: features, bugs, release, design reviews"},
+      {"name": "Work / Hiring", "description": "open roles, candidates, interviews, offers"},
+      {"name": "Personal", "description": "errands, home, family, shopping"},
+      {"name": "Personal / Wedding", "description": "our wedding in February: venue, guests, caterer, outfits, budget"},
+      {"name": "Journal", "description": "how I feel, health, reflections"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "sofia": {
+    "who": "Architect and co-owner of a small practice in Toronto, born in Bologna. Married to Luca, two children (Bianca, 10, and Teo, 7). Renovating their own kitchen and bathroom, keeps an allotment, learning Japanese.",
+    "speech": "Fluent English with Italian rhythm, an occasional missing article, precise about dimensions and dates.",
+    "accent": "en_US",
+    "folders": [
+      {"name": "Work", "description": "the practice in general, colleagues, anything not tied to one project"},
+      {"name": "Work / Riverside house", "description": "the Riverside house for the Okafors: drawings, site visits, contractor, client changes"},
+      {"name": "Work / Library bid", "description": "competition bid for the Eastfield library: concept, team, deadline, submission"},
+      {"name": "Work / Office admin", "description": "invoices, software, hiring, rent"},
+      {"name": "Home", "description": "the apartment, errands, shopping"},
+      {"name": "Home / Renovation", "description": "our bathroom and kitchen renovation: trades, quotes, materials"},
+      {"name": "Home / Garden", "description": "balcony and allotment: plants, what to sow, watering"},
+      {"name": "Family", "description": "Luca and everyone else"},
+      {"name": "Family / Kids school", "description": "Bianca and Teo: school, homework, teachers, activities"},
+      {"name": "Family / Parents", "description": "mamma and papa in Bologna: health, visits, calls"},
+      {"name": "Money", "description": "bank, taxes, insurance, savings"},
+      {"name": "Health", "description": "doctor, physio, running"},
+      {"name": "Learning", "description": "courses, books, talks"},
+      {"name": "Learning / Japanese", "description": "Japanese lessons: vocabulary, homework, class times"},
+      {"name": "Journal", "description": "how I feel, the day"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  },
+  "omar": {
+    "who": "Owner of a nine-person marketing and web agency in Birmingham, UK. Married to Sana, two children (Yusuf, 11, and Amal, 3). Runs, watches his diet, active in his mosque. Many clients at once.",
+    "speech": "Confident British English, fast, uses client names as shorthand for whole projects.",
+    "accent": "en_GB",
+    "folders": [
+      {"name": "Clients", "description": "client work in general, new leads, anything not about one client below"},
+      {"name": "Clients / Brightway", "description": "Brightway Dental: website rebuild, booking form, their manager Susan"},
+      {"name": "Clients / Kestrel", "description": "Kestrel Outdoor: online shop, product photos, summer campaign"},
+      {"name": "Clients / Halden", "description": "Halden Law: brand refresh, brochure, partners' feedback"},
+      {"name": "Clients / Mirza Foods", "description": "Mirza Foods: packaging, social media, trade fair"},
+      {"name": "Clients / Pinecrest", "description": "Pinecrest School: prospectus, open day, video"},
+      {"name": "Agency", "description": "running the agency in general"},
+      {"name": "Agency / Team", "description": "staff, freelancers, reviews, holidays"},
+      {"name": "Agency / Finance", "description": "invoices, payroll, tax, cash flow"},
+      {"name": "Agency / Sales", "description": "pitches, proposals, pricing"},
+      {"name": "Agency / Office", "description": "the studio, equipment, landlord"},
+      {"name": "Home", "description": "house and errands"},
+      {"name": "Home / Car", "description": "the car: service, insurance, repairs"},
+      {"name": "Home / Kitchen refit", "description": "new kitchen: fitter, units, appliances"},
+      {"name": "Family", "description": "Sana and the family in general"},
+      {"name": "Family / Yusuf", "description": "Yusuf: school, football, tutoring"},
+      {"name": "Family / Amal", "description": "Amal: nursery, health, birthday"},
+      {"name": "Family / Parents", "description": "my parents: visits, dad's health"},
+      {"name": "Health", "description": "my health in general"},
+      {"name": "Health / Running", "description": "training plan, races, times"},
+      {"name": "Health / Diet", "description": "meals, weight, what the dietitian said"},
+      {"name": "Faith", "description": "mosque, charity, Ramadan plans"},
+      {"name": "Ideas", "description": "business ideas that are not for a client"},
+      {"name": "Journal", "description": "how I feel"},
+      {"name": "Uncategorized", "description": "only when the text fits none of these or makes no sense."}
+    ]
+  }
+}

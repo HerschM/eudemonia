@@ -52,6 +52,9 @@ app.*.map.json
 # Real voice recordings used for on-device evaluation are personal data: never commit them.
 integration_test/voice_samples/real/*
 !integration_test/voice_samples/real/.gitkeep
+# Results of synthesis lab runs: large and reproducible from the corpus.
+tool/synthesis_lab/out/
 
 # Temporary git worktrees of delegated agents
 .claude/worktrees/
+tool/synthesis_lab/review/note-review.html

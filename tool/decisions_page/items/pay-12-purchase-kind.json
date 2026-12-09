@@ -1,0 +1,23 @@
+{
+  "order": 112,
+  "section": "Payment",
+  "title": "What does the one-time purchase buy?",
+  "body": [
+    "A one-time purchase could unlock Synthesis for good (a lifetime unlock), or it could be packs that are bought as needed. The proposal is the lifetime unlock."
+  ],
+  "options": [
+    {
+      "key": "lifetime",
+      "label": "A lifetime unlock",
+      "detail": "One purchase unlocks Synthesis for good."
+    },
+    {
+      "key": "packs",
+      "label": "Packs",
+      "detail": "Buy packs of Synthesis as needed instead of unlocking it for good."
+    }
+  ],
+  "recommended": "lifetime",
+  "added": "2026-12-08",
+  "status": "open"
+}

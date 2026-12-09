@@ -44,6 +44,9 @@ class FakeSession implements LlmPromptSession {
 
 class FakeEngine implements LlmEngine {
   final List<FakeSession> sessions = [];
+
+  /// Every set of fixed prompt starts declared, in order.
+  final List<Set<String>> fixedStarts = [];
   bool loaded = false;
   bool disposed = false;
   bool completeOnStop = true;
@@ -51,6 +54,12 @@ class FakeEngine implements LlmEngine {
 
   @override
   Future<void> load(String modelPath) async => loaded = true;
+
+  @override
+  void setFixedPromptStarts(Set<String> starts) {
+    if (!loaded) throw StateError('fake engine used before load');
+    fixedStarts.add(Set.of(starts));
+  }
 
   @override
   Future<LlmPromptSession> sendPrompt(String prompt, {required int maxOutputTokens, String? grammar}) async {
@@ -120,6 +129,43 @@ void main() {
       expect((g.readingThreads, g.writingThreads, g.allowedCores), (6, 2, '0-5'));
       expect(g.totalMs, greaterThanOrEqualTo(0));
       expect(engine.sessions.single.stopCalls, 0);
+    });
+
+    test('the tokens restored from a kept reading are reported, and none by default', () async {
+      engine.onSession = (s) => s.finishWith(const LlmPromptCompletion(
+            text: 'ok',
+            hitOutputCap: false,
+            stopped: false,
+            promptTokens: 900,
+            reusedPromptTokens: 783,
+            restoredPromptTokens: 783,
+          ));
+      final s = await make();
+      final g = await s.generate('p', maxOutputTokens: 10);
+      expect((g.promptTokens, g.reusedPromptTokens, g.restoredPromptTokens), (900, 783, 783));
+
+      engine.onSession = (s) => s.finish('ok');
+      expect((await s.generate('p', maxOutputTokens: 10)).restoredPromptTokens, 0);
+    });
+
+    test('the fixed prompt starts are declared to the engine that holds the model', () async {
+      final s = await make();
+      s.setFixedPromptStarts({'system A', 'system B'});
+      s.setFixedPromptStarts({});
+      expect(engine.fixedStarts, [
+        {'system A', 'system B'},
+        <String>{},
+      ]);
+    });
+
+    test('before the model is loaded and after dispose declaring fixed prompt starts throws StateError', () async {
+      final unloaded = LLMService(engineFactory: () => engine);
+      expect(() => unloaded.setFixedPromptStarts({'system A'}), throwsStateError);
+
+      final s = await make();
+      await s.dispose();
+      expect(() => s.setFixedPromptStarts({'system A'}), throwsStateError);
+      expect(engine.fixedStarts, isEmpty);
     });
 
     test('the prompt, the cap and the grammar are passed to the engine', () async {

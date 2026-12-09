@@ -1,0 +1,1945 @@
+[
+  {
+    "id": "str-003",
+    "group": "stress",
+    "speaker": "denise",
+    "start": "2026-10-17T09:00:00",
+    "about": "On the morning of her school's Harvest Night fundraiser, Denise talks to her phone for an hour and forty minutes: the event itself (A), her third grade class (B), Caleb and Ruby's logistics (C) and how she feels (D), interleaved, plus five small errands with either-way labels (E1 to E5). 50 thoughts, four recurring subjects, one late correction (pizza count and pickup time).",
+    "watch": "The fundraiser, the class, the children's logistics and her feelings alternate every few minutes and share names (Joanne, Marcus, Mateo, Kendra), but they are four notes, and none of the five small errands may be written into any of them. The pizza order must end as 40 pizzas picked up at 3:45, not the 36 and 4pm said first.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, Harvest Night is tonight, doors open at 5pm, and I have been awake since five thinking about it. The goal is $8,500 this year, we made $7,200 last year, so no pressure at all, just the whole PTO watching me.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 71,
+        "kind": "voice",
+        "text": "Ruby has decided she is going as a ladybug tonight, and that her shoes hurt, and that she will not eat eggs, so that is my morning.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 3,
+        "at": 126,
+        "kind": "voice",
+        "text": "Give Joanne her blue Pyrex back when she comes for Ruby. It has been sitting on my counter since the potluck and I keep walking past it.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E1"
+      },
+      {
+        "n": 4,
+        "at": 235,
+        "kind": "voice",
+        "text": "Pizza is from Giovanni's, 36 large ones, pickup at 4pm, and I need Marcus's truck because there is no way that many boxes fit in my Corolla.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 5,
+        "at": 316,
+        "kind": "voice",
+        "text": "I slept maybe five hours. My head is doing that humming thing and I cannot tell if it is the coffee or the nerves.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 6,
+        "at": 451,
+        "kind": "voice",
+        "text": "Spelling test is Monday, unit 6, and I still have not printed the word lists. So that is what I get to do Sunday night after all of this.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 7,
+        "at": 501,
+        "kind": "voice",
+        "text": "Dunk tank. Our principal, Mr. Okonkwo, said yes, $3 a throw, and I bet the fifth graders will line up around the whole building.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 8,
+        "at": 662,
+        "kind": "voice",
+        "text": "Marcus is taking Caleb to the game, 10:15 at Berliner Park, field 3, so they leave at 9:45, and then they have to come home and shower because Caleb will smell like a wet dog, and then be at the school by 4:15.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 9,
+        "at": 757,
+        "kind": "voice",
+        "text": "Just let it go well tonight.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 10,
+        "at": 877,
+        "kind": "voice",
+        "text": "Silent auction has 32 baskets and Kendra wants them numbered and on the tables by 3pm. The bid sheets are in the blue tote, I think. Check the blue tote.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 11,
+        "at": 1061,
+        "kind": "voice",
+        "text": "Oh and the zoo slips. Mateo's is still missing. The trip is November 5th and it is $12 each.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 12,
+        "at": 1137,
+        "kind": "typed",
+        "text": "dog food - biscuit is on his last scoop. the salmon one, 30 lb bag, kroger or petco whichever is on the way",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E2"
+      },
+      {
+        "n": 13,
+        "at": 1240,
+        "kind": "voice",
+        "text": "Rain thing. The forecast says a 40% chance around 6pm, so if it looks bad the cake walk moves inside the gym and somebody has to unplug the bounce house. That is Kendra's call as president, not mine, so remind her, and remind her early, not at 5 with everybody standing in the parking lot.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 14,
+        "at": 1282,
+        "kind": "voice",
+        "text": "Joanne picks Ruby up at 10:30 and takes her to Maddie's party at Sky Zone, drop off by 10:45, the party is 11 to 12:30, and Marcus gets her after. The gift is in the hall closet in the pink bag.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 15,
+        "at": 1424,
+        "kind": "voice",
+        "text": "I feel guilty, honestly. I am going to spend the whole day with everybody else's kids and mine are getting handed off like a relay baton. Ruby asked me this morning if I would watch her jump and I said we would see. We would see. Who says that to a six year old.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 16,
+        "at": 1621,
+        "kind": "voice",
+        "text": "Sound. Darnell is bringing his speakers and he plays from 5 to 8, nothing with swearing, I made him promise. We need at least three extension cords.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 17,
+        "at": 1688,
+        "kind": "voice",
+        "text": "Progress reports go home Friday the 23rd and I still owe comments on 11 kids. Eleven. I cannot do that on a Sunday night.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 18,
+        "at": 1843,
+        "kind": "voice",
+        "text": "Text Marcus about the snack, it is our week. Orange slices and juice boxes for 14 kids, and he has to grab them on the way.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 19,
+        "at": 1935,
+        "kind": "voice",
+        "text": "Cash box. Pam has the change fund, $300 in small bills, plus the Square reader. The gym wifi is terrible so I need my phone for the hotspot.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 20,
+        "at": 2049,
+        "kind": "voice",
+        "text": "Sub plans for Wednesday, Mrs. Reyes covering.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 21,
+        "at": 2081,
+        "kind": "voice",
+        "text": "My throat is scratchy. No. Not today.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 22,
+        "at": 2253,
+        "kind": "voice",
+        "text": "Volunteer sheet says 22 signed up but the ticket table shift from 6:30 to 8 still has two empty spots. I will text the fourth grade parents and just beg.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 23,
+        "at": 2341,
+        "kind": "voice",
+        "text": "Library books due Monday, four of them, the two dinosaur ones Caleb never opened and two Ruby picked. Book drop Monday morning.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E3"
+      },
+      {
+        "n": 24,
+        "at": 2469,
+        "kind": "voice",
+        "text": "Did Caleb pack his shin guards? They were by the front door yesterday. Text Marcus before they leave at 9:45.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 25,
+        "at": 2568,
+        "kind": "voice",
+        "text": "Mateo's mom wrote back. She says she will bring the zoo form Monday with the cash. Okay, good, one thing off the list.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 26,
+        "at": 2803,
+        "kind": "voice",
+        "text": "Pizza update. Kendra says 40 pizzas, not 36, because the sign up count went up, and Giovanni's wants us there at 3:45 instead of 4. So truck, 3:45, 40 pizzas.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 27,
+        "at": 2852,
+        "kind": "voice",
+        "text": "I can feel myself getting snappy. I snapped at Marcus about a shoe. A shoe. And he just said okay, which is worse.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 28,
+        "at": 2999,
+        "kind": "voice",
+        "text": "Ruby's inhaler goes in the Sky Zone bag, front pocket, and I have to tell Joanne. Last time she did not know and I got a very polite text.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 29,
+        "at": 3108,
+        "kind": "voice",
+        "text": "Layout for the gym. I am picturing the auction baskets along the stage wall, the ticket table right inside the double doors, pizza and drinks on the left under the basketball hoop, and the raffle by the stage steps so nobody has to walk through the cake walk to get to it.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 30,
+        "at": 3177,
+        "kind": "voice",
+        "text": "Parent teacher conferences are Thursday the 29th and only nine of the 24 slots are taken. Send the reminder again Monday. Nobody picked the 7:30 one and I do not blame them.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 31,
+        "at": 3393,
+        "kind": "typed",
+        "text": "call plumber re upstairs bathroom faucet drip - Dave's Plumbing 614-555-0148 - monday am",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E4"
+      },
+      {
+        "n": 32,
+        "at": 3453,
+        "kind": "voice",
+        "text": "Face painting is Lauren from the high school art club. She is free but wants a table and a lamp. Tips go in a jar for the art club.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 33,
+        "at": 3622,
+        "kind": "voice",
+        "text": "Tonight Ruby needs the ladybug wings, which are on the stairs, and the red tights, not the ones with the hole. Tell Marcus to put both in the car.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 34,
+        "at": 3758,
+        "kind": "voice",
+        "text": "Honestly I am a little proud of how this came together. Three months ago it was me and Kendra and a shared Google doc. Okay, that is making me teary, great.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 35,
+        "at": 3843,
+        "kind": "voice",
+        "text": "Mr. Hendricks unlocks the gym at 1pm and the loading door is on the east side, not the front. Pam's husband is bringing 14 tables from Trinity Lutheran at 1:30.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 36,
+        "at": 4030,
+        "kind": "voice",
+        "text": "Priya's mom wants to talk about the reading group. She thinks Priya should move up, and I am not sure, because the fluency is great but the comprehension is not there yet. I need to be kind about it at conferences.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 37,
+        "at": 4134,
+        "kind": "voice",
+        "text": "Marcus sent a picture from the field. Caleb is warming up with the shin guards on, thank goodness, and the hoodie is in the bag. Okay.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 38,
+        "at": 4210,
+        "kind": "voice",
+        "text": "Okay, the list of things I keep forgetting. Raffle tickets, 6 for $5, the tape, and the sign that says no outside food. The grand prize is two Blue Jackets tickets, Kendra's brother in law got them, and the game is in December.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 39,
+        "at": 4368,
+        "kind": "voice",
+        "text": "Jess's baby shower is next Saturday. Get something off the registry at Target, $40 limit, and a card. Do not leave it till Friday again.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E5"
+      },
+      {
+        "n": 40,
+        "at": 4431,
+        "kind": "voice",
+        "text": "Fire drill is Tuesday morning, it was in the staff email, so reading groups start after morning recess. Tell the aide, Ms. Ahmad.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 41,
+        "at": 4637,
+        "kind": "voice",
+        "text": "The cake walk needs 12 cakes and I have seven. The rest are coming from the fourth grade parents, so tell them to bring them by 4, not at 5.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 42,
+        "at": 4754,
+        "kind": "voice",
+        "text": "Joanne is here in ten minutes and Ruby is refusing the hairbrush. I am just going to put it in a bun and call it a ladybug thing.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 43,
+        "at": 4833,
+        "kind": "voice",
+        "text": "My heart is pounding and I have not even got there yet. It is silly, I have done this three years running. But this is the first year I am the chair, so it is all on me, and if the pizza is cold or the raffle is a mess, that is my name on it.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 44,
+        "at": 5120,
+        "kind": "voice",
+        "text": "The vice principal, Ms. Tran, says she will take a turn in the dunk tank if we pass $9,000. Put it on the sign in big letters.",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 45,
+        "at": 5217,
+        "kind": "voice",
+        "text": "Class photo order forms are due Monday and the retakes are Thursday the 22nd. The stack is in my classroom bag. Which is in my car. Which is fine.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 46,
+        "at": 5359,
+        "kind": "voice",
+        "text": "Caleb's friend Theo asked if he can sleep over tonight after the festival. I said I would think about it, but honestly yes, if his mom drives, because I will be dead on my feet by 9. His mom is lovely but she runs on her own clock, so I would have to confirm the pickup time.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 47,
+        "at": 5405,
+        "kind": "typed",
+        "text": "auction table: pen on a string for every bid sheet (they all walked off last yr), + sign on raffle jar - tickets at the door only",
+        "folder": [
+          "Work",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 48,
+        "at": 5584,
+        "kind": "voice",
+        "text": "Okay. Deep breath. It is a gym full of pizza and children. Nobody has ever died of that.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 49,
+        "at": 5695,
+        "kind": "voice",
+        "text": "Joanne has Ruby. Gift bag, inhaler, check. She is in the car seat singing about ladybugs. Okay. Gone.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 50,
+        "at": 5848,
+        "kind": "voice",
+        "text": "Monday's math lesson is weighing pumpkins, so I need the kitchen scale and a pumpkin the kids can actually lift, so not the giant one on our porch.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "5pm",
+          "5 pm"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "$8,500",
+          "8,500",
+          "8500"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "blue Pyrex"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Giovanni's"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "five hours",
+          "5 hours"
+        ]
+      },
+      {
+        "n": 6,
+        "any": [
+          "unit 6"
+        ]
+      },
+      {
+        "n": 7,
+        "any": [
+          "Mr. Okonkwo"
+        ]
+      },
+      {
+        "n": 8,
+        "any": [
+          "Berliner Park"
+        ]
+      },
+      {
+        "n": 8,
+        "any": [
+          "10:15",
+          "10.15",
+          "quarter past ten"
+        ]
+      },
+      {
+        "n": 10,
+        "any": [
+          "32 baskets"
+        ]
+      },
+      {
+        "n": 11,
+        "any": [
+          "November 5th",
+          "5th November",
+          "Nov 5th"
+        ]
+      },
+      {
+        "n": 13,
+        "any": [
+          "40%",
+          "40 percent"
+        ]
+      },
+      {
+        "n": 14,
+        "any": [
+          "Sky Zone"
+        ]
+      },
+      {
+        "n": 16,
+        "any": [
+          "Darnell"
+        ]
+      },
+      {
+        "n": 17,
+        "any": [
+          "Friday the 23rd",
+          "the 23rd"
+        ]
+      },
+      {
+        "n": 19,
+        "any": [
+          "$300",
+          "300 dollars"
+        ]
+      },
+      {
+        "n": 22,
+        "any": [
+          "6:30",
+          "6.30",
+          "half past six"
+        ]
+      },
+      {
+        "n": 26,
+        "any": [
+          "40 pizzas"
+        ]
+      },
+      {
+        "n": 26,
+        "any": [
+          "3:45",
+          "3.45",
+          "quarter to four"
+        ]
+      },
+      {
+        "n": 30,
+        "any": [
+          "Thursday the 29th",
+          "the 29th"
+        ]
+      },
+      {
+        "n": 31,
+        "any": [
+          "614-555-0148"
+        ]
+      },
+      {
+        "n": 35,
+        "any": [
+          "Trinity Lutheran"
+        ]
+      },
+      {
+        "n": 38,
+        "any": [
+          "6 for $5"
+        ]
+      },
+      {
+        "n": 44,
+        "any": [
+          "$9,000",
+          "9,000",
+          "9000"
+        ]
+      },
+      {
+        "n": 47,
+        "any": [
+          "pen on a string"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "str-004",
+    "group": "stress",
+    "speaker": "grace",
+    "start": "2026-11-10T12:05:00",
+    "about": "Grace drives from the Fulton County courthouse back to the office and dictates 50 notes in an hour and 45 minutes: two different client matters that both belong in Clients (the Hargrove divorce, the Vega stepparent adoption), the pro bono eviction defense, firm admin, the children, and a run of small personal items across House, Health, Church and Book club.",
+    "watch": "The Hargrove divorce and the Vega adoption are both Clients, both full of dates, children and money, and must stay two notes, with the pro bono case of Ms. Carter in neither. Two later thoughts correct earlier ones: the affidavits are due Thursday the 12th, not Friday, and the money order covers $1,075, not the $2,150 the landlord claims.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Note for the Hargrove file. Judge Whitfield set the temporary custody hearing for Wednesday, November 18, at 9:30am, and he told both sides to exchange financial affidavits by Friday.",
+        "folder": [
+          "Court dates",
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 86,
+        "kind": "voice",
+        "text": "Reminder: Noah's orthodontist appointment is Thursday at 4:15pm. David cannot make it, so I need to leave the office by 3:45.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E1"
+      },
+      {
+        "n": 3,
+        "at": 192,
+        "kind": "voice",
+        "text": "Partners meeting is Thursday at 8am. Agenda items are the copier lease, the paralegal search, and the write-offs from the third quarter, which Loretta says came to $18,400.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D1"
+      },
+      {
+        "n": 4,
+        "at": 318,
+        "kind": "voice",
+        "text": "Pro bono. Ms. Carter's dispossessory answer is due this Friday, and I still need her lease and the mold photos. Priyanka meets her at the clinic Saturday.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 5,
+        "at": 395,
+        "kind": "voice",
+        "text": "Renee Hargrove has two children, Miles, who is 7, and Josie, who is 4. She will not agree to a week-on, week-off schedule. She wants alternating weekends and a Wednesday dinner, and I told her that is a reasonable opening position.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 6,
+        "at": 552,
+        "kind": "voice",
+        "text": "Switching matters. The Vega adoption. Andres Vega is adopting his stepdaughter Lucia, who is 9. Petition filed October 2. No consent yet from the biological father.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 7,
+        "at": 667,
+        "kind": "voice",
+        "text": "Choir. Wednesday rehearsal at 7pm, we start the Christmas program, and the director gave me the alto solo in the second piece. I have not looked at the music once.",
+        "folder": [
+          "Church"
+        ],
+        "note": "F2"
+      },
+      {
+        "n": 8,
+        "at": 737,
+        "kind": "voice",
+        "text": "Ella's piano recital is Sunday, November 15, at 3pm at the arts center in Decatur, and her black dress still has to be hemmed. Ask my mother, or find a tailor who will do it in two days. She has practiced the Clementi sonatina so many times I can hum it.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E2"
+      },
+      {
+        "n": 9,
+        "at": 875,
+        "kind": "voice",
+        "text": "Tasha Greer is the strongest candidate for the paralegal job. Six years at a firm on Peachtree, asking $62,000. Our range tops out at $58,000. Raise it Thursday.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D1"
+      },
+      {
+        "n": 10,
+        "at": 975,
+        "kind": "voice",
+        "text": "Calvin Hargrove's lawyer is Brandon Oyelaran, and he has been slow to respond. Send him a letter today, firm but polite, asking for Calvin's business tax returns for the last three years, because the landscaping company is the real asset.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 11,
+        "at": 1154,
+        "kind": "voice",
+        "text": "The house was appraised at $412,000 and the mortgage balance is about $268,000. Renee wants to stay in it through the end of the school year.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 12,
+        "at": 1238,
+        "kind": "voice",
+        "text": "Bring the black choir folder on Sunday. The one with my name in it.",
+        "folder": [
+          "Church"
+        ],
+        "note": "F2"
+      },
+      {
+        "n": 13,
+        "at": 1384,
+        "kind": "voice",
+        "text": "Ms. Carter's landlord wants $2,150 in back rent plus fees. She says she paid in September and has the money order receipt. Find the receipt.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 14,
+        "at": 1503,
+        "kind": "voice",
+        "text": "For the Vega file, the biological father, Roberto Salinas, lives in Savannah. Priyanka found an address. We need a notarized consent from him, or we have to serve him.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 15,
+        "at": 1719,
+        "kind": "voice",
+        "text": "Noah's science fair project is due Friday the 20th. He wants to build a water filter from sand and charcoal. It needs a hypothesis, not just a bottle.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E1"
+      },
+      {
+        "n": 16,
+        "at": 1798,
+        "kind": "voice",
+        "text": "The copier lease is $410 a month and renews December 1st. The Midtown vendor quoted $325. Ask Loretta for the cancellation clause before Thursday.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D1"
+      },
+      {
+        "n": 17,
+        "at": 1928,
+        "kind": "voice",
+        "text": "Calendar this. Calvin Hargrove's deposition is Monday, November 16, at 10am at our office, and the court reporter needs a week's notice. Have Loretta book it today.",
+        "folder": [
+          "Clients",
+          "Court dates"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 18,
+        "at": 2096,
+        "kind": "voice",
+        "text": "Physical with Dr. Brooks, Thursday the 19th, 7:45am. Fasting labs, so no coffee.",
+        "folder": [
+          "Health"
+        ],
+        "note": "F3"
+      },
+      {
+        "n": 19,
+        "at": 2205,
+        "kind": "voice",
+        "text": "Back to Hargrove. While I am sitting in this traffic, I keep thinking about the voicemail Renee left during the hearing. She says Calvin has been telling the children that she is the reason they are moving. I need to call her tonight and tell her not to respond to him, and to write down what the children say, with dates.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 20,
+        "at": 2295,
+        "kind": "voice",
+        "text": "Print the clinic intake forms before Saturday.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 21,
+        "at": 2487,
+        "kind": "voice",
+        "text": "Ella's field trip form, the aquarium, is due tomorrow with $22. Put the cash in her folder and not in the backpack, because she will lose it.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E2"
+      },
+      {
+        "n": 22,
+        "at": 2552,
+        "kind": "voice",
+        "text": "Adoption timeline. If the consent comes back by the end of the month, the final hearing could be set for the second week of December. Judge Amara Osei hears adoptions on Wednesdays, and she is strict about the home study being current.",
+        "folder": [
+          "Clients",
+          "Court dates"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 23,
+        "at": 2694,
+        "kind": "voice",
+        "text": "Loretta wants to know if we are doing the holiday party on Friday, December 11, and where. Last year was the steakhouse and it was far too loud. I am voting for the private room at the Italian place on Peachtree.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D2"
+      },
+      {
+        "n": 24,
+        "at": 2855,
+        "kind": "voice",
+        "text": "Correction on Hargrove. The financial affidavits are due Thursday the 12th, not Friday. The clerk read me the order and Whitfield moved it up a day.",
+        "folder": [
+          "Court dates",
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 25,
+        "at": 2959,
+        "kind": "voice",
+        "text": "Book club is at my house Thursday the 19th at 7:30pm. Nine people confirmed. I am making jambalaya, and I need two bottles of white and the good bowls.",
+        "folder": [
+          "Book club"
+        ],
+        "note": "F4"
+      },
+      {
+        "n": 26,
+        "at": 3081,
+        "kind": "voice",
+        "text": "Pickups. David has Ella on Wednesday, and I have Noah after basketball at 6:30. Tamika does Tuesday and Friday for both.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E3"
+      },
+      {
+        "n": 27,
+        "at": 3154,
+        "kind": "voice",
+        "text": "Strategy thought. If Calvin keeps stalling on the tax returns, file a motion to compel before the 18th and ask for fees. I would rather not fight about it in front of Whitfield, though, because he does not like discovery squabbles.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 28,
+        "at": 3388,
+        "kind": "voice",
+        "text": "Ms. Carter called back. The money order receipt is dated September 3 for $1,075, which covers only one of the two months. So she owes $1,075, not $2,150.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 29,
+        "at": 3500,
+        "kind": "voice",
+        "text": "Lucia's school counselor, Ms. Fontaine, wrote a lovely letter about the family. Put it in the home study packet.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 30,
+        "at": 3592,
+        "kind": "voice",
+        "text": "Billing run is Monday. Loretta wants all time entries in by Friday noon, and three of us have not entered anything since October. I will not name names.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D3"
+      },
+      {
+        "n": 31,
+        "at": 3742,
+        "kind": "voice",
+        "text": "Ella lost another tooth. A dollar under the pillow, and a note.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E2"
+      },
+      {
+        "n": 32,
+        "at": 3804,
+        "kind": "voice",
+        "text": "Dishwasher leaking again. Call Reliable Appliance, 770-555-0143.",
+        "folder": [
+          "House"
+        ],
+        "note": "F1"
+      },
+      {
+        "n": 33,
+        "at": 3976,
+        "kind": "voice",
+        "text": "Renee's mother, Mrs. Lattimore, will testify about the children's routines. I do not want opinions. I want dates, what she saw, what she heard.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 34,
+        "at": 4108,
+        "kind": "voice",
+        "text": "The magistrate court hearing for Ms. Carter is Tuesday, November 24, at 2pm. That is Thanksgiving week. If she wants a continuance, I need to ask for it now.",
+        "folder": [
+          "Pro bono",
+          "Court dates"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 35,
+        "at": 4209,
+        "kind": "voice",
+        "text": "Home study update. The social worker, Ms. Pruitt, says the visit is Monday the 16th at 5:30pm at the Vega house. Everyone has to be there, including Lucia.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 36,
+        "at": 4411,
+        "kind": "voice",
+        "text": "Malpractice insurance renewal is due December 1, and the broker wants our updated headcount. We are 11 people, 12 if Tasha says yes.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D3"
+      },
+      {
+        "n": 37,
+        "at": 4494,
+        "kind": "voice",
+        "text": "Noah has to be at school by 7:15 tomorrow for the team photo, and he needs the clean jersey, number 14. Check the dryer tonight.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E3"
+      },
+      {
+        "n": 38,
+        "at": 4657,
+        "kind": "voice",
+        "text": "Okay, almost back at the office. Hargrove checklist for this week. Letter to Oyelaran, the affidavit signed and filed, the deposition outline for Calvin, an exhibit binder for the 18th, and a call with Renee tonight. I will start with the letter when I am at my desk.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 39,
+        "at": 4775,
+        "kind": "voice",
+        "text": "The man from Reliable Appliance can come Friday between 8 and 12, and it is $95 just to look at it. Fine. David will have to be home.",
+        "folder": [
+          "House"
+        ],
+        "note": "F1"
+      },
+      {
+        "n": 40,
+        "at": 4870,
+        "kind": "voice",
+        "text": "Also the filing fee for the adoption was $167, and the clerk said we need two certified copies of the marriage certificate, which Andres has to request from Cobb County.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 41,
+        "at": 5052,
+        "kind": "voice",
+        "text": "Staff birthdays. Loretta is on Friday and Greg is next Tuesday. I always forget, so put a standing reminder on the firm calendar.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D2"
+      },
+      {
+        "n": 42,
+        "at": 5129,
+        "kind": "voice",
+        "text": "I want Priyanka to take the lead at Ms. Carter's hearing, with me as second chair. It is good experience, and I think the judge will like her.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 43,
+        "at": 5269,
+        "kind": "voice",
+        "text": "One more for Hargrove. Renee told me Calvin has a new girlfriend, Kayla, who has been at the house on his weekends. It might matter for the schedule, but only if the children are affected. Ask Renee for specifics, not impressions.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 44,
+        "at": 5377,
+        "kind": "voice",
+        "text": "Cheese board from the market for book club, and ten plates.",
+        "folder": [
+          "Book club"
+        ],
+        "note": "F4"
+      },
+      {
+        "n": 45,
+        "at": 5533,
+        "kind": "voice",
+        "text": "Ella said she wants to be a judge. A judge, not a lawyer. Because the judge gets to say no to everybody. That one goes in the keepsake file.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "E2"
+      },
+      {
+        "n": 46,
+        "at": 5619,
+        "kind": "voice",
+        "text": "Settlement authority, I should get it in writing. Renee said she would take $1,500 a month in child support if Calvin pays the mortgage until June. Put that in the memo, but she has not approved sending it, and I do not want anything going out until she signs something.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 47,
+        "at": 5793,
+        "kind": "voice",
+        "text": "Parking deck rates went up again.",
+        "folder": [
+          "Firm admin"
+        ],
+        "note": "D3"
+      },
+      {
+        "n": 48,
+        "at": 5914,
+        "kind": "voice",
+        "text": "The Vegas asked whether Lucia should be at the final hearing. I think yes. She is 9, and the judge will want to meet her.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 49,
+        "at": 6017,
+        "kind": "voice",
+        "text": "Save the clinic address. It is the Westside Legal Aid building on Joseph Lowery Boulevard, second floor, and the parking is behind the building.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 50,
+        "at": 6166,
+        "kind": "voice",
+        "text": "Last note before I park. Call Renee tonight after 7pm, when the children are asleep. Tell her about the 18th, and to say nothing to Calvin.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "November 18"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "9:30am",
+          "9:30 am",
+          "9:30"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "4:15pm",
+          "4:15 pm",
+          "4:15"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Ms. Carter"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "alternating weekends"
+        ]
+      },
+      {
+        "n": 6,
+        "any": [
+          "Andres Vega"
+        ]
+      },
+      {
+        "n": 6,
+        "any": [
+          "October 2"
+        ]
+      },
+      {
+        "n": 7,
+        "any": [
+          "alto solo"
+        ]
+      },
+      {
+        "n": 8,
+        "any": [
+          "Sunday, November 15"
+        ]
+      },
+      {
+        "n": 9,
+        "any": [
+          "Tasha Greer"
+        ]
+      },
+      {
+        "n": 10,
+        "any": [
+          "Brandon Oyelaran"
+        ]
+      },
+      {
+        "n": 11,
+        "any": [
+          "$412,000"
+        ]
+      },
+      {
+        "n": 16,
+        "any": [
+          "$325"
+        ]
+      },
+      {
+        "n": 17,
+        "any": [
+          "November 16"
+        ]
+      },
+      {
+        "n": 22,
+        "any": [
+          "Judge Amara Osei"
+        ]
+      },
+      {
+        "n": 24,
+        "any": [
+          "Thursday the 12th"
+        ]
+      },
+      {
+        "n": 25,
+        "any": [
+          "7:30pm",
+          "7:30 pm"
+        ]
+      },
+      {
+        "n": 28,
+        "any": [
+          "$1,075"
+        ]
+      },
+      {
+        "n": 28,
+        "any": [
+          "September 3"
+        ]
+      },
+      {
+        "n": 32,
+        "any": [
+          "770-555-0143"
+        ]
+      },
+      {
+        "n": 34,
+        "any": [
+          "November 24"
+        ]
+      },
+      {
+        "n": 35,
+        "any": [
+          "Ms. Pruitt"
+        ]
+      },
+      {
+        "n": 40,
+        "any": [
+          "$167"
+        ]
+      },
+      {
+        "n": 43,
+        "any": [
+          "Kayla"
+        ]
+      },
+      {
+        "n": 46,
+        "any": [
+          "$1,500"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "str-005",
+    "group": "stress",
+    "speaker": "kofi",
+    "start": "2026-11-03T14:20:00",
+    "about": "On a Tuesday afternoon Kofi talks through the catering of one 205-guest wedding (Efua and Chidi, Halstead Barn, Saturday 28th November): menu, quantities, staff, timings, equipment, transport, costs and what the couple asked for. One subject, 40 thoughts, one label and one folder.",
+    "watch": "Three details are corrected later and the note must carry only the final values: 205 guests (not 180), 40kg of rice (not 30kg) and dinner at 6:30pm (not 6pm). Fragments such as 'Two of each, per person' and 'Same for the stew' only make sense with the thought before and must not be dropped or attached to the wrong dish.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, Efua and Chidi wedding. Just came off the phone with her. Saturday 28th November, Halstead Barn near Knutsford, ceremony at 2pm. This is the biggest job we have taken. I will not lie, I am a bit nervous.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 85,
+        "kind": "voice",
+        "text": "Guest count for now is 180. She says it will go up a little but she does not know by how much.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 206,
+        "kind": "voice",
+        "text": "Price we agreed is £48 a head, food and staff, drinks not included because the barn does the bar. Deposit is 30% and they paid it on Friday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 347,
+        "kind": "voice",
+        "text": "Menu. Two jollofs, that is the big one. Efua is Ghanaian, Chidi is Nigerian, so they want Ghana jollof and Nigerian party jollof side by side on the same table. People will argue oh. Good, let them argue.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 5,
+        "at": 445,
+        "kind": "voice",
+        "text": "Rice, 30kg in total I think. 18 for the Ghana one and 12 for the Nigerian.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 6,
+        "at": 554,
+        "kind": "voice",
+        "text": "Mains after the jollof. Grilled chicken, quarter leg, marinated overnight. Goat stew for people who want it. Kelewele on the side.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 7,
+        "at": 716,
+        "kind": "voice",
+        "text": "Vegetarians. She says 15 guests. Red red, the beans and plantain, and kontomire stew with boiled egg. All clearly labelled, I do not want a vegetarian standing in the wrong line.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 8,
+        "at": 809,
+        "kind": "voice",
+        "text": "Canapés while they do photos, from 3:30. Suya skewers, small meat pies, spring rolls.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 9,
+        "at": 860,
+        "kind": "voice",
+        "text": "Two of each, per person.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 10,
+        "at": 989,
+        "kind": "voice",
+        "text": "Allergy. Chidi's Aunty Ngozi cannot have groundnuts, and suya spice has groundnuts in it. So her table gets plain grilled chicken and nothing touches the yaji. Tell Esi tonight.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 11,
+        "at": 1192,
+        "kind": "voice",
+        "text": "Dinner is served at 6pm. Buffet, two lines, and the MC calls the tables one by one so the lines stay short. They want the food hot, not sitting around.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 12,
+        "at": 1296,
+        "kind": "voice",
+        "text": "Staff. Me, Esi, Yaw, Adwoa and Kojo from our side, that is the four plus me. We need more waiting staff on top, so I will ask Rapid Events, they were £16 an hour last time, and the lad they sent was good, Tunde. I will ask for him by name.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 13,
+        "at": 1375,
+        "kind": "typed",
+        "text": "on the day\n- esi kitchen lead\n- adwoa runs the floor\n- yaw van + grill\n- kojo prep, then runner\n- me everywhere",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 14,
+        "at": 1528,
+        "kind": "voice",
+        "text": "Equipment. We own 10 chafing dishes and we need 24, so hire 14. Hire Hub quoted £4.50 each plus fuel. Also the two double burners and the long charcoal grill for the chicken. The stock pots we have, six of them, but check the lids, two went missing after the Chorlton job.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 15,
+        "at": 1588,
+        "kind": "voice",
+        "text": "Power. Efua says the barn kitchen has two sockets only. So no electric cookers. We cook the rice here at the unit and carry it in the pots.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 16,
+        "at": 1811,
+        "kind": "voice",
+        "text": "The rice goes in the big cool boxes wrapped in towels. It holds hot for three hours, I have done it before.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 17,
+        "at": 1927,
+        "kind": "voice",
+        "text": "Same for the stew.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 18,
+        "at": 2103,
+        "kind": "voice",
+        "text": "Van. Ours will not take it all. The long wheelbase does the pots and the cool boxes, but the chafing dishes and the tables need a second van. Book a Transit from Northern Vans for Saturday morning, and ask if the tail lift works, because last time it did not.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 19,
+        "at": 2156,
+        "kind": "voice",
+        "text": "Load in at the barn is from 11am, side gate, not the main drive. It is 50 minutes from the unit so we leave at 9:45 and have a tea in the lay-by.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 20,
+        "at": 2302,
+        "kind": "voice",
+        "text": "The cake is not ours. Efua's cousin brings it, three tiers, to the barn at 4pm. We give them a table and a knife and that is all.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 21,
+        "at": 2427,
+        "kind": "voice",
+        "text": "Dessert from us, puff-puff and chin chin at 9pm, in paper cones.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 22,
+        "at": 2518,
+        "kind": "voice",
+        "text": "Efua just texted. Final list is 205 guests, not 180. Her mother added the Kumasi cousins. So everything moves up. Rice, chicken, plates, staff. Okay.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 23,
+        "at": 2587,
+        "kind": "voice",
+        "text": "So 205 at £48 a head is £9,840. The deposit they paid was on 180, that is £2,592, so the balance is £7,248. Send the invoice with the new numbers, and tell her the balance is due the Friday before, not on the day.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 24,
+        "at": 2802,
+        "kind": "voice",
+        "text": "Rice again, I did the sum with 205. It is not 30kg, it is 40kg. 24 for the Ghana one and 16 for the Nigerian.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 25,
+        "at": 2917,
+        "kind": "voice",
+        "text": "Chicken is 60kg for 205. One quarter leg each and some spare, because there is always one cousin who wants two. Order from the halal butcher in Longsight, they want it by next Tuesday, and half paid up front, because it is a big order for them.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 26,
+        "at": 2963,
+        "kind": "voice",
+        "text": "Goat, 25kg on the bone. And 12kg of kontomire for the vegetarian pots.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 27,
+        "at": 3132,
+        "kind": "voice",
+        "text": "Waiting staff, seven. Tell Rapid Events seven, from 1pm to 10pm. Seven people, nine hours, £16 an hour, that is £1,008.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 28,
+        "at": 3267,
+        "kind": "voice",
+        "text": "Dinner time change. Efua says the ceremony may run late and the photos take long, so dinner is 6:30pm, not 6. Everything shifts half an hour. Canapés stay at 3:30, so it is a long gap. Add a snack table.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 29,
+        "at": 3367,
+        "kind": "voice",
+        "text": "Snack table. Plantain chips, small chops, nothing with nuts. Aunty Ngozi. No nuts at all, I nearly forgot.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 30,
+        "at": 3563,
+        "kind": "voice",
+        "text": "Drinks. Sobolo and ginger drink, 40 litres in total, made here on Thursday and kept in cool boxes. Water and the bar are the barn's job.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 31,
+        "at": 3647,
+        "kind": "voice",
+        "text": "Ice. 20 ice packs, I have 14, so buy six, and four bags of ice.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 32,
+        "at": 3801,
+        "kind": "voice",
+        "text": "Two things the couple asked for that I nearly missed. Efua's grandmother's shito in little jars on every table, that is 22 tables. And Chidi wants the Nigerian jollof with the smoky bottom, the party smoke, so cook that one on the gas with the lid sealed and let the bottom catch a little.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 33,
+        "at": 3927,
+        "kind": "voice",
+        "text": "Shito. Her auntie in Altrincham is making it. I collect Thursday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 34,
+        "at": 3999,
+        "kind": "voice",
+        "text": "Plates and cutlery. The barn has china for 150, not 205. So hire 55 more sets, or use our compostable ones for the canapés and puff-puff only. I prefer china for the dinner, it is a wedding, not a barbecue.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 35,
+        "at": 4184,
+        "kind": "voice",
+        "text": "Gazebo for the grill, outside, in case of rain. Efua is sending a photo of the yard. Yaw to check the gas bottles, we need two spare.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 36,
+        "at": 4290,
+        "kind": "voice",
+        "text": "Tasting at the unit on Saturday the 14th, 11am. Both jollofs, the chicken and the stew. Six people are coming so plan for six small plates.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 37,
+        "at": 4525,
+        "kind": "typed",
+        "text": "to order\n- chicken 60kg (longsight, by next tue)\n- goat 25kg\n- rice 40kg\n- plantain 30kg, ripe not mushy\n- kontomire 12kg\n- 22 jars for shito (auntie)",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 38,
+        "at": 4665,
+        "kind": "voice",
+        "text": "Insurance. The barn wants our public liability certificate, £5 million cover, and the food hygiene rating. Send both to the venue by Friday. We are on five stars, thank God.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 39,
+        "at": 4783,
+        "kind": "voice",
+        "text": "Timings for Saturday. Leave 9:45, load in 11am, kitchen set by 1pm, canapés out 3:30, dinner 6:30pm, cake cutting 8, puff-puff 9pm, pack down by 11:30.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 40,
+        "at": 4993,
+        "kind": "voice",
+        "text": "Last thing. Collect the Transit at 8am Saturday. Yaw has the long van so I do it myself. And everyone in black trousers, white shirt, and the new aprons. Small small, we will be ready.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "28th November"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Halstead Barn"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "£48 a head",
+          "£48"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "30%"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Nigerian party jollof"
+        ]
+      },
+      {
+        "n": 10,
+        "any": [
+          "Ngozi"
+        ]
+      },
+      {
+        "n": 10,
+        "any": [
+          "groundnuts"
+        ]
+      },
+      {
+        "n": 12,
+        "any": [
+          "£16 an hour",
+          "£16"
+        ]
+      },
+      {
+        "n": 14,
+        "any": [
+          "hire 14"
+        ]
+      },
+      {
+        "n": 15,
+        "any": [
+          "two sockets"
+        ]
+      },
+      {
+        "n": 18,
+        "any": [
+          "Northern Vans"
+        ]
+      },
+      {
+        "n": 19,
+        "any": [
+          "11am",
+          "11 am"
+        ]
+      },
+      {
+        "n": 20,
+        "any": [
+          "three tiers"
+        ]
+      },
+      {
+        "n": 21,
+        "any": [
+          "9pm",
+          "9 pm"
+        ]
+      },
+      {
+        "n": 22,
+        "any": [
+          "205 guests"
+        ]
+      },
+      {
+        "n": 23,
+        "any": [
+          "£9,840",
+          "9,840"
+        ]
+      },
+      {
+        "n": 23,
+        "any": [
+          "£7,248",
+          "7,248"
+        ]
+      },
+      {
+        "n": 24,
+        "any": [
+          "40kg"
+        ]
+      },
+      {
+        "n": 25,
+        "any": [
+          "60kg"
+        ]
+      },
+      {
+        "n": 27,
+        "any": [
+          "£1,008",
+          "1,008"
+        ]
+      },
+      {
+        "n": 28,
+        "any": [
+          "6:30pm",
+          "6:30 pm",
+          "6:30"
+        ]
+      },
+      {
+        "n": 30,
+        "any": [
+          "40 litres"
+        ]
+      },
+      {
+        "n": 32,
+        "any": [
+          "22 tables"
+        ]
+      },
+      {
+        "n": 36,
+        "any": [
+          "Saturday the 14th"
+        ]
+      },
+      {
+        "n": 38,
+        "any": [
+          "£5 million",
+          "5 million"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

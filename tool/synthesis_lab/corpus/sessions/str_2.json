@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "str-002",
+    "group": "stress",
+    "speaker": "omar",
+    "start": "2026-11-09T08:35:00",
+    "about": "A Monday morning clear-out between meetings: 100 thoughts in under two hours on ten interleaved subjects (two unrelated Brightway matters in one folder, the four other client folders, the agency's team, finance and sales, the kitchen refit) plus ten small errands in ten different folders. Tests a person with 25 folders recording a great many thoughts in one sitting.",
+    "watch": "The Brightway booking-form fix and the Brightway review cards share one folder and must stay two notes, and Cornerstone's pitch (which came through Susan) and the website health-check idea (which mentions Brightway) must not drift into either; the Halden invoice chase is a finance note, not part of the brand refresh. Corrections (30 minutes not 15, open evening the 26th, 12 pages, stand B41, 400 cards, 1st December, Thursday shoot, £320, £16,800, £24,500) must replace the old value, and nicknames and fragments (Susan's lot, the tent people, Brass not black, Midnight not 9) must follow their subject.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, Brightway, the booking form. Susan's lot rang on Friday, it's double booking the hygienist slots on Tuesdays, two people pick the same 10.15 and both get a confirmation. Tomasz thinks it's the sync with their ChairPlan system, it only runs every 15 minutes, so that's the window where it goes wrong.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 29,
+        "kind": "voice",
+        "text": "Oh and it's also booking people into the hygienist's lunch block, 12.45 to 1.30, the form just doesn't know about it. And the confirmation email still says Brightway Dental Practice, they dropped the Practice in the rebrand, so sort that while Tomasz is in there.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 87,
+        "kind": "typed",
+        "text": "book golf in for mot, runs out 28th. garage on stratford rd does free retest if it fails so not the main dealer",
+        "folder": [
+          "Home / Car"
+        ],
+        "note": "M1"
+      },
+      {
+        "n": 4,
+        "at": 114,
+        "kind": "voice",
+        "text": "Kestrel, the tent people. Black Friday, they want 20% off the whole winter jacket range, not the tents and not the sleeping bags, starting Friday 27th and running through to Cyber Monday. Gemma's their marketing lead, she wants it all signed off by the end of next week.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 5,
+        "at": 189,
+        "kind": "voice",
+        "text": "Mirza Foods, the trade fair. It's the Pantry Show in Harrogate, 2nd to 4th March, and Tariq's booked a stand, 3 by 2 metres, so the display has to be really tight. Stand number is B14, I need to tell the organisers which wall the banner goes on.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 6,
+        "at": 227,
+        "kind": "voice",
+        "text": "Okay so Tomasz reckons two days to fix it properly, call it £1,200. I'll tell Susan it's inside the maintenance retainer, no extra charge, she'll be thrilled.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 7,
+        "at": 308,
+        "kind": "voice",
+        "text": "Pinecrest. Open day is Saturday 21st November, 10am to 1pm, so the prospectus has to be back from the printer by Thursday 19th at the latest and the proofs are still sitting with Colette. That's the whole week gone if she doesn't turn them round by Wednesday.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 8,
+        "at": 357,
+        "kind": "voice",
+        "text": "Kitchen. Dale the fitter starts Monday 16th, two weeks on the job, and the gas has to be capped before that. Sana's booked the gas man for Friday morning but I want to see the confirmation, not just her word for it.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 9,
+        "at": 396,
+        "kind": "voice",
+        "text": "Halden's brand refresh. Three partners, three opinions. Gerald hates the new navy and wants the old dark green back, and the other two love it.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 10,
+        "at": 412,
+        "kind": "voice",
+        "text": "They decide Thursday at 4pm, so I want a one page comparison, old colours against new, on the actual letterhead, before then. Gerald's the sort who only believes things he can hold on paper, and the other two just need something clean to point at.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 11,
+        "at": 515,
+        "kind": "voice",
+        "text": "Amal's nursery show is on 10th December and she's a sheep. Sana's sorting the costume, I just have to get the afternoon off and actually put my phone away.",
+        "folder": [
+          "Family / Amal"
+        ],
+        "note": "M2"
+      },
+      {
+        "n": 12,
+        "at": 575,
+        "kind": "voice",
+        "text": "Okay, separate thing for the dentist people. Susan wants little cards on the front desks with a QR code for Google reviews, 250 to start with.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 13,
+        "at": 648,
+        "kind": "voice",
+        "text": "New lead. Cornerstone Care Homes in Coventry, six homes, and they want a new website plus a portal where families can see the weekly activities. It came through Susan, Brightway Susan, she knows their MD from the chamber of commerce.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 14,
+        "at": 678,
+        "kind": "voice",
+        "text": "Colette, the head's PA, still hasn't answered about the proofs, they went on Friday. Ring her this morning, don't email, she never reads email.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 15,
+        "at": 793,
+        "kind": "voice",
+        "text": "Hannah asked on Friday if she can drop to four days from January, Fridays off. I'm fine with it, she's earned it, but then who covers Fridays?",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 16,
+        "at": 842,
+        "kind": "voice",
+        "text": "Tomasz just messaged, the sync is every 30 minutes, not 15, he misread the settings page. So the window's twice as wide, no wonder it's been happening all month.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 17,
+        "at": 906,
+        "kind": "voice",
+        "text": "VAT bill is £18,400, due 7th December. I want it sitting in the account the Friday before, so Nadia needs to check the figure with Linda at Marsh and Co. Last quarter we were out by a couple of grand because of a credit note, and I'd rather not repeat that.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 18,
+        "at": 955,
+        "kind": "voice",
+        "text": "Also the tent people want free delivery on everything for the whole sale, normally it only kicks in over £75. Fine, but I'll flag it as margin they're giving away.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 19,
+        "at": 1039,
+        "kind": "voice",
+        "text": "Yusuf's maths tutor has moved the lesson to Wednesday at 5.15, which clashes with football practice. Maths wins, but I'll have to break it to him myself.",
+        "folder": [
+          "Family / Yusuf"
+        ],
+        "note": "M3"
+      },
+      {
+        "n": 20,
+        "at": 1070,
+        "kind": "typed",
+        "text": "quartz template wed 10.30, then 10 days to make so no worktop til end of the month",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 21,
+        "at": 1197,
+        "kind": "voice",
+        "text": "Code for the sale is BLACK20, no, sorry, Gemma wants no code at all, it takes the 20% off automatically in the basket so it can't leak onto voucher sites.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 22,
+        "at": 1253,
+        "kind": "voice",
+        "text": "So the cards are A6, no, DL, the long thin ones, they fit the holders at reception. Susan sent a photo of one.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 23,
+        "at": 1299,
+        "kind": "voice",
+        "text": "Cornerstone's MD is Mrs Grewal, and I've got a call with her at 11.30 today to scope it, so I need to be properly prepared before then.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 24,
+        "at": 1368,
+        "kind": "voice",
+        "text": "The new pouch for the chilli crunch is 200g and, yeah, the allergen box has to be bigger, it's got peanuts in it. Zainab would rather redo the label than risk a recall.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 25,
+        "at": 1406,
+        "kind": "voice",
+        "text": "Page 14 of the prospectus has the wrong fee. It says £5,180 a term, should be £5,480 from September, they put the fees up and told nobody, including me. Which means the fees page on their website is probably wrong too, so mention it to Colette when I ring her and find out who looks after the site.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 26,
+        "at": 1512,
+        "kind": "voice",
+        "text": "Decision on the booking form. We lock the slot the moment somebody picks it, instead of doing real time sync. Real time means the ChairPlan people switching on their API and that takes weeks, we haven't got weeks, and I'd rather give Susan something that works by Friday than something perfect in January.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 27,
+        "at": 1574,
+        "kind": "voice",
+        "text": "Rhys, the freelance designer, could probably cover the Fridays. He said £280 a day, which sounds fair for what he does.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 28,
+        "at": 1598,
+        "kind": "voice",
+        "text": "Okay so cash this morning is about £31,000 in the current account, payroll on the 25th is £34,200, so it's going to be tight, and that's before the VAT.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 29,
+        "at": 1815,
+        "kind": "voice",
+        "text": "Sunday's long run was 11 miles in 1 hour 46, knee was fine, which is good. The plan said 12 but I stopped early, it was horrible wind along the canal. Half marathon is in March and I'm about two weeks behind where I should be.",
+        "folder": [
+          "Health / Running"
+        ],
+        "note": "M4"
+      },
+      {
+        "n": 30,
+        "at": 1884,
+        "kind": "voice",
+        "text": "So the solicitors want the brochure at 16 pages, 500 copies, on that thick uncoated stock. I'll get the printer to quote it with a laminated cover and without.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 31,
+        "at": 1926,
+        "kind": "voice",
+        "text": "Last year the shop crawled on Black Friday morning, people were getting timeouts at checkout. Tomasz should look at the hosting plan before the 27th, the next one up is about £18 a month more, which is nothing compared with a lost morning of sales.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 32,
+        "at": 2012,
+        "kind": "voice",
+        "text": "The printer in Digbeth quoted £96 for 250 of the cards on thick board, which is nothing, so I'll just absorb it and not even mention it to Susan.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 33,
+        "at": 2050,
+        "kind": "voice",
+        "text": "Pricing for Cornerstone, I'm thinking £22,000 for the site and the portal together plus £450 a month for support. Fixed price, no hourly nonsense, they hate surprises, I can tell already. If they want the portal as a second phase I'll price it separately, but I'd rather they take it all in one go.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 34,
+        "at": 2167,
+        "kind": "voice",
+        "text": "Zainab runs their Instagram, she wants three teaser posts in January before the show, one a week, plus a countdown story. I'd say yes, it's easy work.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 35,
+        "at": 2220,
+        "kind": "voice",
+        "text": "So the open day video, 90 seconds, Ravi's shooting Wednesday at 8.30 before the children arrive, so we get the empty playground and then the drop off.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 36,
+        "at": 2243,
+        "kind": "voice",
+        "text": "Their ChairPlan contact is Dougal, direct line 0121 496 0372. Ring him before Susan does, so I know what's actually possible.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 37,
+        "at": 2314,
+        "kind": "voice",
+        "text": "The quartz was £2,350 from the Solihull place, no, hang on, that was the laminate quote. Quartz is £3,250. Sana's going to say it's a lot and she'll be right.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 38,
+        "at": 2434,
+        "kind": "typed",
+        "text": "food diary to the dietitian by fri!! 84.6 kilos at last weigh in, aim is 82 by xmas so no biscuits w/ the afternoon tea",
+        "folder": [
+          "Health / Diet"
+        ],
+        "note": "M5"
+      },
+      {
+        "n": 39,
+        "at": 2464,
+        "kind": "voice",
+        "text": "Hannah's Friday clients are Pinecrest and Kestrel, so Rhys needs briefing on both before she goes. I want handover notes by 18th December, one page per client, not a novel.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 40,
+        "at": 2524,
+        "kind": "voice",
+        "text": "Teaser email goes to the list Thursday 26th at 7pm, main email Friday at 6am, and the homepage banner flips at 9. Gemma writes the copy, we build the template.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 41,
+        "at": 2614,
+        "kind": "voice",
+        "text": "Gerald's lot also want gold foil on the brochure cover, which is another £340 on the print. I'll put it to them as an option, not in the base price.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 42,
+        "at": 2646,
+        "kind": "voice",
+        "text": "Halden's invoice 2214, £6,500, is 40 days overdue and Gerald's PA keeps saying it's with accounts. Second reminder goes out Wednesday, and if that does nothing I ring Gerald himself, which I'd rather not do the same week the partners decide on the brand.",
+        "folder": [
+          "Agency / Finance",
+          "Clients / Halden"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 43,
+        "at": 2720,
+        "kind": "voice",
+        "text": "Teal for the cards, same as the new site, and the line on them is Tell us how we did. Nothing clever, Susan likes it plain.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 44,
+        "at": 2871,
+        "kind": "voice",
+        "text": "Also, Susan wants the form fixed before their open evening on 19th November, so test link on Friday and live by next Monday, which I think is doable.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 45,
+        "at": 2917,
+        "kind": "voice",
+        "text": "Presentation to Cornerstone is Tuesday 17th at 2pm, in their Coventry office, me and Imran. Bring the Brightway before and after, these people like proof.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 46,
+        "at": 2991,
+        "kind": "voice",
+        "text": "Roll up banner for the stand is 850mm by 2000mm, and a shelf wrap in the red. Make sure it matches the pouch red, not the website red.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 47,
+        "at": 3021,
+        "kind": "voice",
+        "text": "No drone, the school said no. The neighbours complained last time and there's the road next to the field. Ravi will do the field with the gimbal instead.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 48,
+        "at": 3121,
+        "kind": "voice",
+        "text": "The Bosch dishwasher is being delivered Thursday between 8 and 12 and someone has to be in. Sana's got a school thing so that's me, and I'll go in late.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 49,
+        "at": 3177,
+        "kind": "typed",
+        "text": "mosque roof fund £250 before fri, matching week so it counts double. ask imam yasin about a gift aid receipt",
+        "folder": [
+          "Faith"
+        ],
+        "note": "M6"
+      },
+      {
+        "n": 50,
+        "at": 3189,
+        "kind": "voice",
+        "text": "Brass, not black.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 51,
+        "at": 3263,
+        "kind": "voice",
+        "text": "Still no photos of the new Fell jacket, and that's basically the hero product for the email. Chase Gemma today, and if they're not here by Wednesday we use last winter's studio shots.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 52,
+        "at": 3307,
+        "kind": "voice",
+        "text": "Correction on the brochure, it's 12 pages, not 16, Anjali cut the services section right back. Update the quote, the print should come down quite a bit.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 53,
+        "at": 3563,
+        "kind": "voice",
+        "text": "Hannah's pay, four fifths of £42,000 is £33,600. I've checked it twice. Nadia can draw up the contract change, and I want it signed before Christmas, not left to January.",
+        "folder": [
+          "Agency / Team",
+          "Agency / Finance"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 54,
+        "at": 3611,
+        "kind": "typed",
+        "text": "hygienist slots on the phone version too - test on a real phone not just the browser window squashed",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 55,
+        "at": 3667,
+        "kind": "voice",
+        "text": "VAT is £16,800, not £18,400. Linda sent the corrected figure, the credit note for Kestrel had gone through. That's £1,600 we get to keep.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 56,
+        "at": 3699,
+        "kind": "voice",
+        "text": "Stand number is B41, I had the digits the wrong way round off the PDF. Tell the organisers before they print the floor plan.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 57,
+        "at": 3805,
+        "kind": "voice",
+        "text": "Oh and one QR code per practice, Solihull, Harborne and Sutton Coldfield, otherwise the reviews all land on the wrong Google listing and Susan will go spare.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 58,
+        "at": 3856,
+        "kind": "voice",
+        "text": "Proposal for Mrs Grewal is due Friday so I draft it Wednesday. Problem, what we'd build, timeline, price, about us, one page each, nothing longer.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 59,
+        "at": 3932,
+        "kind": "voice",
+        "text": "Consent forms for the children in the film, Colette's sending them out today. If a family says no we cut that child or blur them, we don't just hope.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 60,
+        "at": 3970,
+        "kind": "voice",
+        "text": "Ring Dad about his cardiology appointment on the 18th. He'll say he's fine and he'll have forgotten, so check he's got the letter and offer to drive him, don't ask.",
+        "folder": [
+          "Family / Parents"
+        ],
+        "note": "M7"
+      },
+      {
+        "n": 61,
+        "at": 4094,
+        "kind": "voice",
+        "text": "The sale's going to end Tuesday 1st December, not the Monday, Gemma wants one extra day for the people who miss Cyber Monday. Five days in total.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 62,
+        "at": 4151,
+        "kind": "voice",
+        "text": "Susan's open evening is the 26th, not the 19th, she's just confirmed by email. That gives us a bit more air, but I still want the test on Friday.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 63,
+        "at": 4179,
+        "kind": "voice",
+        "text": "Price for Cornerstone, it's £24,500, not £22,000. I'd forgotten the portal login build, that's Tomasz for a week and a half on its own.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 64,
+        "at": 4263,
+        "kind": "voice",
+        "text": "Anjali is the one to speak to if Gerald digs in, she's got the final say on branding. Gerald thinks he does, but the partnership agreement says otherwise, apparently.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 65,
+        "at": 4313,
+        "kind": "voice",
+        "text": "Order 300 sample sachets of the chilli crunch for the stand, Tariq says the first 300 will be gone in a morning.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 66,
+        "at": 4380,
+        "kind": "voice",
+        "text": "Rhys is £320 a day, not £280, I was mixing him up with Jess. Still worth it, Fridays only, about four a month.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 67,
+        "at": 4398,
+        "kind": "voice",
+        "text": "And ask her to be reachable on Friday mornings at least, for emergencies.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 68,
+        "at": 4496,
+        "kind": "voice",
+        "text": "Ravi can't do Wednesday, he's got a wedding, so the shoot is Thursday at 8.30. Tell Colette so the caretaker unlocks the gym and the music room.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 69,
+        "at": 4541,
+        "kind": "voice",
+        "text": "Move the VAT money into the savings pot today so it doesn't get spent on anything else. Just do it before I forget.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 70,
+        "at": 4711,
+        "kind": "voice",
+        "text": "Paul the electrician is in Friday afternoon for the induction hob circuit. It needs a 32 amp supply, so hopefully the board has a spare way, otherwise it's a new consumer unit.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 71,
+        "at": 4774,
+        "kind": "typed",
+        "text": "landlord's man wed re the boiler in the studio, someone has to let him in. nadia in late wed so ask imran",
+        "folder": [
+          "Agency / Office"
+        ],
+        "note": "M8"
+      },
+      {
+        "n": 72,
+        "at": 4804,
+        "kind": "voice",
+        "text": "Ask Susan if Solihull has the same lunch block as Harborne, I don't think it does but I'm not sure. Tomasz needs to know before he builds the rule.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 73,
+        "at": 4884,
+        "kind": "voice",
+        "text": "And don't discount if she pushes. Offer three months of support free instead, same value to her, costs us a lot less.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 74,
+        "at": 4935,
+        "kind": "voice",
+        "text": "Midnight, not 9.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 75,
+        "at": 5021,
+        "kind": "voice",
+        "text": "If Thursday goes well, final artwork has to be at the printer by Friday 20th, otherwise the brochure misses their client event on 3rd December.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 76,
+        "at": 5055,
+        "kind": "voice",
+        "text": "Tariq wants a one page flyer for the fair as well, with a QR code to the wholesale page and prices in pounds and euros because of the Irish buyers.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 77,
+        "at": 5123,
+        "kind": "voice",
+        "text": "Susan rang back, make it 400 cards not 250, roughly 150 for Solihull, 150 for Harborne and 100 for Sutton. Printer price goes to about £140, still fine.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 78,
+        "at": 5144,
+        "kind": "voice",
+        "text": "Short link on the cards is bwdental.co.uk/review, and each practice gets its own ending so the redirect sends people to the right Google listing.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 79,
+        "at": 5272,
+        "kind": "voice",
+        "text": "And the head wants the photo with the gown on for the prospectus cover, not the casual one he sent.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 80,
+        "at": 5316,
+        "kind": "voice",
+        "text": "Sana's cancelled the island, there's just not enough space once the table goes back in. That takes about £1,400 off the quote, which helps with the quartz.",
+        "folder": [
+          "Home / Kitchen refit"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 81,
+        "at": 5389,
+        "kind": "voice",
+        "text": "Test link goes to Susan on Friday morning. I want Bernadette from their front desk to try it as well, she takes the angry calls when it double books.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 82,
+        "at": 5431,
+        "kind": "voice",
+        "text": "Mirza's invoice for the packaging work, £3,900, falls due Friday. They're always on time, so that's one I'm not worried about.",
+        "folder": [
+          "Agency / Finance",
+          "Clients / Mirza Foods"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 83,
+        "at": 5530,
+        "kind": "voice",
+        "text": "Ask her about languages too, a lot of the residents' families probably want Punjabi or Urdu on the portal, and that changes the build.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 84,
+        "at": 5588,
+        "kind": "voice",
+        "text": "Turns out it wasn't really the hosting, Tomasz says, it was the image sizes that killed it last year, 4MB photos straight onto the homepage. Resize everything to under 300KB, and we still take the bigger plan.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 85,
+        "at": 5778,
+        "kind": "voice",
+        "text": "Idea, a monthly website health check for small businesses, £49 a month. Broken links, speed, forms actually working. We basically do it by hand for Brightway when something breaks.",
+        "folder": [
+          "Ideas"
+        ],
+        "note": "M9"
+      },
+      {
+        "n": 86,
+        "at": 5812,
+        "kind": "voice",
+        "text": "Maroon, not red.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 87,
+        "at": 5884,
+        "kind": "voice",
+        "text": "Halden's PA has just emailed, Gerald will live with the navy if the letterhead keeps a thin green line along the bottom. That costs nothing, say yes, but I'll still make the comparison page for Thursday so the other two partners can sign it off.",
+        "folder": [
+          "Clients / Halden"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 88,
+        "at": 5942,
+        "kind": "voice",
+        "text": "Rhys starts on Friday 8th January, with Hannah in the room for the first two Fridays so there's a proper handover and not just a document.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 89,
+        "at": 6053,
+        "kind": "voice",
+        "text": "Slot locking holds a slot for 10 minutes then lets it go, Tomasz says. Susan needs to know that, it's what happens if someone wanders off mid booking.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 90,
+        "at": 6097,
+        "kind": "voice",
+        "text": "Their music teacher, Mr Okello, could play the school song on the piano for the film. Colette says he's brilliant, so ask if he'd mind being filmed.",
+        "folder": [
+          "Clients / Pinecrest"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 91,
+        "at": 6166,
+        "kind": "voice",
+        "text": "If Halden hasn't paid by the 20th we pause the brochure artwork. Not nice, but they've had 40 days and we're not their bank.",
+        "folder": [
+          "Agency / Finance",
+          "Clients / Halden"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 92,
+        "at": 6202,
+        "kind": "voice",
+        "text": "Get the review cards to the printer by Wednesday 18th, so they're in the practices well before the open evening.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 93,
+        "at": 6292,
+        "kind": "voice",
+        "text": "The competition is a Leamington outfit called Fieldmark, they did the Lakeside Homes site, I think. Don't badmouth them, just show that we do the portal part better.",
+        "folder": [
+          "Agency / Sales"
+        ],
+        "note": "J"
+      },
+      {
+        "n": 94,
+        "at": 6348,
+        "kind": "voice",
+        "text": "So where do we eat for two weeks? Back room with the microwave and a slow cooker, Sana's sister has offered hers. Takeaways are out with my diet.",
+        "folder": [
+          "Home / Kitchen refit",
+          "Home"
+        ],
+        "note": "K"
+      },
+      {
+        "n": 95,
+        "at": 6510,
+        "kind": "voice",
+        "text": "Okay, final check Wednesday 25th, I want the whole discount tested with a dummy order, one jacket, one tent, and make sure the tent does not get the 20%.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 96,
+        "at": 6540,
+        "kind": "voice",
+        "text": "Same allergen box on the sample sachets as well, that's the law, not optional.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 97,
+        "at": 6610,
+        "kind": "voice",
+        "text": "Honestly a bit overwhelmed this morning. Nine people, five big clients and the kitchen all landing in the same fortnight. Deep breath, it's all doable, I just have to keep it in a list.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "M0"
+      },
+      {
+        "n": 98,
+        "at": 6660,
+        "kind": "voice",
+        "text": "Packaging proofs from the printer come Thursday. Somebody has to look at them in daylight, not on a screen, red is the one that goes wrong.",
+        "folder": [
+          "Clients / Mirza Foods"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 99,
+        "at": 6759,
+        "kind": "voice",
+        "text": "Tell the team about Hannah on Wednesday at the team meeting, not by email. She should be in the room when I say it.",
+        "folder": [
+          "Agency / Team"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 100,
+        "at": 6823,
+        "kind": "voice",
+        "text": "Right, Cornerstone call in an hour. Number of families, who updates the portal, logins, languages, and get a budget range out of her before I say any figure at all.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "J"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "ChairPlan",
+          "Chair Plan"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "28th",
+          "the 28th"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "20%",
+          "20 percent",
+          "20 per cent",
+          "twenty percent"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "Pantry Show"
+        ]
+      },
+      {
+        "n": 6,
+        "any": [
+          "£1,200",
+          "1,200",
+          "1200",
+          "twelve hundred pounds",
+          "one thousand two hundred pounds"
+        ]
+      },
+      {
+        "n": 7,
+        "any": [
+          "21st November",
+          "November 21st",
+          "21 November"
+        ]
+      },
+      {
+        "n": 8,
+        "any": [
+          "Dale"
+        ]
+      },
+      {
+        "n": 9,
+        "any": [
+          "dark green",
+          "the old green"
+        ]
+      },
+      {
+        "n": 15,
+        "any": [
+          "four days",
+          "4 days",
+          "four-day week"
+        ]
+      },
+      {
+        "n": 16,
+        "any": [
+          "30 minutes",
+          "thirty minutes",
+          "half an hour",
+          "half hour"
+        ]
+      },
+      {
+        "n": 17,
+        "any": [
+          "7th December",
+          "December 7th",
+          "7 December"
+        ]
+      },
+      {
+        "n": 21,
+        "any": [
+          "automatically",
+          "automatic",
+          "no code"
+        ]
+      },
+      {
+        "n": 22,
+        "any": [
+          "DL",
+          "DL size"
+        ]
+      },
+      {
+        "n": 24,
+        "any": [
+          "peanuts",
+          "peanut"
+        ]
+      },
+      {
+        "n": 25,
+        "any": [
+          "£5,480",
+          "5,480",
+          "5480"
+        ]
+      },
+      {
+        "n": 26,
+        "any": [
+          "lock the slot",
+          "locking the slot",
+          "locks the slot",
+          "slot locking",
+          "slot is locked"
+        ]
+      },
+      {
+        "n": 28,
+        "any": [
+          "£34,200",
+          "34,200",
+          "34200",
+          "34.2k"
+        ]
+      },
+      {
+        "n": 36,
+        "any": [
+          "0121 496 0372",
+          "01214960372"
+        ]
+      },
+      {
+        "n": 37,
+        "any": [
+          "£3,250",
+          "3,250",
+          "3250",
+          "3.25k"
+        ]
+      },
+      {
+        "n": 38,
+        "any": [
+          "84.6 kilos",
+          "84.6 kg",
+          "84.6"
+        ]
+      },
+      {
+        "n": 41,
+        "any": [
+          "£340",
+          "340",
+          "three hundred and forty pounds"
+        ]
+      },
+      {
+        "n": 42,
+        "any": [
+          "2214",
+          "invoice 2214"
+        ]
+      },
+      {
+        "n": 45,
+        "any": [
+          "Tuesday 17th",
+          "17th",
+          "Tuesday the 17th"
+        ]
+      },
+      {
+        "n": 47,
+        "any": [
+          "no drone"
+        ]
+      },
+      {
+        "n": 49,
+        "any": [
+          "£250",
+          "250"
+        ]
+      },
+      {
+        "n": 52,
+        "any": [
+          "12 pages",
+          "twelve pages"
+        ]
+      },
+      {
+        "n": 55,
+        "any": [
+          "£16,800",
+          "16,800",
+          "16800",
+          "16.8k"
+        ]
+      },
+      {
+        "n": 56,
+        "any": [
+          "B41"
+        ]
+      },
+      {
+        "n": 57,
+        "any": [
+          "one QR code per practice",
+          "a QR code per practice",
+          "one QR code for each practice",
+          "a separate QR code for each practice"
+        ]
+      },
+      {
+        "n": 61,
+        "any": [
+          "1st December",
+          "1 December",
+          "December 1st",
+          "first of December"
+        ]
+      },
+      {
+        "n": 62,
+        "any": [
+          "26th",
+          "26th November",
+          "twenty sixth",
+          "the 26th of November"
+        ]
+      },
+      {
+        "n": 63,
+        "any": [
+          "£24,500",
+          "24,500",
+          "24500",
+          "24.5k"
+        ]
+      },
+      {
+        "n": 65,
+        "any": [
+          "300 sample sachets",
+          "300 sachets",
+          "three hundred sample sachets",
+          "300 samples"
+        ]
+      },
+      {
+        "n": 66,
+        "any": [
+          "£320",
+          "320"
+        ]
+      },
+      {
+        "n": 68,
+        "any": [
+          "Thursday at 8.30",
+          "Thursday 8.30",
+          "Thursday at 8:30",
+          "Thursday at half past eight"
+        ]
+      },
+      {
+        "n": 73,
+        "any": [
+          "three months of support free",
+          "3 months of support free",
+          "three months of free support",
+          "three months free support"
+        ]
+      },
+      {
+        "n": 77,
+        "any": [
+          "400",
+          "four hundred"
+        ]
+      },
+      {
+        "n": 80,
+        "any": [
+          "£1,400",
+          "1,400",
+          "1400",
+          "1.4k"
+        ]
+      },
+      {
+        "n": 83,
+        "any": [
+          "Punjabi"
+        ]
+      },
+      {
+        "n": 84,
+        "any": [
+          "300KB",
+          "300 KB",
+          "300 kilobytes"
+        ]
+      },
+      {
+        "n": 87,
+        "any": [
+          "thin green line",
+          "green line"
+        ]
+      },
+      {
+        "n": 88,
+        "any": [
+          "8th January",
+          "January 8th",
+          "8 January"
+        ]
+      },
+      {
+        "n": 92,
+        "any": [
+          "Wednesday 18th",
+          "18th",
+          "the 18th November",
+          "18th November"
+        ]
+      },
+      {
+        "n": 95,
+        "any": [
+          "dummy order",
+          "test order"
+        ]
+      }
+    ],
+    "never": [
+      "15 minutes",
+      "19th November",
+      "BLACK20",
+      "16 pages",
+      "B14",
+      "Wednesday at 8.30",
+      "£5,180"
+    ]
+  }
+]

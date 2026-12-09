@@ -32,15 +32,84 @@ void main() {
     return chosen;
   }
 
-  testWidgets('lists the seven styles with their labels and descriptions', (tester) async {
+  // User decision 2026-12-07 (styles): "yes the styles you mentioned at launch are fine. we can hide
+  // the rest of them". This test listed all seven styles; the sheet lists the offered ones. User decision
+  // 2026-12-09 (`style-actionable`, "then let's skip it"): 'Actionable next steps' leaves the sheet; this
+  // asserted ['organised', 'journal', 'actionable'].
+  testWidgets('lists exactly the offered styles with their labels and descriptions', (tester) async {
     await open(tester);
     expect(tester.takeException(), isNull);
-    expect(StylePreset.defaultPresets.map((p) => p.id), noteStyles.map((s) => s.id));
-    for (final s in noteStyles) {
+    expect(StylePreset.defaultPresets.map((p) => p.id), ['organised', 'journal']);
+    expect(StylePreset.defaultPresets.map((p) => p.id), offeredNoteStyles.map((s) => s.id));
+    for (final s in offeredNoteStyles) {
       await tester.scrollUntilVisible(find.text(s.label), 50, scrollable: find.byType(Scrollable).last);
       expect(find.text(s.label), findsOneWidget);
       expect(find.text(s.description), findsOneWidget);
     }
+    for (final s in noteStyles.where((s) => !offeredNoteStyleIds.contains(s.id))) {
+      expect(find.text(s.label), findsNothing, reason: '${s.id} is hidden');
+      expect(find.text(s.description), findsNothing, reason: '${s.id} is hidden');
+    }
+    expect(find.text('Active'), findsOneWidget, reason: 'only the current style is marked');
+  });
+
+  testWidgets('a note on a hidden style shows it as an extra row, marked active, after the offered styles', (tester) async {
+    await open(tester, selected: 'professional');
+    expect(tester.takeException(), isNull);
+    final scrollable = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(find.text('Professional'), 50, scrollable: scrollable);
+    expect(find.text('Professional'), findsOneWidget);
+    expect(find.text(noteStyleById('professional').description), findsOneWidget);
+    final row = find.ancestor(of: find.text('Professional'), matching: find.byType(InkWell));
+    expect(find.descendant(of: row, matching: find.text('Active')), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.byIcon(Icons.check)), findsOneWidget);
+    expect(find.text('Active'), findsOneWidget);
+    // User decision 2026-12-09 (`style-actionable`): the last offered row is 'Journal entry' (it was 'Actionable next steps').
+    expect(tester.getTopLeft(find.text('Professional')).dy, greaterThan(tester.getTopLeft(find.text('Journal entry')).dy));
+    // The other hidden styles are still not listed ('Actionable next steps' is one of them since 2026-12-09).
+    for (final label in ['Short summary', 'Key points', 'Casual note', 'Actionable next steps']) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
+    await tester.scrollUntilVisible(find.byKey(const Key('style_original_words')), 50, scrollable: scrollable);
+    expect(tester.getTopLeft(find.byKey(const Key('style_original_words'))).dy,
+        greaterThan(tester.getTopLeft(find.text('Professional')).dy), reason: 'Original words stays the last row');
+  });
+
+  // User decision 2026-12-09 (`style-actionable`): a note already on the style keeps it, as the extra row.
+  testWidgets('a note on Actionable next steps shows it as an extra row, marked active, after the offered styles', (tester) async {
+    final chosen = await open(tester, selected: 'actionable');
+    expect(tester.takeException(), isNull);
+    final scrollable = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(find.text('Actionable next steps'), 50, scrollable: scrollable);
+    expect(find.text('Actionable next steps'), findsOneWidget);
+    expect(find.text(noteStyleById('actionable').description), findsOneWidget);
+    final row = find.ancestor(of: find.text('Actionable next steps'), matching: find.byType(InkWell));
+    expect(find.descendant(of: row, matching: find.text('Active')), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.byIcon(Icons.check)), findsOneWidget);
+    expect(find.text('Active'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Actionable next steps')).dy,
+        greaterThan(tester.getTopLeft(find.text('Journal entry')).dy));
+    await tester.scrollUntilVisible(find.byKey(const Key('style_original_words')), 50, scrollable: scrollable);
+    expect(tester.getTopLeft(find.byKey(const Key('style_original_words'))).dy,
+        greaterThan(tester.getTopLeft(find.text('Actionable next steps')).dy), reason: 'Original words stays the last row');
+
+    // Choosing it returns the style that was already set.
+    await tester.scrollUntilVisible(find.text('Actionable next steps'), -50, scrollable: scrollable);
+    await tester.ensureVisible(find.text('Actionable next steps'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Actionable next steps'));
+    await tester.pumpAndSettle();
+    expect(chosen.single.id, 'actionable');
+  });
+
+  testWidgets('choosing the extra row returns the hidden style that was already set', (tester) async {
+    final chosen = await open(tester, selected: 'bullets');
+    await tester.scrollUntilVisible(find.text('Key points'), 50, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('Key points'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Key points'));
+    await tester.pumpAndSettle();
+    expect(chosen.single.id, 'bullets');
   });
 
   testWidgets('marks the session\'s current style', (tester) async {
@@ -53,14 +122,16 @@ void main() {
 
   testWidgets('returns the chosen style and closes', (tester) async {
     final chosen = await open(tester);
-    await tester.scrollUntilVisible(find.text('Actionable next steps'), 50, scrollable: find.byType(Scrollable).last);
-    await tester.ensureVisible(find.text('Actionable next steps'));
+    // User decision 2026-12-09 (`style-actionable`): this chose 'Actionable next steps', which leaves the
+    // sheet; it chooses 'Journal entry'.
+    await tester.scrollUntilVisible(find.text('Journal entry'), 50, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('Journal entry'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Actionable next steps'));
+    await tester.tap(find.text('Journal entry'));
     await tester.pumpAndSettle();
-    expect(chosen.single.id, 'actionable');
-    expect(chosen.single.name, 'Actionable next steps');
-    expect(find.text('Actionable next steps'), findsNothing);
+    expect(chosen.single.id, 'journal');
+    expect(chosen.single.name, 'Journal entry');
+    expect(find.text('Journal entry'), findsNothing);
   });
 
   testWidgets('an unknown or old style id marks nothing', (tester) async {
@@ -145,7 +216,8 @@ void main() {
       final row = find.byKey(const Key('style_original_words'));
       expect(find.descendant(of: row, matching: find.text('Original words')), findsOneWidget);
       expect(find.descendant(of: row, matching: find.text(originalWordsDescription)), findsOneWidget);
-      expect(tester.getTopLeft(row).dy, greaterThan(tester.getTopLeft(find.text('Casual note')).dy));
+      // User decisions 2026-12-07 (styles) and 2026-12-09 (`style-actionable`): the last style listed is 'Journal entry'.
+      expect(tester.getTopLeft(row).dy, greaterThan(tester.getTopLeft(find.text('Journal entry')).dy));
 
       await tester.ensureVisible(row);
       await tester.pumpAndSettle();

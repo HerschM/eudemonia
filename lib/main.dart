@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'features/ai_processing/audio_queue_service.dart';
+import 'features/ai_processing/llm_config.dart';
+import 'features/ai_processing/prompt_readings_setup.dart';
 import 'features/capture/capture_controller.dart';
 import 'features/capture/capture_inbox_ingestor.dart';
 import 'features/capture/capture_resume_scanner.dart';
@@ -26,9 +28,19 @@ void main() async {
 
   // One database instance backs every repository.
   final database = await openAppDatabase();
+  // The language model's readings of the fixed instruction texts are kept in the cache directory
+  // between synthesis runs (user decision 2026-12-07). Resolved here, before any provider reads
+  // the configuration, so that nothing that holds a model is ever rebuilt by it.
+  final llmConfig = await withPromptReadingsInCache(const LLMConfig());
   final container = ProviderContainer(
-    overrides: [appDatabaseProvider.overrideWithValue(database)],
+    overrides: [
+      appDatabaseProvider.overrideWithValue(database),
+      llmConfigProvider.overrideWith(() => LLMConfigNotifier(llmConfig)),
+    ],
   );
+  if (llmConfig.promptReadingsDirectory == null) {
+    container.read(appLoggerProvider).warning('[LLMService] No cache directory: prompt readings are not kept.');
+  }
 
   // Native capture events must be handled even before any screen is mounted.
   container.read(captureControllerProvider);

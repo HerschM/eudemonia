@@ -55,10 +55,18 @@ void main() {
 
     test('every prompt keeps the shared ground rules and ends with its own worked example', () {
       for (final s in noteStyles) {
-        for (final rule in _sharedRules) {
-          expect(s.systemPrompt, contains(rule), reason: '${s.id}: $rule');
+        // The journal text is the fast lab's own (user decision 2026-12-07, `b-journal`: notes in
+        // Journal are diary entries): its own rules and two worked examples of its own thoughts.
+        // Its text and the rest of its form are pinned in journal_style_test.dart.
+        if (s.id != 'journal') {
+          for (final rule in _sharedRules) {
+            expect(s.systemPrompt, contains(rule), reason: '${s.id}: $rule');
+          }
+          expect(s.systemPrompt, contains('\nNote:\n**Contract and Park Street Flat**\n'), reason: s.id);
+        } else {
+          expect(s.systemPrompt, contains('\nExample:\nThoughts:\n'));
+          expect(s.systemPrompt.split('\nNote:\n'), hasLength(3), reason: 'two worked examples');
         }
-        expect(s.systemPrompt, contains('\nNote:\n**Contract and Park Street Flat**\n'), reason: s.id);
         expect(s.formProblem(s.systemPrompt.split('\nNote:\n').last), isNull,
             reason: 'the example of ${s.id} meets its own form');
       }
@@ -126,7 +134,12 @@ void main() {
       for (final s in noteStyles) {
         expect(s.systemPrompt, isNot(contains(longThoughtRules)), reason: s.id);
         expect(s.systemPromptFor(longThought: false), s.systemPrompt, reason: s.id);
-        if (s.requiresEveryThought) {
+        if (s.id == 'journal') {
+          // User decision 2026-12-07 (`b-journal`): the journal has one text for every turn, a long
+          // thought and a part of a split thought included.
+          expect(s.longThoughtSystemPrompt, isNull);
+          expect(s.systemPromptFor(longThought: true), s.systemPrompt);
+        } else if (s.requiresEveryThought) {
           expect(s.longThoughtSystemPrompt, s.systemPrompt.replaceFirst(everyThought, '$everyThought$longThoughtRules'),
               reason: s.id);
           expect(s.systemPromptFor(longThought: true), s.longThoughtSystemPrompt, reason: s.id);
@@ -353,6 +366,57 @@ void main() {
       expect(folderDefaultStyle(folders, 'Odd'), defaultNoteStyleId);
       expect(folderDefaultStyle(folders, 'Work'), 'journal');
       expect(folderDefaultStyle(folders, 'Missing'), defaultNoteStyleId);
+    });
+  });
+
+  // User decision 2026-12-07 (styles): "yes the styles you mentioned at launch are fine. we can hide
+  // the rest of them". The pickers offered three styles; every stored id stays valid. User decision
+  // 2026-12-09 (`style-actionable` = hide): "then let's skip it": Actionable next steps leaves the
+  // pickers, so they offer two; a note or folder that already uses it keeps it and it keeps working.
+  group('the styles the pickers offer (user decisions 2026-12-07, styles, and 2026-12-09, style-actionable)', () {
+    test('Organised and Journal entry, in that order, from the table of valid styles', () {
+      // 2026-12-09: this asserted ['organised', 'journal', 'actionable'] and the label 'Actionable next steps'.
+      expect(offeredNoteStyleIds, ['organised', 'journal']);
+      expect(offeredNoteStyles.map((s) => s.id), ['organised', 'journal']);
+      expect(offeredNoteStyles.map((s) => s.label), ['Organised', 'Journal entry']);
+      for (final s in offeredNoteStyles) {
+        expect(identical(s, noteStyleById(s.id)), isTrue, reason: s.id);
+      }
+    });
+
+    test('the hidden styles stay valid: stored ids keep working and every spec is still in the table', () {
+      expect(noteStyles.map((s) => s.id),
+          ['organised', 'concise', 'bullets', 'professional', 'journal', 'actionable', 'casual']);
+      // 2026-12-09: 'actionable' joins the hidden styles; it stays a valid id and a valid folder default.
+      for (final id in ['concise', 'bullets', 'professional', 'actionable', 'casual']) {
+        expect(isKnownNoteStyle(id), isTrue, reason: id);
+        expect(isFolderDefaultStyle(id), isTrue, reason: id);
+        expect(offeredNoteStyleIds, isNot(contains(id)), reason: id);
+      }
+    });
+
+    test('a picker lists the offered styles; a note or folder on a hidden style gets that style as an extra', () {
+      for (final id in [...offeredNoteStyleIds, originalWordsStyleId, manualStyleId, 'no-such-style']) {
+        expect(pickerNoteStyles(id).map((s) => s.id), ['organised', 'journal'], reason: id);
+      }
+      expect(pickerNoteStyles('professional').map((s) => s.id), ['organised', 'journal', 'professional']);
+      for (final id in ['concise', 'bullets', 'casual', 'actionable']) {
+        expect(pickerNoteStyles(id).map((s) => s.id), [...offeredNoteStyleIds, id], reason: id);
+      }
+    });
+
+    test('a note on Actionable next steps still shows it, as the extra row after the offered styles', () {
+      final rows = pickerNoteStyles('actionable');
+      expect(rows.map((s) => s.id), ['organised', 'journal', 'actionable']);
+      expect(rows.last.label, 'Actionable next steps');
+      expect(identical(rows.last, noteStyleById('actionable')), isTrue);
+      expect(offeredNoteStyles.map((s) => s.id), isNot(contains('actionable')));
+      expect(pickerNoteStyles('organised').map((s) => s.id), isNot(contains('actionable')));
+    });
+
+    test('the organised style\'s description names the checklist', () {
+      expect(noteStyleById('organised').description,
+          'A title, an opening line, points and a checklist of what is still to do, with every detail kept.');
     });
   });
 }

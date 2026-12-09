@@ -111,7 +111,12 @@ void main() {
   });
 
   group('the default style chooser', () {
-    testWidgets('the field shows the chosen style with its description and a chevron; tapping opens a sheet of every style',
+    // User decision 2026-12-07 (styles): "yes the styles you mentioned at launch are fine. we can hide
+    // the rest of them". This test listed all seven styles in the sheet; it lists the offered three,
+    // and the row it scrolled to ('casual') is now the last offered one. User decision 2026-12-09
+    // (`style-actionable`, "then let's skip it"): 'actionable' is hidden too; the offered styles are two
+    // and the last offered row is 'journal'.
+    testWidgets('the field shows the chosen style with its description and a chevron; tapping opens a sheet of the offered styles',
         (tester) async {
       await pump(tester);
       await openAdd(tester);
@@ -125,7 +130,11 @@ void main() {
       await tester.tap(field);
       await tester.pumpAndSettle();
 
-      for (final s in noteStyles) {
+      expect(offeredNoteStyles.map((s) => s.id), ['organised', 'journal']);
+      for (final s in noteStyles.where((s) => !offeredNoteStyleIds.contains(s.id))) {
+        expect(find.byKey(Key('folder_style_option_${s.id}')), findsNothing, reason: '${s.id} is hidden');
+      }
+      for (final s in offeredNoteStyles) {
         final option = find.byKey(Key('folder_style_option_${s.id}'));
         expect(option, findsOneWidget, reason: s.id);
         expect(find.descendant(of: option, matching: find.text(s.label)), findsOneWidget, reason: s.id);
@@ -140,9 +149,9 @@ void main() {
       final sheet = tester.getRect(find.byType(FolderStyleSheet));
       expect(sheet.top, greaterThanOrEqualTo(0));
       expect(sheet.bottom, lessThanOrEqualTo(800));
-      await tester.ensureVisible(find.byKey(const Key('folder_style_option_casual')));
+      await tester.ensureVisible(find.byKey(const Key('folder_style_option_journal')));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.byKey(const Key('folder_style_option_casual'))).bottom, lessThanOrEqualTo(800));
+      expect(tester.getRect(find.byKey(const Key('folder_style_option_journal'))).bottom, lessThanOrEqualTo(800));
       // Only the chosen row is marked, with a check and no violet fill.
       expect(find.byIcon(Icons.check), findsOneWidget);
       expect(find.descendant(of: find.byKey(Key('folder_style_option_$defaultNoteStyleId')), matching: find.byIcon(Icons.check)),
@@ -198,13 +207,91 @@ void main() {
       expect(caption('Default style'), findsOneWidget);
       await tester.tap(find.byKey(const Key('folder_style_field')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('folder_style_option_bullets')));
+      // User decision 2026-12-07 (styles): this picked 'bullets' (Key points), which is hidden now; it
+      // picked 'actionable'. User decision 2026-12-09 (`style-actionable`): that is hidden too; it picks 'journal'.
+      await tester.tap(find.byKey(const Key('folder_style_option_journal')));
       await tester.pumpAndSettle();
 
-      expect(container.read(foldersProvider).last.defaultStyleId, 'bullets');
-      expect(find.descendant(of: find.byKey(const Key('folder_style_field')), matching: find.text(noteStyleById('bullets').label)),
+      expect(container.read(foldersProvider).last.defaultStyleId, 'journal');
+      expect(find.descendant(of: find.byKey(const Key('folder_style_field')), matching: find.text(noteStyleById('journal').label)),
           findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a folder on a hidden style opens with it in the field; the sheet lists it as an extra, checked row',
+        (tester) async {
+      store = InMemoryFolderStore(const [
+        FolderDefinition(name: 'Notes', description: 'n.', defaultStyleId: 'professional'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ]);
+      await pump(tester);
+      await openRow(tester, 'Notes');
+
+      final field = find.byKey(const Key('folder_style_field'));
+      expect(find.descendant(of: field, matching: find.text('Professional')), findsOneWidget);
+      expect(find.descendant(of: field, matching: find.text(noteStyleById('professional').description)), findsOneWidget);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+
+      for (final id in [...offeredNoteStyleIds, 'professional']) {
+        expect(find.byKey(Key('folder_style_option_$id')), findsOneWidget, reason: id);
+      }
+      for (final id in ['concise', 'bullets', 'casual', 'actionable']) {
+        expect(find.byKey(Key('folder_style_option_$id')), findsNothing, reason: '$id is hidden');
+      }
+      final extra = find.byKey(const Key('folder_style_option_professional'));
+      expect(find.descendant(of: extra, matching: find.byIcon(Icons.check)), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget, reason: 'only the folder\'s own style is marked');
+      // User decision 2026-12-09 (`style-actionable`): the last offered row is 'journal' (it was 'actionable').
+      expect(tester.getTopLeft(extra).dy, greaterThan(tester.getTopLeft(find.byKey(const Key('folder_style_option_journal'))).dy));
+      await tester.ensureVisible(find.byKey(const Key('folder_style_option_original')));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byKey(const Key('folder_style_option_original'))).dy, greaterThan(tester.getTopLeft(extra).dy),
+          reason: 'Original words stays the last row');
+      expect(tester.takeException(), isNull);
+
+      // Choosing the extra row keeps the style: the sheet closes and the field still names it.
+      await tester.ensureVisible(extra);
+      await tester.pumpAndSettle();
+      await tester.tap(extra);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('folder_style_option_professional')), findsNothing, reason: 'the style sheet closed');
+      expect(find.descendant(of: find.byKey(const Key('folder_style_field')), matching: find.text('Professional')), findsOneWidget);
+    });
+
+    // User decision 2026-12-09 (`style-actionable`, "then let's skip it"): the style leaves the picker; a
+    // folder that already uses it keeps it, shown as the extra, checked row.
+    testWidgets('a folder on Actionable next steps keeps it: the field names it and the sheet lists it as the extra, checked row',
+        (tester) async {
+      store = InMemoryFolderStore(const [
+        FolderDefinition(name: 'Notes', description: 'n.', defaultStyleId: 'actionable'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ]);
+      await pump(tester);
+      await openRow(tester, 'Notes');
+
+      final field = find.byKey(const Key('folder_style_field'));
+      expect(find.descendant(of: field, matching: find.text('Actionable next steps')), findsOneWidget);
+      expect(find.descendant(of: field, matching: find.text(noteStyleById('actionable').description)), findsOneWidget);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+
+      for (final id in [...offeredNoteStyleIds, 'actionable']) {
+        expect(find.byKey(Key('folder_style_option_$id')), findsOneWidget, reason: id);
+      }
+      final extra = find.byKey(const Key('folder_style_option_actionable'));
+      expect(find.descendant(of: extra, matching: find.byIcon(Icons.check)), findsOneWidget);
+      expect(find.byIcon(Icons.check), findsOneWidget, reason: 'only the folder\'s own style is marked');
+      expect(tester.getTopLeft(extra).dy, greaterThan(tester.getTopLeft(find.byKey(const Key('folder_style_option_journal'))).dy));
+
+      // Choosing the extra row keeps the style.
+      await tester.ensureVisible(extra);
+      await tester.pumpAndSettle();
+      await tester.tap(extra);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('folder_style_option_actionable')), findsNothing, reason: 'the style sheet closed');
+      expect(find.descendant(of: find.byKey(const Key('folder_style_field')), matching: find.text('Actionable next steps')),
+          findsOneWidget);
     });
   });
 
@@ -228,7 +315,9 @@ void main() {
       expect(r.left, greaterThanOrEqualTo(0));
       expect(r.right, lessThanOrEqualTo(360));
       expect(r.bottom, lessThanOrEqualTo(800));
-      expect(r.top, greaterThan(tester.getRect(find.byKey(Key('folder_style_option_${noteStyles.last.id}'))).top),
+      // User decisions 2026-12-07 (styles) and 2026-12-09 (`style-actionable`): after every style listed
+      // (the last offered one is 'journal').
+      expect(r.top, greaterThan(tester.getRect(find.byKey(Key('folder_style_option_${offeredNoteStyles.last.id}'))).top),
           reason: 'after every style with a prompt');
       expect(find.byKey(const Key('folder_style_option_manual')), findsNothing);
       expect(tester.takeException(), isNull);

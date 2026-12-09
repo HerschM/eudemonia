@@ -49,19 +49,31 @@ void main() {
       expect(buildWritePrompt(['One.']), endsWith('<|im_start|>assistant\n'));
     });
 
-    test('the Qwen3-4B profile has structured notes and thinking off', () {
+    // User decision 2026-12-09 (second review of 40 sessions: "you can proceed with finishing whatever
+    // is pending"): the new forms are on for the shipped models. This asserted NoteStyle.structured
+    // (the checklist form, chosen by 2026-12-07 `b-shape`, replaces it) and had no subject filing.
+    test('the Qwen3-4B profile has checklist notes, a note for each subject and thinking off', () {
       const p = SynthesisModelProfile.qwen3_4b;
       expect(p.modelFileName, 'qwen3-4b.gguf');
       expect(p.chatFormat, ChatFormat.chatmlNoThink);
-      expect(p.noteStyle, NoteStyle.structured);
+      expect(p.noteStyle, NoteStyle.checklist);
+      expect(p.subjectNotes, isTrue);
     });
 
-    test('the Qwen3-1.7B profile differs from the 4B only in its file and shorter write limit', () {
+    // User decision 2026-12-09 as above, and 2026-12-07 `c-small`: the small model keeps today's
+    // grouping by folder and time. The name said the 4B differed only in its file and write limit; it
+    // differs in subject filing too.
+    test('the Qwen3-1.7B profile differs from the 4B only in its file, shorter write limit and grouping by folder and time', () {
       const small = SynthesisModelProfile.qwen3_1_7b;
       const big = SynthesisModelProfile.qwen3_4b;
       expect(small.modelFileName, 'qwen3-1.7b.gguf');
       expect(small.chatFormat, big.chatFormat);
+      expect(small.noteStyle, NoteStyle.checklist);
       expect(small.noteStyle, big.noteStyle);
+      expect(small.subjectNotes, isFalse);
+      expect(big.subjectNotes, isTrue);
+      expect(small.recentSubjectCandidates, big.recentSubjectCandidates);
+      expect(small.sharedWordSubjectCandidates, big.sharedWordSubjectCandidates);
       expect(small.writeWordLimit, 400);
       expect(small.organiseBatchSize, big.organiseBatchSize);
       expect(small.minOutputRatio, big.minOutputRatio);

@@ -1,0 +1,1374 @@
+[
+  {
+    "id": "str-001",
+    "group": "stress",
+    "speaker": "sam",
+    "start": "2026-10-24T07:30:00",
+    "about": "Sam records 100 thoughts in 1 hour 50 minutes, a long walk and then a drive, and his mind jumps between eight subjects (release 2.4, an investor coffee, hiring a second engineer, half-marathon training and a sore knee, a friend's wedding trip, a leak in the apartment, his mother's birthday, doubts about whether the startup will work) with nine small errands in between, nine corrections of earlier details and a few fragments. Tests a very large session: interleaving, late corrections, folders shared by several subjects.",
+    "watch": "Eight notes, three Work (release, investor, hiring), three Personal (wedding trip, leak, Mom's birthday) and two Journal (knee, doubts about the startup), must stay apart although their thoughts alternate all the time, and the nine errands must stay off all of them. The corrected values must win: MRR $14,200 not $14,800, offer $115k not $110k, Mom turns 64 not 65, runway eight months not nine, release Thursday November 12th, flight Friday the 20th, carrot cake not lemon, dinner at 7pm not 6:30, left knee not right, goal 1:58, interview Friday, streak freeze one a week.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, so release 2.4. I want it in the App Store by Thursday November 5th, which means the weekly check-in screen, the streak freeze and Jo's audio cues all have to be finished by the end of next week. No pushing it past that.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 40,
+        "kind": "voice",
+        "text": "Walking instead of running today because the right knee isn't happy. Ten minutes in and I can already feel it going down the steps by the boardwalk.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 3,
+        "at": 91,
+        "kind": "voice",
+        "text": "Return the Amazon box with the wrong charger in it. UPS store closes at 5 today so it has to be this afternoon.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J1"
+      },
+      {
+        "n": 4,
+        "at": 146,
+        "kind": "voice",
+        "text": "Tobias from Brazos Ventures said yes to coffee. Tuesday October 27th at 2pm, that place on Lamar. Kenji made the intro, so I owe him a beer.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 5,
+        "at": 187,
+        "kind": "voice",
+        "text": "Mom's birthday is November 8th. Her 65th, and I have done absolutely nothing. Katie says she wants dinner in Tulsa and no big party, which, knowing Mom, isn't true.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 6,
+        "at": 234,
+        "kind": "voice",
+        "text": "Looked at the bank account this morning and I think we've got about nine months of runway if nothing changes. Which sounds fine until you say it out loud.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 7,
+        "at": 296,
+        "kind": "voice",
+        "text": "The stain on the bathroom ceiling is bigger than on Wednesday, like a dinner plate now, and it smells. Upstairs is 3C, I'm almost sure it's their shower.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 8,
+        "at": 336,
+        "kind": "voice",
+        "text": "We need a second engineer. Full stop. Jo is doing mobile, backend and support, and she hasn't had a weekend off in, what, two months.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 9,
+        "at": 366,
+        "kind": "voice",
+        "text": "Theo and Marisol's wedding is Saturday November 21st in Charleston. Of course Theo asked me to give a toast, three minutes, so I should really start writing something before it turns into an improvised disaster. He said no jokes about the ex, which cuts my material in half.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 10,
+        "at": 431,
+        "kind": "voice",
+        "text": "Jo says the audio cues cut out whenever the phone locks. Probably the background audio mode on iOS, so that's at least a day of work.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 11,
+        "at": 457,
+        "kind": "voice",
+        "text": "Half marathon is December 13th, seven weeks out, and the goal is still 1:55. Last Sunday I did 10 miles at 8:50 a mile and felt fine until the very last one, so I think the pace is real. It's the hills at the end I'm worried about.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 12,
+        "at": 527,
+        "kind": "voice",
+        "text": "For Tobias, MRR is $14,800 right now. He's going to ask about retention, so I need the day 30 number ready, and I think it's around 41%.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 13,
+        "at": 563,
+        "kind": "voice",
+        "text": "Groceries on the way home. Oat milk, eggs, bananas, and the dog food Biscuit actually eats, the one with salmon.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J2"
+      },
+      {
+        "n": 14,
+        "at": 631,
+        "kind": "voice",
+        "text": "Called the property management line and got voicemail. Left my name and unit 2C and said it's a leak, not a cosmetic thing.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 15,
+        "at": 659,
+        "kind": "voice",
+        "text": "Job post for the Android engineer goes on the Who's Hiring thread Monday. Budget is $110k plus 1% equity, and I'd rather put the number in the post than waste everyone's time.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 16,
+        "at": 702,
+        "kind": "voice",
+        "text": "Gift for Mom. I'm thinking a digital photo frame, the Wi-Fi kind, so Katie and I can push new pictures to it from anywhere. $129, and I'll load about 200 photos on it before I fly out. Mostly the old ones, the beach in Galveston, Dad with the mustache.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 17,
+        "at": 782,
+        "kind": "voice",
+        "text": "Dropping the leaderboard from 2.4. Nobody asked for it and it's, like, three days of work. Streak freeze stays though, two a week.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 18,
+        "at": 812,
+        "kind": "voice",
+        "text": "Jo got another recruiter message on LinkedIn and showed me. I laughed it off, but honestly if she leaves, it's over. I can't build this thing alone.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 19,
+        "at": 878,
+        "kind": "voice",
+        "text": "Flights for Charleston. Thursday the 19th, out of Austin at 6:10 in the morning, through Charlotte. I'll sort out the way back later, probably Sunday afternoon.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 20,
+        "at": 924,
+        "kind": "voice",
+        "text": "Deck for Tobias, 12 slides max. Problem, product, traction, team, the ask, and then stop talking. He told Kenji he reads decks on his phone in the elevator.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 21,
+        "at": 976,
+        "kind": "voice",
+        "text": "Took photos of the ceiling and the wall behind the toilet, with a coin next to the stain for scale. Property management is going to want proof, they always do.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 22,
+        "at": 1058,
+        "kind": "voice",
+        "text": "Venmo Kyle $40 for the concert tickets. I keep forgetting and it's been three weeks.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J3"
+      },
+      {
+        "n": 23,
+        "at": 1154,
+        "kind": "voice",
+        "text": "Android crash on resume is still open. It's issue 212. Pixel 6 on Android 12, you pause a workout for more than ten minutes, come back, and the app just dies. Jo can reproduce it every single time, which is the good news at least.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 24,
+        "at": 1202,
+        "kind": "voice",
+        "text": "Alicia Torres, a Kotlin contractor from the Austin Android meetup, can talk Thursday at 4pm. Jo does the technical half and I do the how-do-you-work half.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 25,
+        "at": 1258,
+        "kind": "voice",
+        "text": "Katie booked dinner for the 8th at Taverna Alexa, the Greek place Mom loves. Table for six at 6:30. Aunt Roz is driving down from Wichita, Mom has no idea.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 26,
+        "at": 1295,
+        "kind": "voice",
+        "text": "A year ago I'd have told you we'd be at $50k a month by now. We're at about 14. I keep telling myself the curve is going the right way, but a curve always looks good when you're the one staring at it, and I'm the one staring at it.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 27,
+        "at": 1395,
+        "kind": "voice",
+        "text": "Okay, the knee. It's the outside, just above the joint, which sounds like IT band stuff. Dr. Google says rest, foam roll, hip strength. I'm going to see a physio before I try anything heroic, because heroic is how I ended up here.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 28,
+        "at": 1448,
+        "kind": "voice",
+        "text": "Brazos did the seed round for those pickleball people, so, I mean, Tobias knows consumer subscriptions, which helps. Don't oversell the AI coaching part, he'll smell it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 29,
+        "at": 1479,
+        "kind": "voice",
+        "text": "Hotel is on King Street, $219 a night for three nights, and the room block closes October 30th, so I have to book before Friday.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 30,
+        "at": 1544,
+        "kind": "voice",
+        "text": "Release notes, three bullets max. Weekly check-in, streak freeze, audio cues. Nobody reads past three.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 31,
+        "at": 1562,
+        "kind": "typed",
+        "text": "renew the domain!! registrar says it lapses on the 31st",
+        "folder": [
+          "Work"
+        ],
+        "note": "J4"
+      },
+      {
+        "n": 32,
+        "at": 1631,
+        "kind": "voice",
+        "text": "Property manager called back. Her name is Corinne, she's with Cedarline, plumber can come Monday between 8 and noon. Request number 88213, writing that down right now.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 33,
+        "at": 1672,
+        "kind": "voice",
+        "text": "Written test for the Android role, three hours max, paid at $75 an hour. I'm not asking anyone to do free work over a weekend, and Jo says that alone puts us ahead of half of Austin.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 34,
+        "at": 1737,
+        "kind": "voice",
+        "text": "Dad asked on the phone when I'm getting a real job. He didn't mean it badly. It still sat in my chest all day, though.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 35,
+        "at": 1887,
+        "kind": "voice",
+        "text": "Cake, lemon, from the bakery on Utica. Katie says Mom's been talking about their lemon cake for years.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 36,
+        "at": 1935,
+        "kind": "voice",
+        "text": "Weekly check-in rolls out to 10% of users first, behind a feature flag. If the crash rate stays under 1% for two days, then, yeah, everybody gets it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 37,
+        "at": 1967,
+        "kind": "voice",
+        "text": "Friday, not Thursday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 38,
+        "at": 2024,
+        "kind": "voice",
+        "text": "Call the dentist.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J5"
+      },
+      {
+        "n": 39,
+        "at": 2126,
+        "kind": "voice",
+        "text": "Suit still fits, barely. The tailor on Burnet Road is open till 6, so Tuesday after work I'll drop off the navy one and ask about the sleeves.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 40,
+        "at": 2173,
+        "kind": "voice",
+        "text": "If Tobias asks what the $750k is for, it's the second engineer, six months of paid acquisition tests and a proper Android app. Not a team of ten. I don't want to be that company.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 41,
+        "at": 2232,
+        "kind": "voice",
+        "text": "Wait, it's the left knee, not the right. I've been saying right all morning, which is how you know I'm tired.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 42,
+        "at": 2266,
+        "kind": "voice",
+        "text": "If the plumber says it's the upstairs shower, that's their problem and their insurance. If it's a pipe in the wall, it's the building's. Either way I want something off the rent while there's a brown stain over my bathtub, and I want it in writing. Calm voice, no yelling, paper trail.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 43,
+        "at": 2347,
+        "kind": "voice",
+        "text": "And make the streak freeze one a week, not two.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 44,
+        "at": 2369,
+        "kind": "voice",
+        "text": "Ice.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 45,
+        "at": 2440,
+        "kind": "voice",
+        "text": "Tobias wants the data room link before Friday. Metrics sheet, cohort retention, the cap table, the Stripe export. Jo can pull the cohort numbers Monday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 46,
+        "at": 2495,
+        "kind": "voice",
+        "text": "What if this is a vitamin and not a painkiller. I mean, people like the app, they say so, and then they quietly don't pay for month three.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 47,
+        "at": 2592,
+        "kind": "voice",
+        "text": "Carrot cake, not lemon. Katie just texted, lemon was her favorite, Mom's always been a carrot cake person. Same bakery.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 48,
+        "at": 2630,
+        "kind": "typed",
+        "text": "oil change, sticker says im 800 mi overdue",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J6"
+      },
+      {
+        "n": 49,
+        "at": 2729,
+        "kind": "voice",
+        "text": "Registry gift. The Dutch oven is $240, which is a lot, but the knife set is $180 and Marisol put it at the top of the list, so I think she actually wants it.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 50,
+        "at": 2793,
+        "kind": "voice",
+        "text": "Physio is booked, Carla at Hill Country Physio, Wednesday at 6:15. First time I've been to one of these, so I'll bring the shoes and ask about the hip thing.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 51,
+        "at": 2865,
+        "kind": "voice",
+        "text": "The woman in 3C is Mrs. Ostrowski, I think. I'll knock on her door tomorrow and ask nicely before this becomes a whole thing with management.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 52,
+        "at": 2951,
+        "kind": "voice",
+        "text": "Ask Jo what she'd want in a second engineer, not what I want. She's the one who'll be doing code review at 11 at night with this person.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 53,
+        "at": 3253,
+        "kind": "voice",
+        "text": "In the car now. One more thing for 2.4, the App Store screenshots need the 6.7 inch size and the new check-in screen has to be in the first three.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 54,
+        "at": 3305,
+        "kind": "voice",
+        "text": "Okay, honest thought, sitting at this light. Runway is eight months, not nine. I forgot the annual stuff, the Apple developer fee, the lawyer retainer, the accountant, and when I add them back it's eight. Not a crisis. Just shorter than I said.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 55,
+        "at": 3358,
+        "kind": "voice",
+        "text": "Actually I'm flying Friday the 20th, not Thursday. The rehearsal dinner is Friday at 7pm and the 6:10 still gets me there with half a day to spare. Return is Sunday the 22nd, 2:15pm out of Charleston.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 56,
+        "at": 3428,
+        "kind": "voice",
+        "text": "Shoes. The Hokas have 400 miles on them and the tread looks like a bald tire, so I'm buying a new pair this weekend, not next. The store on South Congress has the Clifton in my size, and they let you run on the treadmill in them first.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 57,
+        "at": 3493,
+        "kind": "voice",
+        "text": "Gas. I'm at a quarter tank and the Shell by the highway is always cheaper than the one by my place.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J7"
+      },
+      {
+        "n": 58,
+        "at": 3572,
+        "kind": "voice",
+        "text": "Correction for Tobias, MRR is $14,200, not $14,800. I was looking at the number with annual plans counted up front. The real recurring figure is 14,200.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 59,
+        "at": 3613,
+        "kind": "voice",
+        "text": "Plumber is coming Tuesday between 8 and noon, not Monday. Corinne called back and moved it. So someone has to be home Tuesday morning and that someone is me, laptop on the kitchen counter.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 60,
+        "at": 3677,
+        "kind": "voice",
+        "text": "Salary, make it $115k, not $110k. Jo thinks Android people here know their worth, and I'd rather get the right person than lose them over five thousand dollars.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 61,
+        "at": 3714,
+        "kind": "voice",
+        "text": "Wait, Mom is turning 64, not 65. I've been saying 65 all day. Katie reminded me she was born in 62. Do not put 65 on the card, she will never forgive me.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 62,
+        "at": 3788,
+        "kind": "voice",
+        "text": "If we aren't at $25k MRR by the end of March, I start interviewing. I need to say that out loud so it's a decision and not just a mood.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 63,
+        "at": 3840,
+        "kind": "voice",
+        "text": "Goal time is 1:58 now. That's about a 9:01 pace and honestly, with this knee, I'd sign for that today. 1:55 was the ego talking.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 64,
+        "at": 3940,
+        "kind": "voice",
+        "text": "Moving the release to Thursday November 12th. Jo needs the extra week for the audio fix, and Apple review can take two days, so, yeah, I'm not cutting it fine.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 65,
+        "at": 3972,
+        "kind": "voice",
+        "text": "Toast. I think I open with the camping trip where Theo burned the pasta and then ate it anyway, straight out of the pot. Marisol's mom will be there so keep it clean. Three minutes is about 400 words, so no more than that, and end on something real, not a joke. Maybe one line about how Marisol made him a better human being, and then sit down before I cry.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 66,
+        "at": 4066,
+        "kind": "voice",
+        "text": "Questions for Tobias. Does Brazos lead or follow, what's the typical check size, and who else is in the round. And don't let him steer the whole thing into a lecture about pricing, I've got 40 minutes, maybe less, so I should start with traction.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 67,
+        "at": 4129,
+        "kind": "voice",
+        "text": "Library books are due Tuesday, both of them, and I haven't opened the second one.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J8"
+      },
+      {
+        "n": 68,
+        "at": 4255,
+        "kind": "voice",
+        "text": "Rent is $1,950 and I'm going to ask for a 10% credit for the month. By email, not a phone call, so there's a paper trail.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 69,
+        "at": 4296,
+        "kind": "voice",
+        "text": "Alicia's rate would be $85 an hour as a contractor. If it works out, three months and then we talk about full time with equity. I like that a lot more than a blind full-time hire, because honestly I can't afford a bad one.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 70,
+        "at": 4369,
+        "kind": "voice",
+        "text": "Flight to Tulsa is Friday November 6th, 11:20 in the morning, back Monday night. The photo frame goes in my carry-on, not checked, so it doesn't get crushed.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 71,
+        "at": 4431,
+        "kind": "voice",
+        "text": "Some days I look at the numbers and feel like a fraud. Then someone emails to say the beginner plan got them off the couch after two years of nothing, and I remember why I started. I just wish remembering paid rent.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 72,
+        "at": 4523,
+        "kind": "voice",
+        "text": "Beta build goes to the 40 TestFlight testers on Monday November 2nd, so they get a full week with it before the go or no go.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 73,
+        "at": 4559,
+        "kind": "voice",
+        "text": "Dress code on the invitation says coastal formal. As far as I can tell that means a lighter suit and maybe no tie? Ask Mateo, he'll know. Or Kwame, but Kwame will turn up in shorts.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 74,
+        "at": 4639,
+        "kind": "voice",
+        "text": "Long run Sunday is eight miles easy, not 12. If the knee says anything at all, I turn around, no ego.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 75,
+        "at": 4683,
+        "kind": "voice",
+        "text": "Wrapping paper and a card for Hannah's baby shower, Sunday at 2. I'll grab them at the Target by the lake.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "J9"
+      },
+      {
+        "n": 76,
+        "at": 4802,
+        "kind": "voice",
+        "text": "Mold. If I smell it again on Tuesday I want an actual test, not somebody sniffing the ceiling and shrugging. I'll ask Corinne who pays for it, and I'll ask before the plumber leaves, not after.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 77,
+        "at": 4862,
+        "kind": "voice",
+        "text": "Tobias's email says that if coffee goes well, his partner Anneliese Brandt joins a second call. She's the numbers person, so retention and CAC, not vision.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 78,
+        "at": 4903,
+        "kind": "voice",
+        "text": "I keep comparing myself to Colleen from the old company, who just made director. She's got a title and a salary and a 401k match, and I've got a spreadsheet and a dog.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 79,
+        "at": 4977,
+        "kind": "voice",
+        "text": "Aunt Roz is flying in, not driving, she hates the highway. Katie picks her up at 4 on Saturday and keeps her out of sight until dinner.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 80,
+        "at": 5028,
+        "kind": "voice",
+        "text": "Gels. One at mile 4, one at mile 8, and water at every stop. I can't be the guy who falls apart at mile 10 again.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 81,
+        "at": 5124,
+        "kind": "voice",
+        "text": "Funny thing is I'm not only scared it fails. A little part of me is scared it works, and then I have to be a boss for real, with payroll and people who depend on me.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 82,
+        "at": 5289,
+        "kind": "voice",
+        "text": "Reference check on Alicia. Her last client was a meditation app in Denver, so ask whether she shipped it alone or inside a team.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 83,
+        "at": 5339,
+        "kind": "voice",
+        "text": "Texted Mateo and Kwame about splitting the knife set three ways, $60 each. Mateo said yes right away, Kwame sent a thumbs up, which is Kwame for yes.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 84,
+        "at": 5406,
+        "kind": "voice",
+        "text": "Same crash on the old Pixel 4a. Put it in 212.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 85,
+        "at": 5431,
+        "kind": "voice",
+        "text": "Lease ends January 31st. Honestly I'm not renewing unless they fix this properly and bring the rent down. Better to start looking in December than to panic in January, because the good places go fast and I'm not doing a rushed move with a dog.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 86,
+        "at": 5519,
+        "kind": "voice",
+        "text": "Tonight I'm writing down three reasons this works and three reasons it doesn't, and I'm not reading either list until Sunday.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "H"
+      },
+      {
+        "n": 87,
+        "at": 5618,
+        "kind": "voice",
+        "text": "Foam roller every night, ten minutes, before bed. Not only when it hurts.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 88,
+        "at": 5659,
+        "kind": "voice",
+        "text": "Follow-up email to Tobias by Wednesday morning. Thank you, the data room link, and one line about the Android plan. Short.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 89,
+        "at": 5728,
+        "kind": "voice",
+        "text": "Mom says she hates surprises, so we're only hiding two things, Aunt Roz and me. I'm not telling her I'm coming until Friday afternoon.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 90,
+        "at": 5783,
+        "kind": "voice",
+        "text": "Code freeze Monday November 9th. After that only crash fixes go in, and I'm going to tell Jo that I mean it this time.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 91,
+        "at": 5823,
+        "kind": "voice",
+        "text": "Mateo's picking me up at the Charleston airport and Kwame lands an hour later, so we just wait for him. Mateo has the rental, so I don't need a car.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 92,
+        "at": 5910,
+        "kind": "voice",
+        "text": "Jo's worry is on call. If the new person is also the only one who can fix the backend at 2 in the morning, that's two people on a pager, and she wants it written down before anybody signs. Honestly, fair, I've been on that pager alone for a year.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 93,
+        "at": 5970,
+        "kind": "voice",
+        "text": "I'd take a $6M cap or higher, not lower. If he comes in at 5, I say thanks and keep going, I'd rather bootstrap another quarter than give that much away.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 94,
+        "at": 6048,
+        "kind": "voice",
+        "text": "Taper starts December 1st. Less running for almost two weeks, which I will hate, and then the race. And no new anything after that, not shoes, not socks.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "D"
+      },
+      {
+        "n": 95,
+        "at": 6110,
+        "kind": "voice",
+        "text": "Property management emailed a form to sign and one line says they're not liable for pre-existing moisture. I'm not signing that. Read it twice, then answer by email.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "F"
+      },
+      {
+        "n": 96,
+        "at": 6202,
+        "kind": "voice",
+        "text": "Go or no go with Jo is Tuesday November 10th, 10am. If the audio cues still cut out on a locked phone, it's a no go, I don't care what the calendar says.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 97,
+        "at": 6251,
+        "kind": "voice",
+        "text": "Brown shoes, not the black ones.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "E"
+      },
+      {
+        "n": 98,
+        "at": 6309,
+        "kind": "voice",
+        "text": "Katie texted, the restaurant moved us to 7pm because of some big party, not 6:30. Fine, it gives Aunt Roz more time to get there.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "G"
+      },
+      {
+        "n": 99,
+        "at": 6389,
+        "kind": "voice",
+        "text": "Practice the 90 second version of the pitch out loud on Jo on Monday. If she zones out, it's too long.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 100,
+        "at": 6458,
+        "kind": "voice",
+        "text": "Ask Alicia if she can start December 14th, after 2.4 ships. If she's got another client, half weeks for the first month is fine.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 4,
+        "any": [
+          "Brazos Ventures"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "2pm",
+          "2 pm",
+          "two pm",
+          "14:00"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "November 8th",
+          "8th November",
+          "8 November"
+        ]
+      },
+      {
+        "n": 7,
+        "any": [
+          "3C"
+        ]
+      },
+      {
+        "n": 9,
+        "any": [
+          "Charleston"
+        ]
+      },
+      {
+        "n": 9,
+        "any": [
+          "November 21st",
+          "21st November",
+          "21 November"
+        ]
+      },
+      {
+        "n": 11,
+        "any": [
+          "December 13th",
+          "13th December",
+          "13 December"
+        ]
+      },
+      {
+        "n": 12,
+        "any": [
+          "41%",
+          "41 percent",
+          "forty one percent"
+        ]
+      },
+      {
+        "n": 13,
+        "any": [
+          "oat milk"
+        ]
+      },
+      {
+        "n": 16,
+        "any": [
+          "$129",
+          "129 dollars",
+          "129"
+        ]
+      },
+      {
+        "n": 18,
+        "any": [
+          "recruiter"
+        ]
+      },
+      {
+        "n": 22,
+        "any": [
+          "$40",
+          "40 dollars",
+          "forty dollars"
+        ]
+      },
+      {
+        "n": 23,
+        "any": [
+          "212",
+          "issue 212"
+        ]
+      },
+      {
+        "n": 24,
+        "any": [
+          "Alicia Torres"
+        ]
+      },
+      {
+        "n": 32,
+        "any": [
+          "88213"
+        ]
+      },
+      {
+        "n": 33,
+        "any": [
+          "$75 an hour",
+          "75 dollars an hour",
+          "$75/hour",
+          "$75 per hour"
+        ]
+      },
+      {
+        "n": 29,
+        "any": [
+          "$219",
+          "219 dollars"
+        ]
+      },
+      {
+        "n": 34,
+        "any": [
+          "real job"
+        ]
+      },
+      {
+        "n": 37,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 40,
+        "any": [
+          "$750k",
+          "750k",
+          "$750,000",
+          "750,000",
+          "750 thousand"
+        ]
+      },
+      {
+        "n": 41,
+        "any": [
+          "left knee"
+        ]
+      },
+      {
+        "n": 43,
+        "any": [
+          "one a week",
+          "once a week",
+          "1 a week"
+        ]
+      },
+      {
+        "n": 47,
+        "any": [
+          "carrot cake"
+        ]
+      },
+      {
+        "n": 50,
+        "any": [
+          "6:15",
+          "6.15",
+          "quarter past six"
+        ]
+      },
+      {
+        "n": 54,
+        "any": [
+          "eight months",
+          "8 months"
+        ]
+      },
+      {
+        "n": 55,
+        "any": [
+          "Friday the 20th",
+          "the 20th",
+          "20th",
+          "November 20th"
+        ]
+      },
+      {
+        "n": 58,
+        "any": [
+          "$14,200",
+          "14,200",
+          "14.2k",
+          "$14.2k",
+          "14200"
+        ]
+      },
+      {
+        "n": 59,
+        "any": [
+          "Tuesday between 8 and noon",
+          "Tuesday between 8 and 12"
+        ]
+      },
+      {
+        "n": 60,
+        "any": [
+          "$115k",
+          "115k",
+          "$115,000",
+          "115,000"
+        ]
+      },
+      {
+        "n": 61,
+        "any": [
+          "64",
+          "sixty four",
+          "64th"
+        ]
+      },
+      {
+        "n": 62,
+        "any": [
+          "$25k",
+          "25k",
+          "$25,000",
+          "25,000"
+        ]
+      },
+      {
+        "n": 63,
+        "any": [
+          "1:58",
+          "1.58",
+          "one fifty eight"
+        ]
+      },
+      {
+        "n": 64,
+        "any": [
+          "November 12th",
+          "12th November",
+          "12 November"
+        ]
+      },
+      {
+        "n": 72,
+        "any": [
+          "November 2nd",
+          "2nd November",
+          "2 November"
+        ]
+      },
+      {
+        "n": 90,
+        "any": [
+          "November 9th",
+          "9th November",
+          "9 November"
+        ]
+      },
+      {
+        "n": 68,
+        "any": [
+          "$1,950",
+          "1,950",
+          "1950"
+        ]
+      },
+      {
+        "n": 69,
+        "any": [
+          "$85 an hour",
+          "85 dollars an hour",
+          "$85/hour",
+          "$85 per hour"
+        ]
+      },
+      {
+        "n": 70,
+        "any": [
+          "November 6th",
+          "6th November",
+          "6 November"
+        ]
+      },
+      {
+        "n": 74,
+        "any": [
+          "eight miles",
+          "8 miles"
+        ]
+      },
+      {
+        "n": 83,
+        "any": [
+          "$60 each",
+          "60 dollars each",
+          "$60 apiece"
+        ]
+      },
+      {
+        "n": 85,
+        "any": [
+          "January 31st",
+          "31st January",
+          "31 January"
+        ]
+      },
+      {
+        "n": 93,
+        "any": [
+          "$6M",
+          "6M",
+          "$6 million",
+          "6 million"
+        ]
+      },
+      {
+        "n": 94,
+        "any": [
+          "December 1st",
+          "1st December",
+          "1 December"
+        ]
+      },
+      {
+        "n": 98,
+        "any": [
+          "7pm",
+          "7 pm",
+          "seven pm",
+          "19:00"
+        ]
+      },
+      {
+        "n": 100,
+        "any": [
+          "December 14th",
+          "14th December",
+          "14 December"
+        ]
+      }
+    ],
+    "never": [
+      "14,800",
+      "65th",
+      "nine months",
+      "110k"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "order": 110,
+  "section": "Payment",
+  "title": "Family sharing",
+  "body": [
+    "Family sharing means one purchase being used by other members of a household. The proposal is that the app promises nothing about it."
+  ],
+  "options": [
+    {
+      "key": "nothing",
+      "label": "Promise nothing",
+      "detail": "The app says nothing about family sharing."
+    },
+    {
+      "key": "promise",
+      "label": "Say something about it",
+      "detail": "Write what you want to promise in the comment."
+    }
+  ],
+  "recommended": "nothing",
+  "added": "2026-12-08",
+  "status": "open"
+}

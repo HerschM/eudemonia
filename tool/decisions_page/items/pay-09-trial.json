@@ -1,0 +1,23 @@
+{
+  "order": 109,
+  "section": "Payment",
+  "title": "Should the monthly plan have a free trial?",
+  "body": [
+    "The proposal is no trial, because the free weekly pass already works as the trial."
+  ],
+  "options": [
+    {
+      "key": "no",
+      "label": "No trial",
+      "detail": "The weekly pass is the trial."
+    },
+    {
+      "key": "yes",
+      "label": "Yes, add a free trial to the monthly plan",
+      "detail": "Say how long in the comment, or leave the length for later."
+    }
+  ],
+  "recommended": "no",
+  "added": "2026-12-08",
+  "status": "open"
+}

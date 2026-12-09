@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "msy-001",
+    "group": "messy_speech",
+    "speaker": "maya",
+    "start": "2026-09-08T09:12:00",
+    "about": "On the way into the office Maya talks to her phone about three Work matters: the accessibility audit of a council website (footer contrast, report deadline corrected, a doubtful font licence) and the room for a workshop. Patterns: a check that the recording runs, a self-correction, a run-on first thought, a thought that trails off.",
+    "watch": "The report goes to Rosalind on Friday; the withdrawn Wednesday must not appear. The audit and the workshop room are two Work notes. Messiest thought (1), cleaned: the Pellham council website audit report is due to Rosalind on Friday, and its headline finding is that the footer links, light grey on lighter grey, fail the contrast check by a wide margin.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is this on? Okay, yeah, it's going. So, um, the Pelum Audit, the council website one, I need to get the report to Rosalind by Wednesday, no, Friday, sorry, Friday. And basically the big thing in it is the footer links, they're like light gray on a slightly lighter gray, so they fail the contrast check, they fail it properly, not just by a bit, I mean it's not even close. Yeah. Footer links, that's the headline.",
+        "said": "Is this on? Okay, yeah, it's going. So, um, the Pellham audit, the council website one, I need to get the report to Rosalind by Wednesday, no, Friday, sorry, Friday. And basically the big thing in it is the footer links, they're like light grey on a slightly lighter grey, so they fail the contrast check, they fail it properly, not just by a bit, I mean it's not even close. Yeah. Footer links, that's the headline.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 52,
+        "kind": "voice",
+        "text": "Oh, and the font, the, um, what's it called? The headings font on their site. Is it even licensed for the web? I mean, nobody's checked, I'd put money on nobody having checked. Someone needs to ask whoever does there it, because if it isn't, then we'd have to, I don't know, they'd either have to buy a or we swapped it for, and then.",
+        "said": "Oh and the font, the, um, what's it called, the headings font on their site. Is it even licensed for the web? I mean, nobody's checked, I'd put money on nobody having checked. Someone needs to ask whoever does their IT, because if it isn't then we'd have to, I don't know, they'd either have to buy a, or we swap it for, and then",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 148,
+        "kind": "voice",
+        "text": "Right, separate thing. Workshop room. Big one, second floor, not the pokey one by the kitchen. We've got twelve people, so, yeah, big one. Ten till four on the Thursday. And somebody has to sort lunch, which is, uh, probably me.",
+        "said": "Right, separate thing. Workshop room. Big one, second floor, not the pokey one by the kitchen, we've got twelve people so, yeah, big one. Ten till four on the Thursday. And somebody has to sort lunch, which is, uh, probably me.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Pelum",
+          "Pellham"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Rosalind"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "footer links"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "licensed for the web"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "second floor"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "twelve people",
+          "12 people"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "ten till four",
+          "10 till 4",
+          "10 to 4",
+          "ten to four",
+          "10am to 4pm"
+        ]
+      }
+    ],
+    "never": [
+      "Wednesday"
+    ]
+  },
+  {
+    "id": "msy-002",
+    "group": "messy_speech",
+    "speaker": "maya",
+    "start": "2026-10-03T11:30:00",
+    "about": "Saturday morning Maya sorts three small Personal things: a friend's hen weekend in Bath (date corrected, money owed to the organiser), the colour everyone has to wear, and a pair of boots to return. Patterns: two self-corrections, a run-on first thought, sentences begun again, the same point said twice.",
+    "watch": "The hen weekend is the twenty first of November, not the fourteenth; only the brown boots go back. The boots are a separate errand from the hen do. Messiest thought (1), cleaned: Jess's hen weekend in Bath is on the 21st of November, and Maya owes Anjali 85 pounds for the Airbnb by the end of the month; pay it today so it is not forgotten.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, Jess's hen do. So it's in Bath, the weekend of the fourteenth, no, the twenty first, the twenty first of November, I keep saying fourteenth because that's when the, the other thing is. And Anjali wants eighty five pounds off everyone for the Airbnb, which is, you know, fine, it's totally fine, but she wants it by the end of the month and if I don't do it today I will absolutely forget, like I forgot last time with the karaoke. So yeah. Pay Anjali. Eighty five.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 53,
+        "kind": "voice",
+        "text": "And everyone's wearing green. Like a specific green, Anjali sent a, a swatch thing, emerald. I own nothing emerald. I own, um, a jumper that's sort of, no. That's teal. That's definitely teal. So I need to find something emerald for under, I don't know, forty quid.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 126,
+        "kind": "voice",
+        "text": "Oh and the boots. Take them back to the shop on Kingsland Road before it's thirty days, it's thirty days and I'm on day twenty eight or something. Both pairs, no, just the brown pair, the black ones fit.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Bath"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty first",
+          "21st",
+          "the 21st"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Anjali"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighty five pounds",
+          "£85",
+          "85 pounds"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "end of the month"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "emerald"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "forty quid",
+          "£40",
+          "40 quid",
+          "forty pounds"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Kingsland Road"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "brown pair"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "thirty days",
+          "30 days"
+        ]
+      }
+    ],
+    "never": [
+      "fourteenth",
+      "both pairs"
+    ]
+  },
+  {
+    "id": "msy-003",
+    "group": "messy_speech",
+    "speaker": "maya",
+    "start": "2026-11-15T20:40:00",
+    "about": "Sunday evening Maya talks about a strained calf and ten days without running, then separately about waking at four every night, then comes back to the calf with the plan to swim. Patterns: restarts, the same point twice, a withdrawn pool, a thought that stops half way.",
+    "watch": "The calf (physio Hira, grade one, no running for ten days, swimming instead) is one Journal note and the four a.m. waking is another; the swimming thought belongs to the calf. The lido is withdrawn, the leisure centre is the place. Messiest thought (1), cleaned: Hira the physio says the calf is a mild grade one strain with no running for ten days, and Maya is grumpy because she misses the quiet in her head when she runs.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Ugh. So the calf. The physio, um, Hira, said it's a grade one strain, which is the mild one, the mild one, but still no running for ten days. Ten days. I mean, it's a calf, it's not a, it's not a tragedy, but I was meant to do the long one on Saturday and I've been like a bear all day, Tom's basically hiding. And the weird thing is I'm not even bothered about the pace, I just miss the, I don't know, the bit where my head goes quiet.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 66,
+        "kind": "voice",
+        "text": "Also I've been waking up at 4. Every night this week. 4, always 4, and then my brain just goes through the whole of tomorrow, like a list that won't stop. Maybe it's the, maybe I should just get up and, um.",
+        "said": "Also I've been waking up at four. Every night this week. Four, always four, and then my brain just goes through the whole of tomorrow, like a list that won't stop. Maybe it's the, maybe I should just get up and, um.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 162,
+        "kind": "voice",
+        "text": "Anyway, cough. Hera said ice, compression and swimming's fine, so I'll go swimming Tuesday after work. I'll try the Lido, no, that's shut, the leisure center on Lower Clapton Road. Yeah, bring the goggles. Where are the goggles?",
+        "said": "Anyway. Calf. Hira said ice, compression and swimming's fine, so I'll go swimming Tuesday after work, I'll try the lido, no, that's shut, the leisure centre on Lower Clapton Road. Yeah. Bring the goggles. Where are the goggles.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "grade one"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Hira"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "ten days",
+          "10 days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "waking up at 4",
+          "waking up at four"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "swimming"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "leisure center",
+          "leisure centre"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Tuesday"
+        ]
+      }
+    ],
+    "never": [
+      "lido"
+    ]
+  },
+  {
+    "id": "msy-004",
+    "group": "messy_speech",
+    "speaker": "sam",
+    "start": "2026-09-16T07:55:00",
+    "about": "Sam in his car outside the gym thinks aloud about three Work problems of his fitness app, jumping between them mid-sentence: a crash on Samsung phones, an App Store rejection, a beta user's request. Patterns: recording check, a self-correction of the resubmission day, a return to an earlier subject.",
+    "watch": "Four thoughts, three subjects: the crash (thoughts 1 and 4 together), Apple's rejection and the beta user's voice-note request. The resubmission is Thursday, not Friday. Messiest thought (1), cleaned: the crash is in the weekly check-in screen on Android thirteen, nine of the twelve reports come from Samsung phones, and Sam suspects the keyboard.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is this thing recording? Yeah, okay, so, the crash, wait, no, first, did I send Joe the no, okay, the crash, it's the weekly check-in screen, Android 13, mostly Samsung, I think 9 out of the 12 reports are Samsung, or it's, yeah, it's 9 out of 12, and if it's the keyboard thing I'm gonna, I mean, it's always the keyboard thing.",
+        "said": "Is this thing recording? Yeah, okay. So, the crash. Wait, no, first, did I send Jo the, no. Okay. The crash, it's the weekly check-in screen, Android thirteen, mostly Samsung, I think nine out of the twelve reports are Samsung, or it's, yeah, it's nine out of twelve. And if it's the keyboard thing I'm gonna, I mean, it's always the keyboard thing.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 50,
+        "kind": "voice",
+        "text": "Oh and Apple, they bounced the build, the rejection says the subscription screen doesn't show the price clearly, so basically the$9.99 is too small, which, like, I get it, okay, it's tiny, make it bigger, put the billing period under it, resubmit by Friday, no, Thursday, so it goes in with Joe's build, and then pray.",
+        "said": "Oh and Apple. They bounced the build. The rejection says the subscription screen doesn't show the price clearly, so basically the nine ninety nine is too small, which, like, I get it, okay, it's tiny. Make it bigger, put the billing period under it, resubmit by Friday, no, Thursday, so it goes in with Jo's build, and then pray.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 88,
+        "kind": "voice",
+        "text": "Beta call, Marisol, the one who runs the CrossFit box in Round Rock, she wants coaches to be able to leave voice notes, voice notes, I love that, but then storage, and no, okay, I'll ask her what she actually needs, because I think she just wants to say good job to people, which is, like, a thumbs up.",
+        "said": "Beta call. Marisol, the one who runs the, uh, the CrossFit box in Round Rock. She wants coaches to be able to leave voice notes. Voice notes! I love that, but then storage, and, no, okay, I'll ask her what she actually needs, because I think she just wants to say good job to people, which is, like, a thumbs up.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 142,
+        "kind": "voice",
+        "text": "Back to the crash, ask Joe for the log from the tester in Denver, the guy with the old Samsung, because if it's all one phone, then, I mean, who cares? We skip it.",
+        "said": "Back to the crash. Ask Jo for the log from the tester in Denver, the guy with the old Samsung, because if it's all one phone then, I mean, who cares, we skip it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 5,
+        "at": 195,
+        "kind": "voice",
+        "text": "Oh and Marisol, she's free Wednesday after her noon class, so, yeah, Wednesday, put it in the calendar before I forget I said it.",
+        "said": "Oh and Marisol, she's free Wednesday after her noon class. So, yeah, Wednesday. Put it in the calendar before I forget I said it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "weekly check-in"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Android thirteen",
+          "Android 13"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "nine out of twelve",
+          "9 out of 12"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine ninety nine",
+          "9.99"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "billing period"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Marisol"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Round Rock"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "voice notes"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Denver"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "Wednesday"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "noon class"
+        ]
+      }
+    ],
+    "never": [
+      "Friday"
+    ]
+  },
+  {
+    "id": "msy-005",
+    "group": "messy_speech",
+    "speaker": "sam",
+    "start": "2026-10-07T18:20:00",
+    "about": "After a run Sam jumps between booking flights for his brother's bachelor weekend in Nashville (date corrected, who books what), a birthday present for his mother (an idea withdrawn) and moving his long run (day corrected). Patterns: three self-corrections, a run-on first thought, a thought that trails off.",
+    "watch": "The bachelor weekend is the thirtieth (not the twenty third); Pete books the cabin, Sam the flights. The air fryer is withdrawn, the pottery class is the idea. The long run moves to Thursday evening, not Friday morning. Messiest thought (1), cleaned: Eli's bachelor weekend in Nashville is the weekend of the 30th, Pete books the cabin, Sam books the Southwest flight at 6:15 in the morning, Austin to Nashville.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, Eli's bachelor thing, Nashville, the weekend of the 23rd, no, the 30th, Halloween weekend, which, great, everyone's in costume anyway, so I fly Friday, and I told the guys I'd book the cabin, or was it, no, Pete's booking the cabin, I'm doing the flights, Austin to Nashville, there's a southwest at, I think 6.15 in the morning, which is brutal, but it's cheap, so yeah, 6.15, fine.",
+        "said": "Okay, Eli's bachelor thing. Nashville, the weekend of the twenty third, no, the thirtieth, Halloween weekend, which, great, everyone's in costume anyway. So I fly Friday, and I told the guys I'd book the cabin, or was it, no, Pete's booking the cabin, I'm doing the flights, Austin to Nashville, there's a Southwest at, I think six fifteen in the morning, which is brutal, but it's cheap, so yeah. Six fifteen. Fine.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A1"
+      },
+      {
+        "n": 2,
+        "at": 63,
+        "kind": "voice",
+        "text": "Mom's birthday, it's, um, the 11th, the 11th of November, she said don't get me anything, and that means get her something, the, what's it called, the little air fryer, no, no, she has one, the pottery class thing, the one at the studio on South Congress, I'll just ask Katie, ask Katie, she'll know what Mom, she'll.",
+        "said": "Mom's birthday. It's, um, the eleventh? The eleventh of November. She said don't get me anything and that means get her something. The, what's it called, the little air fryer. No. No, she has one. The pottery class thing, the one at the studio on South Congress. I'll just ask Katie. Ask Katie, she'll know what Mom, she'll",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 111,
+        "kind": "voice",
+        "text": "Long run, 12 miles is on the schedule for that Sunday and I am not doing 12 miles hung over in Nashville, so I move it, Friday morning, no, the flight's at 6.15, so Thursday evening, Thursday evening, after work, oh man.",
+        "said": "Long run. Twelve miles is on the schedule for that Sunday and I am not doing twelve miles hungover in Nashville, so I move it. Friday morning, no, the flight's at six fifteen, so Thursday evening. Thursday evening, after work, oh man.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A2"
+      },
+      {
+        "n": 4,
+        "at": 167,
+        "kind": "voice",
+        "text": "Oh and Katie says she'll go halves on mom's thing, so fifty each, fifty each, I think, if it's the pottery one, it's a hundred.",
+        "said": "Oh and Katie says she'll go halves on Mom's thing. So fifty each. Fifty each, I think, if it's the pottery one, it's a hundred.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Nashville"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirtieth",
+          "30th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Pete"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six fifteen",
+          "6:15",
+          "6.15"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eleventh",
+          "11th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "pottery class"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Katie"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Thursday evening"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "twelve miles",
+          "12 miles"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "fifty each",
+          "$50 each",
+          "50 each"
+        ]
+      }
+    ],
+    "never": [
+      "twenty third",
+      "air fryer",
+      "Friday morning"
+    ]
+  },
+  {
+    "id": "msy-006",
+    "group": "messy_speech",
+    "speaker": "sam",
+    "start": "2026-11-08T21:05:00",
+    "about": "Sunday night Sam thinks aloud about how he feels: the best long run in weeks, a flat dashboard that makes him doubt the startup, and a rest day. Patterns: a pace corrected in the same breath, restarts, the same point twice, a thought that fades out.",
+    "watch": "The run (thoughts 1 and 3) and the worry about the flat numbers (thought 2) are two different Journal notes; the doubt must not be dropped because it is the unhappy one. The pace is eight forty five, not eight fifty. Messiest thought (1), cleaned: Sam ran eleven miles at eight forty five a mile and felt good for the first time in weeks without worrying about his hip.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay so the run today, the long one, 11 miles, felt, like, really good, like the first time in weeks where I wasn't thinking about my hip the whole way, 11 miles, 850 a mile, no, 8.45, I looked at it again, 8.45, and I came back and I wasn't even wrecked, that never happens.",
+        "said": "Okay so the run today, the long one, eleven miles, felt, like, really good? Like the first time in weeks where I wasn't thinking about my hip the whole way. Eleven miles, eight fifty a mile, no, eight forty five, I looked at it again, eight forty five, and I came back and I wasn't even wrecked. That never happens.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 52,
+        "kind": "voice",
+        "text": "And then I sat down and opened the dashboard, because of course I did, and it's flat, third week flat, like nobody's signing up and nobody's leaving, it's just, you know, nothing, and I know that's, I mean it's probably normal, it's probably just the post-launch dip, but at 11 at night it feels like I've been building a thing for, for two years and.",
+        "said": "And then I sat down and opened the dashboard, because of course I did, and it's flat. Third week flat. Like nobody's signing up and nobody's leaving, it's just, you know, nothing, and I know that's, I mean it's probably normal, it's probably just the post-launch dip, but at eleven at night it feels like I've been building a thing for, for two years and",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 123,
+        "kind": "voice",
+        "text": "Anyway, good run, ice, real food, early night, tomorrow's the rest day, a real one.",
+        "said": "Anyway. Good run. Ice, real food, early night. Tomorrow's the rest day, a real one.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "eleven miles",
+          "11 miles"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eight forty five",
+          "8:45",
+          "8.45"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "hip"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "third week"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two years",
+          "2 years"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "rest day"
+        ]
+      }
+    ],
+    "never": [
+      "eight fifty"
+    ]
+  },
+  {
+    "id": "msy-007",
+    "group": "messy_speech",
+    "speaker": "denise",
+    "start": "2026-10-14T16:10:00",
+    "about": "Denise in her classroom after the bell runs three Work matters together in long breathless sentences: the book fair (week corrected, volunteers, the cash box), progress reports, and posters. Patterns: a self-correction, a run-on of over a hundred words with the real needs buried in the middle, an afterthought.",
+    "watch": "The book fair is the week of the sixteenth of November, not the ninth. Progress reports are their own note. The posters (thought 3) belong to the book fair. Messiest thought (1), cleaned: the book fair is the week of the 16th of November; she needs four volunteers (two mornings, two after lunch), Mrs. Okonkwo can do Tuesday but not Wednesday, Mr. Delgado only maybe Thursday, and the cash box must be signed for the day before.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay so the book fair, the book fair is the week of the ninth, no, the sixteenth, of November, and I still need volunteers for, you know, the checkout table, and Mrs. Okonkwo said she can do Tuesday but not Wednesday because of her mom's appointment, and Mr. Delgado said maybe Thursday but he always says maybe, and then there's the cash box, which has to come from the office, and Ms. Pruitt only hands it over if you sign for it the day before, and the, oh, I need four people, two for the morning and two after lunch, so yeah, I need four people and I have one and a half.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 85,
+        "kind": "voice",
+        "text": "and progress reports, I've done 11 out of 26, which is, uh, and they're due Friday the 30th, and I do not want to write the words a pleasure to have in class for the 14th time.",
+        "said": "And progress reports. I've done eleven out of twenty six, which is, ugh, and they're due Friday the thirtieth, and I do not want to write the words a pleasure to have in class for the fourteenth time.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 145,
+        "kind": "voice",
+        "text": "Oh, and posters for the book fair, the kids are making them, not me, I have to stop doing everything myself, tell them Monday, big letters, the dates on, on the, yeah.",
+        "said": "Oh and posters for the book fair, the kids are making them, not me, I have to stop doing everything myself. Tell them Monday. Big letters, the dates on, on the, yeah.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "sixteenth",
+          "16th",
+          "the 16th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four people",
+          "4 people"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "cash box"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sign for it the day before"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Okonkwo"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Tuesday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eleven out of twenty six",
+          "11 out of 26"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "thirtieth",
+          "30th"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "posters"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Monday"
+        ]
+      }
+    ],
+    "never": [
+      "ninth"
+    ]
+  },
+  {
+    "id": "msy-008",
+    "group": "messy_speech",
+    "speaker": "denise",
+    "start": "2026-10-10T08:35:00",
+    "about": "Saturday morning Denise plans her daughter's seventh birthday party in one breathless pile (date corrected, room, headcount, the cake, the bags), picks up a pharmacy item, and checks that her phone is still recording. Patterns: a self-correction, a run-on first thought, a remark about the recording, a retracted claim.",
+    "watch": "The party is on the seventeenth, not the twenty fourth, for fifteen children, room booked two to four at the rec center, with a Graeter's ice cream cake. The spacer pickup is a separate errand; the invitations have NOT gone out yet. Messiest thought (1), cleaned: Ruby's seventh birthday party is on the 17th, 2 to 4 at the rec center, for fifteen kids, with a Graeter's ice cream cake with rainbow sprinkles, fifteen goodie bags, plates, forks and balloons.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay Ruby's seventh birthday, so it's the twenty fourth, no, the seventeenth, I booked the room at the rec center for two to four, and I told her twelve kids but she's already told fifteen so it's fifteen, it's gonna be fifteen, and the cake, she wants the Graeter's ice cream cake with the rainbow sprinkles, and Marcus says buy it the day before and I say it's an ice cream cake, it lives in the freezer, it's fine, and I need fifteen goodie bags, and plates, and the little forks, and, ugh, balloons.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 77,
+        "kind": "voice",
+        "text": "And the spacer for Caleb's inhaler, the, what's it called? The spacer, they said it'd be in by Monday, so pick it up Monday, the pharmacy on High Street, on the way home.",
+        "said": "And the spacer for Caleb's inhaler. The, what's it called, the spacer. They said it'd be in by Monday, so pick it up Monday, the pharmacy on High Street, on the way home.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 135,
+        "kind": "voice",
+        "text": "Oh, the thing's still recording. Hang on. Okay. The invitations. They went out. No. They didn't go out. I made them and then never sent them. Send them today. Today.",
+        "said": "Oh, the thing's still recording, hang on. Okay. The invitations. They went out, no, they didn't go out, I made them and then never sent them. Send them today. Today.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 182,
+        "kind": "voice",
+        "text": "Balloons, purple and gold, ruby picked, and get actual helium ones, not just the blow-up ones. I mean, the helium ones last all day.",
+        "said": "Balloons. Purple and gold, Ruby picked, and get actual helium ones, not just the blow-up ones, I mean, the helium ones last all day.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "seventeenth",
+          "17th",
+          "the 17th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two to four",
+          "2 to 4",
+          "2-4"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "rec center"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Graeter's"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fifteen goodie bags",
+          "15 goodie bags"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "spacer"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Monday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "invitations"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "purple and gold"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "helium"
+        ]
+      }
+    ],
+    "never": [
+      "twenty fourth"
+    ]
+  },
+  {
+    "id": "msy-009",
+    "group": "messy_speech",
+    "speaker": "denise",
+    "start": "2026-11-01T14:50:00",
+    "about": "Sunday afternoon in a rare empty house Denise reflects on not knowing what she likes to do with a free afternoon, then on her nine-year-old reading to his sister. Patterns: a check that the recording runs, a run-on first thought, the same point twice, a restart in the second thought.",
+    "watch": "The empty-house reflection (thought 1) and Caleb reading to Ruby (thought 2) are two Journal notes and must not be merged into one note about motherhood. Messiest thought (1), cleaned: Marcus took both kids to a trampoline party until five; Denise cleaned, started laundry, and realized she no longer knows what she enjoys when nobody needs her, which she finds sad.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is this still going? Okay, it's going. So Marcus took both kids to Caleb's friend's thing at the trampoline place and I have the house to myself until five, and I'm just sitting here, and I cleaned the kitchen, and I started the laundry, and I put on a podcast and turned it off, and I realized I don't actually know what I like to do anymore when nobody needs me, like if you asked me what I'd do with a free afternoon I would honestly say, uh, laundry, and that's, I mean, that is kind of sad.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 84,
+        "kind": "voice",
+        "text": "Caleb read to Ruby last night, on his own, nobody asked, he did the voices, and she fell asleep halfway through, and he kept reading anyway, to nobody, and I stood in the hallway like a creep and teared up, a whole chapter, a whole chapter, and he's nine, um, he's only nine.",
+        "said": "Caleb read to Ruby last night. On his own. Nobody asked. He did the voices, and she fell asleep halfway through, and he kept reading anyway, to nobody, and I stood in the hallway like a creep and teared up. A whole chapter. A whole chapter, and he's nine, um, he's only nine.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "trampoline"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "until five"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "laundry"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "podcast"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "did the voices"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "whole chapter"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "msy-010",
+    "group": "messy_speech",
+    "speaker": "kofi",
+    "start": "2026-09-22T14:15:00",
+    "about": "Between jobs Kofi notes three Work matters, in short abrupt stabs: a council hygiene inspection (hour corrected), a new chicken supplier, and a reminder about hairnets. Patterns: a self-correction, repeated words, sentences cut off and restarted.",
+    "watch": "The inspector comes Thursday at eleven, not ten. The chicken supplier is a separate note from the inspection; the hairnets belong to the inspection. Messiest thought (1), cleaned: the council hygiene inspector is coming Thursday at eleven; the fridge log is not done since Monday, a new red knife board must be bought today, and everyone signs the cleaning sheet.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Hey, hygiene inspection. The council man is coming Thursday at 10. No, 11. 11. EC says the letter says 11. So the fridge log, you see, it is not done since Monday. Not done. And the knife board. The red one is missing. I buy a new red board today. Today. And the cleaning sheet. Everybody signs. Everybody.",
+        "said": "Eh. Hygiene inspection. The council man is coming Thursday at ten. No. Eleven. Eleven, Esi says the letter says eleven. So the fridge log, you see, it is not done since Monday. Not done. And the knife board, the red one is missing, I buy a new red board today. Today. And the cleaning sheet, everybody signs. Everybody.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 58,
+        "kind": "voice",
+        "text": "New man for the chicken, Mr. Ossay, in Trafford Park, he says 50 pence a kilo cheaper on the thigh than Greenfield. 50 pence, EI, and I buy 80 kilos a week, do the maths, I go and see him Friday, see the place, see the freezer, before I say yes.",
+        "said": "New man for the chicken. Mr Osei, in Trafford Park. He says fifty pence a kilo cheaper on the thigh than Greenfield. Fifty pence, ei, and I buy eighty kilos a week. Do the maths. I go and see him Friday. See the place, see the freezer, before I say yes.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 118,
+        "kind": "voice",
+        "text": "EC. Tell EC the hairnets. All the hairnets. Everybody. Even the one who does only the deliveries. I'm not saying it again. Hairnets.",
+        "said": "Esi. Tell Esi the hairnets. All the hairnets, everybody, even the one who does only the deliveries. I'm not saying it again. Hairnets.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 177,
+        "kind": "voice",
+        "text": "And Osay wants cash on delivery the first month. Cash. I say no. I pay in seven days. Same like Greenfield. Seven days. That is fair. That is how I do business.",
+        "said": "And Osei wants cash on delivery the first month. Cash. I say no. I pay in seven days, same like Greenfield. Seven days, that is fair, that is how I do business.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eleven",
+          "11am",
+          "11"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fridge log"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "red board"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Ossay",
+          "Osei"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Trafford Park"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "fifty pence",
+          "50p",
+          "50 pence"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eighty kilos",
+          "80 kilos"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "hairnets"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "seven days",
+          "7 days"
+        ]
+      }
+    ],
+    "never": [
+      "at ten"
+    ]
+  },
+  {
+    "id": "msy-011",
+    "group": "messy_speech",
+    "speaker": "kofi",
+    "start": "2026-10-18T19:30:00",
+    "about": "Sunday evening Kofi arranges three Personal things: collecting his sister Adwoa from the airport (day corrected), being at home for the boiler man, and a photo of his mother to print. Patterns: a self-correction, repeated words, a thought that trails off.",
+    "watch": "Adwoa lands on Saturday (not Friday) at six forty, Terminal Two, and Kofi leaves at five thirty; the boiler visit on Tuesday is a separate note. The photo belongs to the sister's visit. Messiest thought (1), cleaned: his sister Adwoa arrives from Accra on Saturday morning at 6:40 at Terminal Two, he will collect her himself and leave the house at 5:30.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "My sister is coming. Adwa. Friday. No. Saturday. Saturday morning from Accra. The flight lands 6:40. Terminal 2. I go myself. I don't send EC. I don't send anybody. 6:40. So I leave the house 5.30. 5.30. Because that road is a car park at that hour.",
+        "said": "My sister is coming. Adwoa. Friday, no, Saturday. Saturday morning from Accra, the flight lands six forty, Terminal Two. I go myself. I don't send Esi, I don't send anybody. Six forty, so I leave the house five thirty. Five thirty, because that road is a car park at that hour.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 55,
+        "kind": "voice",
+        "text": "Boiler. The man is coming Tuesday. Between 8 and 12. Somebody must be in the house. Aqua has the school run. So, no. Aqua is at work. Who is in the house? I am in the house. I move the supplier call. I mean I do it from the kitchen.",
+        "said": "Boiler. The man is coming Tuesday, between eight and twelve. Somebody must be in the house. Akua has the school run, so, no, Akua is at work. Who is in the house? I am in the house. I move the supplier call, I mean I do it from the kitchen.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 115,
+        "kind": "voice",
+        "text": "A duo will want to see mum's photos, the one where mum is at the, the church, in the yellow cloth. Print it, print it big, or no, maybe, I mean, maybe she brings it, she will bring it, she brings everything, she will bring the, the,",
+        "said": "Adwoa will want to see Mum's photos. The one where Mum is at the, the church, in the yellow cloth. Print it. Print it big. Or no, maybe, I mean, maybe she brings it. She will bring it, she brings everything, she will bring the, the",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Adwa",
+          "Adwoa"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Saturday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six forty",
+          "6:40",
+          "6.40"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Terminal Two",
+          "Terminal 2"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "five thirty",
+          "5:30",
+          "5.30"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Tuesday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "between eight and twelve",
+          "8 and 12",
+          "eight to twelve",
+          "8 to 12"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "yellow cloth"
+        ]
+      }
+    ],
+    "never": [
+      "Friday"
+    ]
+  },
+  {
+    "id": "msy-012",
+    "group": "messy_speech",
+    "speaker": "kofi",
+    "start": "2026-11-09T11:00:00",
+    "about": "Monday late morning Kofi is angry about a cancelled party booking, then plans a trial of a new menu item, then settles a staff matter. Patterns: a remark about the recording, a self-correction of a client name, a run-on first thought when he is annoyed, repeated words.",
+    "watch": "The cancelled booking is Ofori (not Mensah) for sixty guests; the deposit stays with Kofi under page two of the contract. The suya wrap trial is a separate note; the Saturday off for Marlon belongs to the cancellation. Messiest thought (1), cleaned: the Ofori family cancelled the twins' birthday for sixty guests by text, Kofi already bought the rice and booked Marlon, and under page two of the contract the deposit is not returned within fourteen days.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay it is on. The Mensah people, no, not Mensah, the Ofori people, the twins' birthday, they cancel. They cancel on me Sunday night by text, by text! Sixty guests, I already buy the rice, I already tell Marlon he works Saturday, and now it is a text, sorry, so sorry, family issue. I say fine. But I send the invoice for the rice and the deposit stays with me, it is in the contract, page two, the deposit is not returned inside fourteen days.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 74,
+        "kind": "voice",
+        "text": "New thing for the lunch menu. Suya wrap. Chicken suya, onion, tomato, the yaji on the side, in a flatbread. Seven pounds fifty. I try it Thursday with the office lunches, small batch, thirty. If they eat it, it stays. If they don't, no loss.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 127,
+        "kind": "voice",
+        "text": "Marlon. Tell Marlon the Saturday is off. He loses the day, so I give him the half day pay anyway. I'm fair. I am always fair.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Ofori"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixty guests",
+          "60 guests"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "page two"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourteen days",
+          "14 days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "suya wrap"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "seven pounds fifty",
+          "£7.50",
+          "7.50",
+          "7 pounds 50"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "half day pay"
+        ]
+      }
+    ],
+    "never": [
+      "Mensah"
+    ]
+  },
+  {
+    "id": "msy-013",
+    "group": "messy_speech",
+    "speaker": "priya",
+    "start": "2026-10-26T08:05:00",
+    "about": "Just home from a night shift, Priya notes the case study for her critical-care course (due date corrected, length, guide, topic), the reference rules, and her next night duty (day corrected). Tired, she loses her thread, mixes in a Kannada word. Patterns: two self-corrections, a run-on first thought with the plan in the middle, a question to herself.",
+    "watch": "The case study is due on the twentieth of November, not the thirtieth. The next night duty is tomorrow, Tuesday at seven pm, not tonight. Case study and references are one note, the duty is another. Messiest thought (1), cleaned: the 2000-word ICU case study is due 20 November, Dr Menon is her guide, and she will write on the ARDS patient from last month whom the team proned.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, just reached home, brain is, ayyo, brain is porridge. So the case study for the course, it is due on the thirtieth, no, the twentieth. Twentieth of November. Two thousand words, and Dr Menon is the guide, and I must choose the case from the ICU only, and I am thinking the ARDS patient from last month, the one we proned, because I know it, I mean I was there for all of it, so I don't have to, I don't have to, what was I saying. Yes. Choose case. ARDS, proned.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 67,
+        "kind": "voice",
+        "text": "Also the references, minimum 10, 10 references, last 5 years only, not older, ask Dr. Menon whether guidelines count, because the odds guideline is, I don't know, is it a reference, Sadi, I ask on Wednesday.",
+        "said": "Also the references, minimum ten. Ten references, last five years only, not older. Ask Dr Menon whether guidelines count, because the ARDS guideline is, I don't know, is it a reference? Sari, I ask on Wednesday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 121,
+        "kind": "voice",
+        "text": "And the duty, tonight I am on, is it tonight or tomorrow? Tomorrow, tomorrow night, Tuesday, 7 p.m., today is off, thank God, Swalpa sleep, then study.",
+        "said": "And the duty. Tonight I am on, is it tonight or tomorrow? Tomorrow. Tomorrow night, Tuesday, seven pm. Today is off, thank god, swalpa sleep, then study.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 166,
+        "kind": "voice",
+        "text": "Okay, sleep now. Alarm for 1 p.m. No, 2 p.m. I must fetch Anika from play school at 4, so 2 is enough. 2 p.m.",
+        "said": "Okay. Sleep now. Alarm for one pm, no, two pm, I must fetch Anika from play school at four, so two is enough. Two pm.",
+        "folder": [
+          "Personal",
+          "Journal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "twentieth",
+          "20th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two thousand words",
+          "2000 words",
+          "2,000 words"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Menon"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "ARDS"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ten references",
+          "10 references"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "last 5 years",
+          "last five years"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Tuesday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "7 p.m",
+          "seven pm",
+          "7 pm",
+          "7pm",
+          "19:00"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "2 p.m",
+          "two pm",
+          "2 pm",
+          "2pm",
+          "14:00"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "play school"
+        ]
+      }
+    ],
+    "never": [
+      "thirtieth",
+      "tonight",
+      "one pm"
+    ]
+  },
+  {
+    "id": "msy-014",
+    "group": "messy_speech",
+    "speaker": "priya",
+    "start": "2026-09-27T14:40:00",
+    "about": "On a Sunday after her shift Priya plans her daughter's fifth birthday party at home: the day and the number of children (corrected), the cake, the return gifts with a price corrected and added up aloud, and help for the day before. Patterns: two self-corrections, a run-on first thought, a name that will not come, a thought that fades out.",
+    "watch": "The party is Sunday the eleventh, for twelve children (not ten); the pencil boxes cost thirty five rupees each, four twenty in all (not forty each). The cake, the return gifts and Lakshmi's help are all one party but small separate threads; none may be lost. Messiest thought (1), cleaned: Anika's fifth birthday party is at home on Sunday the 11th for twelve children, with a unicorn cake from the bakery near the metro.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Anika's birthday party, Sunday the 11th, at home only, not a haul, no money for a haul, ha, 10 children, no, 12, 12, because Anika has told her whole class already, I think, so make it 12 and then we see, cake from the bakery near the metro, the one with the, AIO, the name is not coming, the one with the unicorn cakes, unicorn, Anika wants unicorn, I mean, any color but unicorn.",
+        "said": "Anika's birthday party. Sunday the eleventh, at home only, not a hall, no money for a hall, ha. Ten children, no, twelve, twelve, because Anika has told her whole class already, I think. So make it twelve and then we see. Cake from the bakery near the metro, the one with the, aiyo, the name is not coming, the one with the unicorn cakes. Unicorn, Anika wants unicorn. I mean, any colour but unicorn.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 59,
+        "kind": "voice",
+        "text": "Return gifts, the small pencil box thing, I buy 12 at the stationery shop near Jayanagar, 40 rupees each, no, 35, 35 if I buy 12, total 420, hum, 35 into 12 is 420, yes, 420.",
+        "said": "Return gifts. The small pencil box thing, I buy twelve at the stationery shop near Jayanagar, forty rupees each, no, thirty five, thirty five if I buy twelve. Total four twenty. Hmm, thirty five into twelve is four twenty, yes, four twenty.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 110,
+        "kind": "voice",
+        "text": "Ask Lakshmi Akkar about Saturday, can she come in the afternoon to clean and then stay for the cooking? I will not manage, I will sleep till 2, I mean after I am back from the shift, I will sleep and then.",
+        "said": "Ask Lakshmi akka about Saturday, can she come in the afternoon to clean and then stay for the cooking. I will not manage. I will sleep till two. I mean after I am back from the shift, I will sleep and then",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "the eleventh",
+          "eleventh",
+          "11th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "12",
+          "twelve"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "unicorn"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "thirty five",
+          "35"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four twenty",
+          "420"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Jayanagar"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Lakshmi"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Saturday"
+        ]
+      }
+    ],
+    "never": [
+      "ten children",
+      "forty rupees"
+    ]
+  },
+  {
+    "id": "msy-015",
+    "group": "messy_speech",
+    "speaker": "priya",
+    "start": "2026-11-04T09:20:00",
+    "about": "After a night shift Priya cannot sleep because a neighbour is drilling; she muddles her words, says the same thing twice, checks that the recording works, tears up over a small kindness from her husband, and decides to buy earplugs. Patterns: recording check, a run-on first thought, a withdrawn earplug type, a fading end.",
+    "watch": "The neighbour's drilling and the earplugs (thoughts 1 and 3) are one note; Karthik's note on the upma (thought 2) is another. Silicone earplugs, not foam. Messiest thought (1), cleaned: it is 9:20 in the morning, Priya came off nights at eight, the neighbour is drilling although she told him she works nights and Anika made a do-not-disturb sign with a moon, and she is too tired to be angry.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is it recording? The red thing, yes. Okay. So I came back at eight and it is nine twenty and I am lying in bed and the neighbour is drilling. Drilling! At nine in the morning, the whole wall is shaking, I told him last month, I told him I work nights, the board is on the door, the do not disturb board, Anika made it, she drew a moon. And he still drills. And I want to scream but I am too tired to scream, I am too tired even for that, so I am talking to my phone like a mad person.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 81,
+        "kind": "voice",
+        "text": "Karthik made Upma before he left and kept it covered on the stove with a note, a small heart, and I just, I don't know why, but that was the best part of the whole night, of the whole week, maybe, Upma and a heart, sorry, I am getting weepy, it is the no sleep.",
+        "said": "Karthik made upma before he left and kept it covered on the stove with a note, a small heart, and I just, I don't know why, but that was the best part of the whole night. Of the whole week, maybe. Upma and a heart. Sorry. I am getting weepy, it is the no sleep.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 153,
+        "kind": "voice",
+        "text": "Okay, earplugs, buy earplugs, the good ones, the foam ones, no, the silicone, the ones you mold, harm, which ones, three more nights and then.",
+        "said": "Okay. Earplugs. Buy earplugs, the good ones, the foam ones, no, the silicone, the ones you mould. Hmm, which ones. Three more nights and then.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "nine twenty",
+          "9:20",
+          "9.20"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "drilling"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "moon"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "upma"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "small heart"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "earplugs"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "silicone"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "three more nights"
+        ]
+      }
+    ],
+    "never": [
+      "foam"
+    ]
+  },
+  {
+    "id": "msy-016",
+    "group": "messy_speech",
+    "speaker": "walter",
+    "start": "2026-09-19T08:50:00",
+    "about": "In the shed on a Saturday morning Walter plans a jarrah chopping board as a birthday present for his neighbour: he begins, stops, restarts slowly, corrects a measurement and the order of the work, then thinks of the oil. Patterns: slow restarts, a self-correction, the same figure said twice, hesitation fillers.",
+    "watch": "The board is four hundred and fifty by two hundred and eighty, thirty five millimetres thick (not three hundred wide); the order is plane both faces, leave it a week, then take the final thickness. All three thoughts are one project for Margaret's birthday. Messiest thought (1), cleaned: a jarrah chopping board for Margaret next door, whose birthday is the third of October, 450 by 280 millimetres and 35 millimetres thick, cut from the offcut on the left shelf.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Now, let me see. Margaret next door, her birthday is, ah, the 3rd of October. I would like to make her a chopping board. Now, um, from the Jarra of cart, the one on the left shelf, 450 by 300, no, 450 by 280, 35 millimeters thick, yes, 450 by 280, 35 thick, that will do.",
+        "said": "Now. Let me see. Margaret next door, her birthday is, ah, the third of October. I would like to make her a chopping board. Now, um, from the jarrah offcut, the one on the left shelf. Four hundred and fifty by three hundred. No. Four hundred and fifty by two hundred and eighty. Thirty five millimetres thick. Yes. Four fifty by two eighty, thirty five thick. That will do.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 57,
+        "kind": "voice",
+        "text": "I should check, um, whether the board will stay flat. Jara moves, I will, I will clamp it, clamp it up flat for the, for a week. No, let me start again. Plane both faces first, then leave it a week to settle, and then take it to the final thickness. Yes, that is the right order. Plane, rest, then thickness.",
+        "said": "I should check, um. Whether the board will stay flat. Jarrah moves. I will, I will clamp it, clamp it up flat for the, for a week. No. Let me start again. Plane both faces first, then leave it a week to settle, and then take it to the final thickness. Yes, that is the right order. Plane, rest, then thickness.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 121,
+        "kind": "voice",
+        "text": "And the oil. Food safe. The ah, the mineral oil from the chemist, not the boiled linseed. It has dryers in it. I think I have half a bottle. Hum. If not, the chemist at Glen Osmond opens at 9.",
+        "said": "And the oil. Food safe. The, ah, the mineral oil from the chemist, not the boiled linseed, it has driers in it. I think I have half a bottle. Hmm. If not, the chemist at Glen Osmond opens at nine.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Margaret"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "3rd of October",
+          "third of October"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two hundred and eighty",
+          "280",
+          "two eighty"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "280, 35 millimeters",
+          "thirty five millimetres",
+          "35 millimetres",
+          "35mm"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "plane both faces"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "a week"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "mineral oil"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Glen Osmond"
+        ]
+      }
+    ],
+    "never": [
+      "three hundred"
+    ]
+  },
+  {
+    "id": "msy-017",
+    "group": "messy_speech",
+    "speaker": "walter",
+    "start": "2026-10-21T13:25:00",
+    "about": "Walter in the car park of the hearing clinic notes the result of his test, the follow-up appointment (time corrected) and the cost of hearing aids (figure corrected). Patterns: slow restarts, two self-corrections, the same point said twice, a thought that stops half way.",
+    "watch": "Mild to moderate loss in both ears, more in the left; the follow-up is Thursday the twenty ninth at twenty past two (not ten past) on Greenhill Road; a pair costs about four thousand dollars (not three thousand five hundred). All of it is one hearing note. Messiest thought (1), cleaned: the hearing test shows mild to moderate loss in both ears, worse in the left, which explains the television and why Emma thinks he ignores her; he must go back to discuss hearing aids.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, I have just come out of the um the hearing clinic. The result, now, let me get this right. Mild to moderate loss, both ears, more in the left, more in the left, which explains the television, I suppose, and Emma saying I do not answer when she talks from the kitchen. Well, I do not hear her, that is the explanation. They want me back to discuss the AIDS if I decide, hearing aids.",
+        "said": "Right. I have just come out of the, um, the hearing clinic. The result, now, let me get this right. Mild to moderate loss, both ears, more in the left. More in the left. Which explains the television, I suppose, and Emma saying I do not answer when she talks from the kitchen. Well. I do not hear her. That is the explanation. They want me back to discuss the, the aids, if I decide. Hearing aids.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 55,
+        "kind": "voice",
+        "text": "The appointment to discuss the options is Thursday the 29th, at 10 past 2, no, 20 past 2, 20 past 2, Thursday the 29th, at the clinic on Greenhill Road.",
+        "said": "The appointment to discuss the options is Thursday the twenty ninth. At ten past two. No, twenty past two. Twenty past two, Thursday the twenty ninth, at the clinic on Greenhill Road.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 97,
+        "kind": "voice",
+        "text": "And the cost. Now, the audiologist said a pair would be around$3,500, no, let me think,$4,000 for the pair, depending on the type. And I believe the pension card gets something off. I am not sure that is right. I will have to ask what, what the, um, the subsidy.",
+        "said": "And the cost. Now, the audiologist said a pair would be around three thousand five hundred, no, let me think, four thousand dollars, for the pair, depending on the type. And I believe the pension card gets something off? I am not sure that is right. I will have to ask what, what the, um, the subsidy",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "mild to moderate"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "more in the left"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "hearing aids"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty ninth",
+          "29th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty past two",
+          "2:20",
+          "2.20"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Greenhill Road"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "four thousand dollars",
+          "$4,000",
+          "4,000 dollars",
+          "4000 dollars"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "pension card"
+        ]
+      }
+    ],
+    "never": [
+      "ten past two",
+      "three thousand five hundred"
+    ]
+  },
+  {
+    "id": "msy-018",
+    "group": "messy_speech",
+    "speaker": "walter",
+    "start": "2026-11-12T17:30:00",
+    "about": "Walter checks that the recording light is on, then thinks aloud about whether to stand for secretary of his bowls club, weighs the case for and against, and decides on a compromise (the day he will tell Barry corrected). Patterns: a recording check, slow restarts, the same sentence said twice, a self-correction.",
+    "watch": "Walter says no to the secretary's job but will take the minutes at committee meetings as a member, and will tell Barry on Tuesday at practice, not Saturday. The reason against is Wednesday mornings at the community shed. Messiest thought (1), cleaned: Barry asked Walter to stand for secretary at the December annual meeting; Walter, an engineer for thirty eight years who has taken a thousand sets of minutes, said he would think about it.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is the, ah, is the light on? Yes, good, right. Now, Barry asked me after the match whether I would stand for secretary at the annual meeting, in December, secretary. Now, I was an engineer for 38 years, I have taken, I should think, a thousand sets of minutes, and I said I would think about it, I said I would think about it, that is what I said.",
+        "said": "Is the, ah, is the light on? Yes. Good. Right. Now. Barry asked me after the match whether I would stand for secretary at the annual meeting. In December. Secretary. Now, I was an engineer for thirty eight years, I have taken, I should think, a thousand sets of minutes, and I said I would think about it. I said I would think about it. That is what I said.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 63,
+        "kind": "voice",
+        "text": "The case for, it would keep me in the room, so to speak, Joan would have said do it, and stop dithering, and the case against, Wednesday mornings, the secretary does the correspondence on Wednesday mornings, and that is when I am at the community shed with the, um, the lads, so, hum.",
+        "said": "The case for. It would keep me in the room, so to speak. Joan would have said do it, and stop dithering. And the case against. Wednesday mornings. The secretary does the correspondence on Wednesday mornings, and that is when I am at the community shed with the, um, the lads. So. Hmm.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 129,
+        "kind": "voice",
+        "text": "I think no, let me say it again, I think no, to the whole job. I will tell Barry I will take the minutes at the committee meetings, as a member, and not the whole job. I will tell him Saturday, no, Tuesday, at practice, yes, a compromise, is that cowardly? I do not think so.",
+        "said": "I think no. Let me say it again. I think no, to the whole job. I will tell Barry I will take the minutes at the committee meetings, as a member, and not the whole job. I will tell him Saturday, no, Tuesday, at practice. Yes. A compromise. Is that cowardly? I do not think so.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Barry"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "secretary"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "annual meeting"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirty eight years",
+          "38 years"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Wednesday mornings"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "community shed"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "take the minutes"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Tuesday"
+        ]
+      }
+    ],
+    "never": [
+      "Saturday"
+    ]
+  }
+]

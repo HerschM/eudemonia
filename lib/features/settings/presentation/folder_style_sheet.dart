@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 
-/// Modal bottom sheet that lists every note style a folder can default to (see
-/// [isFolderDefaultStyle]): one row per style (`folder_style_option_<id>`) with its name and its
+/// Modal bottom sheet that lists the note styles a folder can default to: the offered styles (see
+/// [offeredNoteStyles]) and, when the folder's own style is a hidden one, that style too (see
+/// [pickerNoteStyles]); one row per style (`folder_style_option_<id>`) with its name and its
 /// description under it, the chosen one marked with a check; Original words is the last row.
 /// Choosing a row closes the sheet and returns the style's id. Neutral colours, as in the restyle
 /// sheet.
@@ -12,10 +13,11 @@ class FolderStyleSheet extends StatelessWidget {
 
   const FolderStyleSheet({super.key, required this.selectedId});
 
-  static final List<({String id, String label, String description})> _options = [
-    for (final s in noteStyles) (id: s.id, label: s.label, description: s.description),
-    (id: originalWordsStyleId, label: originalWordsLabel, description: originalWordsDescription),
-  ];
+  /// The rows for a folder whose style is [selectedId].
+  static List<({String id, String label, String description})> _options(String selectedId) => [
+        for (final s in pickerNoteStyles(selectedId)) (id: s.id, label: s.label, description: s.description),
+        (id: originalWordsStyleId, label: originalWordsLabel, description: originalWordsDescription),
+      ];
 
   /// The chosen style's id, null when the sheet was dismissed.
   static Future<String?> show(BuildContext context, {required String selectedId}) {
@@ -61,7 +63,7 @@ class FolderStyleSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final (index, style) in _options.indexed) ...[
+                  for (final (index, style) in _options(selectedId).indexed) ...[
                     if (index > 0) const SizedBox(height: 8),
                     _option(context, style),
                   ],

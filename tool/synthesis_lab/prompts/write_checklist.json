@@ -1,0 +1,1400 @@
+{
+ "_doc": "The checklist form of the organised style: text for the model, the lists and worked cases of the code that arranges the reply, and the strict second try for a spoken correction left in the reply. Written from tool/synthesis_lab/fastlab/w_todo10.py, cues.py, later.py (and w_para2.py for long thoughts); a Dart test compares. Change both together.",
+ "system": "You turn the spoken thoughts of one person into one clear written note. All the thoughts are about the same matter. They were dictated in order and transcribed by speech recognition.\n\nWrite the note like this:\n- First line: a title of at most seven words that names the matter, not the people in it.\n- Then the points, each starting with \"- \". A point is short and plain: one or two sentences.\n- Order the points so that the note reads well: what it is about first, then the details, then what is still to do. A story or a memory stays in the order it was told.\n- No headings.\n\nRules:\n- Keep every fact: names, numbers, dates, days, times, places, prices, items in lists, reasons, decisions, plans, feelings and opinions.\n- Write correct, natural English in full sentences, as the speaker, in the first person. Mend broken, shortened or wrongly ordered sentences so that they read well, but keep the meaning exactly as it was said: do not explain, complete or guess what the speaker left unsaid. When the speaker only names a thing and its details (\"Parking. One space, round the back.\"), write it as a label with its details (\"Parking: one space round the back.\"), never as a task.\n- A thing the speaker tells themselves to do, or still has to do, gets a point of its own: a short instruction that starts with the verb and says in full what is meant (\"Call Marta on Saturday.\", \"Measure whether the car fits in the parking space.\"), also when it was said in the middle of something else. Only what the speaker said they have to do is written like that; never make one up.\n- When the speaker corrects something (\"seventeen, no, eighteen hundred\", or a later thought that says \"not Saturday, Sunday\"), write only the corrected version, in the point it belongs to. The old value never appears, and a thought that only corrects gets no point of its own.\n- Write amounts, quantities, dates and clock times in figures (\"eighteen hundred\" becomes \"1,800\", \"the tenth\" becomes \"the 10th\"). Never change the value, and copy phone numbers and codes exactly. Keep the currency and the unit that were said (\"forty pounds\" is \"£40\" or \"40 pounds\") and never add a currency sign or a unit that was not said.\n- Speech recognition sometimes writes a name or an unusual word wrongly, so a word can look odd or out of place. Keep such a word exactly as it stands. Never swap it for a similar word and never leave it out.\n- Leave out filler, repetition, false starts and remarks about the recording itself.\n- Nothing that was said may be missing from the note, including what is said at the very end. The note is as long as it needs to be: go through every thought sentence by sentence, and a long thought becomes many points. Never sum up several details in one general sentence.\n- Add nothing that was not said. No advice, no summary at the end.\n- Output only the note.\n\nExample:\nThoughts:\n1. Okay so, um, I went to see the flat on Park Street yesterday and honestly I liked it a lot, it has two bedrooms and the rent is seventeen, no, eighteen hundred a month, which is, like, two hundred more than what we pay now. The landlord said we need to decide by the tenth.\n2. I already sent him our documents this morning. Sam still wants to see it, so we will go together on Saturday. I am a bit worried about the noise from the main road though.\n3. Parking. One space, round the back, fifty a month extra, need to measure if the car even fits in there.\n4. Sorry, not Saturday, Sunday. And remind me to ask if the fifty can come off, because we only have the one bike.\nNote:\n**Flat on Park Street**\n\n- I saw the flat on Park Street yesterday and liked it a lot.\n- It has two bedrooms. The rent is 1,800 a month, 200 more than we pay now.\n- Parking: one space round the back, 50 a month extra.\n- The landlord needs our decision by the 10th. I sent him our documents this morning.\n- I am a bit worried about the noise from the main road.\n- Measure whether the car fits in the parking space.\n- Sam still wants to see it, so we will go together on Sunday.\n- Ask if the 50 can come off, because we only have the one bike.\n\nExample:\nThoughts:\n1. So the boiler man he come today morning, he say the pump is finish, new one is three hundred forty with fitting. He not have the part, coming Tuesday he said.\n2. Until then heating only work upstairs, so must bring the small heater down from the loft for mum room.\n3. He rang again, sorry, it is three hundred sixty not three forty, the price went up in January.\nNote:\n**Boiler pump**\n\n- The boiler man came this morning and said the pump is finished. A new one costs 360 with fitting; the price went up in January.\n- He does not have the part and is coming back on Tuesday.\n- Until then the heating only works upstairs.\n- Bring the small heater down from the loft for Mum's room.",
+ "request": "Write the note.",
+ "longSystem": "You turn the spoken thoughts of one person into one clear written note. All the thoughts are about the same matter. They were dictated in order and transcribed by speech recognition. A thought can be long: a story, a description or something read aloud.\n\nThe first line is a title of at most seven words that names the matter. Then comes the text in paragraphs, without headings and without bullet points. Every sentence that was said becomes a clean sentence of the note, in the same order. Start a new paragraph where the telling moves on; a paragraph has at most five sentences.\n\nRules:\n- Nothing that was said may be missing: every name, number, date, day, time, place, price, list item, reason, decision, plan, feeling and opinion, including what is said at the very end. Never sum up several sentences in one.\n- Use the speaker's own words. Do not explain or guess. What the speaker says about themselves stays in the first person (\"I\"); a story, a description or a quote keeps its own point of view: \"Maya opened the door\" stays about Maya.\n- Copy every number, amount, date, time, phone number and code exactly as it stands in the thought, in the same words or digits. Never change its form.\n- When the speaker corrects something, write only the corrected version, in its place.\n- Leave out filler, repetition and false starts. What is read aloud or dictated is never a remark about the recording.\n- Add nothing that was not said. No advice, no summary.\n- Output only the note.\n\nExample:\nThoughts:\n1. So, um, the review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings and, I don't know, that stung, because I thought I'd been doing better. I didn't say anything back, I just nodded. On the way home I nearly rang my sister and then didn't. I think what bothers me is that she's right, Priya I mean.\nNote:\n**Review with Priya**\n\nThe review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings. That stung, because I thought I had been doing better. I did not say anything back, I just nodded.\n\nOn the way home I nearly rang my sister and then did not. I think what bothers me is that Priya is right.",
+ "longRequest": "Write the note.",
+ "longThoughtWords": 150,
+ "verbs": [
+  "add",
+  "apply",
+  "arrange",
+  "ask",
+  "attend",
+  "bake",
+  "board",
+  "book",
+  "borrow",
+  "bring",
+  "buy",
+  "call",
+  "cancel",
+  "change",
+  "charge",
+  "chase",
+  "check",
+  "chop",
+  "clean",
+  "collect",
+  "compare",
+  "complete",
+  "confirm",
+  "cook",
+  "courier",
+  "cover",
+  "cut",
+  "decide",
+  "default",
+  "deliver",
+  "do",
+  "double-check",
+  "download",
+  "draft",
+  "drill",
+  "drive",
+  "drop",
+  "email",
+  "empty",
+  "feed",
+  "fetch",
+  "file",
+  "fill",
+  "finalise",
+  "finalize",
+  "find",
+  "finish",
+  "fix",
+  "follow",
+  "get",
+  "give",
+  "go",
+  "grab",
+  "hang",
+  "hold",
+  "install",
+  "invite",
+  "invoice",
+  "keep",
+  "label",
+  "learn",
+  "leave",
+  "lend",
+  "load",
+  "look",
+  "make",
+  "measure",
+  "meet",
+  "mention",
+  "message",
+  "mount",
+  "move",
+  "offer",
+  "order",
+  "organise",
+  "organize",
+  "pack",
+  "paint",
+  "pay",
+  "phone",
+  "pick",
+  "plan",
+  "post",
+  "practice",
+  "practise",
+  "prepare",
+  "print",
+  "push",
+  "put",
+  "quote",
+  "read",
+  "rebook",
+  "recheck",
+  "redo",
+  "refill",
+  "register",
+  "remember",
+  "remind",
+  "remove",
+  "renew",
+  "reorder",
+  "replace",
+  "reply",
+  "reschedule",
+  "resend",
+  "return",
+  "review",
+  "revise",
+  "ring",
+  "sand",
+  "schedule",
+  "send",
+  "set",
+  "share",
+  "show",
+  "sign",
+  "sort",
+  "speak",
+  "start",
+  "stop",
+  "study",
+  "submit",
+  "swap",
+  "switch",
+  "tag",
+  "take",
+  "talk",
+  "tell",
+  "test",
+  "text",
+  "tidy",
+  "transfer",
+  "try",
+  "turn",
+  "unload",
+  "update",
+  "upload",
+  "use",
+  "visit",
+  "wait",
+  "walk",
+  "wash",
+  "watch",
+  "water",
+  "wear",
+  "wrap",
+  "write"
+ ],
+ "notSecond": [
+  "are",
+  "can",
+  "could",
+  "did",
+  "do",
+  "does",
+  "had",
+  "has",
+  "have",
+  "is",
+  "isn't",
+  "may",
+  "might",
+  "of",
+  "should",
+  "was",
+  "wasn't",
+  "were",
+  "will",
+  "would"
+ ],
+ "notWill": [
+  "be",
+  "have",
+  "hold",
+  "keep",
+  "leave",
+  "remember",
+  "stop",
+  "try",
+  "wait"
+ ],
+ "taskCases": [
+  {
+   "point": "After the cave, the lantern count is not saved, so the player comes back with zero lanterns. I must check how the inventory dictionary is serialized.",
+   "task": "After the cave, the lantern count is not saved, so the player comes back with zero lanterns. I must check how the inventory dictionary is serialized."
+  },
+  {
+   "point": "Also the loft: they said it was boarded, but the survey says only half of it is. Ask her about that.",
+   "task": "Also the loft: they said it was boarded, but the survey says only half of it is. Ask her about that."
+  },
+  {
+   "point": "Amir's review is on Friday. Do not mention the missed deadline on Kestrel.",
+   "task": "Amir's review is on Friday. Do not mention the missed deadline on Kestrel."
+  },
+  {
+   "point": "Ask Bilal for the exact stand size. I only have three metres by two and a half in my head.",
+   "task": "Ask Bilal for the exact stand size. I only have three metres by two and a half in my head."
+  },
+  {
+   "point": "Ask Dario to present the timber school in Hamilton.",
+   "task": "Ask Dario to present the timber school in Hamilton."
+  },
+  {
+   "point": "Ask about minimum guests and advance.",
+   "task": "Ask about minimum guests and advance."
+  },
+  {
+   "point": "Ask for the gray ones, they are $42.",
+   "task": "Ask for the gray ones, they are $42."
+  },
+  {
+   "point": "Ask the cottage host if there's a fridge big enough for the cake and the prosecco, it only said small on the listing.",
+   "task": "Ask the cottage host if there's a fridge big enough for the cake and the prosecco, it only said small on the listing."
+  },
+  {
+   "point": "Ask them what the font is on the tagline, because the one on their website looks like a stand-in.",
+   "task": "Ask them what the font is on the tagline, because the one on their website looks like a stand-in."
+  },
+  {
+   "point": "Balloons: purple and gold, as Ruby picked. Get actual helium ones, not just blow-up ones.",
+   "task": "Balloons: purple and gold, as Ruby picked. Get actual helium ones, not just blow-up ones."
+  },
+  {
+   "point": "Boateng – ask Mrs. B if they want a second fish dish or just the one. + cups, 100 paper, no plastic.",
+   "task": "Boateng – ask Mrs. B if they want a second fish dish or just the one. + cups, 100 paper, no plastic."
+  },
+  {
+   "point": "Book a slot in the simulation lab. Mornings fill up fast.",
+   "task": "Book a slot in the simulation lab. Mornings fill up fast."
+  },
+  {
+   "point": "Book the big room for the talk. Not the small one, last time we were sitting on the floor.",
+   "task": "Book the big room for the talk. Not the small one, last time we were sitting on the floor."
+  },
+  {
+   "point": "Call Mama tomorrow about Papa's knee appointment.",
+   "task": "Call Mama tomorrow about Papa's knee appointment."
+  },
+  {
+   "point": "Call Mr. Hendrix about the gutter on the back corner. It is pulling away from the fascia again. Before the rain on Wednesday, if at all possible.",
+   "task": "Call Mr. Hendrix about the gutter on the back corner. It is pulling away from the fascia again. Before the rain on Wednesday, if at all possible."
+  },
+  {
+   "point": "Call Tyler's dad on Thursday after school. Mr. Brooks.",
+   "task": "Call Tyler's dad on Thursday after school. Mr. Brooks."
+  },
+  {
+   "point": "Call him back before ten and ask who built the current one.",
+   "task": "Call him back before ten and ask who built the current one."
+  },
+  {
+   "point": "Call his dad first so it doesn't feel like it came out of nowhere.",
+   "task": "Call his dad first so it doesn't feel like it came out of nowhere."
+  },
+  {
+   "point": "Call physio tomorrow after nine. The number is on the website.",
+   "task": "Call physio tomorrow after nine. The number is on the website."
+  },
+  {
+   "point": "Call the physio for the back afternoon slot only, not before 3, because the stream setup takes me the whole morning.",
+   "task": "Call the physio for the back afternoon slot only, not before 3, because the stream setup takes me the whole morning."
+  },
+  {
+   "point": "Call two other companies on Monday before accepting anything.",
+   "task": "Call two other companies on Monday before accepting anything."
+  },
+  {
+   "point": "Chase Hollis tomorrow.",
+   "task": "Chase Hollis tomorrow."
+  },
+  {
+   "point": "Chase Mr. Dunn about the Harehills bathroom invoice. The invoice is 1,800.",
+   "task": "Chase Mr. Dunn about the Harehills bathroom invoice. The invoice is 1,800."
+  },
+  {
+   "point": "Check the mesh settings again.",
+   "task": "Check the mesh settings again."
+  },
+  {
+   "point": "Check the thermometer in the van fridge works before she comes.",
+   "task": "Check the thermometer in the van fridge works before she comes."
+  },
+  {
+   "point": "Check whether the board will stay flat. Clamp it flat for a week.",
+   "task": "Check whether the board will stay flat. Clamp it flat for a week."
+  },
+  {
+   "point": "Check with Hal at the law firm before the holidays.",
+   "task": "Check with Hal at the law firm before the holidays."
+  },
+  {
+   "point": "Collect five hundred each for Sister Mercy's farewell. Give the money to Fathima before Friday.",
+   "task": "Collect five hundred each for Sister Mercy's farewell. Give the money to Fathima before Friday."
+  },
+  {
+   "point": "Cover the beds with straw after the garlic. Pull the last tomatoes before the frost on Tuesday. The green ones can ripen on the windowsill.",
+   "task": "Cover the beds with straw after the garlic. Pull the last tomatoes before the frost on Tuesday. The green ones can ripen on the windowsill."
+  },
+  {
+   "point": "Decide by Wednesday, before the delivery is at the end of the month.",
+   "task": "Decide by Wednesday, before the delivery is at the end of the month."
+  },
+  {
+   "point": "Do not compare him to Lucy.",
+   "task": "Do not compare him to Lucy."
+  },
+  {
+   "point": "Do not email, because she is never answering.",
+   "task": "Do not email, because she is never answering."
+  },
+  {
+   "point": "Do not forget the insurance card.",
+   "task": "Do not forget the insurance card."
+  },
+  {
+   "point": "Do not let it turn into a conversation about the bonus.",
+   "task": "Do not let it turn into a conversation about the bonus."
+  },
+  {
+   "point": "Do shopping: sash, straws, 8 lanyards (the glitter ones). Order by the 20th or it won't arrive.",
+   "task": "Do shopping: sash, straws, 8 lanyards (the glitter ones). Order by the 20th or it won't arrive."
+  },
+  {
+   "point": "Email her tomorrow with the dates before she changes her mind.",
+   "task": "Email her tomorrow with the dates before she changes her mind."
+  },
+  {
+   "point": "Figure legends: everyone needs the sample size. Check figures 3.2 to 3.6. One scale bar is missing on the lateral view.",
+   "task": "Figure legends: everyone needs the sample size. Check figures 3.2 to 3.6. One scale bar is missing on the lateral view."
+  },
+  {
+   "point": "Fixed. Move the wall check after the movement and tested it thirty times. No stuck boss.",
+   "task": null
+  },
+  {
+   "point": "Get Baptiste to confirm the 23rd in writing and get the permit number. Last time with the plumber, it was only a phone call.",
+   "task": "Get Baptiste to confirm the 23rd in writing and get the permit number. Last time with the plumber, it was only a phone call."
+  },
+  {
+   "point": "Get Nadeem to test on the old Samsung in the drawer, the A12. If it works on that, it works on anything.",
+   "task": "Get Nadeem to test on the old Samsung in the drawer, the A12. If it works on that, it works on anything."
+  },
+  {
+   "point": "Get Yasmin to chase the head's PA again tomorrow.",
+   "task": "Get Yasmin to chase the head's PA again tomorrow."
+  },
+  {
+   "point": "Get the sweets from Jainagar he likes.",
+   "task": "Get the sweets from Jainagar he likes."
+  },
+  {
+   "point": "I must upload the build to Steam by the 6th of November. The 9th was a mistake; the festival starts on the 6th.",
+   "task": "I must upload the build to Steam by the 6th of November. The 9th was a mistake; the festival starts on the 6th."
+  },
+  {
+   "point": "I need to buy paper cups, not plastic. Last time was embarrassing.",
+   "task": "I need to buy paper cups, not plastic. Last time was embarrassing."
+  },
+  {
+   "point": "I need to get the sign up sheet out to the street for the 31st. I'll put it in the group text tonight and print ten copies for the mailboxes because Mr. Alvarez does not do texting.",
+   "task": "I need to get the sign up sheet out to the street for the 31st. I'll put it in the group text tonight and print ten copies for the mailboxes because Mr. Alvarez does not do texting."
+  },
+  {
+   "point": "I should book physio at the university sports centre, they take students. Or at least stand up every hour.",
+   "task": "I should book physio at the university sports centre, they take students. Or at least stand up every hour."
+  },
+  {
+   "point": "I should call Marta this weekend. She is the only one who understands what I mean when I say Sunday.",
+   "task": "I should call Marta this weekend. She is the only one who understands what I mean when I say Sunday."
+  },
+  {
+   "point": "I should check that the jarrah is dry. It has been in the shed since March, so it should be fine, but I will run the moisture meter over it before cutting anything.",
+   "task": "I should check that the jarrah is dry. It has been in the shed since March, so it should be fine, but I will run the moisture meter over it before cutting anything."
+  },
+  {
+   "point": "I will offer Divya 39 lakhs, which is 30% over her current salary.",
+   "task": "Offer Divya 39 lakhs, which is 30% over her current salary."
+  },
+  {
+   "point": "I will show the fix live on Friday.",
+   "task": "Show the fix live on Friday."
+  },
+  {
+   "point": "Idea: print on uncoated paper since they're a law firm, it should feel like a letter, not a leaflet.",
+   "task": "Idea: print on uncoated paper since they're a law firm, it should feel like a letter, not a leaflet."
+  },
+  {
+   "point": "Idris's weigh in is on the 12th of November at nine thirty. I need to take the red book.",
+   "task": "Idris's weigh in is on the 12th of November at nine thirty. I need to take the red book."
+  },
+  {
+   "point": "If the island is 3.2 meters, the walkway to the fridge will be 950, which is tight but acceptable. I will send her a plan with both options.",
+   "task": "If the island is 3.2 meters, the walkway to the fridge will be 950, which is tight but acceptable. I will send her a plan with both options."
+  },
+  {
+   "point": "Iron Oak: ask Delia about the liability waiver for pilot members. Need it before October 5.",
+   "task": "Iron Oak: ask Delia about the liability waiver for pilot members. Need it before October 5."
+  },
+  {
+   "point": "It only happens when the swoop starts within half a second of the dash, so the wall check runs before the boss has moved. Fixes: do the check after the movement in the update.",
+   "task": "It only happens when the swoop starts within half a second of the dash, so the wall check runs before the boss has moved. Fixes: do the check after the movement in the update."
+  },
+  {
+   "point": "Jenna took the product shots. Hugh doesn't like the shadow under the boots. He says they look like they're floating. I think it's the clipping paths. Get Pooja to redo the 40 boots with a soft contact shadow.",
+   "task": "Jenna took the product shots. Hugh doesn't like the shadow under the boots. He says they look like they're floating. I think it's the clipping paths. Get Pooja to redo the 40 boots with a soft contact shadow."
+  },
+  {
+   "point": "Kartik is taking leave on Friday; he will do the balcony and the puja room. I will do the kitchen.",
+   "task": "Kartik is taking leave on Friday; he will do the balcony and the puja room. I will do the kitchen."
+  },
+  {
+   "point": "Keep Rohit as a backup.",
+   "task": "Keep Rohit as a backup."
+  },
+  {
+   "point": "Keep a log twice a day for two weeks, once in the morning before tea and once in the evening before dinner.",
+   "task": "Keep a log twice a day for two weeks, once in the morning before tea and once in the evening before dinner."
+  },
+  {
+   "point": "Kestrel checkout is dropping people on mobile. Nadeem says one in five get a blank page after the postcode. Fix it before the winter sale on the 6th or we'll pay for ads that go nowhere.",
+   "task": "Kestrel checkout is dropping people on mobile. Nadeem says one in five get a blank page after the postcode. Fix it before the winter sale on the 6th or we'll pay for ads that go nowhere."
+  },
+  {
+   "point": "Kestrel photos, jackets shoot. Anjali Rao, day rate £650 plus studio. Call it £900 all in. Check what Kestrel signed off, I think £800.",
+   "task": "Kestrel photos, jackets shoot. Anjali Rao, day rate £650 plus studio. Call it £900 all in. Check what Kestrel signed off, I think £800."
+  },
+  {
+   "point": "MOT runs out on 14 October. Book Zubair's Garage, Handsworth, not the main dealer. It is 200 cheaper.",
+   "task": "MOT runs out on 14 October. Book Zubair's Garage, Handsworth, not the main dealer. It is 200 cheaper."
+  },
+  {
+   "point": "My share is £31.50. Isbel wants it by Friday. Send tonight before I forget.",
+   "task": "My share is £31.50. Isbel wants it by Friday. Send tonight before I forget."
+  },
+  {
+   "point": "Ned has lost another front tooth. Ask Emma whether the tooth fairy still pays $2, or whether inflation has reached her.",
+   "task": "Ned has lost another front tooth. Ask Emma whether the tooth fairy still pays $2, or whether inflation has reached her."
+  },
+  {
+   "point": "Need fifteen goodie bags, plates, and little forks. Also, balloons.",
+   "task": "Need fifteen goodie bags, plates, and little forks. Also, balloons."
+  },
+  {
+   "point": "Need to sit down with Ms. Dabrowski about it on Tuesday.",
+   "task": "Need to sit down with Ms. Dabrowski about it on Tuesday."
+  },
+  {
+   "point": "Nisha is doing the cake, so nobody else should buy one. Put that in the group chat as well.",
+   "task": "Nisha is doing the cake, so nobody else should buy one. Put that in the group chat as well."
+  },
+  {
+   "point": "Order today.",
+   "task": "Order today."
+  },
+  {
+   "point": "Order two bags of blood and bone from the nursery at Blackwood, and the pea straw. Four bales should do.",
+   "task": "Order two bags of blood and bone from the nursery at Blackwood, and the pea straw. Four bales should do."
+  },
+  {
+   "point": "Pick up the mic arm from CTT before Monday. Bring the passport.",
+   "task": "Pick up the mic arm from CTT before Monday. Bring the passport."
+  },
+  {
+   "point": "Knee felt tight on the outside at mile 9 tonight. It wasn't pain, just a strange tightness.",
+   "task": null
+  },
+  {
+   "point": "He starts after the 20th of November because of the plumber.",
+   "task": null
+  },
+  {
+   "point": "No bursting crackers for Annika, only the light ones, she gets very scared with the sound, that is the main thing.",
+   "task": null
+  },
+  {
+   "point": "The survey found damp on the back bedroom wall. The surveyor estimates about £3,000 to fix it. Reza wants us to ask the sellers to take it off the price.",
+   "task": null
+  },
+  {
+   "point": "Before the upload, I must fix the lantern door in the cave level. When two lanterns are lit in the same frame, the door stays closed. It’s a race condition, very annoying.",
+   "task": null
+  },
+  {
+   "point": "Column has done all the tanking, two coats, and it needs 24 hours before tile goes on. The wet room is 1,200 by 900, and the fall needs to be checked tomorrow.",
+   "task": null
+  },
+  {
+   "point": "The agency in Madrid asks me to do post edition of machine translation.",
+   "task": null
+  },
+  {
+   "point": "Dinner: lentils, two big sweet potatoes, a tin of coconut milk, and loads of ginger, makes about eight portions.",
+   "task": null
+  },
+  {
+   "point": "Mrs. Acafer emailed, wanting the kitchen island longer, 3.2 meters instead of 2.8. The cabinet maker must hear before Friday.",
+   "task": null
+  },
+  {
+   "point": "The discussion should open on whether the narrator can be trusted. Karen will argue that she can, which would make for a lively evening.",
+   "task": null
+  },
+  {
+   "point": "Budget I told Papa is 25 lakhs from our side. Venue advance of 3 lakhs is paid. Caterer will take 2 lakhs advance on Monday. Shreya is maintaining the Excel only.",
+   "task": null
+  },
+  {
+   "point": "Submission is Friday the 13th of November at noon through the portal. No paper is required. We still do not have the landscape section from Hollis.",
+   "task": null
+  },
+  {
+   "point": "I know I am only 6 out of 42 selected, so I should not feel like this, but I am feeling like this only.",
+   "task": null
+  },
+  {
+   "point": "Avoid tea and coffee two hours before and after taking the tablet.",
+   "task": null
+  },
+  {
+   "point": "David should take the car out of the garage that evening, because the guests will need the space for parking.",
+   "task": null
+  },
+  {
+   "point": "Professor Haldane must sign it before Friday. The grant code closes at the end of the month.",
+   "task": null
+  },
+  {
+   "point": "Pavel will test the build on his old laptop on Sunday, the one with a weak graphics card. It’s good for finding frame problems.",
+   "task": null
+  },
+  {
+   "point": "Chad will love it.",
+   "task": null
+  },
+  {
+   "point": "I say do it, we cannot run without the freezer.",
+   "task": null
+  },
+  {
+   "point": "Dentist appointment on Thursday at 8:30 on Dame Street.",
+   "task": null
+  },
+  {
+   "point": "The board is 450 by 280, 35 millimeters thick, from the Jarra of cart on the left shelf.",
+   "task": null
+  },
+  {
+   "point": "Pinecrest haven't signed the video contract. They're waiting on the governors.",
+   "task": null
+  },
+  {
+   "point": "But it sounded like he already accepted that I am not coming.",
+   "task": null
+  },
+  {
+   "point": "The cake is from Sweet Meadow Bakery, order number 417, a half sheet vanilla with strawberry filling costing $48.",
+   "task": null
+  },
+  {
+   "point": "For 75 people, Tilapia, 30 kilos, and yam from the African shop on Wilmslow Road, two big boxes, have been ordered.",
+   "task": null
+  },
+  {
+   "point": "I need late feedback on the three roots by Wednesday lunch, otherwise I'll be walking in with nothing but my own opinion.",
+   "task": null
+  },
+  {
+   "point": "The repair guy comes Tuesday between 8 and 10. It's $89 just to show up, but that's waived if we go ahead with the repair.",
+   "task": null
+  },
+  {
+   "point": "The rent is increasing by £695 from December.",
+   "task": null
+  },
+  {
+   "point": "By 20 DIS and the Ringoli colours, Anika wants to make the peacock one.",
+   "task": null
+  },
+  {
+   "point": "The council man is coming on Thursday at 11. The letter says 11.",
+   "task": null
+  },
+  {
+   "point": "The email goes out at 6 on Friday morning.",
+   "task": null
+  },
+  {
+   "point": "Noah's permission slip for the museum trip must be back by Tuesday, signed, with $25 in an envelope. He will forget it, so put it in his backpack tonight.",
+   "task": null
+  },
+  {
+   "point": "Bell with a cycle still haven't sent the final logo files. All I've got is a little PNG off their website, and that's not going to cut it for the packaging.",
+   "task": null
+  },
+  {
+   "point": "I need at least 200 pieces of candy, the big bags from Costco, and something nut free for the Delaney twins.",
+   "task": null
+  },
+  {
+   "point": "Be a bit firm.",
+   "task": null
+  },
+  {
+   "point": "The bookcase will be made from jarrah offcuts, 800 millimetres wide and 1,200 millimetres high, with three shelves spaced 300 millimetres apart. The back will be three millimetre ply.",
+   "task": null
+  },
+  {
+   "point": "Gareth says the budget is £50 a head, lunch included, which kills the nice place in Brighton I had in mind.",
+   "task": null
+  },
+  {
+   "point": "It is me who will have to leave the second the bell goes.",
+   "task": null
+  },
+  {
+   "point": "Guest list is 310. Hall holes are 250. Her side is 150. Mine is 160. We each cut 30. Easy to say.",
+   "task": null
+  },
+  {
+   "point": "The antibody cost is £421, not £12. I swapped the numbers when I wrote it down.",
+   "task": null
+  },
+  {
+   "point": "Everybody, even the one who does only the deliveries, must wear hairnets.",
+   "task": null
+  },
+  {
+   "point": "The cloud bill for August is $410. Video hosting is about half of that.",
+   "task": null
+  },
+  {
+   "point": "Japanese class is Wednesday at 6:30. The homework is the te form of twelve verbs.",
+   "task": null
+  },
+  {
+   "point": "The boss gets stuck inside the wall if the player dashes into the left wall right when the lantern boss does the swoop. I have it twice on build 0.81, and the second time I thought I was going crazy.",
+   "task": null
+  },
+  {
+   "point": "Three interviews finished and nothing yet. Rohan already has the offer letter from Verna Motors and he is acting normal about it.",
+   "task": null
+  },
+  {
+   "point": "I am to go back on the 15th of October at 10 past 9.",
+   "task": null
+  },
+  {
+   "point": "Dr. McKenzie said on Thursday that Chapter 2 is a good collection of results but not yet a story. I don't know what this means exactly. Maybe I am just slow.",
+   "task": null
+  },
+  {
+   "point": "The discount code is BF 25, 15% off, excluding the boots.",
+   "task": null
+  },
+  {
+   "point": "The site was visited this morning. Mr. Cole, the contractor, poured the slab for the extension, which is 200mm thick. The steel arrives on the 29th.",
+   "task": null
+  },
+  {
+   "point": "I can see he is worried I am feeling bad. I am happy for him and also jealous, and then I feel bad for being jealous.",
+   "task": null
+  },
+  {
+   "point": "Mrs. Okafor also wrote that she wants the window over the sink moved to the left by 40 centimetres, so it lines up with the garden path. This is the third change.",
+   "task": null
+  },
+  {
+   "point": "Diwali is on the 8th, Sunday. I am on night duty Friday and Saturday, so house cleaning must be done by Thursday.",
+   "task": null
+  },
+  {
+   "point": "The bathroom at Horseforth is Mrs Pickering's. It was stripped out today, and there is now lathe and plaster behind that wall, so it needs to be boarded out before tilers on Thursday.",
+   "task": null
+  },
+  {
+   "point": "We only have two folding tables, so I'm going to ask the Pattersons if we can borrow theirs.",
+   "task": null
+  },
+  {
+   "point": "Caleb's orthodontist is Wednesday the 7th at 3:45. It is at the new office on Dublin Road, not the old one.",
+   "task": null
+  },
+  {
+   "point": "The brochure proof goes to the assistant on the same day, so they see both together.",
+   "task": null
+  },
+  {
+   "point": "The party is at Bounce Barn on Morse Road on Saturday 10 October from 2 to 4.",
+   "task": null
+  },
+  {
+   "point": "I just want to sit with Anikar and one lamp and do nothing at all.",
+   "task": null
+  },
+  {
+   "point": "Somebody has to look at compressing the demo clips. I guess that's me.",
+   "task": null
+  },
+  {
+   "point": "They want it with their glossary, not mine. This is very important.",
+   "task": null
+  },
+  {
+   "point": "The Okafors still want it flush with the ceiling, which means a flitch beam, not a drop beam. I need the engineer's calculation before I say yes.",
+   "task": null
+  },
+  {
+   "point": "Plane both faces first, then leave it a week to settle, and then take it to the final thickness.",
+   "task": null
+  },
+  {
+   "point": "Joe says the pilot people need a way to message their trainer. Right now, there's nothing. That's a week of work if we keep it simple, text only, no photos, no voice notes.",
+   "task": null
+  },
+  {
+   "point": "Rumble Snyder defaulted to 70%.",
+   "task": null
+  },
+  {
+   "point": "Rice: 25 kilo bag. Tuadal: 2 kilos. Sunflower oil: 5 liters. Anika's cereal. Tea powder. Detergent. Tomatoes and onions only for this week. Curd: 2 packets.",
+   "task": null
+  },
+  {
+   "point": "Mr. Baptiste can do the oven circuit on the 23rd of November at eight o'clock. The price is 950 dollars with the permit. Luca says it is too much, but I think it is fair.",
+   "task": null
+  },
+  {
+   "point": "It will be collected on Monday.",
+   "task": null
+  },
+  {
+   "point": "I think that's a mistake because the packaging colours aren't signed off. We'd be printing a stand that doesn't match the tins.",
+   "task": null
+  },
+  {
+   "point": "Tomatoes can go out now as frost risk has passed. There are twelve Grosse Lisse seedlings and six Roma.",
+   "task": null
+  },
+  {
+   "point": "I think I can do it, but I will have to say no to the other agency.",
+   "task": null
+  },
+  {
+   "point": "Ask them what the font is.",
+   "task": "Ask them what the font is."
+  },
+  {
+   "point": "I need to send them the Pantone reference today.",
+   "task": "Send them the Pantone reference today."
+  },
+  {
+   "point": "I will keep it another year.",
+   "task": null
+  },
+  {
+   "point": "Order number is 4471.",
+   "task": "Order number is 4471."
+  },
+  {
+   "point": "Book club is on Friday.",
+   "task": "Book club is on Friday."
+  },
+  {
+   "point": "I will not make sweets. Order from the shop on Bull Temple Road. Pick up Saturday morning.",
+   "task": "I will not make sweets. Order from the shop on Bull Temple Road. Pick up Saturday morning."
+  },
+  {
+   "point": "boateng - ask Mrs B if they want a second fish dish. + cups, 100 paper.",
+   "task": "boateng - ask Mrs B if they want a second fish dish. + cups, 100 paper."
+  },
+  {
+   "point": "Parking: one space round the back, 50 a month extra.",
+   "task": null
+  },
+  {
+   "point": "Use of the hall is free on Sundays.",
+   "task": null
+  },
+  {
+   "point": "Don't forget the charger.",
+   "task": "Don't forget the charger."
+  },
+  {
+   "point": "Do not email her.",
+   "task": "Do not email her."
+  },
+  {
+   "point": "Need fifteen goodie bags.",
+   "task": "Need fifteen goodie bags."
+  },
+  {
+   "point": "Need to call the bank.",
+   "task": "Call the bank."
+  },
+  {
+   "point": "We'll send the invoice on Monday.",
+   "task": "Send the invoice on Monday."
+  },
+  {
+   "point": "I'm going to book the flights tonight.",
+   "task": "Book the flights tonight."
+  },
+  {
+   "point": "I will never go back there.",
+   "task": null
+  },
+  {
+   "point": "Remember to water the plants.",
+   "task": "Water the plants."
+  },
+  {
+   "point": "Remind me to ring Mum.",
+   "task": "Ring Mum."
+  },
+  {
+   "point": "I should call omma on Wednesday. Seoul is nine hours ahead.",
+   "task": "I should call omma on Wednesday. Seoul is nine hours ahead."
+  },
+  {
+   "point": "Call it what you want, it hurt.",
+   "task": "Call it what you want, it hurt."
+  },
+  {
+   "point": "The landlord needs our decision by the 10th.",
+   "task": null
+  },
+  {
+   "point": "Tickets are in my wallet.",
+   "task": null
+  },
+  {
+   "point": "Phone: 0121 496 0185.",
+   "task": null
+  },
+  {
+   "point": "Courtesy car available if booked three days ahead. Hockley Motors, Unit 7. Phone: 0121 496 0185.",
+   "task": null
+  },
+  {
+   "point": "Fixed. Move the wall check after the movement and tested it thirty times.",
+   "task": null
+  },
+  {
+   "point": "Done, sent the invoice. Call Sam next.",
+   "task": null
+  },
+  {
+   "point": "I need to know if a monthly subscription is taxable.",
+   "task": "I need to know if a monthly subscription is taxable."
+  },
+  {
+   "point": "I need to call the bank.",
+   "task": "Call the bank."
+  },
+  {
+   "point": "We must decide by Friday.",
+   "task": "Decide by Friday."
+  },
+  {
+   "point": "I should be more careful.",
+   "task": "I should be more careful."
+  },
+  {
+   "point": "Balloons: purple and gold. Get actual helium ones.",
+   "task": "Balloons: purple and gold. Get actual helium ones."
+  },
+  {
+   "point": "Note: check the engine light.",
+   "task": "Note: check the engine light."
+  },
+  {
+   "point": "Check.",
+   "task": null
+  },
+  {
+   "point": "Order.",
+   "task": null
+  },
+  {
+   "point": "Tell Martin, not in front of Fennick.",
+   "task": "Tell Martin, not in front of Fennick."
+  },
+  {
+   "point": "Ask Hockley about: courtesy car (three days notice!), tyre depth on front left.",
+   "task": "Ask Hockley about: courtesy car (three days notice!), tyre depth on front left."
+  },
+  {
+   "point": "Fixes: do the check after the movement in the update.",
+   "task": "Fixes: do the check after the movement in the update."
+  },
+  {
+   "point": "Hockley Motors quote: front discs and pads, parts and labour 260.",
+   "task": null
+  }
+ ],
+ "arrangeCases": [
+  {
+   "reply": "**Boiler service**\n\n- The boiler service costs £110 cash or card. If the pressure is low, he tops it up for free, which is brilliant.\n- The boilerman is coming on Tuesday between 8 and 12. Tom is working from home, so he can let him in. I just have to remind him.",
+   "thoughts": [
+    "Boilerman's coming Tuesday between 8 and 12. Tom's working from home, so he can let him in. I just have to remind him.",
+    "The boiler services a hundred and ten pounds cash or card. And if the pressure is low, he tops it up for free, which, brilliant."
+   ],
+   "note": "**Boiler service**\n\nThe boiler service costs £110 cash or card. If the pressure is low, he tops it up for free, which is brilliant.\n\n**To do**\n- [ ] The boilerman is coming on Tuesday between 8 and 12. Tom is working from home, so he can let him in. I just have to remind him."
+  },
+  {
+   "reply": "**Orthodontist Appointment**\n\n- Caleb's orthodontist is Wednesday the 7th at 3:45. It is at the new office on Dublin Road, not the old one.\n- Marcus doesn't know it's Dublin Road; he's going to drive straight to the old one.\n- It is me who will have to leave the second the bell goes.\n- Put it on the shared calendar with the address.",
+   "thoughts": [
+    "Caleb's orthodontist is Wednesday the 7th at 3:45, and it's at the new office on Dublin Road, not the old one. Marcus has a late thing so it's me, I'll have to leave the second the bell goes.",
+    "And Marcus doesn't know it's Dublin Road, he's going to drive straight to the old one, I swear. Put it on the shared calendar with the address."
+   ],
+   "note": "**Orthodontist Appointment**\n\nCaleb's orthodontist is Wednesday the 7th at 3:45. It is at the new office on Dublin Road, not the old one.\n\n- Marcus doesn't know it's Dublin Road; he's going to drive straight to the old one.\n- It is me who will have to leave the second the bell goes.\n\n**To do**\n- [ ] Put it on the shared calendar with the address."
+  },
+  {
+   "reply": "**Brightway**\n\n- Write an email to Susan saying the booking form goes live next Wednesday, not Monday.\n- Tell her it's the payment gateway holding us up, not us.",
+   "thoughts": [
+    "Brightway. Write an email to Susan saying the booking form goes live next Wednesday, not Monday, and tell her it's the payment gateway holding us up, not us."
+   ],
+   "note": "**Brightway**\n\n**To do**\n- [ ] Write an email to Susan saying the booking form goes live next Wednesday, not Monday.\n- [ ] Tell her it's the payment gateway holding us up, not us."
+  },
+  {
+   "reply": "**Flat**\n\n- Siara says the boiler is making noise again, so someone must call the landlord.\n- I said I will do it, but the number is on the paper on the fridge, from Thistle Lettings.\n- Bins this week, my turn, Tuesday, must remember Tuesday.",
+   "thoughts": [
+    "Also, the flat. Siara says the boiler is making the noise again, so someone must call the landlord. I said I will do it, but the number is on the paper on the fridge, from thistle lettings. And bins this week, my turn, Tuesday, must remember the Tuesday."
+   ],
+   "note": "**Flat**\n\nSiara says the boiler is making noise again, so someone must call the landlord.\n\n- I said I will do it, but the number is on the paper on the fridge, from Thistle Lettings.\n- Bins this week, my turn, Tuesday, must remember Tuesday."
+  },
+  {
+   "reply": "**Railway exam application**\n\n- Papa called again today, saying people from our colony are already working. He says I should apply for the railway exam too, as it's a government job and safer.\n- I told him I'm trying and giving interviews, but I feel very small after these calls.\n- Maybe I should call mummy tomorrow instead of papa. She understands without me explaining everything, and then papa will calm down himself.",
+   "thoughts": [
+    "Papa called again today, same thing only, why not apply for the railway exam also, government job is safe, I told him I am trying, I am giving interviews, but he is saying people from our colony are already working, I am feeling very small after these calls, yar.",
+    "Maybe I should call mummy tomorrow instead of papa, she understands without me explaining everything, then papa will calm down itself."
+   ],
+   "note": "**Railway exam application**\n\nPapa called again today, saying people from our colony are already working. He says I should apply for the railway exam too, as it's a government job and safer.\n\n- I told him I'm trying and giving interviews, but I feel very small after these calls.\n- Maybe I should call mummy tomorrow instead of papa. She understands without me explaining everything, and then papa will calm down himself."
+  },
+  {
+   "reply": "**Black Friday Banner and Code**\n\n- The banner and discount code must be live on the shop by Thursday night, the 26th.\n- The email goes out at 6 on Friday morning.\n- The discount code is BF 25, 15% off, excluding the boots.\n- For Kestrel, the sale code and banner must go up Thursday night. He was very clear about that.",
+   "thoughts": [
+    "Orchestral, Black Friday, the banner and the discount code have to be live on the shop by Thursday night, that's the 26th, because Hugh says their email goes out at 6 on Friday morning. Code is BF 25, 15% off, excluding the boots.",
+    "And remember, for Kestrel the sale code and banner go up Thursday night, he was very clear about that, not Friday morning."
+   ],
+   "note": "**Black Friday Banner and Code**\n\nThe banner and discount code must be live on the shop by Thursday night, the 26th.\n\n- The email goes out at 6 on Friday morning.\n- The discount code is BF 25, 15% off, excluding the boots.\n- For Kestrel, the sale code and banner must go up Thursday night. He was very clear about that."
+  },
+  {
+   "reply": "**Geyser not heating**\n\n- Someone has to get Ramesh to come and look at the geyser. I am not doing another cold bath for Anika.\n- The geyser is not heating again. Need to call Ramesh, the plumber, tomorrow morning before he goes on his rounds.",
+   "thoughts": [
+    "Geyser is not heating again. Need to call Ramesh, the plumber, tomorrow morning before he goes on his rounds.",
+    "Oh and the hot water, somebody has to get Ramesh to come and look at the geyser, I am not doing another cold bath for Anika."
+   ],
+   "note": "**Geyser not heating**\n\nSomeone has to get Ramesh to come and look at the geyser. I am not doing another cold bath for Anika.\n\n**To do**\n- [ ] The geyser is not heating again. Need to call Ramesh, the plumber, tomorrow morning before he goes on his rounds."
+  },
+  {
+   "reply": "**Payroll date**\n\n- Payroll goes out on the 25th this month because of the weekend.\n- Tell Aisha to have the timesheets in by Monday.",
+   "thoughts": [
+    "Payroll goes out on the 25th this month because of the weekend. Tell Aisha to have the timesheets in by Monday."
+   ],
+   "note": "**Payroll date**\n\nPayroll goes out on the 25th this month because of the weekend.\n\n**To do**\n- [ ] Tell Aisha to have the timesheets in by Monday."
+  },
+  {
+   "reply": "**Bookcase for Poppy**\n\n- The bookcase will be made from jarrah offcuts, 800 millimetres wide and 1,200 millimetres high, with three shelves spaced 300 millimetres apart. The back will be three millimetre ply.\n- Poppy's birthday is the 24th, so I have three weeks. The finish will be oil, not varnish, because she will be climbing on it.\n- I should check that the jarrah is dry. It has been in the shed since March, so it should be fine, but I will run the moisture meter over it before cutting anything.",
+   "thoughts": [
+    "The bookcase for Poppy. I will make it from the jarrah offcuts, 800 millimetres wide and 1,200 high, with three shelves at three hundred millimetre spacing. The back can be three millimetre ply.",
+    "I should check that the jarrah is dry. It has been in the shed since March, so it should be fine, but I will run the moisture meter over it before I cut anything.",
+    "Poppy's birthday is the twenty fourth, so I have three weeks. The finish will be oil, not varnish, because she will be climbing on it."
+   ],
+   "note": "**Bookcase for Poppy**\n\nThe bookcase will be made from jarrah offcuts, 800 millimetres wide and 1,200 millimetres high, with three shelves spaced 300 millimetres apart. The back will be three millimetre ply.\n\n- Poppy's birthday is the 24th, so I have three weeks. The finish will be oil, not varnish, because she will be climbing on it.\n\n**To do**\n- [ ] I should check that the jarrah is dry. It has been in the shed since March, so it should be fine, but I will run the moisture meter over it before cutting anything."
+  },
+  {
+   "reply": "**Bathroom floor**\n\n- The bathroom floor is 4.2 square metres, plus 10% for the cuts, so I ordered 5 square metres of grey hexagon tile.\n- Tile Barn says delivery in nine days, so it arrives before the plumber on the 17th.\n- I ordered the matte tile, not the glossy one, because the glossy is like a skating rink when wet.",
+   "thoughts": [
+    "Bathroom floor. Four point two square metres, plus ten percent for the cuts, so I order five square metres of the grey hexagon tile. Tile Barn says delivery in nine days, so it arrives before the plumber on the seventeenth, good.",
+    "And the matte one. Not the glossy, the glossy is a skating rink when wet."
+   ],
+   "note": "**Bathroom floor**\n\nThe bathroom floor is 4.2 square metres, plus 10% for the cuts, so I ordered 5 square metres of grey hexagon tile.\n\n- Tile Barn says delivery in nine days, so it arrives before the plumber on the 17th.\n- I ordered the matte tile, not the glossy one, because the glossy is like a skating rink when wet."
+  },
+  {
+   "reply": "**Lower back pain**\n\n- My lower back is really hurting after yesterday, six hours bent over the confocal.\n- I should book physio at the university sports centre, they take students. Or at least stand up every hour.\n- Call physio tomorrow after nine. The number is on the website.",
+   "thoughts": [
+    "My lower back is really hurting after yesterday, six hours bent over the confocal. I should book the physio at the university sports centre, they take students. Or at least stand up every hour.",
+    "Physio, call tomorrow, after nine. Number is on the website."
+   ],
+   "note": "**Lower back pain**\n\nMy lower back is really hurting after yesterday, six hours bent over the confocal.\n\n**To do**\n- [ ] I should book physio at the university sports centre, they take students. Or at least stand up every hour.\n- [ ] Call physio tomorrow after nine. The number is on the website."
+  },
+  {
+   "reply": "**Packaging Concepts Presentation**\n\n- Honly and Pine are presenting packaging concepts on Thursday at 2.\n- I need late feedback on the three roots by Wednesday lunch, otherwise I'll be walking in with nothing but my own opinion.\n- Jess says the ugly and pine review is at 3 on Thursday.\n- I can do nursery pickup first, just about.",
+   "thoughts": [
+    "Honly and Pine are presenting the packaging concepts Thursday at 2, so I need late feedback on the three roots by Wednesday lunch, otherwise I'm walking in with nothing but my own opinion.",
+    "Jess says the ugly and pine review is at 3 on Thursday, so I can do nursery pickup first, just about."
+   ],
+   "note": "**Packaging Concepts Presentation**\n\nHonly and Pine are presenting packaging concepts on Thursday at 2.\n\n- I need late feedback on the three roots by Wednesday lunch, otherwise I'll be walking in with nothing but my own opinion.\n- Jess says the ugly and pine review is at 3 on Thursday.\n- I can do nursery pickup first, just about."
+  },
+  {
+   "reply": "**Confocal Booking**\n\n- Confocal booking is for tomorrow at 3 to 6. My name is in the calendar.\n- Larvae must be three days old exactly; the timing is not flexible.\n- Mounting agarose, low melting, one percent. I used the last tube.\n- Anna in the imaging facility might have a spare.",
+   "thoughts": [
+    "Confocal booking for tomorrow, Friday, three to six, my name is in the calendar. Larvae must be three days old exactly, so the timing is not flexible.",
+    "Mounting agarose, low melting, one percent. I used the last tube. Anna in the imaging facility might have a spare."
+   ],
+   "note": "**Confocal Booking**\n\nConfocal booking is for tomorrow at 3 to 6. My name is in the calendar.\n\n- Larvae must be three days old exactly; the timing is not flexible.\n- Mounting agarose, low melting, one percent. I used the last tube.\n- Anna in the imaging facility might have a spare."
+  },
+  {
+   "reply": "**Aditi's Endu**\n\n- The event is from the 23rd to the 25th of October. A cottage is available for £1,640 for the weekend, which is £205 each.\n- Grace can't do the Friday night, she'll come down on the Saturday morning, so seven of us are at the cottage the first night.\n- A table is needed for the Saturday night at the oyster place on the harbor.\n- Put it in the group chat tonight and say everyone pays me by the 4th, otherwise, the cottage goes.\n- Nisha is doing the cake, so nobody else should buy one. Put that in the group chat as well.\n- Do shopping: sash, straws, 8 lanyards (the glitter ones). Order by the 20th or it won't arrive.\n- Ask the cottage host if there's a fridge big enough for the cake and the prosecco, it only said small on the listing.",
+   "thoughts": [
+    "Aditi's endu. Winstable, the 23rd to the 25th of October. I found a cottage that sleeps at sixteen hundred and forty pounds for the weekend, so that's two hundred and five each.",
+    "Put it in the group chat tonight and say everyone pays me by the fourth, otherwise, the cottage goes.",
+    "Grace can't do the Friday night, she'll come down on the Saturday morning, so it's seven of us at the cottage the first night.",
+    "And a table for the Saturday night, the oyster place on the harbor for it.",
+    "Nisha's doing the cake, so nobody else should buy one. Put that in the group chat as well.",
+    "hen do shopping\n- sash\n- straws\n- 8 lanyards (the glitter ones)\norder by the 20th or it won't arrive",
+    "Ask the cottage host if there's a fridge big enough for the cake and the prosecco, it only said small on the listing."
+   ],
+   "note": "**Aditi's Endu**\n\nThe event is from the 23rd to the 25th of October. A cottage is available for £1,640 for the weekend, which is £205 each.\n\n- Grace can't do the Friday night, she'll come down on the Saturday morning, so seven of us are at the cottage the first night.\n- A table is needed for the Saturday night at the oyster place on the harbor.\n\n**To do**\n- [ ] Put it in the group chat tonight and say everyone pays me by the 4th, otherwise, the cottage goes.\n- [ ] Nisha is doing the cake, so nobody else should buy one. Put that in the group chat as well.\n- [ ] Do shopping: sash, straws, 8 lanyards (the glitter ones). Order by the 20th or it won't arrive.\n- [ ] Ask the cottage host if there's a fridge big enough for the cake and the prosecco, it only said small on the listing."
+  },
+  {
+   "reply": "**Hygiene inspection**\n\n- The council man is coming on Thursday at 11. The letter says 11.\n- The fridge log is not done since Monday.\n- The knife board is missing. A new red board was bought today.\n- The cleaning sheet needs to be signed by everybody.\n- EC needs to be told about the hairnets. All the hairnets.\n- Everybody, even the one who does only the deliveries, must wear hairnets.\n- I am not saying it again. Hairnets.",
+   "thoughts": [
+    "Hey, hygiene inspection. The council man is coming Thursday at 10. No, 11. 11. EC says the letter says 11. So the fridge log, you see, it is not done since Monday. Not done. And the knife board. The red one is missing. I buy a new red board today. Today. And the cleaning sheet. Everybody signs. Everybody.",
+    "EC. Tell EC the hairnets. All the hairnets. Everybody. Even the one who does only the deliveries. I'm not saying it again. Hairnets."
+   ],
+   "note": "**Hygiene inspection**\n\nThe council man is coming on Thursday at 11. The letter says 11.\n\n- The fridge log is not done since Monday.\n- The knife board is missing. A new red board was bought today.\n- The cleaning sheet needs to be signed by everybody.\n- EC needs to be told about the hairnets. All the hairnets.\n- Everybody, even the one who does only the deliveries, must wear hairnets.\n- I am not saying it again. Hairnets."
+  },
+  {
+   "reply": "**Job Selection Update**\n\n- I am so angry I cannot sleep. Vardhan Motors has completed the fourth round and plant visit. Sawant sir said we will revert by Monday. I am waiting, waiting, and today afternoon the list came on our batch WhatsApp group with six names, but my name is not there. No email, no call, nothing.\n- Three weeks I have been preparing for this, I didn't go for any cricket, not even Rohan's birthday. I told my father on Sunday that I am almost sure. These bastards cannot send one line of email? Fucking nothing?\n- Sahil is in the list, and he copied my entire thermodynamics assignment. Yaar, he doesn't even know what a Rankine cycle is. This whole thing is bullshit.\n- Saala, all this hard work and the one who knows less is getting the job.\n- My father is going to ask first thing tomorrow morning. He always asks. I don't want to talk to anybody.\n- I know I am only 6 out of 42 selected, so I should not feel like this, but I am feeling like this only.",
+   "thoughts": [
+    "Okay I am so angry I cannot even sleep. Vardhan Motors, fourth round complete, plant visit also complete, that Sawant sir saying we will revert by Monday, so I am waiting, waiting, and today afternoon the list is coming on our batch WhatsApp group, six names, and my name is not there. No mail, no call, nothing. Three weeks I am preparing for this, I did not go for any cricket, not even Rohan's birthday, and I told my father on Sunday only that I am almost sure. These bastards cannot send one line of email? Fucking nothing? And Sahil is in the list, Sahil who copied my entire thermodynamics assignment, yaar, he does not even know what a Rankine cycle is. This whole thing is bullshit, I swear. Saala, all this hard work and the one who knows less is getting the job.",
+    "And papa is going to ask first thing tomorrow morning, he always asks, and I do not want to talk to anybody, 6 out of 42 selected, I know, so should not feel like this, but I am feeling like this only."
+   ],
+   "note": "**Job Selection Update**\n\nI am so angry I cannot sleep. Vardhan Motors has completed the fourth round and plant visit. Sawant sir said we will revert by Monday. I am waiting, waiting, and today afternoon the list came on our batch WhatsApp group with six names, but my name is not there. No email, no call, nothing.\n\n- Three weeks I have been preparing for this, I didn't go for any cricket, not even Rohan's birthday. I told my father on Sunday that I am almost sure. These bastards cannot send one line of email? Fucking nothing?\n- Sahil is in the list, and he copied my entire thermodynamics assignment. Yaar, he doesn't even know what a Rankine cycle is. This whole thing is bullshit.\n- Saala, all this hard work and the one who knows less is getting the job.\n- My father is going to ask first thing tomorrow morning. He always asks. I don't want to talk to anybody.\n- I know I am only 6 out of 42 selected, so I should not feel like this, but I am feeling like this only."
+  },
+  {
+   "reply": "**Halden brochure**\n\n- Partners came back. Three of the five want the navy option, not the green one.\n- One wants the logo bigger, but it's already the size of a coin, so that's a no.\n- Idea: print on uncoated paper since they're a law firm, it should feel like a letter, not a leaflet.\n- It will cost about a pound more per copy, but that's what they'll remember.\n- Send Hugh both options by Wednesday.",
+   "thoughts": [
+    "Halden brochure, partners came back. Three of the five want the navy not the green, one wants the logo bigger, which is a no, it's already the size of a coin. Send Hugh both options by Wednesday.",
+    "Idea for Halden, print on uncoated paper, they're a law firm, it should feel like a letter not a leaflet. About a pound a copy more but that's what they'll remember."
+   ],
+   "note": "**Halden brochure**\n\nPartners came back. Three of the five want the navy option, not the green one.\n\n- One wants the logo bigger, but it's already the size of a coin, so that's a no.\n- It will cost about a pound more per copy, but that's what they'll remember.\n\n**To do**\n- [ ] Idea: print on uncoated paper since they're a law firm, it should feel like a letter, not a leaflet.\n- [ ] Send Hugh both options by Wednesday."
+  },
+  {
+   "reply": "**Boateng Funeral Reception**\n\n- The funeral reception is on Saturday the 7th of November at Aldham community hall off Union Street. 90 people are expected.\n- Mrs. Boeteng wants it simple with jolliff, fried fish, salad, and fried yam at the end. The quote is £12 a head.\n- I do not want to make a big profit, so I added a little to the fish price. The fish is whole to Lapia.\n- Mrs. Boateng called back and said it is 75 people, not 90. The cousins from Kumasi cannot get their visas.\n- For 75 people, Tilapia, 30 kilos, and yam from the African shop on Wilmslow Road, two big boxes, have been ordered.\n- The children under 10, half price? she asked.\n- Boateng – ask Mrs. B if they want a second fish dish or just the one. + cups, 100 paper, no plastic.",
+   "thoughts": [
+    "Boateng funeral reception, Saturday the 7th of November, Aldham, at the community hall off Union Street, 90 people, Mrs. Boeteng wants it simple, jolliff, fried fish, salad, and fried yam at the end.",
+    "Quote her £12 a head. It is a funeral. I do not want to make a big profit. Fish is whole to Lapia. So I add a little.",
+    "Mrs. Boateng called back, Sorry, it is 75 people, not 90. The cousins from Kumasi cannot get their visas.",
+    "So for 75, I ordered Tilapia, 30 kilos, and yam from the African shop on Wilmslow Road, two big boxes.",
+    "And the children under 10, half price? she asked.",
+    "boateng - ask mrs b if they want a 2nd fish dish or just the one. + cups, 100 paper, no plastic"
+   ],
+   "note": "**Boateng Funeral Reception**\n\nThe funeral reception is on Saturday the 7th of November at Aldham community hall off Union Street. 75 people are expected.\n\n- Mrs. Boeteng wants it simple with jolliff, fried fish, salad, and fried yam at the end. The quote is £12 a head.\n- I do not want to make a big profit, so I added a little to the fish price. The fish is whole to Lapia.\n- Mrs. Boateng called back and said it is 75 people. The cousins from Kumasi cannot get their visas.\n- For 75 people, Tilapia, 30 kilos, and yam from the African shop on Wilmslow Road, two big boxes, have been ordered.\n- The children under 10, half price? she asked.\n\n**To do**\n- [ ] Boateng – ask Mrs. B if they want a second fish dish or just the one. + cups, 100 paper, no plastic."
+  },
+  {
+   "reply": "**Subtitling job**\n\n- Verbatim Studio offered a subtitling job for a 52-minute documentary about fishing villages in Galicia. They pay 4 euros per minute, which I think is too low. I want at least 6 euros per minute.\n- If Verbatim says no to 6 euros per minute, I can accept 5.50 euros, but then I ask for payment at 30 days, not 60.\n- Decide by Wednesday, before the delivery is at the end of the month.",
+   "thoughts": [
+    "Verbatim Studio wrote me about a subtitling job, a documentary about the fishing villages in Galicia, 52 minutes, they offer 4 euros the minute and for me it is too low, I want 6 at least.",
+    "They want an answer by Wednesday, so I have to decide before the delivery is end of the month. This part is fine.",
+    "If verbatim say no to 6, I can accept 5.50, but then I ask payment at 30 days, not 60."
+   ],
+   "note": "**Subtitling job**\n\nVerbatim Studio offered a subtitling job for a 52-minute documentary about fishing villages in Galicia. They pay 4 euros per minute, which I think is too low. I want at least 6 euros per minute.\n\n- If Verbatim says no to 6 euros per minute, I can accept 5.50 euros, but then I ask for payment at 30 days, not 60.\n\n**To do**\n- [ ] Decide by Wednesday, before the delivery is at the end of the month."
+  },
+  {
+   "reply": "**Idris's weigh in**\n\n- Idris had carrot tonight and pulled the face of his life, mostly he wore it. Parsnip next, apparently that's the sweet one.\n- Idris's weigh in is on the 12th of November at nine thirty. I need to take the red book.",
+   "thoughts": [
+    "Idris had carrot tonight and pulled the face of his life. Well, mostly he wore it. Parsnip next, apparently that's the sweet one.",
+    "Idris's weigh in at the health visitor is the 12th of November, nine thirty, and I need to take the red book."
+   ],
+   "note": "**Idris's weigh in**\n\nIdris had carrot tonight and pulled the face of his life, mostly he wore it. Parsnip next, apparently that's the sweet one.\n\n**To do**\n- [ ] Idris's weigh in is on the 12th of November at nine thirty. I need to take the red book."
+  },
+  {
+   "reply": "**Dinner for the freezer**\n\n- Dinner: lentils, two big sweet potatoes, a tin of coconut milk, and loads of ginger, makes about eight portions.\n- The smoked one, not the sweet.",
+   "thoughts": [
+    "Dinner for the freezer, the lentil and sweet potato thing. Red lentils, two big sweet potatoes, a tin of coconut milk, and loads of ginger, makes about eight portions if I don't eat half of it standing up.",
+    "And the smoked one, not the sweet."
+   ],
+   "note": "**Dinner for the freezer**\n\nDinner: lentils, two big sweet potatoes, a tin of coconut milk, and loads of ginger, makes about eight portions.\n\n- The smoked one, not the sweet."
+  },
+  {
+   "reply": "**Jo working from Lisbon**\n\n- Jo messaged me earlier asking if she can work from Lisbon for all of January, as her sister is having a baby there. I said probably, but I want to think about what it does to calls.\n- She’d be six hours ahead and we do user interviews on Tuesday afternoons, so she’d take those in her evening, which she says is fine.\n- Honestly, I think I just say yes, she’s earned it after the summer we had.\n- The annual plan is the one I can’t let go of. If it’s £200 a year that works out to about £17 a month and nobody blinks, but then the monthly looks silly next to it, so maybe I kill the monthly at launch.\n- That feels brave though. I’d want to test it on the waitlist first.\n- She needs the contractor agreement updated before she goes, it matters legally where she’s working from, I think.\n- Check with Hal at the law firm before the holidays.",
+   "thoughts": [
+    "So Jo messaged me earlier asking if she can work from Lisbon for all of January, her sister's having a baby there, and I said probably, but I want to think about what it does to calls. She'd be six hours ahead and we do user interviews on Tuesday afternoons, so she'd take those in her evening, which she says is fine. Honestly I think I just say yes, she's earned it after the summer we had. Totally different thing, the annual plan is the one I can't let go of. If it's 200 a year that works out to about 17 a month and nobody blinks, but then the monthly looks silly next to it, so maybe I kill the monthly at launch. That feels brave though. I'd want to test it on the waitlist first.",
+    "Oh, and she needs the contractor agreement updated before she goes, it matters legally where she's working from, I think, check with Hal at the law firm before the holidays."
+   ],
+   "note": "**Jo working from Lisbon**\n\nJo messaged me earlier asking if she can work from Lisbon for all of January, as her sister is having a baby there. I said probably, but I want to think about what it does to calls.\n\n- She’d be six hours ahead and we do user interviews on Tuesday afternoons, so she’d take those in her evening, which she says is fine.\n- Honestly, I think I just say yes, she’s earned it after the summer we had.\n- The annual plan is the one I can’t let go of. If it’s 200 a year that works out to about 17 a month and nobody blinks, but then the monthly looks silly next to it, so maybe I kill the monthly at launch.\n- That feels brave though. I’d want to test it on the waitlist first.\n- She needs the contractor agreement updated before she goes, it matters legally where she’s working from, I think.\n\n**To do**\n- [ ] Check with Hal at the law firm before the holidays."
+  },
+  {
+   "reply": "**Dart and I said to her**\n\n- Dart and I said to her that if he's not back by then, I'll just leave it with the.",
+   "thoughts": [
+    "Dart and I said to her if he's not back by then I'm not stood about all day, I'll just leave it with the"
+   ],
+   "note": "**Dart and I said to her**\n\nDart and I said to her that if he's not back by then, I'll just leave it with the."
+  },
+  {
+   "reply": "**Birthday gift**\n\n- Aina doesn't have a birthday on Saturday. Something ceramic from the little shop in Alpharma, I think the blue lamp she looked at twice.\n- Call the physio for the back afternoon slot only, not before 3, because the stream setup takes me the whole morning.\n- Pick up the mic arm from CTT before Monday. Bring the passport.",
+   "thoughts": [
+    "Ain't has a birthday on Saturday. Something ceramic from the little shop in Alpharma, I think the blue lamp that she looked at twice.",
+    "Call the physio for the back afternoon slot only, not before 3, because the stream setup takes me the whole morning.",
+    "pick up mic arm from CTT, card says before monday, bring passport"
+   ],
+   "note": "**Birthday gift**\n\nAina doesn't have a birthday on Saturday. Something ceramic from the little shop in Alpharma, I think the blue lamp she looked at twice.\n\n**To do**\n- [ ] Call the physio for the back afternoon slot only, not before 3, because the stream setup takes me the whole morning.\n- [ ] Pick up the mic arm from CTT before Monday. Bring the passport."
+  },
+  {
+   "reply": "**Brightway Booking Form**\n\n- Susan wants the booking form to ask for the patient's insurance provider as a dropdown. That's the third time she's changed the form.\n- Kamran says the live date moves from the 19th to the 26th unless we freeze it today.\n- If Susan wants the insurance dropdown, I say yes, but as a change request. Two days of Kamran at £600 a day.\n- I want the form spec signed off in writing so we stop going round in circles.\n- The trade fair is on the 2nd of December at the NEC. Bilal wants the stand graphics printed this week.\n- I think that's a mistake because the packaging colours aren't signed off. We'd be printing a stand that doesn't match the tins.\n- I'd rather tell him we print on the 23rd of November, after the colour proof.\n- Send Susan the change request by end of day and copy in Dr. Whitaker, he's the one who signs the invoices.",
+   "thoughts": [
+    "Brightway, Susan wants the booking form to ask for the patient's insurance provider, a dropdown. That's the third time she's changed the form, and Kamran says the live date moves from the nineteenth to the twenty sixth unless we freeze it today.",
+    "Right, thinking about this properly. Brightway first. If Susan wants the insurance dropdown I say yes, but as a change request, two days of Kamran at six hundred a day, and I want the form spec signed off in writing so we stop going round in circles. Then Mirza. The trade fair is the second of December at the NEC and Bilal wants the stand graphics printed this week, which I think is a mistake, because the packaging colours aren't signed off, so we'd be printing a stand that doesn't match the tins. I'd rather tell him we print on the twenty third of November, after the colour proof.",
+    "Send Susan the change request by end of day and copy in Dr. Whitaker, he's the one who signs the invoices."
+   ],
+   "note": "**Brightway Booking Form**\n\nSusan wants the booking form to ask for the patient's insurance provider as a dropdown. That's the third time she's changed the form.\n\n- Kamran says the live date moves from the 19th to the 26th unless we freeze it today.\n- If Susan wants the insurance dropdown, I say yes, but as a change request. Two days of Kamran at 600 a day.\n- I want the form spec signed off in writing so we stop going round in circles.\n- The trade fair is on the 2nd of December at the NEC. Bilal wants the stand graphics printed this week.\n- I think that's a mistake because the packaging colours aren't signed off. We'd be printing a stand that doesn't match the tins.\n- I'd rather tell him we print on the 23rd of November, after the colour proof.\n\n**To do**\n- [ ] Send Susan the change request by end of day and copy in Dr. Whitaker, he's the one who signs the invoices."
+  },
+  {
+   "reply": "**Riverside house site visit**\n\n- Site visit with Brennan on Friday at eight. The thing to settle is the beam over the kitchen opening, 3,600 millimetres clear span.\n- The Okafors still want it flush with the ceiling, which means a flitch beam, not a drop beam. I need the engineer's calculation before I say yes.\n- Mrs. Okafor also wrote that she wants the window over the sink moved to the left by 40 centimetres, so it lines up with the garden path. This is the third change.\n- There is a fee for the redesign.\n- Brennan's quote for the steel and the supplier says five weeks lead time, so I have to decide by the end of the month.",
+   "thoughts": [
+    "Riverside house, site visit with Brennan on Friday at eight. The thing to settle is the beam over the kitchen opening, three thousand six hundred millimetres clear span, and the Okafors still want it flush with the ceiling, which means a flitch beam, not a drop beam. I need the engineer's calculation before I say yes.",
+    "Mrs. Okafor also wrote that she wants the window over the sink moved to the left by forty centimetres, so it lines up with the garden path. This is the third change. I will say it nicely, but there is a fee for the redesign.",
+    "Brennan's quote for the steel, and the supplier says five weeks lead time, so I have to decide by the end of the month."
+   ],
+   "note": "**Riverside house site visit**\n\nSite visit with Brennan on Friday at eight. The thing to settle is the beam over the kitchen opening, 3,600 millimetres clear span.\n\n- The Okafors still want it flush with the ceiling, which means a flitch beam, not a drop beam. I need the engineer's calculation before I say yes.\n- Mrs. Okafor also wrote that she wants the window over the sink moved to the left by 40 centimetres, so it lines up with the garden path. This is the third change.\n- There is a fee for the redesign.\n- Brennan's quote for the steel and the supplier says five weeks lead time, so I have to decide by the end of the month."
+  },
+  {
+   "reply": "**Mixie repair**\n\n- Mixie smells of burning again. The repair man says a new coil will cost 900.\n- A new Mixie costs 3,200. It is only two years old and the jars are perfect.\n- Repair the Mixie.",
+   "thoughts": [
+    "Mixie smells of burning again. Repair man says 900 for a new coil. New Mixie is 3200. It is only 2 years old and the jars are perfect. So repair."
+   ],
+   "note": "**Mixie repair**\n\nMixie smells of burning again. The repair man says a new coil will cost 900.\n\n- A new Mixie costs 3,200. It is only two years old and the jars are perfect.\n- Repair the Mixie."
+  },
+  {
+   "reply": "**Low iron levels**\n\n- A blood test will be done again in eight weeks.\n- I am tired and my hair is falling out, which may be related.\n- The GP said my iron levels are low, specifically ferritin. I need to take one tablet every day.\n- Avoid tea and coffee two hours before and after taking the tablet.",
+   "thoughts": [
+    "Um, so the GP today, she said my, how do you say, my iron is low, ferritin, I think this is the word, so one tablet every day, no tea and no coffee two hours before and after, and a blood test again in six weeks, no, eight weeks. And maybe this is why I am so tired and why my hair is."
+   ],
+   "note": "**Low iron levels**\n\nA blood test will be done again in eight weeks.\n\n- I am tired and my hair is falling out, which may be related.\n- Avoid tea and coffee two hours before and after taking the tablet.\n\n**To do**\n- [ ] The GP said my iron levels are low, specifically ferritin. I need to take one tablet every day."
+  },
+  {
+   "reply": "**Project Review**\n\n- Project review with Professor Deshmuk is Thursday at 11 am.\n- The Geebach simulation is running, but the top curve looks wrong at high RPM.\n- Second gear only, first one is fine.\n- Run the simulation again tonight with a finer mesh, maybe 1 lakh elements. It will take the whole night.\n- Check the mesh settings again.",
+   "thoughts": [
+    "Project review with Professor Deshmuk is Thursday at 11 am. The Geebach simulation is running, but the top curve is looking wrong at high RPM. I need to check the mesh settings again.",
+    "Also second gear only, first one is fine.",
+    "Run the simulation again tonight with finer mesh, 1 lakh elements maybe, it will take the whole night."
+   ],
+   "note": "**Project Review**\n\nProject review with Professor Deshmuk is Thursday at 11 am.\n\n- The Geebach simulation is running, but the top curve looks wrong at high RPM.\n- Second gear only, first one is fine.\n- Run the simulation again tonight with a finer mesh, maybe 1 lakh elements. It will take the whole night.\n\n**To do**\n- [ ] Check the mesh settings again."
+  },
+  {
+   "reply": "**Sleep**\n\n- Sleep: five hours this week, maybe less.\n- Laptop off at midnight latest. No phone in bed.",
+   "thoughts": [
+    "Sleep. Five hours this week, maybe less. From tonight laptop off at midnight latest and no phone in bed."
+   ],
+   "note": "**Sleep**\n\nSleep: five hours this week, maybe less.\n\n- Laptop off at midnight latest. No phone in bed."
+  },
+  {
+   "reply": "**Video Contract**\n\n- Pinecrest haven't signed the video contract. They're waiting on the governors.\n- We start Monday on trust.\n- Get Yasmin to chase the head's PA again tomorrow.",
+   "thoughts": [
+    "Don't write this down, but Pinecrest haven't signed the video contract. They're just waiting on the governors, so we start Monday on trust. Get Yasmin to chase the head's PA again tomorrow."
+   ],
+   "note": "**Video Contract**\n\nPinecrest haven't signed the video contract. They're waiting on the governors.\n\n- We start Monday on trust.\n\n**To do**\n- [ ] Get Yasmin to chase the head's PA again tomorrow."
+  },
+  {
+   "reply": "**Meeting with Dr. McKenzie**\n\n- I am on the bus home and cannot stop smiling. I think people are looking at me.\n- Today in the meeting, Dr. McKenzie looked at my new figure for chapter 2 and said, \"finally this is a story.\"\n- Three years, he never said anything like this.\n- I went to the toilets after and was almost crying, but happy crying.\n- I am proud of myself and this is a strange feeling for me. I do not have it very often.\n- I want to call my mother, but it is 4 in the morning in Seoul.\n- Maybe tomorrow, she will not understand the figure, but she will understand that I am happy.",
+   "thoughts": [
+    "I am on the bus home and I cannot stop smiling, I think people are looking at me. Today in the meeting Dr. McKenzie looked at my new figure for chapter 2 and said, finally this is a story. Three years, he never said anything like this. I went to the toilets after and I was almost crying, but happy crying. I am proud of myself and this is a strange feeling for me, I do not have it very often.",
+    "I want to call my mother, but it is 4 in the morning in Seoul. Maybe tomorrow, she will not understand the figure, but she will understand that I am happy."
+   ],
+   "note": "**Meeting with Dr. McKenzie**\n\nI am on the bus home and cannot stop smiling. I think people are looking at me.\n\n- Today in the meeting, Dr. McKenzie looked at my new figure for chapter 2 and said, \"finally this is a story.\"\n- Three years, he never said anything like this.\n- I went to the toilets after and was almost crying, but happy crying.\n- I am proud of myself and this is a strange feeling for me. I do not have it very often.\n- I want to call my mother, but it is 4 in the morning in Seoul.\n- Maybe tomorrow, she will not understand the figure, but she will understand that I am happy."
+  },
+  {
+   "reply": "**Staffing Issues**\n\n- The staffing is making me angry. There are six patients and only two nurses. They sent a mail thanking us for our resilience, but I don't want resilience, I want one more nurse.\n- I am tired of being told I am strong.\n- Maybe I should talk to the matron. Or maybe not, she will say the same thing—everyone is stretched.",
+   "thoughts": [
+    "And honestly the staffing is making me so angry. Six patients, two nurses, and then they send a mail thanking us for our resilience. I don't want resilience, I want one more nurse. I am tired of being told I am strong.",
+    "Maybe I should talk to the matron. Or maybe not, she will say same thing, everyone is stretched, hmm."
+   ],
+   "note": "**Staffing Issues**\n\nThe staffing is making me angry. There are six patients and only two nurses. They sent a mail thanking us for our resilience, but I don't want resilience, I want one more nurse.\n\n- I am tired of being told I am strong.\n- Maybe I should talk to the matron. Or maybe not, she will say the same thing—everyone is stretched."
+  },
+  {
+   "reply": "**Book club**\n\n- The book club is at my house on Friday, the 2nd of October, and we are reading Tom Lake.\n- Eleven people have said yes, so I need 12 chairs.\n- Patricia is bringing the wine, so I will do the cheese board and the pear salad.\n- The discussion should open on whether the narrator can be trusted. Karen will argue that she can, which would make for a lively evening.\n- David should take the car out of the garage that evening, because the guests will need the space for parking.\n- I need to buy paper cups, not plastic. Last time was embarrassing.",
+   "thoughts": [
+    "Book club is at my house on Friday, the 2nd of October, and we are reading Tom Lake. Eleven people have said yes, so I need 12 chairs, and Patricia is bringing the wine, so I will do the cheese board and the pear salad. And I need to buy cups.",
+    "And the paper ones, not the plastic. Last time was embarrassing.",
+    "For the discussion, I would like to open on whether the narrator can be trusted. Karen will argue that she can, which would make for a lively evening.",
+    "Also David should take the car out of the garage that evening, because the guests will need the space for parking."
+   ],
+   "note": "**Book club**\n\nThe book club is at my house on Friday, the 2nd of October, and we are reading Tom Lake.\n\n- Eleven people have said yes, so I need 12 chairs.\n- Patricia is bringing the wine, so I will do the cheese board and the pear salad.\n- The discussion should open on whether the narrator can be trusted. Karen will argue that she can, which would make for a lively evening.\n- David should take the car out of the garage that evening, because the guests will need the space for parking.\n\n**To do**\n- [ ] I need to buy paper cups, not plastic. Last time was embarrassing."
+  },
+  {
+   "reply": "**Book club picks**\n\n- January: Pachinko. February: The Warmth of Other Suns. March: Beloved. April: A Gentleman in Moscow. May: Rebecca. June: Circe.\n- I am hosting the December meeting on Wednesday the 16th at 7. There will be 11 people.\n- The December meeting will be discussing Demon Copperhead.",
+   "thoughts": [
+    "Book club picks for next year. January, Pachinko. February, The Warmth of Other Suns. March, Beloved. April, A Gentleman in Moscow. May, Rebecca. June, Circe. And I'm hosting the December meeting, Wednesday the 16th at 7, 11 people, and we are doing Demon Copperhead."
+   ],
+   "note": "**Book club picks**\n\nJanuary: Pachinko. February: The Warmth of Other Suns. March: Beloved. April: A Gentleman in Moscow. May: Rebecca. June: Circe.\n\n- I am hosting the December meeting on Wednesday the 16th at 7. There will be 11 people.\n- The December meeting will be discussing Demon Copperhead."
+  },
+  {
+   "reply": "**Movers**\n\n- Reza got a quote from Severnside Removals for £680 for the day, but that's if we pack everything ourselves.\n- We need two more quotes before we say yes to anyone.",
+   "thoughts": [
+    "Movers. Reza got a quote from Severnside Removals, six hundred and eighty pounds for the day, but that's if we pack everything ourselves. We need two more quotes before we say yes to anyone."
+   ],
+   "note": "**Movers**\n\nReza got a quote from Severnside Removals for £680 for the day, but that's if we pack everything ourselves.\n\n- We need two more quotes before we say yes to anyone."
+  },
+  {
+   "reply": "**Controller Rumble**\n\n- Rumble Snyder defaulted to 70%.\n- Three people on Discold asked for a way to turn off the rumble. Put it in the settings as a slider, not just on and off.",
+   "thoughts": [
+    "Controller rumble. Three people on discold ask for a way to turn it off. Put it in the settings as a slider, not just on and off.",
+    "Rumble Snyder defaulted 70%."
+   ],
+   "note": "**Controller Rumble**\n\nRumble Snyder defaulted to 70%.\n\n**To do**\n- [ ] Three people on Discold asked for a way to turn off the rumble. Put it in the settings as a slider, not just on and off."
+  },
+  {
+   "reply": "**Ned's school concert**\n\n- The concert is on 19 November at 6:30 in the hall at Torrens Park. The year 1S are doing a song about frogs.\n- Remember to bring the real camera, not just the phone.\n- Ned has lost another front tooth. Ask Emma whether the tooth fairy still pays $2, or whether inflation has reached her.",
+   "thoughts": [
+    "Ned's school concert is on 19 November at 6.30 in the hall at Torrens Park, Emma says the year 1S are doing a song about frogs, I must remember the real camera, not just the phone.",
+    "Ned has lost another front tooth, I gather. Ask Emma whether the tooth fairy still pays$2, or whether inflation has reached her as well."
+   ],
+   "note": "**Ned's school concert**\n\nThe concert is on 19 November at 6:30 in the hall at Torrens Park. The year 1S are doing a song about frogs.\n\n**To do**\n- [ ] Bring the real camera, not just the phone.\n- [ ] Ned has lost another front tooth. Ask Emma whether the tooth fairy still pays $2, or whether inflation has reached her."
+  },
+  {
+   "reply": "**Atlas 4.12.0 Release Plan**\n\n- Code freeze is tomorrow, Wednesday the 11th at 6pm.\n- Release candidate is Thursday morning.\n- QA regression is Thursday and Friday.\n- Staged rollout starts Tuesday the 17th at 5%, then 25% on Thursday the 19th, then 100% on Monday the 23rd.\n- Rollout only happens if crash free sessions stay above 99.5%.\n- Current crash free sessions are at 99.2%.\n- Rotation crash: ticket TL4618. Chat screen crashes on Android 12 when rotating with the keyboard open.\n- Ananya is on the ticket. It must be fixed before the release candidate.",
+   "thoughts": [
+    "Atlas 4.12.0 steps in order. Code freeze tomorrow Wednesday the 11th 6pm. Release candidate Thursday morning. QA regression Thursday and Friday. Staged rollout starts Tuesday the 17th at 5% then 25% on Thursday the 19th, then 100% on Monday the 23rd. But only if crash free sessions stay above 99.5%. We are at 99.2 right now.",
+    "and the rotation crash, ticket a TL4618, chat screen crashes on, Android 12 when you rotate with the keyboard open, Ananya is on it it has to be fixed before the release candidate."
+   ],
+   "note": "**Atlas 4.12.0 Release Plan**\n\nCode freeze is tomorrow, Wednesday the 11th at 6pm.\n\n- Release candidate is Thursday morning.\n- QA regression is Thursday and Friday.\n- Staged rollout starts Tuesday the 17th at 5%, then 25% on Thursday the 19th, then 100% on Monday the 23rd.\n- Rollout only happens if crash free sessions stay above 99.5%.\n- Current crash free sessions are at 99.2%.\n- Rotation crash: ticket TL4618. Chat screen crashes on Android 12 when rotating with the keyboard open.\n- Ananya is on the ticket. It must be fixed before the release candidate."
+  },
+  {
+   "reply": "**Rohan's Interviews**\n\n- Three interviews finished and nothing yet. Rohan already has the offer letter from Verna Motors and he is acting normal about it.\n- I can see he is worried I am feeling bad. I am happy for him and also jealous, and then I feel bad for being jealous.\n- Rohan is saying it is not a race, but it is feeling like a race when everybody's offer letter is coming one by one.",
+   "thoughts": [
+    "Three interviews finished and nothing yet, Rohan already has the offer letter from Verna Motors and he is acting normal about it, but I can see he is worried I am feeling bad, honestly I am happy for him and also jealous, and then I feel bad for being jealous.",
+    "Rohan is saying it is not a race, nah, but it is feeling like a race when everybody's offer letter is coming one by one."
+   ],
+   "note": "**Rohan's Interviews**\n\nThree interviews finished and nothing yet. Rohan already has the offer letter from Verna Motors and he is acting normal about it.\n\n- I can see he is worried I am feeling bad. I am happy for him and also jealous, and then I feel bad for being jealous.\n- Rohan is saying it is not a race, but it is feeling like a race when everybody's offer letter is coming one by one."
+  },
+  {
+   "reply": "**T**\n\n- Pick up the coat.\n- Tickets are in my wallet.",
+   "thoughts": [
+    "pick up the coat, tickets in my wallet"
+   ],
+   "note": "**T**\n\n- Tickets are in my wallet.\n\n**To do**\n- [ ] Pick up the coat."
+  },
+  {
+   "reply": "**Quote**\n\n- The quote is £900 and the deposit $50.\n- Call Sam about it.",
+   "thoughts": [
+    "quote is nine hundred and the deposit fifty dollars",
+    "call sam"
+   ],
+   "note": "**Quote**\n\nThe quote is 900 and the deposit $50.\n\n**To do**\n- [ ] Call Sam about it."
+  },
+  {
+   "reply": "**Only facts**\n\n- The meeting moved to 3.\n- Room 4.",
+   "thoughts": [
+    "meeting moved to three, room four"
+   ],
+   "note": "**Only facts**\n\nThe meeting moved to 3.\n\n- Room 4."
+  },
+  {
+   "reply": "**Only tasks**\n\n- Buy milk.\n- Call Dad.",
+   "thoughts": [
+    "buy milk, call dad"
+   ],
+   "note": "**Only tasks**\n\n**To do**\n- [ ] Buy milk.\n- [ ] Call Dad."
+  },
+  {
+   "reply": "**Car**\n\n- MOT due on 14 December.\n- Phone: 0121 496 0185.\n- Fixed. Called the garage and booked it.\n- I need to know if the courtesy car is free.",
+   "thoughts": [
+    "mot due 14 december, phone 0121 496 0185",
+    "called the garage and booked it, need to know if the courtesy car is free"
+   ],
+   "note": "**Car**\n\nMOT due on 14 December.\n\n- Phone: 0121 496 0185.\n- Fixed. Called the garage and booked it.\n\n**To do**\n- [ ] I need to know if the courtesy car is free."
+  }
+ ],
+ "currencyCases": [
+  {
+   "note": "Cost is £4,200 and $30.",
+   "thoughts": [
+    "it is four thousand two hundred, thirty dollars for the cab"
+   ],
+   "result": "Cost is 4,200 and $30."
+  },
+  {
+   "note": "Pay £12 a head.",
+   "thoughts": [
+    "quote her twelve pounds a head"
+   ],
+   "result": "Pay £12 a head."
+  },
+  {
+   "note": "It is €40 or ₹900.",
+   "thoughts": [
+    "forty or nine hundred"
+   ],
+   "result": "It is 40 or 900."
+  },
+  {
+   "note": "Fee is $185.",
+   "thoughts": [
+    "the fee is 185 bucks"
+   ],
+   "result": "Fee is $185."
+  }
+ ],
+ "donePattern": "^(?:Fixed|Done|Sorted|Booked|Paid|Sent|Ordered|Called|Finished)\\b",
+ "slipPattern": "(, no,|\\bno,? wait\\b|\\bscratch that\\b|, sorry,|(?:^|[.!?] |- )Sorry,|\\bI mean,|\\bactually no\\b)",
+ "slipStrictRequest": "Write the note. The speaker corrected themselves while talking (\"..., no, ...\" or \"sorry, ...\"): write only the corrected version, and leave out the slip and the words \"no\", \"sorry\" and \"I mean\" that went with it.",
+ "slipCases": [
+  {
+   "text": "the budget is down twelve percent, no, fifteen",
+   "slip": true
+  },
+  {
+   "text": "Saturday at 8:45, not 9.",
+   "slip": false
+  },
+  {
+   "text": "- Sorry, the 19th.",
+   "slip": true
+  },
+  {
+   "text": "I'll try the Lido, no, that's shut.",
+   "slip": true
+  },
+  {
+   "text": "He said sorry to her.",
+   "slip": false
+  },
+  {
+   "text": "I mean, it's fine.",
+   "slip": true
+  },
+  {
+   "text": "No, cinema's the only thing that tested well.",
+   "slip": false
+  },
+  {
+   "text": "Actually no, Tuesday.",
+   "slip": true
+  },
+  {
+   "text": "Scratch that, the blue one.",
+   "slip": true
+  },
+  {
+   "text": "She is sorry, I think.",
+   "slip": false
+  },
+  {
+   "text": "It was 900, sorry, 1,100.",
+   "slip": true
+  },
+  {
+   "text": "Both pairs, no wait, just the brown.",
+   "slip": true
+  }
+ ],
+ "laterCases": [
+  {
+   "note": "**T**\n\nI meet the owner, Delia, Thursday at 2.\n\n- Delia moved the meeting to Thursday at 3, not 2. She texted me just now.",
+   "result": "**T**\n\nI meet the owner, Delia, Thursday at 3.\n\n- Delia moved the meeting to Thursday at 3. She texted me just now."
+  },
+  {
+   "note": "**T**\n\n- 90 people expected.\n- Mrs. Boateng called back and said it is 75 people, not 90. The cousins cannot get their visas.",
+   "result": "**T**\n\n- 75 people expected.\n- Mrs. Boateng called back and said it is 75 people. The cousins cannot get their visas."
+  },
+  {
+   "note": "**T**\n\nThe steel arrives on the 29th.\n\n- The steel is on the 27th, not the 29th. Mr. Cole's office just messaged.",
+   "result": "**T**\n\nThe steel arrives on the 27th.\n\n- The steel is on the 27th. Mr. Cole's office just messaged."
+  },
+  {
+   "note": "**T**\n\nCaleb's soccer pictures are Saturday at 8:45, not 9. I just looked at the second email.\n\n- Bring 9 cones.",
+   "result": "**T**\n\nCaleb's soccer pictures are Saturday at 8:45, not 9. I just looked at the second email.\n\n- Bring 9 cones."
+  },
+  {
+   "note": "**T**\n\n- The surveyor estimates about 3,000 to fix it.\n- The cost is actually 4,000, not 3,000. Reza just read me the line.",
+   "result": "**T**\n\n- The surveyor estimates about 3,000 to fix it.\n- The cost is actually 4,000, not 3,000. Reza just read me the line."
+  },
+  {
+   "note": "**T**\n\n- We go on Saturday.\n- Sam can only do Sunday, not Saturday, so we go then.",
+   "result": "**T**\n\n- We go on Saturday.\n- Sam can only do Sunday, not Saturday, so we go then."
+  },
+  {
+   "note": "**T**\n\n- The quote is £900 for the floor.\n- He rang back, it is £950 for the floor, not £900.",
+   "result": "**T**\n\n- The quote is £900 for the floor.\n- He rang back, it is £950 for the floor, not £900."
+  },
+  {
+   "note": "**T**\n\n- Class starts at 6:30 now, not 7:00.\n- Bring the mat.",
+   "result": "**T**\n\n- Class starts at 6:30 now, not 7:00.\n- Bring the mat."
+  },
+  {
+   "note": "**T**\n\n- Pay 12 a head.\n- Table for 12 at 8.\n- It is 14 a head, not 12.",
+   "result": "**T**\n\n- Pay 14 a head.\n- Table for 12 at 8.\n- It is 14 a head."
+  },
+  {
+   "note": "**T**\n\n- Nothing to correct here.\n- Call at 3.",
+   "result": "**T**\n\n- Nothing to correct here.\n- Call at 3."
+  }
+ ],
+ "laterPatterns": {
+  "day": "(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day",
+  "number": "[£$€₹]?\\d(?:[\\d,.:]*\\d)?(?:st|nd|rd|th|%|am|pm|mm|cm|k)?",
+  "pair": "(?:(?P<before>[A-Za-z]+) )?(?P<x>(?:[£$€₹]?\\d(?:[\\d,.:]*\\d)?(?:st|nd|rd|th|%|am|pm|mm|cm|k)?|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day))(?P<mid>(?: [A-Za-z]+){0,2}?), not (?:the |at |on )?(?P<y>(?:[£$€₹]?\\d(?:[\\d,.:]*\\d)?(?:st|nd|rd|th|%|am|pm|mm|cm|k)?|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day))(?![\\d,.:]*\\d)"
+ }
+}

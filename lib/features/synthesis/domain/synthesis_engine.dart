@@ -1,13 +1,20 @@
 /// The synthesis algorithm: files new thoughts into time sessions by folder (organise) and writes a
 /// session's note (write). Pure Dart; the language model is injected as [SynthesisGenerate].
 /// There is no fallback: a turn the model cannot answer validly is retried smaller or reported failed.
+/// With `SynthesisModelProfile.subjectNotes` on, organising files by subject instead (see [SubjectFiler]).
 library;
 
 import 'dart:async';
 
+import 'checklist_arrange.dart';
+import 'checklist_join.dart';
+import 'checklist_prompts.dart';
 import 'folder_definition.dart';
 import 'note_style.dart';
 import 'session_clock.dart';
+import 'spoken_slip.dart';
+import 'subject_filing.dart';
+import 'subject_prompts.dart';
 import 'synthesis_model_profile.dart';
 import 'synthesis_prompts.dart';
 
@@ -82,30 +89,45 @@ typedef SynthesisGenerate = Future<SynthesisReply> Function(String prompt, int m
 /// Reports a model reply the engine rejected: the turn kind, the thought ids of the turn and why.
 typedef SynthesisRejection = void Function(String kind, List<int> thoughtIds, String reason);
 
-/// Cuts [text] into consecutive parts of at most [wordLimit] words, at sentence ends (`.`, `?` or
-/// `!` followed by whitespace) where it can; a sentence longer than the limit is cut at the limit.
-/// The parts' words, in order, are exactly the words of [text].
+/// Cuts [text] into consecutive parts of about equal size, none over [wordLimit] words, at
+/// sentence ends (`.`, `?` or `!` followed by whitespace) where it can. A text of `words` words
+/// is cut into `n = ceil(words / wordLimit)` parts: a part is closed at the first sentence end at
+/// or after its share of `ceil(words / n)` words, so a text a little over the limit gives two
+/// parts of about half each, not a full part and a sliver. A part is never over the limit: when
+/// the next sentence would take it over, it is closed before that sentence (so a text of long
+/// sentences can give more than `n` parts); a sentence longer than the limit is cut at the limit
+/// and the rest of it runs on with the next sentence. The parts' words, in order, are exactly the
+/// words of [text]; a text within the limit is one part.
 List<String> splitAtSentenceEnds(String text, int wordLimit) {
   if (wordLimit < 1) throw ArgumentError.value(wordLimit, 'wordLimit', 'must be at least 1');
+  final sentences = <List<String>>[
+    for (final sentence in text.trim().split(RegExp(r'(?<=[.?!])\s+')))
+      sentence.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList(),
+  ].where((words) => words.isNotEmpty).toList();
+  final total = sentences.fold<int>(0, (sum, words) => sum + words.length);
+  final partCount = (total + wordLimit - 1) ~/ wordLimit;
+  final share = partCount == 0 ? 0 : (total + partCount - 1) ~/ partCount;
   final parts = <String>[];
   var current = <String>[];
-  for (final sentence in text.trim().split(RegExp(r'(?<=[.?!])\s+'))) {
-    final words = sentence.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-    if (words.isEmpty) continue;
+  for (final words in sentences) {
     if (current.isNotEmpty && current.length + words.length > wordLimit) {
       parts.add(current.join(' '));
       current = [];
     }
     if (words.length <= wordLimit) {
       current.addAll(words);
-      continue;
+    } else {
+      // Too long on its own: full parts of the limit, and the rest runs on with the next sentence.
+      var i = 0;
+      for (; i + wordLimit <= words.length; i += wordLimit) {
+        parts.add(words.sublist(i, i + wordLimit).join(' '));
+      }
+      current = words.sublist(i);
     }
-    // Too long on its own: full parts of the limit, and the rest runs on with the next sentence.
-    var i = 0;
-    for (; i + wordLimit <= words.length; i += wordLimit) {
-      parts.add(words.sublist(i, i + wordLimit).join(' '));
+    if (current.length >= share) {
+      parts.add(current.join(' '));
+      current = [];
     }
-    current = words.sublist(i);
   }
   if (current.isNotEmpty) parts.add(current.join(' '));
   return parts;
@@ -174,12 +196,54 @@ class SynthesisEngine {
 
   static int _words(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
 
+  /// The fixed start of every prompt this engine can send: for each instruction text of its
+  /// profile, folders and note styles, what a prompt begins with before the thoughts (see
+  /// [chatPromptStart]). The engine's owner declares them to the language model service, which
+  /// may keep the model's reading of exactly these texts in files between runs.
+  ///
+  /// The texts are the app's own instructions and the user's folder names and descriptions
+  /// (settings). A thought, a note or a reply is never in one: each depends on the profile and
+  /// the folders alone, and a prompt's thoughts stand after it. A prompt kind added to the engine
+  /// must be added here, or its instruction text is read again in every run.
+  Set<String> fixedPromptStarts() {
+    final organised = noteStyleById(defaultNoteStyleId);
+    final systems = <String>{
+      // Filing: by subject (the question and the folder of a new note) or the organise turn.
+      if (profile.subjectNotes) ...[sameMatterSystem, buildNoteFolderSystem(folders)] else buildOrganiseSystem(folders),
+      // Writing: the organised style in the form of the profile, every other style in its own.
+      ...switch (profile.noteStyle) {
+        NoteStyle.cleanUp => [cleanUpWriteSystem],
+        NoteStyle.checklist => [checklistWriteSystem, checklistLongWriteSystem],
+        NoteStyle.structured => [
+            organised.systemPromptFor(longThought: false),
+            organised.systemPromptFor(longThought: true),
+          ],
+      },
+      for (final style in noteStyles)
+        if (style.id != defaultNoteStyleId) ...[
+          style.systemPromptFor(longThought: false),
+          style.systemPromptFor(longThought: true),
+        ],
+    };
+    return {for (final system in systems) chatPromptStart(profile.chatFormat, system)};
+  }
+
   bool _canJoin(_Session s, DateTime t) =>
       !t.isBefore(s.start) && t.difference(s.start) < maxSpan && t.difference(s.last) <= idleWindow;
 
   // ---- organise ----
 
   Future<OrganiseOutcome> organise(List<SynthesisThought> newThoughts, List<ExistingSession> existing) async {
+    if (profile.subjectNotes) {
+      return SubjectFiler(
+        call: _call,
+        profile: profile,
+        folders: folders,
+        idleWindow: idleWindow,
+        maxSpan: maxSpan,
+        onRejected: _onRejected,
+      ).organise(newThoughts, existing);
+    }
     final working = <_Session>[
       for (final e in existing)
         if (e.thoughts.isNotEmpty) _Session(e.id, e.folder, e.note, e.thoughts, styleId: e.styleId),
@@ -273,6 +337,14 @@ class SynthesisEngine {
     return total > profile.writeWordLimit ? tooLongForShortSummary : null;
   }
 
+  /// [first] and [second], two pieces of [style], as one note: the style's own join, except the
+  /// organised style under the checklist form, whose pieces share one `**To do**` section (see
+  /// [joinChecklistNotes]).
+  String _join(NoteStyleSpec style, String first, String second) =>
+      style.id == defaultNoteStyleId && profile.noteStyle == NoteStyle.checklist
+          ? joinChecklistNotes(first, second)
+          : style.join(first, second);
+
   /// The note of [plan] in its style, or null when the model gave no valid reply. A session over
   /// the write limit is written in pieces that are joined into one note of the style (see
   /// [NoteStyleSpec.join]); with an existing note only the new thoughts are written and appended.
@@ -298,15 +370,15 @@ class SynthesisEngine {
     if (total <= profile.writeWordLimit) return _writePieces(plan.thoughts, style);
     if (note != null && note.trim().isNotEmpty) {
       final added = await _writePieces(plan.newThoughts, style);
-      return added == null ? null : style.join(note, added);
+      return added == null ? null : _join(style, note, added);
     }
     return _writePieces(plan.thoughts, style);
   }
 
   /// Packs [thoughts] into pieces of at most one write turn, in order. A thought longer than one
-  /// turn is written as its own consecutive pieces, cut at sentence ends (see
-  /// [splitAtSentenceEnds]); each part keeps the thought's id and time, and its turn is told it
-  /// is a part of a long thought (see [buildStyleWritePrompt]).
+  /// turn is written as its own consecutive pieces, cut at sentence ends into parts of about equal
+  /// size (see [splitAtSentenceEnds]); each part keeps the thought's id and time, and its turn is
+  /// told it is a part of a long thought (see [buildStyleWritePrompt]).
   Future<String?> _writePieces(List<SynthesisThought> thoughts, NoteStyleSpec style) async {
     final limit = profile.writeWordLimit;
     final pieces = <({List<SynthesisThought> thoughts, bool isPart})>[];
@@ -335,15 +407,19 @@ class SynthesisEngine {
       if (n == null) return null;
       notes.add(n);
     }
-    return notes.isEmpty ? null : notes.reduce(style.join);
+    return notes.isEmpty ? null : notes.reduce((a, b) => _join(style, a, b));
   }
 
   Future<String?> _writePiece(List<SynthesisThought> thoughts, NoteStyleSpec style, {bool isPart = false}) async {
     final texts = [for (final t in thoughts) t.text];
     final ids = [for (final t in thoughts) t.id];
-    // A small model writes organised notes with the clean-up prompt; every other style has its own.
-    final cleanUp = profile.noteStyle == NoteStyle.cleanUp && style.id == defaultNoteStyleId;
-    var turn = await _writeTurn(texts, style, cleanUp: cleanUp, longThoughtText: isPart);
+    // The organised style is written in the form of the profile (a small model uses the clean-up
+    // prompt; the checklist form is TASK-140); every other style has its own prompt.
+    final noteForm = style.id == defaultNoteStyleId ? profile.noteStyle : NoteStyle.structured;
+    // The long-thought text is asked for a part of a split thought. The checklist form also asks
+    // for it for any turn with a long thought, from the first try: it has no other text to retry with.
+    final longText = isPart || (noteForm == NoteStyle.checklist && texts.any((t) => _words(t) >= longThoughtWords));
+    var turn = await _writeTurn(texts, style, noteForm: noteForm, longThoughtText: longText);
     // A turn with a long thought whose plain reply left something out is retried once with the
     // long-thought rules (a long story can be read as its opening sentence alone). The retry meets
     // every check unchanged; on ordinary sessions the rules change the form, so they are never
@@ -351,12 +427,12 @@ class SynthesisEngine {
     final retry = turn.note == null &&
         turn.leftSomethingOut &&
         !isPart &&
-        !cleanUp &&
+        noteForm == NoteStyle.structured &&
         style.longThoughtSystemPrompt != null &&
         texts.any((t) => _words(t) >= longThoughtWords);
     if (turn.note == null) _onRejected?.call('write', ids, retry ? '${turn.reason}; retrying with the long-thought rules' : turn.reason);
     if (retry) {
-      turn = await _writeTurn(texts, style, cleanUp: false, longThoughtText: true);
+      turn = await _writeTurn(texts, style, noteForm: noteForm, longThoughtText: true);
       if (turn.note == null) _onRejected?.call('write', ids, turn.reason);
     }
     final note = turn.note;
@@ -366,39 +442,107 @@ class SynthesisEngine {
     final a = await _writePiece(thoughts.sublist(0, mid), style);
     if (a == null) return null;
     final b = await _writePiece(thoughts.sublist(mid), style);
-    return b == null ? null : style.join(a, b);
+    return b == null ? null : _join(style, a, b);
   }
 
-  /// One write turn of [texts]: the note, or why the reply was rejected and whether that was for
+  /// One write turn of [texts] in [noteForm] (the form of the organised style, or [NoteStyle.structured]
+  /// for the style's own prompt): the note, or why the reply was rejected and whether that was for
   /// leaving something out (the length, every-thought or stretch check).
-  Future<({String? note, String reason, bool leftSomethingOut})> _writeTurn(List<String> texts, NoteStyleSpec style,
-      {required bool cleanUp, required bool longThoughtText}) async {
+  ///
+  /// A valid reply gets at most one second try, which never rejects on its own and replaces the first
+  /// reply only when it is valid too:
+  /// - A style with a length guard (see [NoteStyleSpec.isTooLong]) whose reply is longer than the
+  ///   thoughts allow is asked once more with its strict request; the second reply is taken when it
+  ///   has fewer words. This goes first.
+  /// - A reply that still holds a spoken correction ([hasSlip]) is asked once more with the strict
+  ///   request for it: for the checklist form (either of its texts) and for a style with a
+  ///   [NoteStyleSpec.slipStrictRequest]. The second reply is taken when it is clean and, for a style
+  ///   with the length guard, not too long.
+  Future<_WriteTurn> _writeTurn(List<String> texts, NoteStyleSpec style,
+      {required NoteStyle noteForm, required bool longThoughtText}) async {
+    final turn = await _askAndJudge(texts, style, noteForm: noteForm, longThoughtText: longThoughtText);
+    final note = turn.note;
+    if (note == null) return turn;
+    final ownPrompt = noteForm == NoteStyle.structured;
+    if (ownPrompt && style.strictRequest != null && style.isTooLong(note, texts)) {
+      final strict =
+          await _askAndJudge(texts, style, noteForm: noteForm, longThoughtText: longThoughtText, request: _Request.strictLength);
+      final shorter = strict.note;
+      return shorter != null && _words(shorter) < _words(note) ? strict : turn;
+    }
+    final slipTry = turn.slipped && (noteForm == NoteStyle.checklist || (ownPrompt && style.slipStrictRequest != null));
+    if (!slipTry) return turn;
+    final strict =
+        await _askAndJudge(texts, style, noteForm: noteForm, longThoughtText: longThoughtText, request: _Request.strictSlip);
+    final clean = strict.note;
+    return clean != null && !strict.slipped && !style.isTooLong(clean, texts) ? strict : turn;
+  }
+
+  /// Asks the model for the note of [texts] once ([request]: with the plain request of the text or
+  /// with a strict one) and judges the reply: it is the note only when it passes every check of the
+  /// style. [_WriteTurn.slipped] tells whether the reply, as the model wrote it, still holds a spoken
+  /// correction.
+  Future<_WriteTurn> _askAndJudge(List<String> texts, NoteStyleSpec style,
+      {required NoteStyle noteForm, required bool longThoughtText, _Request request = _Request.plain}) async {
     final inputWords = texts.fold<int>(0, (n, t) => n + _words(t));
-    final prompt = cleanUp
-        ? buildWritePrompt(texts, format: profile.chatFormat)
-        : buildStyleWritePrompt(texts, style, format: profile.chatFormat, longThoughtText: longThoughtText);
-    final budget = cleanUp ? writeOutputBudget(inputWords) : structuredOutputBudget(inputWords);
+    final prompt = switch (noteForm) {
+      NoteStyle.cleanUp => buildWritePrompt(texts, format: profile.chatFormat),
+      NoteStyle.checklist => buildChecklistWritePrompt(texts,
+          format: profile.chatFormat, longThoughtText: longThoughtText, slipStrict: request == _Request.strictSlip),
+      NoteStyle.structured => buildStyleWritePrompt(texts, style,
+          format: profile.chatFormat,
+          longThoughtText: longThoughtText,
+          strict: request == _Request.strictLength,
+          slipStrict: request == _Request.strictSlip),
+    };
+    final budget = noteForm == NoteStyle.cleanUp ? writeOutputBudget(inputWords) : structuredOutputBudget(inputWords);
     final reply = await _call(prompt, budget);
-    if (reply == null) return (note: null, reason: 'timed out', leftSomethingOut: false);
-    if (reply.hitOutputCap) return (note: null, reason: 'reached the output limit', leftSomethingOut: false);
+    if (reply == null) return (note: null, reason: 'timed out', leftSomethingOut: false, slipped: false);
+    if (reply.hitOutputCap) return (note: null, reason: 'reached the output limit', leftSomethingOut: false, slipped: false);
     final text = reply.text.trim();
     final out = _words(text);
     final minRatio = style.minOutputRatio ?? profile.minOutputRatio;
     final maxRatio = style.maxOutputRatio ?? profile.maxOutputRatio;
     final ok = text.isNotEmpty && out <= maxRatio * inputWords + 30 && (inputWords < 30 || out >= minRatio * inputWords);
-    if (!ok) return (note: null, reason: '$out words written from $inputWords', leftSomethingOut: true);
+    if (!ok) return (note: null, reason: '$out words written from $inputWords', leftSomethingOut: true, slipped: false);
     if (style.requiresEveryThought) {
       final missing = thoughtsMissingFrom(text, texts);
-      if (missing.isNotEmpty) return (note: null, reason: 'the note leaves out thought(s) $missing', leftSomethingOut: true);
+      if (missing.isNotEmpty) {
+        return (note: null, reason: 'the note leaves out thought(s) $missing', leftSomethingOut: true, slipped: false);
+      }
       // A long thought is also judged stretch by stretch: a note can keep half of it and still
       // pass as a whole.
       final stretch = longThoughtsWithMissingStretch(text, texts);
       if (stretch.isNotEmpty) {
-        return (note: null, reason: 'the note leaves out a stretch of thought(s) $stretch', leftSomethingOut: true);
+        return (
+          note: null,
+          reason: 'the note leaves out a stretch of thought(s) $stretch',
+          leftSomethingOut: true,
+          slipped: false
+        );
       }
     }
     final form = style.formProblem(text);
-    if (form != null) return (note: null, reason: 'not in the ${style.label} form: $form', leftSomethingOut: false);
-    return (note: text, reason: '', leftSomethingOut: false);
+    if (form != null) {
+      return (note: null, reason: 'not in the ${style.label} form: $form', leftSomethingOut: false, slipped: false);
+    }
+    if (noteForm == NoteStyle.checklist) {
+      // The text for points says "No headings"; the long-thought text is written as paragraphs.
+      final problem = longThoughtText ? null : checklistReplyProblem(text);
+      if (problem != null) return (note: null, reason: problem, leftSomethingOut: false, slipped: false);
+      // The slip is looked for in the reply as the model wrote it, not in the arranged note.
+      return (note: arrangeChecklistNote(text, texts), reason: '', leftSomethingOut: false, slipped: hasSlip(text));
+    }
+    return (note: text, reason: '', leftSomethingOut: false, slipped: hasSlip(text));
   }
 }
+
+/// What the user turn of a write turn ends with: the plain request of the text, the strict request
+/// for an entry longer than the thoughts allow, or the strict request for a spoken correction left
+/// in the reply.
+enum _Request { plain, strictLength, strictSlip }
+
+/// One write turn: the note, or why the reply was rejected and whether that was for leaving
+/// something out (the length, every-thought or stretch check); and, for a note, whether the reply
+/// still holds a spoken correction ([hasSlip]).
+typedef _WriteTurn = ({String? note, String reason, bool leftSomethingOut, bool slipped});

@@ -1,0 +1,39 @@
+{
+  "order": 20,
+  "section": "Folders",
+  "title": "Should the app start without ready-made folders?",
+  "body": [
+    "We measured how well thoughts are filed into folders, using 893 invented thoughts. What is written in a folder's description matters, and keywords do as well as sentences. But a folder with no description is filed much worse. One person's result swung from 33% to 94% between two nearly identical keyword lists.",
+    "Making people create folders before their first note only helps if they also describe them. It also removes the zero-effort start."
+  ],
+  "table": {
+    "head": ["Folder descriptions", "Right folder chosen"],
+    "rows": [
+      ["Today's built-in descriptions", "78%"],
+      ["Keywords, written as a user would (one set)", "79%"],
+      ["Keywords, written as a user would (the other set)", "84%"],
+      ["Sentences (the same in both sets)", "83%"],
+      ["Names only, no description", "63%"]
+    ]
+  },
+  "options": [
+    {
+      "key": "keep",
+      "label": "Keep starter folders, ask for keywords",
+      "detail": "Work, Personal and Journal stay, with neutral descriptions. The introduction asks one optional line about what you do. Creating a folder asks for a few keywords."
+    },
+    {
+      "key": "none",
+      "label": "Start with no folders",
+      "detail": "The first run asks you to create and describe folders before the first Synthesis."
+    },
+    {
+      "key": "keep-plain",
+      "label": "Keep starter folders as they are",
+      "detail": "No extra questions."
+    }
+  ],
+  "recommended": "keep",
+  "added": "2026-12-08",
+  "status": "open"
+}

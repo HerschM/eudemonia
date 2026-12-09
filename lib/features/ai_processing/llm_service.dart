@@ -17,8 +17,12 @@ class LlmGeneration {
 
   final int promptTokens;
 
-  /// Prompt tokens whose memory was reused from the previous prompt.
+  /// Prompt tokens that were not read again: their memory was reused from the previous prompt or
+  /// restored from a kept reading ([restoredPromptTokens] of them).
   final int reusedPromptTokens;
+
+  /// Prompt tokens whose memory was restored from a reading kept in a file; 0 when none was.
+  final int restoredPromptTokens;
   final int outputTokens;
 
   /// Milliseconds spent reading (tokenizing and decoding) the prompt.
@@ -43,6 +47,7 @@ class LlmGeneration {
     required this.text,
     required this.promptTokens,
     required this.reusedPromptTokens,
+    this.restoredPromptTokens = 0,
     required this.outputTokens,
     required this.readMs,
     required this.writeMs,
@@ -83,6 +88,9 @@ class LlmPromptCompletion {
 
   final int promptTokens;
   final int reusedPromptTokens;
+
+  /// The part of [reusedPromptTokens] that was restored from a reading kept in a file.
+  final int restoredPromptTokens;
   final int outputTokens;
   final int readMs;
   final int writeMs;
@@ -96,6 +104,7 @@ class LlmPromptCompletion {
     required this.stopped,
     this.promptTokens = 0,
     this.reusedPromptTokens = 0,
+    this.restoredPromptTokens = 0,
     this.outputTokens = 0,
     this.readMs = 0,
     this.writeMs = 0,
@@ -123,6 +132,10 @@ abstract class LlmEngine {
   /// Starts a generation that ends after at most [maxOutputTokens] tokens, constrained by the
   /// GBNF [grammar] when given. Its result never depends on earlier prompts.
   Future<LlmPromptSession> sendPrompt(String prompt, {required int maxOutputTokens, String? grammar});
+
+  /// Declares the fixed starts of the prompts that follow (see [LLMService.setFixedPromptStarts]).
+  /// Throws [StateError] before [load].
+  void setFixedPromptStarts(Set<String> starts);
 
   /// Frees the model and stops the worker; completes once nothing of it remains running.
   Future<void> dispose();
@@ -178,7 +191,8 @@ class LLMService {
     _isInitialized = true;
     _onStateChanged?.call(ModelLifecycleState.ready);
     _logger?.info('[LLMService] Llama engine initialized successfully (context: ${config.kvCacheMaxSize}, '
-        'chunk: ${config.promptChunkTokens}, prefix reuse: ${config.reusePromptPrefix}).');
+        'chunk: ${config.promptChunkTokens}, prefix reuse: ${config.reusePromptPrefix}, '
+        'kept readings: ${config.promptReadingsDirectory == null ? 'off' : 'on'}).');
   }
 
   /// Runs one generation whose result never depends on earlier calls. [prompt] is the complete,
@@ -242,6 +256,7 @@ class LLMService {
       text: completion.text.trim(),
       promptTokens: completion.promptTokens,
       reusedPromptTokens: completion.reusedPromptTokens,
+      restoredPromptTokens: completion.restoredPromptTokens,
       outputTokens: completion.outputTokens,
       readMs: completion.readMs,
       writeMs: completion.writeMs,
@@ -251,6 +266,22 @@ class LLMService {
       writingThreads: completion.writingThreads,
       allowedCores: completion.allowedCores,
     );
+  }
+
+  /// Declares the fixed starts of the prompts that follow, until the model is unloaded: for each
+  /// kind of prompt, the exact text it begins with before anything that changes from call to call
+  /// (the instruction text in its chat wrapping). With [LLMConfig.promptReadingsDirectory] set,
+  /// the model's reading of such a start is kept in a file and restored by later runs; text that
+  /// is not inside a declared start never reaches a file. A reply does not depend on what is
+  /// declared. Replaces the starts declared before; a newly loaded model has none.
+  ///
+  /// Throws [StateError] when the model is not loaded.
+  void setFixedPromptStarts(Set<String> starts) {
+    final engine = _engine;
+    if (!_isInitialized || engine == null) {
+      throw StateError('LLMService.setFixedPromptStarts called before the model was loaded.');
+    }
+    engine.setFixedPromptStarts(starts);
   }
 
   /// Stops [session] and waits for the engine to report it finished. If it does not within

@@ -1,8 +1,11 @@
+import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +28,43 @@ class MemoryFolderStore implements FolderStore {
 }
 
 List<String> names(List<FolderDefinition> folders) => [for (final f in folders) f.name];
+
+/// Keeps the lines in memory instead of writing a log file.
+class _RecordingLogger extends AppLogger {
+  final List<String> infos = [];
+  final List<String> warnings = [];
+
+  @override
+  Future<void> info(String message) async => infos.add(message);
+
+  @override
+  Future<void> warning(String message) async => warnings.add(message);
+
+  @override
+  Future<void> error(String message, {dynamic error, StackTrace? stackTrace}) async {}
+}
+
+/// A flag store that can be told to fail, and counts its marks.
+class FakeJournalFlag implements JournalDefaultFlagStore {
+  bool done;
+  int marks = 0;
+  Object? readError;
+
+  FakeJournalFlag({this.done = false});
+
+  @override
+  Future<bool> isJournalSwitched() async {
+    final error = readError;
+    if (error != null) throw error;
+    return done;
+  }
+
+  @override
+  Future<void> markJournalSwitched() async {
+    marks++;
+    done = true;
+  }
+}
 
 void main() {
   late MemoryFolderStore store;
@@ -88,10 +128,13 @@ void main() {
   });
 
   group('default style', () {
-    test('every folder starts organised', () async {
+    // User decision 2026-12-07 (`b-journal`): the notes of the Journal folder are diary entries, so
+    // the Journal folder starts with the journal style; every other folder starts organised.
+    test('every folder starts organised, except Journal, which starts as a journal entry', () async {
       final c = launch();
       await loaded(c);
-      expect(c.read(foldersProvider).map((f) => f.defaultStyleId).toSet(), {'organised'});
+      expect({for (final f in c.read(foldersProvider)) f.name: f.defaultStyleId},
+          {'Work': 'organised', 'Personal': 'organised', 'Journal': 'journal', 'Uncategorized': 'organised'});
       expect(const FolderDefinition(name: 'X', description: 'x').defaultStyleId, 'organised');
     });
 
@@ -161,7 +204,8 @@ void main() {
       final second = launch();
       await loaded(second);
       expect({for (final f in second.read(foldersProvider)) f.name: f.defaultStyleId},
-          {'Work': 'original', 'Personal': 'organised', 'Journal': 'organised', 'Diary': 'original', 'Uncategorized': 'original'});
+          // Journal: the journal style by default since the user's decision 2026-12-07 (`b-journal`).
+          {'Work': 'original', 'Personal': 'organised', 'Journal': 'journal', 'Diary': 'original', 'Uncategorized': 'original'});
       // A note edited by hand is still never a default.
       expect(await second.read(foldersProvider.notifier).updateDefaultStyle('Work', 'manual'), FolderChange.styleUnknown);
       expect(await second.read(foldersProvider.notifier).add('Hand', 'h.', defaultStyleId: 'manual'),
@@ -384,5 +428,177 @@ void main() {
     final d = launch();
     await loaded(d);
     expect(names(d.read(foldersProvider)), ['Garden', 'Uncategorized']);
+  });
+
+  // User decision 2026-12-07 (Journal): "let's switch and make journal entry as default for journal
+  // folder". A Journal folder stored on Organised switches once, at the update, to Journal entry; the
+  // user can change it back in Settings. A folder list that was never stored already has it.
+  group('the one-time switch of the Journal folder to Journal entry (user decision 2026-12-07, Journal)', () {
+    late FakeJournalFlag flag;
+    late _RecordingLogger logger;
+
+    setUp(() {
+      flag = FakeJournalFlag();
+      logger = _RecordingLogger();
+    });
+
+    ProviderContainer launchWithFlag() {
+      final c = ProviderContainer(overrides: [
+        folderStoreProvider.overrideWithValue(store),
+        journalDefaultFlagStoreProvider.overrideWithValue(flag),
+        appLoggerProvider.overrideWithValue(logger),
+        notesRepositoryProvider.overrideWithValue(NotesRepository()),
+        synthesisSessionStoreProvider.overrideWithValue(sessionStore),
+      ]);
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    Map<String, String> styles(ProviderContainer c) => {for (final f in c.read(foldersProvider)) f.name: f.defaultStyleId};
+
+    test('a stored Journal folder still on Organised becomes Journal entry, the list is saved and the flag set', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Work', description: 'w.'),
+        FolderDefinition(name: 'Journal', description: 'my own words for the diary.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(styles(c), {'Work': 'organised', 'Journal': 'journal', 'Uncategorized': 'organised'});
+      expect(c.read(foldersProvider).firstWhere((f) => f.name == 'Journal').description, 'my own words for the diary.');
+      expect(store.saves, 1);
+      expect({for (final f in store.stored!) f.name: f.defaultStyleId},
+          {'Work': 'organised', 'Journal': 'journal', 'Uncategorized': 'organised'});
+      expect(flag.done, isTrue);
+      expect(flag.marks, 1);
+      expect(logger.infos, ['[Synthesis] Switched the Journal folder to its default style.']);
+    });
+
+    test('a Journal folder stored without a style (before default styles) is on Organised and switches too', () async {
+      SharedPreferences.setMockInitialValues({
+        'synthesis.folders': '[{"name":"Work","description":"w"},{"name":"Journal","description":"j"}]',
+      });
+      final prefs = SharedPreferencesFolderStore();
+      store = MemoryFolderStore(await prefs.load());
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(styles(c)['Journal'], 'journal');
+    });
+
+    test('it happens once: a user who sets Journal back to Organised keeps it on the next launches', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Journal', description: 'j.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final first = launchWithFlag();
+      final n = await loaded(first);
+      expect(styles(first)['Journal'], 'journal');
+      expect(await n.updateDefaultStyle('Journal', 'organised'), FolderChange.done);
+      expect(store.stored!.first.defaultStyleId, 'organised');
+
+      final second = launchWithFlag();
+      await loaded(second);
+      expect(styles(second)['Journal'], 'organised');
+      expect(store.stored!.first.defaultStyleId, 'organised');
+      expect(flag.marks, 1, reason: 'the flag is not marked again');
+    });
+
+    test('a Journal folder on another style is left as it is, and the flag is set', () async {
+      for (final style in ['journal', 'actionable', 'professional', 'bullets', originalWordsStyleId]) {
+        flag = FakeJournalFlag();
+        store = MemoryFolderStore([
+          FolderDefinition(name: 'Journal', description: 'j.', defaultStyleId: style),
+          const FolderDefinition(name: 'Uncategorized', description: 'u'),
+        ]);
+        final c = launchWithFlag();
+        await loaded(c);
+
+        expect(styles(c)['Journal'], style, reason: style);
+        expect(store.saves, 0, reason: '$style: nothing to save');
+        expect(flag.done, isTrue, reason: style);
+      }
+    });
+
+    test('other folders are untouched, including one that only resembles Journal in its name', () async {
+      store.stored = const [
+        FolderDefinition(name: 'Work', description: 'w.'),
+        FolderDefinition(name: 'journal', description: 'lower case.'),
+        FolderDefinition(name: 'Journal notes', description: 'longer name.'),
+        FolderDefinition(name: 'Diary', description: 'd.', defaultStyleId: 'concise'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(styles(c), {
+        'Work': 'organised',
+        'journal': 'organised',
+        'Journal notes': 'organised',
+        'Diary': 'concise',
+        'Uncategorized': 'organised',
+      });
+      expect(store.saves, 0);
+      expect(flag.done, isTrue);
+    });
+
+    test('nothing stored: the defaults apply, nothing is saved and the flag is set', () async {
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(styles(c), {'Work': 'organised', 'Personal': 'organised', 'Journal': 'journal', 'Uncategorized': 'organised'});
+      expect(store.saves, 0);
+      expect(store.stored, isNull);
+      expect(flag.done, isTrue);
+      expect(flag.marks, 1);
+    });
+
+    test('with the flag already set a stored Organised Journal folder stays Organised', () async {
+      flag = FakeJournalFlag(done: true);
+      store.stored = const [
+        FolderDefinition(name: 'Journal', description: 'j.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(styles(c)['Journal'], 'organised');
+      expect(store.saves, 0);
+      expect(flag.marks, 0);
+    });
+
+    test('a flag that cannot be read does not lose the folders; the switch is tried again next launch', () async {
+      flag.readError = StateError('no preferences');
+      store.stored = const [
+        FolderDefinition(name: 'Journal', description: 'j.'),
+        FolderDefinition(name: 'Garden', description: 'g.'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ];
+      final c = launchWithFlag();
+      await loaded(c);
+
+      expect(names(c.read(foldersProvider)), ['Journal', 'Garden', 'Uncategorized']);
+      expect(styles(c)['Journal'], 'organised');
+      expect(store.saves, 0);
+      expect(flag.done, isFalse);
+      expect(logger.warnings.single, contains('Could not switch the Journal folder'));
+    });
+
+    test('the shared-preferences flag round-trips under synthesis.journalDefaultSwitched', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = SharedPreferencesJournalDefaultFlagStore();
+      expect(await prefs.isJournalSwitched(), isFalse);
+      await prefs.markJournalSwitched();
+      expect(await prefs.isJournalSwitched(), isTrue);
+      expect((await SharedPreferences.getInstance()).getBool('synthesis.journalDefaultSwitched'), isTrue);
+    });
+
+    test('without a database there is nothing from before the switch: the in-memory flag starts set', () async {
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      expect(await c.read(journalDefaultFlagStoreProvider).isJournalSwitched(), isTrue);
+      expect(await InMemoryJournalDefaultFlagStore().isJournalSwitched(), isFalse);
+    });
   });
 }

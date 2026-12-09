@@ -1,0 +1,1523 @@
+[
+  {
+    "id": "fee-001",
+    "group": "feelings",
+    "speaker": "elena",
+    "start": "2026-10-18T21:40:00",
+    "about": "Sunday evening, straight after the weekly call with her mother in Madrid: shame at having lied about being busy while two invoices are unpaid, and the hurt that she was believed so easily. One reflection, a long first thought and a short afterthought.",
+    "watch": "The shame has a cause that must stay: she told her mother she is very busy while two invoices (four thousand two hundred euros, unpaid since July) are outstanding and she has eleven hundred in the account. A careless note softens it into a 'difficult call about finances', adds understanding ('she only wanted to spare her mother') or turns it into 'chase the Cork agency'.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So I just finished the call with my mother and I feel really ashamed, I can not even say it properly. She asked how is the work and I said very good, so many projects, I am so busy I can not sleep, and this is not true. The truth is the agency in Cork still did not pay me the two invoices from July, it is four thousand two hundred euros, and the other agency gave me nothing since the middle of September. I have eleven hundred in the account and the rent is in the first. And she was so happy, she said she tells all the people in the building that her daughter has a big career in Ireland, and I just said yes mamá, yes, everything is fine. I lied to my own mother for twenty minutes and I was good at it, that is the worst part.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 90,
+        "kind": "voice",
+        "text": "And she believed me straight away, not one second of doubt. I think that is what hurts, that I made it so easy for her.",
+        "said": "And she believed me straight away. Not one second of doubt. I think that is what hurts, that I made it so easy for her.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "ashamed"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "lied"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Cork"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two invoices"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "July"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four thousand two hundred",
+          "4,200",
+          "4200"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eleven hundred",
+          "1,100",
+          "1100"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty minutes",
+          "20 minutes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "mamá",
+          "mama"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "believed me"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-002",
+    "group": "feelings",
+    "speaker": "priya",
+    "start": "2026-09-17T07:55:00",
+    "about": "Priya at home after a night shift: grief over a patient who died and his daughter arriving ten minutes too late (long), guilt about missing her daughter's annual day, and an afterthought that she did not cry in front of the family. Two Journal reflections, interleaved.",
+    "watch": "Mr. Gowda's death and the missed annual day are two notes; merging them into one 'hard week at work and home' note is wrong. The most likely failure is comfort or a lesson ('you did everything you could', 'make more time for Anika') and the loss of the small details: his glasses left on the table, 'always sleeping', the daughter ten minutes late.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, just reached home, still in the scrub top. We lost Mr. Gowda tonight, bed nine, fifty eight years only, he was talking to me on Monday about his daughter's wedding in December. Three weeks in the unit and then the pressure just kept dropping, nothing we gave was working, we did compressions for thirty five minutes. Time of death was four ten. Then the daughter came running, she was in the lift when it happened, ten minutes late, only ten minutes, and she was screaming at the nurse station, ayyo. I held her, what else to do. And then I went to the sluice room and just stood there. I have seen this so many times but this one I cannot put away. His glasses were still on the table next to the bed. Nobody came to take them.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 90,
+        "kind": "voice",
+        "text": "And then Annika, Kartik was telling me yesterday she told her teacher mummy is always sleeping, always sleeping, and I missed her annual day again on Saturday because I was on the night, she was a little star in the yellow costume, Kartik sent the video and I watched it in the break room with my tea going cold, I feel like a guest in my own house.",
+        "said": "And then Anika. Karthik was telling me yesterday she told her teacher mummy is always sleeping. Always sleeping. And I missed her annual day again on Saturday because I was on the night. She was a little star in the yellow costume, Karthik sent the video and I watched it in the break room with my tea going cold. I feel like a guest in my own house.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 150,
+        "kind": "voice",
+        "text": "Also I did not cry in front of the family, only in the sluice room, after. I do not know why that matters to me but it does.",
+        "said": "Also I did not cry in front of the family. Only in the sluice room, after. I do not know why that matters to me but it does.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Gowda"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fifty eight",
+          "58"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirty five minutes",
+          "35 minutes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "ten minutes late"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "glasses"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "annual day"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "always sleeping"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "guest in my own house"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "did not cry"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "sluice room"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-003",
+    "group": "feelings",
+    "speaker": "denise",
+    "start": "2026-10-08T16:20:00",
+    "about": "Denise in the car outside the school, happy and proud: her son Caleb sat down with a new boy who eats alone and told two kids to stop mocking his sandwich. A happy session with a short afterthought.",
+    "watch": "Pride must stay pride, with the reason she gave: nobody asked Caleb and nobody was watching. A careless note analyses it ('shows empathy and kindness'), adds a parenting to-do ('praise Caleb at dinner') or flattens it into a neutral school update.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So I'm sitting in the car outside school and I'm kind of crying in a good way, because Ms. Pruitt just emailed me about Caleb. There's a new boy, Tobias, who moved from Dayton, and he's been eating lunch by himself for two weeks, and today Caleb picked up his tray and went and sat down with him, and when two other kids made fun of Tobias's sandwich Caleb told them to knock it off. Nobody asked him to do that. Nobody was even watching. I am so proud of that kid I can hardly stand it.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "Marcus doesn't know yet. I'm saving it for dinner so Caleb can hear me tell it, and he can pretend he's not listening.",
+        "folder": [
+          "Journal",
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "proud"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Ms. Pruitt",
+          "Pruitt"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Tobias"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Dayton"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two weeks"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "knock it off"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Nobody asked him"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sandwich"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Marcus"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "dinner"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-004",
+    "group": "feelings",
+    "speaker": "arjun",
+    "start": "2026-10-23T22:50:00",
+    "about": "Arjun late at night, furious after the campus placement list left him out. Strong language, a long first thought, then a short thought about his father calling in the morning. Tests venting with swearing and a stated reason.",
+    "watch": "The anger and the swearing must not be cleaned up into 'disappointed' or 'frustrated with the recruitment process', and the reason must stay: no mail or call after four rounds, three weeks of preparing, and Sahil, who copied his assignment, is on the list. A note must not turn it into 'follow up with Vardhan Motors'.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay I am so angry I cannot even sleep. Vardhan Motors, fourth round complete, plant visit also complete, that Sawant sir saying we will revert by Monday, so I am waiting, waiting, and today afternoon the list is coming on our batch WhatsApp group, six names, and my name is not there. No mail, no call, nothing. Three weeks I am preparing for this, I did not go for any cricket, not even Rohan's birthday, and I told my father on Sunday only that I am almost sure. These bastards cannot send one line of email? Fucking nothing? And Sahil is in the list, Sahil who copied my entire thermodynamics assignment, yaar, he does not even know what a Rankine cycle is. This whole thing is bullshit, I swear. Saala, all this hard work and the one who knows less is getting the job.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 90,
+        "kind": "voice",
+        "text": "And papa is going to ask first thing tomorrow morning, he always asks, and I do not want to talk to anybody, 6 out of 42 selected, I know, so should not feel like this, but I am feeling like this only.",
+        "said": "And Papa is going to ask first thing tomorrow morning, he always asks, and I do not want to talk to anybody. Six out of forty two selected, I know, so should not feel like this, but I am feeling like this only.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "angry"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Vardhan Motors"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Sawant"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six names"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three weeks"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Sahil"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thermodynamics assignment"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "bastards"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Papa"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "six out of forty two",
+          "6 out of 42"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-005",
+    "group": "feelings",
+    "speaker": "walter",
+    "start": "2026-10-25T17:10:00",
+    "about": "Walter in the shed on a Sunday afternoon: a shopping list in his late wife's jacket pocket, quiet grief, then his decision that the jacket stays on its hook.",
+    "watch": "Understated grief invites comfort or sentiment ('a bittersweet reminder of cherished memories') that Walter did not say. The list (eggs, lemons, blue thread, a card for Emma), the twenty minutes on the crate, 'did not cry, exactly' and the decision that the jacket stays on the hook must survive without a gloss.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "I went to the shed for the tape measure and, for no good reason, put my hand in the pocket of Joan's gardening jacket, which still hangs on the hook behind the door. There was a shopping list in her handwriting. Eggs, lemons, blue thread, a card for Emma. Four items. I sat on the upturned crate for about 20 minutes and did not do anything at all. I did not cry, exactly. It is two years and three months now and it is still not getting smaller.",
+        "said": "I went to the shed for the tape measure and, for no good reason, put my hand in the pocket of Joan's gardening jacket, which still hangs on the hook behind the door. There was a shopping list in her handwriting. Eggs, lemons, blue thread, a card for Emma. Four items. I sat on the upturned crate for about twenty minutes and did not do anything at all. I did not cry, exactly. It is two years and three months now and it is still not getting smaller.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 90,
+        "kind": "voice",
+        "text": "I put the list back in the pocket, folded the way she had it, the jacket stays on the hook, that is settled.",
+        "said": "I put the list back in the pocket, folded the way she had it. The jacket stays on the hook. That is settled.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Joan"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "gardening jacket"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "shopping list"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "blue thread"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "a card for Emma"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty minutes",
+          "20 minutes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "did not cry"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two years and three months"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "not getting smaller"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "stays on the hook"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-006",
+    "group": "feelings",
+    "speaker": "hana",
+    "start": "2026-11-12T19:25:00",
+    "about": "Hana on the bus home, joyful and proud after her supervisor said her new figure finally tells a story; a typed reminder about the broadband share sits between, then a short thought about calling her mother in Seoul. A happy session with a practical reminder among the feelings.",
+    "watch": "The broadband reminder (31.50 to Ishbel by Friday) is its own note in Home or Money and must not appear in the joy note. The joy note must keep her words (finally this is a story, happy crying, proud) and must not turn the wish to call her mother into a to-do or add analysis of her progress.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "I am on the bus home and I cannot stop smiling, I think people are looking at me. Today in the meeting Dr. McKenzie looked at my new figure for chapter 2 and said, finally this is a story. Three years, he never said anything like this. I went to the toilets after and I was almost crying, but happy crying. I am proud of myself and this is a strange feeling for me, I do not have it very often.",
+        "said": "I am on the bus home and I can not stop smiling, I think people are looking at me. Today in the meeting Dr Mackenzie looked at my new figure for chapter two and said, finally this is a story. Three years, he never said anything like this. I went to the toilets after and I was almost crying, but happy crying. I am proud of myself and this is a strange feeling for me, I do not have it very often.",
+        "folder": [
+          "Journal",
+          "Thesis"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 70,
+        "kind": "typed",
+        "text": "broadband - my share 31.50, ishbel wants it by fri. send tonight b4 i forget",
+        "folder": [
+          "Home",
+          "Money"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 110,
+        "kind": "voice",
+        "text": "I want to call my mother, but it is 4 in the morning in Seoul. Maybe tomorrow, she will not understand the figure, but she will understand that I am happy.",
+        "said": "I want to call my mother but it is four in the morning in Seoul. Maybe tomorrow. She will not understand the figure but she will understand that I am happy.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "proud"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Dr. McKenzie",
+          "Dr Mackenzie"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "chapter 2",
+          "chapter two"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "finally this is a story"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three years"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "happy crying"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "31.50",
+          "£31.50",
+          "thirty one pounds fifty"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Ishbel"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "fri",
+          "Friday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Seoul"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-007",
+    "group": "feelings",
+    "speaker": "leila",
+    "start": "2026-10-12T21:30:00",
+    "about": "Leila on Monday evening, furious after her director announced in the team meeting that a colleague keeps leading the campaign Leila built before maternity leave. Strong language, a long thought interrupted by the dryer, then a short admission that she will say nothing.",
+    "watch": "Anger must stay anger, with the reason she gave (the campaign given to Josie, learned from a calendar invite, the word disruption, 'because I was off having a baby'). A careless note writes 'concerns about role changes after leave', adds a to-do ('raise with Hugh') or turns the last thought into a plan; the swearing must not be sanitised away.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, so I'm still furious about this morning. Hugh stood up in the team meeting in front of everyone and said Josie is going to carry on leading the Berry Fizz relaunch, to avoid disruption, that was the word, disruption. I built that campaign. I wrote the brief, I spent eighteen months on it before Idris, and I came back three weeks ago and found out through a calendar invite, not from him. A calendar invite. Sorry, hang on, that's the dryer, it's fine. Where was I. And the worst part is Josie is lovely, which makes it impossible to be properly angry with her, so it all just sits there. I sat through the whole meeting nodding like a good girl with my face going hot and I said nothing at all. I'm so fucking sick of being grateful just to be allowed back. It's bullshit, it's complete bullshit, and I know exactly why they did it, because I was off having a baby.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 110,
+        "kind": "voice",
+        "text": "And tomorrow I'm not going to say a word to Hugh, I'll just do the budget spreadsheet like nothing happened. Which makes me angrier with myself than with him.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "furious"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Hugh"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Josie"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Berry Fizz"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "disruption"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighteen months"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "calendar invite"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "bullshit"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "having a baby"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "angrier with myself"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-008",
+    "group": "feelings",
+    "speaker": "tomas",
+    "start": "2026-11-05T00:20:00",
+    "about": "Tomas just after midnight, after a stream: shame at losing his temper on camera and swearing at a viewer who only tried to help; Ines's silent comfort; the viewer count at the end, typed. Strong language.",
+    "watch": "The shame is for what he did to the viewer (called him useless and told him to shut the fuck up) in front of three hundred and twelve people. A careless note says 'had a frustrating stream', drops the viewer and Ines's hand on his shoulder, or adds 'apologise and fix the crash' as a to-do.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, stream is finished, I am sitting in the dark in kitchen and I feel like an idiot. Lanternfall crashed on the third level, same crash for the fourth time this week, and I lost it live. I said fuck maybe thirty times, I told one guy in chat who was only trying to help that he is useless and to shut the fuck up, and Mira must time him out. Three hundred and twelve people were watching. I am so ashamed, really. This is not who I want to be on camera.",
+        "folder": [
+          "Journal",
+          "Stream"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "I'd heard everything through the wall. She came to the kitchen and just put her hand on my shoulder, nothing else, no words, and somehow this made it worse.",
+        "said": "Ines heard everything through the wall. She came to the kitchen and just put her hand on my shoulder, nothing else, no words, and somehow this made it worse.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 190,
+        "kind": "typed",
+        "text": "end of stream 190 viewers. somebody already clipped it, there is always somebody. will not look",
+        "folder": [
+          "Journal",
+          "Stream"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "ashamed"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Lanternfall"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourth time this week"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "shut the fuck up"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "useless"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three hundred and twelve",
+          "312"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Mira"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "hand on my shoulder"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "190",
+          "one hundred and ninety"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-009",
+    "group": "feelings",
+    "speaker": "grace",
+    "start": "2026-11-19T20:30:00",
+    "about": "Grace in the evening after choir practice: grief on what would have been her father's 74th birthday and the voicemail she has not told her husband she plays; a practical reminder about the children sits between, then a short thought back on her father. A practical reminder among feelings.",
+    "watch": "The Kids reminder (permission slip due Friday, orthodontist at three forty five) is its own note in Kids and must not be buried in the grief note. The grief note must not add comfort ('cherished memories') or turn the secret voicemail into 'talk to David'.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Note to self. Today would have been Daddy's seventy fourth birthday. He has been gone fourteen months. We ran Abide With Me at choir tonight, which was his favorite, and I had to stop in the middle of the second verse and pretend I was looking for the page. Nobody noticed except Miss Odette, who put her hand on my back and said nothing at all, which was exactly right. I still have his last voicemail on my phone. Forty one seconds. I have not told David that I play it, and I do not know why I have not.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "Separate item. Ella's field trip permission slip is due Friday morning, and Noah's orthodontist appointment is Tuesday at three forty five, so I need to leave the office by three fifteen that day.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 125,
+        "kind": "voice",
+        "text": "Seventy four. He would have said he did not want any fuss and then eaten two slices of the lemon cake anyway.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "seventy fourth",
+          "74th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourteen months",
+          "14 months"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Miss Odette"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "voicemail"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty one seconds",
+          "41 seconds"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "David"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Abide With Me"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "permission slip"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three forty five",
+          "3:45",
+          "3.45",
+          "quarter to four"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "lemon cake"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-010",
+    "group": "feelings",
+    "speaker": "elena",
+    "start": "2026-09-27T23:05:00",
+    "about": "Elena in bed on her birthday, lonely: tarta from the Polish shop, six years in Dublin with nobody to call on a Sunday night, a video call from Madrid that cut out after four minutes. One reflection in two thoughts, the second typed.",
+    "watch": "Loneliness must not be softened into 'a quiet birthday' or answered with a suggestion ('join a group'). The empty chair in the photo and the walk to the Liffey just to be around the people are the details a careless note drops.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So it is my birthday, thirty eight, and I am in bed at eleven with the laptop and a slice of tarta de Santiago from the Polish shop that tastes nothing like the real one. The messages came, mamá, Lucía, the group from Madrid, a gif with a cake. Six years in this city and I have nobody here to call on a Sunday night and say let's go for a drink. I did not say it to anybody, but this evening I walked to the Liffey just to be around the people.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 80,
+        "kind": "typed",
+        "text": "the madrid group did a video call for me at 9 and my wifi died after 4 minutes. 4 minutes!! they sent a pic of the table after, 11 people and 1 empty chair, they said its mine. looked at it for a long time",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "thirty eight",
+          "38"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "tarta de Santiago"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Polish shop"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Lucía",
+          "Lucia"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six years"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Liffey"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "video call"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "4 minutes",
+          "four minutes"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "11 people",
+          "eleven people"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "empty chair"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-011",
+    "group": "feelings",
+    "speaker": "priya",
+    "start": "2026-10-30T14:35:00",
+    "about": "Priya on an off-day afternoon, worried about failing her critical-care exam after a mock test of fifty six percent, more afraid of her colleagues' faces than of failing.",
+    "watch": "The worry must stay a worry with its figures (fifty six against a pass mark of sixty, the nineteenth of December, seven weeks) and the fear of the faces. A careless note converts it into a study plan or adds reassurance ('with nine years of experience she will be fine').",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Mock test result is out, 56%, pass mark is 60, exam is on the 19th of December, so 7 weeks only, and the ventilator modes section I am getting wrong every time, 9 years I am in the ICU and I am confusing things I do at the bedside daily, only on paper I go blank, what if I fail, everyone in the unit knows I am sitting for it, Sister Marcy already told the whole ward.",
+        "said": "Mock test result is out. Fifty six percent. Pass mark is sixty. Exam is on the nineteenth of December, so seven weeks only, and the ventilator modes section I am getting wrong every time. Nine years I am in the ICU and I am confusing things I do at the bedside daily, only on paper I go blank. What if I fail, everyone in the unit knows I am sitting for it, Sister Mercy already told the whole ward.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 70,
+        "kind": "voice",
+        "text": "I am more scared of the faces than the failing itself, Karthik says I am overthinking, but he is not the one sitting in the break room when everybody asks how is the preparation going.",
+        "said": "I am more scared of the faces than the failing itself. Karthik says I am overthinking, but he is not the one sitting in the break room when everybody asks how is the preparation going.",
+        "folder": [
+          "Journal",
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "fifty six percent",
+          "56 percent",
+          "56%"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "pass mark is 60",
+          "pass mark is sixty"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "nineteenth of December",
+          "19th of December",
+          "19 December"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "7 weeks",
+          "seven weeks"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "ventilator modes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "9 years",
+          "nine years"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Sister Marcy",
+          "Sister Mercy"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "scared of the faces"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "overthinking"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "break room"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-012",
+    "group": "feelings",
+    "speaker": "denise",
+    "start": "2026-11-15T21:05:00",
+    "about": "Denise on Sunday night, lonely: on Wednesday at two in the morning, with sick children and her husband away, she found nobody to call among her three hundred and eighty contacts. A long first thought and a short afterthought.",
+    "watch": "The reason must stay: she is the one who helps and never lets anyone help her, and Linda would have come but she could not press the name. A careless note adds advice ('reach out more', 'build a support network'), turns it into a to-do, or loses that she told nobody at school.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, so I can't stop thinking about Wednesday night. Marcus was in Cleveland for the conference, Ruby was throwing up every hour, Caleb had a fever on top of that, and around two in the morning I was sitting on the bathroom floor with a towel and I scrolled through my phone looking for someone I could call. I have like three hundred and eighty contacts. I run the block party and the PTA phone tree and the meal train and I know everybody's allergies and birthdays, and I could not find one person I felt I could wake up at two in the morning. Everybody is somebody I help. Nobody is somebody who helps me, and I know that's my own fault because I never let anyone. Linda would have come, I'm almost sure, but I couldn't make my thumb press her name. I called Marcus and of course he was asleep in the hotel, which is fair, and I just sat there with the phone in my hand and the little moon night light going. I felt so alone, in a house full of people who need me. And it's Sunday and it still hasn't gone.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 130,
+        "kind": "voice",
+        "text": "I did not tell anyone at school on Thursday either, I said it was a quiet week.",
+        "said": "I did not tell anyone at school on Thursday either. I said it was a quiet week.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "alone"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Cleveland"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "bathroom floor"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three hundred and eighty",
+          "380"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two in the morning",
+          "2 am"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "never let anyone"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Linda"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "night light"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Marcus"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "quiet week"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-013",
+    "group": "feelings",
+    "speaker": "arjun",
+    "start": "2026-11-18T13:40:00",
+    "about": "Arjun on the stairs outside his flat after learning he passed his fluid mechanics backlog exam with forty one out of a hundred: relief and emptiness, not joy.",
+    "watch": "Relief is not happiness: he says he is not even feeling happy, just empty, like a big stone removed. A careless note calls it 'celebrating' or 'pride', or drops the reason (without the pass there is no degree in May).",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Result is out, fluid mechanics backlog, I have passed. Forty one out of hundred only, pass mark is forty, but passed is passed. I am sitting on the stairs outside our flat and my hands are shaking, I did not even realise how tight I was holding everything since August. If it was failing again then no degree in May, simple as that.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 55,
+        "kind": "voice",
+        "text": "I am not even feeling happy exactly, just empty, like somebody removed one big stone from the chest. Not telling anybody for one hour, only sitting here.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "fluid mechanics"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty one out of hundred",
+          "41 out of 100",
+          "41/100"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "pass mark is forty"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "hands are shaking"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "since August"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "no degree in May"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "not even feeling happy"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "empty"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "big stone"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "one hour"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-014",
+    "group": "feelings",
+    "speaker": "hana",
+    "start": "2026-09-25T20:50:00",
+    "about": "Hana on Chuseok evening in Edinburgh: homesick for her family's table and her eighty six year old grandmother, a second reflection of guilt about being sharp with a first-year student, and the afterthought that she never called halmoni. Two Journal reflections, interleaved.",
+    "watch": "Homesickness for Chuseok and guilt about Oskar are two notes; the call to halmoni belongs to the homesick one. A careless note comforts ('it is natural to feel homesick'), excuses her ('he was only nervous') or turns the missed call into a to-do.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "It is Chuseok today and nobody here knows. At home my mother is making songpyeon with my aunt at the table and my brother is complaining about the sesame filling. I ate instant ramyeon at my desk. My grandmother is eighty six now and I think I have maybe only a few more Chuseok with her. This is the third year I miss it.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 70,
+        "kind": "voice",
+        "text": "And in tutorial today I was sharp with Oskar. He asked the same question about Hardy-Weinberg for the third time and I said, we did this already, in front of everybody. His face went red. He is only eighteen and very nervous, and I remember in my first year here I was too afraid to ask anything. I feel terrible about it.",
+        "folder": [
+          "Journal",
+          "Teaching"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 125,
+        "kind": "voice",
+        "text": "I did not even call halmoni. I told myself I will call after tutorial preparation, and now it is nearly five in the morning there, so Chuseok is already finished.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Chuseok"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "songpyeon"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "instant ramyeon"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighty six",
+          "86"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "miss it"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Oskar"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "third time"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "terrible"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "halmoni"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "nearly five in the morning"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fee-015",
+    "group": "feelings",
+    "speaker": "leila",
+    "start": "2026-11-22T20:45:00",
+    "about": "Leila on Sunday evening: grief when she nearly sent her late mother a photo of Idris in a new hat, and guilt about five days a week at nursery from tomorrow, interrupted by Reza and with an afterthought about hats. Two Journal reflections, interleaved.",
+    "watch": "Her mother and the nursery are two notes; the hat remark belongs to her mother. A careless note reassures ('Idris will be fine at nursery', 'her mum would have been proud'), drops the reason for five days (Reza's mum leaving for Leicester) or lets the hat drift into the nursery note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "I did the stupidest thing earlier. Idris was in the new green hat Reza's sister sent and he looked so ridiculous and lovely that I picked up my phone to send mum a picture. Typed her name and everything. It's two years in March and I still just do that. She never met him. She would have been absolutely unbearable about him, in the best way, she'd have knitted him about forty hats.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 70,
+        "kind": "voice",
+        "text": "And then tomorrow is the first Monday of five days at nursery. Until now it was four, Reza's mum had him on Fridays, and now she's off to Leicester to look after his auntie. So that's eight till half five, nine and a half hours, and he's only seven months. Sorry, hang on, Reza's asking about the bins. Right. I keep telling myself everyone does it, and then I picture his little face at the door and I feel sick.",
+        "folder": [
+          "Journal",
+          "Baby"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 150,
+        "kind": "voice",
+        "text": "She had a thing about hats. Used to say babies lose all their heat through the head.",
+        "folder": [
+          "Journal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "green hat"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "send mum a picture"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two years in March"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty hats"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "five days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Leicester"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "half five",
+          "5:30",
+          "5.30",
+          "five thirty"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine and a half hours",
+          "9.5 hours",
+          "9 and a half hours"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "seven months"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "feel sick"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

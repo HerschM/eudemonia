@@ -1,0 +1,23 @@
+{
+  "order": 105,
+  "section": "Payment",
+  "title": "What stays free for everyone",
+  "body": [
+    "The proposal is that these stay free, whatever anyone pays: capture, transcription, written notes, search, playback, reading and hand-editing notes, and folders."
+  ],
+  "options": [
+    {
+      "key": "agree",
+      "label": "Keep that whole list free",
+      "detail": "Capture, transcription, written notes, search, playback, reading and hand-editing notes, and folders."
+    },
+    {
+      "key": "change",
+      "label": "Change the list",
+      "detail": "Say what should be added or taken off in the comment."
+    }
+  ],
+  "recommended": "agree",
+  "added": "2026-12-08",
+  "status": "open"
+}

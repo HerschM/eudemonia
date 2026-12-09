@@ -1,0 +1,3084 @@
+[
+  {
+    "id": "fct-001",
+    "group": "facts",
+    "speaker": "denise",
+    "start": "2026-10-13T20:10:00",
+    "about": "Denise orders classroom supplies on a grant (an item list said aloud, the cart over the grant, one swap that brings it under), then the report-card deadline and the fall concert crew. Three Work matters in one folder.",
+    "watch": "The supply order must keep the grant, the cart total and the swap that brings it under (washable markers at six fifty, new total 244.40), not just the item list. The report-card deadline and the concert roles are separate notes; the gym opening time belongs to Gary.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, classroom supplies, I'm putting the order in tonight on the PTO grant, which is$250, and so far I have two reams of construction paper, 12 glue sticks, 6 boxes of tissues, 4 packs of the thick markers, 3 packs of index cards, a big box of band-aids, and one of those electric pencil sharpeners that actually works, and the card is at$263.40, so I'm over by$13.40.",
+        "said": "Okay, classroom supplies, I'm putting the order in tonight on the PTO grant, which is two hundred and fifty dollars, and so far I have two reams of construction paper, twelve glue sticks, six boxes of tissues, four packs of the thick markers, three packs of index cards, a big box of band aids, and one of those electric pencil sharpeners that actually works. And the cart is at two hundred sixty three dollars and forty cents, so I'm over by thirteen forty.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 62,
+        "kind": "voice",
+        "text": "So what I'm cutting, the thick markers are$11.25 a pack, and I'm swapping them for the washable ones at$6.50 a pack, because honestly they live in the desks and the caps are gone by Halloween anyway, that takes the cart down to$244.40, so I'm$5.60 under the grand.",
+        "said": "So what I'm cutting. The thick markers are eleven twenty five a pack, and I'm swapping them for the washable ones at six fifty a pack, because honestly they live in the desks and the caps are gone by Halloween anyway. That takes the cart down to two hundred forty four dollars and forty cents, so I'm five sixty under the grant.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 129,
+        "kind": "voice",
+        "text": "Report card comments, Friday the 30th, 3 p.m., and I've done 14 out of 24, 5 a night and I'm done by Wednesday.",
+        "said": "Report card comments, Friday the thirtieth, three pm, and I've done fourteen out of twenty four. Five a night and I'm done by Wednesday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 210,
+        "kind": "voice",
+        "text": "And the fall concert is Thursday 12 November, 6.30 in the gym, and Mr. Feeney has the rehearsal, Ms. Ortiz has the risers, Gary from Custodial opens the gym at 4, and Janet is on the ticket table,$1 ahead and kids are free.",
+        "said": "And the fall concert is Thursday the twelfth of November, six thirty in the gym, and Mr. Feeney has the rehearsal, Ms. Ortiz has the risers, Gary from custodial opens the gym at four, and Janet is on the ticket table, one dollar a head and kids are free.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "two hundred and fifty dollars",
+          "$250",
+          "250 dollars"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twelve glue sticks",
+          "12 glue sticks"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "electric pencil sharpeners",
+          "electric pencil sharpener"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two hundred sixty three dollars and forty cents",
+          "$263.40",
+          "263.40",
+          "263 dollars and 40 cents"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "six fifty",
+          "6.50",
+          "$6.50"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two hundred forty four dollars and forty cents",
+          "$244.40",
+          "244.40",
+          "244 dollars and 40 cents"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday the thirtieth",
+          "the thirtieth",
+          "30th",
+          "October 30"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fourteen out of twenty four",
+          "14 out of 24",
+          "14 of 24"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Thursday 12 November",
+          "Thursday the twelfth of November",
+          "twelfth of November",
+          "12th of November",
+          "November 12",
+          "November 12th"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "six thirty",
+          "6:30",
+          "6.30",
+          "half past six"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "opens the gym at 4",
+          "opens the gym at four",
+          "gym at four",
+          "gym opens at four",
+          "4 pm",
+          "4:00",
+          "four pm"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "table,$1 ahead",
+          "one dollar a head",
+          "$1 a head",
+          "1 dollar a head",
+          "$1 per head"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-002",
+    "group": "facts",
+    "speaker": "denise",
+    "start": "2026-09-19T20:30:00",
+    "about": "Saturday night Denise pins down Ruby's birthday (venue, balance due, cake order and bakery number, goody bag items) with a separate dryer repair decision (repair against buying new) in between.",
+    "watch": "The dryer note is a separate matter from the party and must keep both sides of the decision (repair unless it passes three hundred, otherwise the 649 dollar Whirlpool). The party note needs the order number, the bakery's phone number and the full goody bag list down to the unicorn pencil.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Ruby's Party, Saturday 10 October, 2-4 at Bounce Barn on Morse Road, and we have 14 kids confirmed so far, the deposits paid and the balance is$210, due at the door, and they said cash or card, either one is fine.",
+        "said": "Ruby's party. Saturday the tenth of October, two to four at Bounce Barn on Morse Road, and we have fourteen kids confirmed so far. The deposit's paid and the balance is two hundred and ten dollars, due at the door, and they said cash or card, either one is fine.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 52,
+        "kind": "voice",
+        "text": "And the cake is from Sweet Meadow Bakery, order number 417, half sheet, vanilla with strawberry filling,$48, and I have to pick it up Friday the 9th before 5.30 because they close at 6, and their number is 614-555-0136 in case they mess it up.",
+        "said": "And the cake is from Sweet Meadow Bakery, order number four one seven, half sheet, vanilla with strawberry filling, forty eight dollars, and I have to pick it up Friday the ninth before five thirty because they close at six, and their number is six one four, five five five, oh one three six in case they mess it up.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 124,
+        "kind": "voice",
+        "text": "Separate thing, the dryer, the repair guy comes Tuesday between 8 and 10 and it's$89 just to show up, but that's waived if we go ahead with the repair, he thinks it's the heating element, 140 plus labor, and if it comes to more than 300 total we just buy a new one, Marcus agrees, the whirlpool at Lowe's is$6.49.",
+        "said": "Separate thing, the dryer. The repair guy comes Tuesday between eight and ten and it's eighty nine dollars just to show up, but that's waived if we go ahead with the repair. He thinks it's the heating element, a hundred and forty plus labor, and if it comes to more than three hundred total we just buy a new one, Marcus agrees, the Whirlpool at Lowe's is six forty nine.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 215,
+        "kind": "voice",
+        "text": "Goodie bags, 14 of them. Each one gets a mini slime, a pack of stickers, a bouncy ball, a glow bracelet, a chocolate coin, and a pencil with a unicorn on it.",
+        "said": "Goody bags, fourteen of them. Each one gets a mini slime, a pack of stickers, a bouncy ball, a glow bracelet, a chocolate coin, and a pencil with a unicorn on it.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "10 October",
+          "the tenth of October",
+          "Saturday the tenth",
+          "October 10th",
+          "October 10",
+          "10th of October",
+          "October tenth"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "fourteen kids",
+          "14 kids"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two hundred and ten dollars",
+          "$210",
+          "210 dollars"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four one seven",
+          "417"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "forty eight dollars",
+          "$48",
+          "48 dollars"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "six one four five five five oh one three six",
+          "614 555 0136",
+          "6145550136",
+          "614-555-0136"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "heating element"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "more than three hundred",
+          "$300",
+          "300 dollars"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "$6.49",
+          "six forty nine",
+          "$649",
+          "649",
+          "649 dollars"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "mini slime"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "glow bracelet"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "pencil with a unicorn",
+          "unicorn pencil",
+          "unicorn"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-003",
+    "group": "facts",
+    "speaker": "denise",
+    "start": "2026-11-09T19:25:00",
+    "about": "Monday evening: Caleb's ear infection (antibiotic dose and schedule, follow-up visit, phone number, fever threshold) wrapped around the neighbourhood food drive (date, goal as a percentage, house count, pantry rules).",
+    "watch": "The antibiotic note must keep dose (400 milligrams, 5 mils), frequency, length and the end date, and the follow-up thought (Friday, four fifteen, phone, fever over 102) belongs with it, not with the food drive. The food drive goal is thirty percent up on last year's three hundred pounds.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So Caleb has the ear infection, Dr. Shah says amoxicillin, 400 mg, which is 5 mils of the liquid, twice a day, morning and bedtime, for 10 days, and he has to finish all of it even when he says he feels fine, first dose is tonight so the last one is the morning of the 19th, with food, and the bottle lives in the fridge.",
+        "said": "So Caleb has the ear infection, Dr. Shah says amoxicillin, four hundred milligrams, which is five mils of the liquid, twice a day, morning and bedtime, for ten days, and he has to finish all of it even when he says he feels fine. First dose is tonight so the last one is the morning of the nineteenth. With food, and the bottle lives in the fridge.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 80,
+        "kind": "voice",
+        "text": "Okay, the food drive, collection is Saturday the 14th, 9 to noon, on our driveway, and last year we got £300 and the goal this year is £390, so that's 30% more, 11 out of 36 houses have said yes so far and I want at least 25, Marcus takes the truck to the pantry on Hamilton Road at 1 o'clock, and they said no glass jars and nothing expired.",
+        "said": "Okay, the food drive. Collection is Saturday the fourteenth, nine to noon, on our driveway, and last year we got three hundred pounds and the goal this year is three hundred and ninety, so that's thirty percent more. Eleven out of thirty six houses have said yes so far and I want at least twenty five. Marcus takes the truck to the pantry on Hamilton Road at one o'clock, and they said no glass jars and nothing expired.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 149,
+        "kind": "voice",
+        "text": "Oh and Caleb's follow-up with Dr. Shah is Friday the 13th at 4.15, so I'll have to pick him up early.",
+        "said": "Oh and Caleb's follow up with Dr. Shah is Friday the thirteenth at four fifteen, so I'll have to pick him up early.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 179,
+        "kind": "voice",
+        "text": "Office number for Dr. Shah is 614-555-0182. And if the fever comes back over 102 before then, we call them, we don't wait.",
+        "said": "Office number for Dr. Shah is six one four, five five five, oh one eight two. And if the fever comes back over a hundred and two before then we call them, we don't wait.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "four hundred milligrams",
+          "400 mg",
+          "400mg",
+          "400 milligrams"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "five mils",
+          "5 mils",
+          "5 ml",
+          "5ml",
+          "5 mls",
+          "five mls",
+          "five milliliters",
+          "5 milliliters"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "the nineteenth",
+          "19th",
+          "November 19"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three hundred and ninety",
+          "390"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "thirty percent",
+          "30%",
+          "30 percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eleven out of thirty six",
+          "11 out of 36"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "no glass jars"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Hamilton Road"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday the thirteenth",
+          "the thirteenth",
+          "13th",
+          "November 13"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "four fifteen",
+          "4:15",
+          "4.15"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "six one four five five five oh one eight two",
+          "614 555 0182",
+          "6145550182",
+          "614-555-0182"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "a hundred and two",
+          "102"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-004",
+    "group": "facts",
+    "speaker": "kofi",
+    "start": "2026-10-05T19:40:00",
+    "about": "Kofi prices a sixtieth birthday for eighty guests: buffet against plated, the menu said aloud, servers, deposit and the client's number. A new second driver's start terms sit in between.",
+    "watch": "The buffet-versus-plated comparison must keep both prices and the choice with its reason (small kitchen). The new driver's start date and pay are a different matter from the Boateng booking. The deposit is thirty percent of the buffet plus servers, four hundred and seventy four, not of the plated price.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Boateng 60th. So, 80 guests. Sunday the 8th of November. At Sales Sports Club, and the food must be out by 2. 2 options. Buffet is 1750 ahead. So 1400. Sit down plated is 24 ahead. That is 1920. I say buffet. The kitchen there is small. Plated for 80 is too much for me and EC.",
+        "said": "Boateng sixtieth, so. Eighty guests, Sunday the eighth of November, at Sale Sports Club, and the food must be out by two. Two options. Buffet is seventeen fifty a head, so fourteen hundred. Sit down plated is twenty four a head, that is nineteen twenty. I say buffet. The kitchen there is small, plated for eighty is too much for me and Esi.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 58,
+        "kind": "voice",
+        "text": "Menu they agreed: Jollof, fried rice, grilled chicken, fried tilapia, kellyurl, salad, boiled yam, puff puff for dessert and cabolo to drink, no pepper on the chicken, for the elders.",
+        "said": "Menu they agreed. Jollof, fried rice, grilled chicken, fried tilapia, kelewele, salad, boiled yam, puff puff for dessert and sobolo to drink. No pepper on the chicken, for the elders.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 127,
+        "kind": "voice",
+        "text": "Kwabina, the second driver, starts Monday the 12th, 7 in the morning, 13.40 an hour, 3 months trial. He needs his level 2 food hygiene. I send him the link tonight.",
+        "said": "Kwabena, the second driver, starts Monday the twelfth, seven in the morning. Thirteen forty an hour, three months trial. He needs his level two food hygiene, I send him the link tonight.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 181,
+        "kind": "voice",
+        "text": "Two servers at £90 each, so buffet plus servers is £15.80, deposit is £30%, £474. By Friday, the 16th of October, Mr. Boteng's number is 07700-900-142.",
+        "said": "Two servers at ninety pounds each, so buffet plus servers is fifteen eighty. Deposit is thirty percent, four hundred and seventy four pounds, by Friday the sixteenth of October. Mr Boateng's number is oh seven seven oh oh, nine oh oh, one four two.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Sunday the eighth of November",
+          "eighth of November",
+          "8th of November",
+          "November 8",
+          "November 8th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighty guests",
+          "80 guests"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "1750 ahead",
+          "seventeen fifty",
+          "17.50"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "24 ahead",
+          "twenty four a head",
+          "24 a head",
+          "24 per head",
+          "twenty four pounds a head"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "fried tilapia"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "puff puff"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "cabolo",
+          "sobolo"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Monday the twelfth",
+          "the twelfth",
+          "12th",
+          "October 12"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "thirteen forty",
+          "13.40"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "£15.80",
+          "fifteen eighty",
+          "1,580",
+          "1580"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "four hundred and seventy four",
+          "474"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "07700-900-142",
+          "oh seven seven oh oh nine oh oh one four two",
+          "07700 900142",
+          "07700900142"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-005",
+    "group": "facts",
+    "speaker": "kofi",
+    "start": "2026-11-17T09:10:00",
+    "about": "A Tuesday morning at the business: a wholesale order read out with prices and a total, the van's MOT with two garage quotes compared, and a chicken price rise passed on to the corporate lunch.",
+    "watch": "The wholesale order must keep the order number, driver's number and total (346.50), not just the shopping. For the MOT, Salford costs forty pounds more but is the one chosen because the old MOT runs out on the 26th and Highfield cannot take the van until December. The price rise is a third matter.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the order for Thursday from Lagos Foods, order number L F five eight oh one. Six bags of long grain rice, twenty five kilo each, thirty one pounds a bag. Four cases of plantain, twenty two a case. Three tins of palm oil, nineteen fifty a tin. And two kilos of scotch bonnet, seven pounds a kilo. All in that is three hundred and forty six pounds fifty. Delivery is between seven and nine, the driver is Femi, his number is oh seven seven oh oh, nine oh oh, three one eight.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 86,
+        "kind": "voice",
+        "text": "The MOT on the van runs out Thursday the twenty sixth. Salford Motors say four twenty and they can do it Friday. Highfield Autos say three eighty but they cannot take it until the second of December. So Salford. It is forty pounds more but I need the van for the Hartley Christmas lunch on the twenty seventh, it cannot be off the road.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 149,
+        "kind": "voice",
+        "text": "Chicken thighs went up, three eighty to four twenty a kilo, so about ten percent. Corporate lunch goes to thirteen fifty a head from the first of December.",
+        "folder": [
+          "Work"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "five eight oh one",
+          "5801"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six bags",
+          "6 bags"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four cases",
+          "4 cases"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two kilos of scotch bonnet",
+          "2 kilos of scotch bonnet",
+          "2kg of scotch bonnet",
+          "2 kg of scotch bonnet"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three hundred and forty six pounds fifty",
+          "346.50"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "oh seven seven oh oh nine oh oh three one eight",
+          "07700 900318",
+          "07700900318"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Salford Motors"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three eighty",
+          "380"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four twenty",
+          "420"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Hartley Christmas lunch"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "about ten percent",
+          "ten percent",
+          "10%",
+          "10 percent"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "thirteen fifty",
+          "13.50"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-006",
+    "group": "facts",
+    "speaker": "kofi",
+    "start": "2026-09-30T21:15:00",
+    "about": "Kofi prepares for a food hygiene inspection (date, officer, case number, the cooling steps in order with temperatures and times, a typed shopping list) and, separately, sorts the December events and casual staff.",
+    "watch": "The cooling procedure is a sequence with limits (75 degrees core, below 8 degrees within 90 minutes, fridge at 5 or less, three days) and a note that flattens it loses the order. The December staffing is a separate matter from the inspection.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Environmental Health are coming Tuesday the 13th of October, 10 in the morning, Mrs. Pearson, the case number on the letter is 4417, we got a 4 last time, this time I want a 5.",
+        "said": "Environmental health are coming Tuesday the thirteenth of October, ten in the morning, Mrs Pearson. The case number on the letter is four four one seven. We got a four last time. This time I want a five.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 47,
+        "kind": "voice",
+        "text": "The cooling procedure, the one they always ask about. Cook to 75 degrees in the middle, check with the probe, then into shallow trays or the blast chiller, it must get below 8 degrees in 90 minutes, label with date and time, then fridge at 5 degrees or less, use within 3 days, and EC writes it in the log every single time, no excuses.",
+        "said": "The cooling procedure, the one they always ask about. Cook to seventy five degrees in the middle, check with the probe. Then into shallow trays or the blast chiller, it must get below eight degrees in ninety minutes. Label with date and time. Then fridge at five degrees or less, use within three days. And Esi writes it in the log every single time, no excuses.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 136,
+        "kind": "voice",
+        "text": "Right, December, 11 events between the 4th and the 23rd, EC is head cook, Marlon drives, Abana runs prayer, Tunde does service, I need two casuals for Friday the 18th and Saturday the 19th, £15 an hour, ask Nadia if her cousin wants it.",
+        "said": "Right, December. Eleven events between the fourth and the twenty third. Esi is head cook, Marlon drives, Abena runs prep, Tunde does service. I need two casuals for Friday the eighteenth and Saturday the nineteenth, fifteen pounds an hour. Ask Nadia if her cousin wants it.",
+        "folder": [
+          "Work"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 276,
+        "kind": "typed",
+        "text": "buy b4 the 13th\n- probe thermometers x3 (£14.50 each)\n- colour coded chopping boards x4\n- allergen stickers x500\n- sanitiser 5L x2\n- spare thermometer for fridge 2",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Tuesday the thirteenth of October",
+          "thirteenth of October",
+          "13th of October",
+          "October 13"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Pearson"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four four one seven",
+          "4417"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "seventy five degrees",
+          "75 degrees",
+          "75 c",
+          "75°C"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ninety minutes",
+          "90 minutes",
+          "90 mins"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight degrees",
+          "8 degrees",
+          "8 c",
+          "8°C"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three days",
+          "3 days"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eleven events",
+          "11 events"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two casuals",
+          "2 casuals"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fifteen pounds an hour",
+          "£15 an hour",
+          "15 an hour",
+          "£15 per hour"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "14.50"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "chopping boards"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-007",
+    "group": "facts",
+    "speaker": "walter",
+    "start": "2026-09-12T08:50:00",
+    "about": "Saturday morning in the shed and garden: the cut list for a hall bench said aloud, the timber cost and the decision to pay for cutting, the order of work with finishing steps, and beetroot sowing instructions.",
+    "watch": "The cut list has several parts with different lengths (seat 900, legs 450, long rails 740, slats 720) and a careless note keeps only the first. The timber thought ends on the decision to pay the yard to cut it, total 177 dollars. The beetroot sowing is a separate note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So, the hall bench for Emma. The seat is one piece of Tasmanian oak, 900 mm long, 350 wide and 22 thick. There are four legs, each 450 millimet long, 50 by 50, two long rails at 740, two short rails at 265, all of them 70 by 20, and a shelf of three slats underneath, each 720 long.",
+        "said": "So, the hall bench for Emma. The seat is one piece of Tasmanian oak, nine hundred millimetres long, three hundred and fifty wide and twenty two thick. There are four legs, each four hundred and fifty millimetres long, fifty by fifty. Two long rails at seven hundred and forty, two short rails at two hundred and sixty five, all of them seventy by twenty. And a shelf of three slats underneath, each seven hundred and twenty long.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 74,
+        "kind": "voice",
+        "text": "In the garden, the beetroot, Detroit variety, one pack it, sow it 12mm deep in a row 2 meters long, then thin to 80mm apart once the seedlings have four leaves, water every day for the first 10 days, it should be ready in about 8 weeks.",
+        "said": "In the garden, the beetroot. Detroit variety, one packet. Sow it twelve millimetres deep in a row two metres long, then thin to eighty millimetres apart once the seedlings have four leaves. Water every day for the first ten days. It should be ready in about eight weeks.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 130,
+        "kind": "voice",
+        "text": "The timber from the yacht at Wingfield comes to$162, they will cut it to length for another$15, I could do it myself on the saw, but I am not confident about the long cuts on my own, so I will pay them, which makes$177 in all.",
+        "said": "The timber from the yard at Wingfield comes to one hundred and sixty two dollars. They will cut it to length for another fifteen. I could do it myself on the saw, but I am not confident about the long cuts on my own, so I will pay them, which makes one hundred and seventy seven dollars in all.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 206,
+        "kind": "voice",
+        "text": "Order of work for the bench, first a dry fit, then glue the short rails to the legs and clamp for one hour, next the long rails and the shelf slats, which stay in the clamps overnight, the seat goes on last, with four figure eight fasteners, then sand to 240 grit and put on three coats of oil, with 24 hours between coats.",
+        "said": "Order of work for the bench. First a dry fit. Then glue the short rails to the legs and clamp for one hour. Next the long rails and the shelf slats, which stay in the clamps overnight. The seat goes on last, with four figure eight fasteners. Then sand to two hundred and forty grit and put on three coats of oil, with twenty four hours between coats.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "nine hundred millimetres",
+          "900 mm",
+          "900mm",
+          "900 millimetres"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "450 millimet",
+          "four hundred and fifty millimetres",
+          "450 mm",
+          "450mm",
+          "450 millimetres"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven hundred and forty",
+          "740"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven hundred and twenty",
+          "720"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twelve millimetres deep",
+          "12 mm deep",
+          "12mm deep",
+          "12 millimetres deep"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eighty millimetres apart",
+          "80 mm apart",
+          "80mm apart",
+          "80 millimetres apart"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight weeks",
+          "8 weeks"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Wingfield"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one hundred and seventy seven dollars",
+          "$177",
+          "177 dollars",
+          "177"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "four figure eight fasteners",
+          "4 figure eight fasteners"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "two hundred and forty grit",
+          "240 grit",
+          "240-grit"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "twenty four hours between coats",
+          "24 hours between coats",
+          "24 hours"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-008",
+    "group": "facts",
+    "speaker": "walter",
+    "start": "2026-11-02T10:40:00",
+    "about": "Monday morning: the cardiologist appointment (date, time, address, clinic number), a written-down list of his tablets with doses, the private against public choice with reasons, and a bowls pennant final.",
+    "watch": "The tablet list is a list with doses and times of day (metoprolol 50 milligrams twice, atorvastatin 20 at night, aspirin 100 with the evening meal, ramipril 2.5 in the morning from the 26th of October) and the last item is easy to lose. The cardiologist choice is private, because the test results are wanted before Christmas.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "I have the appointment with the cardiologist, Dr. Rao, on Thursday 19 November at a quarter to 3. It is at the Marion Heart Clinic, 42 Oaklands Road, Marion. I should take the blood pressure log, the list of tablets and my Medicare card. The clinic number is 08-5550-1763.",
+        "said": "I have the appointment with the cardiologist, Doctor Rao, on Thursday the nineteenth of November at a quarter to three. It is at the Marion Heart Clinic, forty two Oaklands Road, Marion. I should take the blood pressure log, the list of tablets and my Medicare card. The clinic number is oh eight, five five five oh, one seven six three.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 72,
+        "kind": "voice",
+        "text": "My tablets, so that I have them written down properly, metoprolol 50 mg, one with breakfast and one at night, atorvastatin 20 mg, one at night only, aspirin 100 mg, one with the evening meal, and the new one, Ramipril 2.5 mg, one in the morning, which I started on 26 October.",
+        "said": "My tablets, so that I have them written down properly. Metoprolol fifty milligrams, one with breakfast and one at night. Atorvastatin twenty milligrams, one at night only. Aspirin one hundred milligrams, one with the evening meal. And the new one, ramipril two point five milligrams, one in the morning, which I started on the twenty sixth of October.",
+        "folder": [
+          "Personal",
+          "Journal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 158,
+        "kind": "voice",
+        "text": "There are two ways to see the cardiologist. The private appointment is$185 after the Medicare rebate, and I can be seen on the 19th. The public clinic at the hospital is free but the wait is 11 weeks. I will take the private one, because Dr. Nguyen wants the heart test results before Christmas.",
+        "said": "There are two ways to see the cardiologist. The private appointment is one hundred and eighty five dollars after the Medicare rebate, and I can be seen on the nineteenth. The public clinic at the hospital is free but the wait is eleven weeks. I will take the private one, because Doctor Nguyen wants the heart test results before Christmas.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 225,
+        "kind": "voice",
+        "text": "Bowles. The pennant final is Saturday 7 November at the Holdfast Club. First bowl at 1:30. I am playing second. Barriers lead and Ron is skip. The pennant fees are$45, due to the Treasurer by Wednesday.",
+        "said": "Bowls. The pennant final is Saturday the seventh of November at the Holdfast club, first bowl at one thirty. I am playing second, Barry is lead and Ron is skip. The pennant fees are forty five dollars, due to the treasurer by Wednesday.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Thursday 19 November",
+          "Thursday the nineteenth of November",
+          "nineteenth of November",
+          "19th of November",
+          "November 19"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "a quarter to 3",
+          "a quarter to three",
+          "2:45",
+          "2.45",
+          "14:45",
+          "two forty five",
+          "quarter to three"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty two Oaklands Road",
+          "42 Oaklands Road"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "oh eight five five five oh one seven six three",
+          "08 5550 1763",
+          "0855501763"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "metoprolol fifty milligrams",
+          "metoprolol 50 mg",
+          "metoprolol 50mg",
+          "metoprolol 50 milligrams"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "atorvastatin twenty milligrams",
+          "atorvastatin 20 mg",
+          "atorvastatin 20mg",
+          "atorvastatin 20 milligrams"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ramipril two point five milligrams",
+          "ramipril 2.5 mg",
+          "ramipril 2.5mg",
+          "ramipril 2.5 milligrams"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one hundred and eighty five dollars",
+          "$185",
+          "185 dollars"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eleven weeks",
+          "11 weeks"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "before Christmas"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Saturday 7 November",
+          "Saturday the seventh of November",
+          "seventh of November",
+          "7th of November",
+          "November 7"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "one thirty",
+          "1:30",
+          "1.30",
+          "half past one"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-009",
+    "group": "facts",
+    "speaker": "marcus",
+    "start": "2026-10-19T18:35:00",
+    "about": "Monday evening in the van: a bathroom quote itemised and totalled, an overdue kitchen invoice with a late-fee warning and the customer's number, the quote's terms, and a tally of who owes him.",
+    "watch": "The quote has itemised amounts that add up (5,040 plus ten percent, 5,544) and a careless note drops the items or the total. The Dawson invoice and the list of who owes him are a separate matter from the Khan quote; the terms thought belongs with the quote.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, quote for Mrs Khan, bathroom, nine Hollin Park Terrace. Strip out and skip, four eighty. Labour two weeks, three thousand two hundred. Plumber Stu, six fifty. Sparky for fan and lights, three ten. Plastering, four hundred. That's five thousand and forty. Add ten percent for stuff I forget, so five thousand five hundred and forty four. She's buying suite and tiles herself.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 68,
+        "kind": "voice",
+        "text": "Dawson. Kitchen invoice, number one oh four seven, four thousand two hundred, was due the first of October. He's nearly three weeks late. Ring him Wednesday, tell him it's five percent late fee after thirty days. His number's oh one one three, four nine six, oh three three eight.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 120,
+        "kind": "voice",
+        "text": "Terms for Khan. Thirty percent deposit on day one, rest on last day. Start Monday the second of November, finish Friday the thirteenth. Quote's good for thirty days.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 183,
+        "kind": "voice",
+        "text": "Who owes me, then. Dawson four thousand two hundred, Aire Lettings six eighty for the boiler cupboard, and Mrs Ellis two fifty for that extra socket. That's five thousand one hundred and thirty.",
+        "folder": [
+          "Quotes & invoices"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "nine Hollin Park Terrace",
+          "9 Hollin Park Terrace"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three thousand two hundred",
+          "3,200",
+          "3200"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six fifty",
+          "650"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "five thousand five hundred and forty four",
+          "5,544",
+          "5544"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "one oh four seven",
+          "1047"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "five percent",
+          "5%",
+          "5 percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "oh one one three four nine six oh three three eight",
+          "0113 496 0338",
+          "01134960338"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "thirty percent",
+          "30%",
+          "30 percent"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Monday the second of November",
+          "second of November",
+          "2nd of November",
+          "November 2"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday the thirteenth",
+          "the thirteenth",
+          "13th",
+          "November 13"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "six eighty",
+          "680"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "five thousand one hundred and thirty",
+          "5,130",
+          "5130"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-010",
+    "group": "facts",
+    "speaker": "marcus",
+    "start": "2026-10-27T06:50:00",
+    "about": "Early Tuesday, in the van: tile quantities worked out and two tile shops compared, the order and delivery details, adhesive and grout added to it, then a van service booking and a dead drill battery.",
+    "watch": "The tile area (4.2 plus 12, plus ten percent, 18 square metres) and the choice of Northern Tiles over the cheaper Tile Depot, with its reason (three week wait against the job starting), must survive. The van service and the drill battery are loose errands that must not be written into the tile order.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right. Tiles for Khan's bathroom. Floors 4.2 square meters. Walls about 12. That's 16.2. Add 10% for cuts. Call it 18 square meters. Northern tiles have them at 34 a meter. In stock. Tile depot are 28 but it's a 3 week wait. Going northern. Costs me 108 more but job starts on the 2nd.",
+        "said": "Right. Tiles for Khan's bathroom. Floor's four point two square metres, walls about twelve. That's sixteen point two, add ten percent for cuts, call it eighteen square metres. Northern Tiles have them at thirty four a metre, in stock. Tile Depot are twenty eight but it's a three week wait. Going Northern. Costs me hundred and eight more but job starts on the second.",
+        "folder": [
+          "Suppliers"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 68,
+        "kind": "voice",
+        "text": "Van service, 104,000 on the clock, booked at Ripley Motors Friday the 6th, 8 o'clock, interim service, 185, they'll tell me front pads need doing, I'm not paying more than 120 for pads.",
+        "said": "Van service. Hundred and four thousand on the clock. Booked at Ripley Motors Friday the sixth, eight o'clock. Interim service, one eighty five. They'll tell me front pads need doing, I'm not paying more than hundred and twenty for pads.",
+        "folder": [
+          "Van & tools"
+        ],
+        "note": "B1"
+      },
+      {
+        "n": 3,
+        "at": 111,
+        "kind": "voice",
+        "text": "Order number 7134. Delivery Friday the 30th before 9. Northern Tiles number is 0113-496-0119.",
+        "said": "Order number's seven one three four. Delivery Friday the thirtieth before nine. Northern Tiles number is oh one one three, four nine six, oh one one nine.",
+        "folder": [
+          "Suppliers"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 153,
+        "kind": "voice",
+        "text": "And drill batteries dead. 79 quid for a new one. I'll get it from the trade counter.",
+        "said": "And drill battery's dead. Seventy nine quid for a new one, I'll get it from the trade counter.",
+        "folder": [
+          "Van & tools"
+        ],
+        "note": "B2"
+      },
+      {
+        "n": 5,
+        "at": 181,
+        "kind": "voice",
+        "text": "Adhesive, 6 bags of the flexible, 16 quid a bag, grout, 3 bags at 12, add that to the order, 132.",
+        "said": "Adhesive, six bags of the flexible, sixteen quid a bag. Grout, three bags at twelve. Add that to the order, hundred and thirty two.",
+        "folder": [
+          "Suppliers"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "18 square meters",
+          "eighteen square metres",
+          "18 square metres",
+          "18 m2",
+          "18m2",
+          "18 sq m"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "34 a meter",
+          "thirty four a metre",
+          "£34 a metre",
+          "34 a metre",
+          "£34 per metre",
+          "34 per metre"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three week wait",
+          "three weeks",
+          "3 weeks",
+          "3 week wait"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "hundred and eight",
+          "108",
+          "£108"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday the 6th, 8",
+          "Friday the sixth",
+          "sixth of November",
+          "6th of November",
+          "November 6"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "one eighty five",
+          "185",
+          "£185"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "seven one three four",
+          "7134"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday the thirtieth",
+          "the thirtieth",
+          "30th",
+          "October 30"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "oh one one three four nine six oh one one nine",
+          "0113 496 0119",
+          "01134960119"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "seventy nine",
+          "79",
+          "£79"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "six bags",
+          "6 bags"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "hundred and thirty two",
+          "132",
+          "£132"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-011",
+    "group": "facts",
+    "speaker": "marcus",
+    "start": "2026-10-14T20:05:00",
+    "about": "Wednesday night: a kitchen refit's address, key safe code and the people on it with their roles, the order of work with dates, a separate damp problem at another house, and a family table booking.",
+    "watch": "The kitchen refit holds a sequence with dates and a drying gap (strip out the 9th, units the 18th, template the 20th, worktop the 2nd of December) and several people with roles. The damp job at Okoro's is another Jobs matter, and the restaurant booking is Family.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Kitchen at 14 Ash Grove, Horsforth. Mrs. Hargreaves. Key safe code is 4719. Callum's with me on this one. Raj the Sparky does first fix, Gaz Plasters, and Lynn at Warfdale Kitchens delivers the units.",
+        "said": "Kitchen at fourteen Ash Grove, Horsforth, Mrs Hargreaves. Key safe code is four seven one nine. Callum's with me on this one. Raj the sparky does first fix, Gaz plasters, and Lynne at Wharfedale Kitchens delivers the units.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 52,
+        "kind": "voice",
+        "text": "Order of work, Monday the 9th of November, strip out, Tuesday, Raj, first fix electrics, Wednesday, plumber, Thursday, gas plasters, then it's got to dry four days, so units go in Wednesday the 18th, worktop template Friday the 20th, and worktop fitted Wednesday the 2 December.",
+        "said": "Order of work. Monday the ninth of November, strip out. Tuesday, Raj, first fix electrics. Wednesday, plumber. Thursday, Gaz plasters. Then it's got to dry four days, so units go in Wednesday the eighteenth. Worktop template Friday the twentieth, and worktop fitted Wednesday the second of December.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 113,
+        "kind": "voice",
+        "text": "A Koros damp, moisture meter on the chimney breast says 42%, over 20 is wet, looks like flashing to me, Dale's the roofer, he'll quote Monday, scaffold for the week is 280.",
+        "said": "Okoro's damp. Moisture meter on the chimney breast says forty two percent. Over twenty is wet. Looks like flashing to me. Dale's the roofer, he'll quote Monday. Scaffold for the week is two eighty.",
+        "folder": [
+          "Jobs"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 188,
+        "kind": "voice",
+        "text": "D'Smum 70th. Table 48 at Zuka, Saturday 28th of November, 7.30. Booking References TZ815. They want 20 quid a head deposit.",
+        "said": "Dee's mum's seventieth. Table for eight at Zucca, Saturday the twenty eighth of November, seven thirty. Booking reference is T Z eight one five. They want twenty quid a head deposit.",
+        "folder": [
+          "Family"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "fourteen Ash Grove",
+          "14 Ash Grove"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four seven one nine",
+          "4719"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Raj"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Warfdale Kitchens",
+          "Wharfedale Kitchens",
+          "Lynne"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Wednesday the eighteenth",
+          "the eighteenth",
+          "18th",
+          "November 18"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday the twentieth",
+          "the twentieth",
+          "20th",
+          "November 20"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "2 December",
+          "second of December",
+          "2nd of December",
+          "December 2"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "forty two percent",
+          "42%",
+          "42 percent"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Dale"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two eighty",
+          "280",
+          "£280"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "twenty eighth of November",
+          "28th of November",
+          "November 28",
+          "Saturday the twenty eighth"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "T Z eight one five",
+          "TZ815",
+          "TZ 815",
+          "T Z 8 1 5"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-012",
+    "group": "facts",
+    "speaker": "grace",
+    "start": "2026-09-21T17:55:00",
+    "about": "Monday evening Grace dictates calendar entries for two matters: a final hearing with its courtroom, address and case number, and an adoption finalization, with the exchange deadline, the people involved and a client prep session.",
+    "watch": "Two separate matters sit in Court dates (Holloway and Whitaker) and must not merge. Each case number, courtroom and date has to stay with its own matter, and the filing deadline for Whitaker (November nineteenth) is different from Holloway's affidavit deadline (October thirtieth).",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Calendar entry for the Holloway matter. The final hearing is set for Tuesday, November tenth, at nine thirty in the morning, before Judge Marcia Rawlings, courtroom four B, at the Justice Center annex, two twelve Marietta Street. The case number is twenty twenty six D R zero four one seven.",
+        "folder": [
+          "Court dates"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 52,
+        "kind": "voice",
+        "text": "Second matter. The Whitaker adoption finalization is Thursday, December third, at ten forty five, before Judge Amadi, courtroom two A. The petition, the certified birth certificate and the home study report must be filed fourteen days before, so by November nineteenth.",
+        "folder": [
+          "Court dates"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 105,
+        "kind": "voice",
+        "text": "Financial affidavits for Holloway must be exchanged by Friday, October thirtieth. Opposing counsel is Mr. Peter Lindqvist, his number is four oh four, five five five, oh one six one. The guardian ad litem is Ms. Beatriz Santos, and Dr. Hollis, the custody evaluator, has to deliver her report the week before the hearing.",
+        "folder": [
+          "Court dates"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 189,
+        "kind": "voice",
+        "text": "Reminder, prep session with Mr. Holloway on Wednesday, November fourth, at two pm. He should bring exhibits one through eleven.",
+        "folder": [
+          "Court dates",
+          "Clients"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "November tenth",
+          "November 10",
+          "10th of November",
+          "10 November"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "nine thirty",
+          "9:30",
+          "9.30",
+          "half past nine"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two twelve Marietta Street",
+          "212 Marietta Street",
+          "212 Marietta"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty twenty six D R zero four one seven",
+          "2026 DR 0417",
+          "2026DR0417",
+          "2026-DR-0417"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "December third",
+          "December 3",
+          "3rd of December",
+          "3 December"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ten forty five",
+          "10:45",
+          "10.45",
+          "quarter to eleven"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "November nineteenth",
+          "November 19",
+          "19th of November"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "October thirtieth",
+          "October 30",
+          "30th of October",
+          "30 October"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "four oh four five five five oh one six one",
+          "404 555 0161",
+          "4045550161"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Santos"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "November fourth",
+          "November 4",
+          "4th of November"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "exhibits one through eleven",
+          "exhibits 1 through 11",
+          "exhibits 1-11"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-013",
+    "group": "facts",
+    "speaker": "grace",
+    "start": "2026-10-08T12:35:00",
+    "about": "Lunch break dictation: a child support calculation, two ways to resolve it with fees compared and the client's choice, a different new client's house figures, and a checklist for a legal aid clinic read aloud.",
+    "watch": "The Reyes notes hold a calculation (78 and 52 thousand, 60 percent of 1,284) and a comparison ending in a decision for mediation with the first session date; both must stay together and away from Ms. Ibarra's house figures. The clinic checklist is a Pro bono list of nine items and its last items are easy to lose.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Note to file. Call with Mr. Reyes at noon. He earns seventy eight thousand a year and Mrs. Reyes earns fifty two thousand. Under the guidelines the basic child support obligation for two children is one thousand two hundred eighty four dollars a month. His share is sixty percent, so about seven hundred seventy dollars a month.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 60,
+        "kind": "voice",
+        "text": "Two options for Mr. Reyes. Mediation, a flat fee of eighteen hundred dollars split with the other side, so nine hundred each, probably three sessions over six weeks. Or trial, and I estimate twenty five to thirty thousand in fees and at least four months.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 130,
+        "kind": "voice",
+        "text": "Ms. Ibarra, new consultation. The house on Candler Road is appraised at three hundred sixty thousand and the mortgage balance is one hundred ninety eight thousand, so equity of one hundred sixty two thousand. She wants to keep the house and buy him out for half, eighty one thousand dollars. She would have to refinance before the first of March.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 197,
+        "kind": "voice",
+        "text": "Mr. Reyes called back, he has chosen mediation. The first session is Tuesday, October twentieth, at one pm, with the mediator, Ms. Teresa Boyle.",
+        "folder": [
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 5,
+        "at": 268,
+        "kind": "voice",
+        "text": "Legal aid clinic, Saturday, October seventeenth, nine to twelve. Checklist. Sign in sheets, conflict check forms, intake forms in English and Spanish, the retainer waiver, pens, the interpreter list, business cards, the housing referral list, and water for the volunteers.",
+        "folder": [
+          "Pro bono"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "seventy eight thousand",
+          "78,000",
+          "78000",
+          "78k",
+          "$78k"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixty percent",
+          "60%",
+          "60 percent"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven hundred seventy dollars",
+          "$770",
+          "770 dollars",
+          "770"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine hundred each",
+          "$900 each",
+          "900 each"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty five to thirty thousand",
+          "25 to 30 thousand",
+          "25,000 to 30,000",
+          "25,000 to $30,000",
+          "25000 to 30000"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "three hundred sixty thousand",
+          "360,000",
+          "360000",
+          "360k"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "first of March",
+          "March first",
+          "March 1",
+          "1st of March"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "October twentieth",
+          "October 20",
+          "20th of October"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "October seventeenth",
+          "October 17",
+          "17th of October"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "interpreter list"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "housing referral list"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "water for the volunteers",
+          "water for volunteers"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-014",
+    "group": "facts",
+    "speaker": "grace",
+    "start": "2026-11-12T21:40:00",
+    "about": "Thursday night, three unrelated things in three folders: the children's schedule and fees through Christmas, a painkiller dose and physical therapy for her shoulder, and the book club's next six picks and the December hosting.",
+    "watch": "Three separate notes in three folders. The shoulder note needs the dose, interval and number of days (400 milligrams, every eight hours, five days) and the appointment. The book club note is a list of six titles in month order and a separate hosting date; a careless note drops the middle titles or the hosting.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Schedule through Christmas. Noah has soccer Tuesdays and Thursdays, 5 to 6:30, at Chaston Park, and I do those pickups. Does Ella's piano on Wednesdays at 4:15, the Aconquo's Carpool covers Fridays.",
+        "said": "The schedule through Christmas. Noah has soccer Tuesdays and Thursdays, five to six thirty, at Chastain Park, and I do those pickups. David does Ella's piano on Wednesdays at four fifteen. The Okonkwos' carpool covers Fridays.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 76,
+        "kind": "voice",
+        "text": "Shoulder. Ibuprofen, 400 milligrams every 8 hours with food, for 5 days only, starting tonight. So the last dose is Monday night. Exercises, pendulum swings, wall slides, and band rows, 3 sets of 12, twice a day. Physical therapy with Dr. Sims is Tuesday the 17th at 8:15.",
+        "said": "Shoulder. Ibuprofen, four hundred milligrams every eight hours with food, for five days only, starting tonight, so the last dose is Monday night. Exercises, pendulum swings, wall slides and band rows, three sets of twelve, twice a day. Physical therapy with Dr. Sims is Tuesday the seventeenth at eight fifteen.",
+        "folder": [
+          "Health"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 143,
+        "kind": "voice",
+        "text": "Oh, the winter soccer fee is$185, due by November 30, and Ella's piano recital is Sunday, December 13, at 3.",
+        "said": "Oh, the winter soccer fee is one hundred eighty five dollars, due by November thirtieth, and Ella's piano recital is Sunday, December thirteenth, at three.",
+        "folder": [
+          "Kids"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 224,
+        "kind": "voice",
+        "text": "Book club picks for next year. January, Pachinko. February, The Warmth of Other Suns. March, Beloved. April, A Gentleman in Moscow. May, Rebecca. June, Circe. And I'm hosting the December meeting, Wednesday the 16th at 7, 11 people, and we are doing Demon Copperhead.",
+        "said": "Book club picks for next year. January, Pachinko. February, The Warmth of Other Suns. March, Beloved. April, A Gentleman in Moscow. May, Rebecca. June, Circe. And I'm hosting the December meeting, Wednesday the sixteenth at seven, eleven people, and we are doing Demon Copperhead.",
+        "folder": [
+          "Book club"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Tuesdays and Thursdays",
+          "Tuesday and Thursday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four hundred milligrams",
+          "400 mg",
+          "400mg",
+          "400 milligrams"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "every eight hours",
+          "every 8 hours",
+          "8 hours"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "five days",
+          "5 days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight fifteen",
+          "8:15",
+          "8.15"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one hundred eighty five dollars",
+          "$185",
+          "185 dollars"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "November thirtieth",
+          "November 30",
+          "30th of November"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "December thirteenth",
+          "December 13",
+          "13th of December"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Beloved"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Rebecca"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Circe"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Wednesday the sixteenth",
+          "the sixteenth",
+          "16th",
+          "December 16"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-015",
+    "group": "facts",
+    "speaker": "omar",
+    "start": "2026-10-06T08:20:00",
+    "about": "Tuesday morning at the agency, all Brightway: price, payment split and the build timeline, a booking form bug described as steps, the people on the rebuild with their roles, and the hosting comparison.",
+    "watch": "The rebuild thoughts hold money (18,500, forty percent up front), a dated timeline and the people with roles; the booking form bug is a separate note and must keep the steps in order and the failure rate. The hosting comparison ends in a decision (managed) with the reason.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, Brightway Rebuild. Quotes 18,500, 40% up front, so 7,400, second payment on design sign-off and the last one on launch. Wireframes Friday the 16th of October, design sign-off Friday the 30th, build four weeks, testing the week of the 30th of November, launch Tuesday the 8th of December, Susan wants it live before the January price list.",
+        "said": "Right, Brightway rebuild. Quote's eighteen thousand five hundred, forty percent up front, so seven thousand four hundred, second payment on design sign off and the last one on launch. Wireframes Friday the sixteenth of October, design sign off Friday the thirtieth, build four weeks, testing the week of the thirtieth of November, launch Tuesday the eighth of December. Susan wants it live before the January price list.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 75,
+        "kind": "voice",
+        "text": "Booking form bug, you pick a hygienist, pick a Thursday, choose 11 15, hit confirm, and it says booked but no email goes out, happens 4 times in 10, Hamza thinks it's the mail cue, needs fixing by Friday or Susan will go mad.",
+        "said": "Booking form bug. You pick a hygienist, pick a Thursday, choose eleven fifteen, hit confirm, and it says booked but no email goes out. Happens four times in ten. Hamza thinks it's the mail queue. Needs fixing by Friday or Susan will go mad.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 135,
+        "kind": "voice",
+        "text": "People on the rebuild. Susan Whitlock, practice manager, signs everything off. Dr. Meta owns the practice and only wants a look at the end. Hamza does the build. Priya's on design and Joe's on testing.",
+        "said": "People on the rebuild. Susan Whitlock, practice manager, signs everything off. Dr Mehta owns the practice and only wants a look at the end. Hamza does the build, Priya's on design and Joe's on testing.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 206,
+        "kind": "voice",
+        "text": "Hosting for the new site. Managed hosting is$49 a month. Their own server is$19 a month but we'd be patching it for another$100 a month. So 119 all in. Going managed. Save 70 a month and no weekend patching.",
+        "said": "Hosting for the new site. Managed hosting is forty nine a month. Their own server is nineteen a month but we'd be patching it for another hundred a month, so a hundred and nineteen all in. Going managed. Saves seventy a month and no weekend patching.",
+        "folder": [
+          "Clients / Brightway"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "eighteen thousand five hundred",
+          "18,500",
+          "18500"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty percent",
+          "40%",
+          "40 percent"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixteenth of October",
+          "16th of October",
+          "October 16"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighth of December",
+          "8th of December",
+          "December 8"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eleven fifteen",
+          "11:15",
+          "11.15"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four times in ten",
+          "4 times in 10",
+          "four in ten",
+          "4 in 10"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "mail cue",
+          "mail queue"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Susan Whitlock",
+          "Whitlock"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Hamza"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Joe"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "forty nine a month",
+          "49 a month",
+          "49 per month",
+          "£49"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "hundred and nineteen",
+          "119",
+          "£119"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-016",
+    "group": "facts",
+    "speaker": "omar",
+    "start": "2026-10-27T17:50:00",
+    "about": "Tuesday evening, money: outstanding invoices read aloud with a total, a rent increase and his counter-offer, the cash plan against payroll and VAT with two ways to bridge it compared, and two accountants' quotes compared.",
+    "watch": "The invoice list holds five clients with amounts and the total (28,700); notes often keep the first two and drop the rest. The cash thoughts compare invoice financing (2.5 percent, 222.50) with an overdraft and choose the overdraft. The accountant comparison turns on the extra VAT returns: Sutton ends up dearer (1,620 against 1,250), so he stays with Patel.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, outstanding. Kestrel 6200, due the 14th of November. Holden 3450, that's 30 days late already. Mirza Foods 8900, they say end of the month. Pinnercrest 2750, and Brightway 7400, the first installment. All in that's 28,700.",
+        "said": "Okay, outstanding. Kestrel six thousand two hundred, due the fourteenth of November. Halden three thousand four hundred and fifty, that's thirty days late already. Mirza Foods eight thousand nine hundred, they say end of the month. Pinecrest two thousand seven hundred and fifty. And Brightway seven thousand four hundred, the first instalment. All in that's twenty eight thousand seven hundred.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 77,
+        "kind": "voice",
+        "text": "Landlord, Mr. Gill, wants to put the rent up from 2,100 to 2,300 a month from the 1st of January. That's nearly 10%. I'll count her at 2,200 if we sign three years. Meeting Thursday at 4.",
+        "said": "Landlord, Mr Gill, wants to put the rent up from two thousand one hundred to two thousand three hundred a month from the first of January. That's nearly ten percent. I'll counter at two thousand two hundred if we sign three years. Meeting Thursday at four.",
+        "folder": [
+          "Agency / Office"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 3,
+        "at": 142,
+        "kind": "voice",
+        "text": "Payrolls Friday 27th of November, 31,200, VAT is 11,340, due the 7th of December, if Mertza's late I'm short, invoice financing would pay 80% of Mirza on the day, fee 2.5%, that's 222.50, overdraft at 9% is about 75 for a month on 10 grand, so overdraft's cheaper, I use the overdraft.",
+        "said": "Payroll's Friday the twenty seventh of November, thirty one thousand two hundred. VAT is eleven thousand three hundred and forty, due the seventh of December. If Mirza's late I'm short. Invoice financing would pay eighty percent of Mirza on the day, fee two and a half percent, that's two hundred and twenty two fifty. Overdraft at nine percent is about seventy five for a month on ten grand. So overdraft's cheaper. I use the overdraft.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 235,
+        "kind": "voice",
+        "text": "Year-end accountant. Patel and company quote 1250. VAT returns included. Sutton say 900. But each VAT return is 180 extra. For a year, that 720, so 1620. Staying with Patel.",
+        "said": "Year end accountant. Patel and Co quote twelve hundred and fifty, VAT returns included. Sutton say nine hundred, but each VAT return is one eighty extra, four a year, that's seven twenty, so sixteen twenty. Staying with Patel.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "three thousand four hundred and fifty",
+          "3,450",
+          "3450"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two thousand seven hundred and fifty",
+          "2,750",
+          "2750"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "seven thousand four hundred",
+          "7,400",
+          "7400"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty eight thousand seven hundred",
+          "28,700",
+          "28700"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two thousand three hundred",
+          "2,300",
+          "2300"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two thousand two hundred",
+          "2,200",
+          "2200"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "three years",
+          "3 years"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eleven thousand three hundred and forty",
+          "11,340",
+          "11340"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "I use the overdraft",
+          "use the overdraft",
+          "overdraft"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "twelve hundred and fifty",
+          "1,250",
+          "1250"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "sixteen twenty",
+          "1,620",
+          "1620"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Patel"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-017",
+    "group": "facts",
+    "speaker": "omar",
+    "start": "2026-09-13T10:20:00",
+    "about": "Sunday morning after a long run: the run's result and the next weeks' distances, what the dietitian set (calories, protein, weight target), the week's shopping list said aloud, and Yusuf's parents' evening and football.",
+    "watch": "The training thought holds the run (16 km in 1:23), the next distances in order and the race date and target pace; the diet thought holds three numbers; the shopping list is eight items and the last ones matter. Yusuf's evening and football go to the family folder, not Health.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, long run done, sixteen kilometres in one hour twenty three, so about five eleven a kilometre. Next Sunday eighteen, then twenty the Sunday after, then fourteen, then ten the week before the race. The Birmingham half is Sunday the eighteenth of October and I want one forty five, which is four fifty nine a kilometre.",
+        "folder": [
+          "Health / Running"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 85,
+        "kind": "voice",
+        "text": "Dietitian, Ms Farah, said two thousand one hundred calories a day and one hundred and forty grams of protein. I'm eighty eight point four now and the target is eighty two by the end of December. That's six point four kilos, so about half a kilo a week.",
+        "folder": [
+          "Health / Diet"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 146,
+        "kind": "voice",
+        "text": "Shopping for the week then. Chicken breast, one point five kilos, a dozen eggs, a kilo of oats, two tubs of Greek yoghurt, spinach, brown rice, six tins of tuna, and a bunch of bananas.",
+        "folder": [
+          "Health / Diet"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 232,
+        "kind": "voice",
+        "text": "Yusuf's parents' evening is Thursday the twenty fourth of September, six thirty to eight, with Mr Doyle, his form tutor. And football on Saturday is ten fifteen at Cannon Hill, he needs his shin pads out of the wash.",
+        "folder": [
+          "Family / Yusuf"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "sixteen kilometres",
+          "16 kilometres",
+          "16k",
+          "16 km"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "one hour twenty three",
+          "1:23",
+          "1 hour 23",
+          "83 minutes"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Sunday the eighteenth of October",
+          "eighteenth of October",
+          "18th of October",
+          "October 18"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "one forty five",
+          "1:45",
+          "1.45",
+          "1 hour 45"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two thousand one hundred calories",
+          "2,100 calories",
+          "2100 calories"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "one hundred and forty grams",
+          "140 grams",
+          "140g"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eighty two",
+          "82"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one point five kilos",
+          "1.5 kilos",
+          "1.5kg",
+          "1.5 kg"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "six tins of tuna",
+          "6 tins of tuna",
+          "six tins",
+          "6 tins"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "bunch of bananas",
+          "bananas"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Thursday the twenty fourth of September",
+          "twenty fourth of September",
+          "24th of September",
+          "September 24"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "six thirty",
+          "6:30",
+          "6.30",
+          "half past six"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-018",
+    "group": "facts",
+    "speaker": "nikhil",
+    "start": "2026-10-18T21:00:00",
+    "about": "Sunday night, wedding planning: two halls compared on price and capacity against the guest count, the manager's number and the advance deadline, then the caterer's price per plate, total and menu said aloud, and the tasting.",
+    "watch": "The venue choice is Lotus Gardens although it is fifty thousand more, because Sapphire Hall cannot hold four hundred and twenty guests; a careless note keeps the prices but not the reason. The caterer and tasting are a separate note from the venue, and the menu list ends with the payasam.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, venue decision, finally. Lotus Gardens in Whitefield is 3,20,000 for the day holds 500, Sapphire Hall on Henmur Road is 2,70,000 holds only 350, and no outside caterer. The thing is we have 420 guests, so Lotus Gardens, basically, even if it's 50,000 more. The wedding is Sunday the 21st of February.",
+        "said": "Okay, venue decision, finally. Lotus Gardens in Whitefield is three lakh twenty thousand for the day, holds five hundred. Sapphire Hall on Hennur Road is two lakh seventy thousand, holds only three fifty, and no outside caterer. The thing is we have four hundred and twenty guests, so Lotus Gardens, basically, even if it's fifty thousand more. The wedding is Sunday the twenty first of February.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 69,
+        "kind": "voice",
+        "text": "For Lotus Gardens the manager is Mr Prakash's number, is 9845061429. The booking advance is Rs. 50,000 rupees to be paid by Friday 23 October.",
+        "said": "For Lotus Gardens the manager is Mr Prakash, his number is nine eight four five zero, six one four two nine. The booking advance is fifty thousand rupees, to be paid by Friday the twenty third of October.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 136,
+        "kind": "voice",
+        "text": "Caterer is Annapurna Caterers, 650 rupees, A plate, 450 plates, so 2,92,500. The menu is welcome drink, filter coffee keseri bath idli with sambar set dosa, bzi beal bath, curd rice and payasam.",
+        "said": "Caterer is Annapurna Caterers, six hundred and fifty rupees a plate, four fifty plates, so two lakh ninety two thousand five hundred. The menu is welcome drink, filter coffee, kesari bath, idli with sambar, set dosa, bisi bele bath, curd rice and payasam.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 4,
+        "at": 200,
+        "kind": "voice",
+        "text": "Tasting is Saturday the 7th or November at 11, they said bring 6 people at most.",
+        "said": "Tasting is Saturday the seventh of November at eleven, they said bring six people at most.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "three lakh twenty thousand",
+          "3,20,000",
+          "320000",
+          "3.2 lakh",
+          "3.2 lakhs",
+          "3.20 lakh"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two lakh seventy thousand",
+          "2,70,000",
+          "270000",
+          "2.7 lakh",
+          "2.7 lakhs",
+          "2.70 lakh"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four hundred and twenty guests",
+          "420 guests"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Sunday the twenty first of February",
+          "twenty first of February",
+          "21st of February",
+          "February 21"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine eight four five zero six one four two nine",
+          "98450 61429",
+          "9845061429"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "fifty thousand rupees",
+          "50,000 rupees",
+          "₹50,000",
+          "Rs 50,000",
+          "Rs. 50,000"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday 23 October",
+          "Friday the twenty third of October",
+          "twenty third of October",
+          "23rd of October",
+          "October 23"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "six hundred and fifty rupees a plate",
+          "650 rupees a plate",
+          "₹650 a plate",
+          "650 a plate",
+          "650 per plate"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two lakh ninety two thousand five hundred",
+          "2,92,500",
+          "292500",
+          "2.925 lakh",
+          "2.92 lakh"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "bzi beal bath",
+          "bisi bele bath"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "payasam"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "Saturday the 7th or November",
+          "Saturday the seventh of November",
+          "seventh of November",
+          "7th of November",
+          "November 7"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-019",
+    "group": "facts",
+    "speaker": "nikhil",
+    "start": "2026-11-10T19:10:00",
+    "about": "Tuesday evening at work: a hiring decision between two senior Android candidates (asks, scores, then the offer and the hike it represents), the release steps in order with percentages, the interview day schedule for a different role (QA lead) and a crash ticket.",
+    "watch": "Work / Hiring holds two different matters: the Android finalists with the decision (Divya at 39 lakhs, thirty percent over her current pay, Rohit as backup) and the QA lead interview day with several people and times. The release steps are a sequence with dates and percentages; the crash ticket belongs with Atlas, not hiring.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Two finalists for the senior Android role. Rohith Menan 9 years wants 42 lakhs. Divya Rao 7 years wants 38. My budget is 40. Rohit scored 4.5 in the coding round Divya 4.2 but the team really liked her system design.",
+        "said": "Two finalists for the senior Android role. Rohit Menon, nine years, wants forty two lakhs. Divya Rao, seven years, wants thirty eight. My budget is forty. Rohit scored four point five in the coding round, Divya four point two, but the team really liked her system design.",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 71,
+        "kind": "voice",
+        "text": "Atlas 4.12.0 steps in order. Code freeze tomorrow Wednesday the 11th 6pm. Release candidate Thursday morning. QA regression Thursday and Friday. Staged rollout starts Tuesday the 17th at 5% then 25% on Thursday the 19th, then 100% on Monday the 23rd. But only if crash free sessions stay above 99.5%. We are at 99.2 right now.",
+        "said": "Atlas four point twelve point zero, steps in order. Code freeze tomorrow, Wednesday the eleventh, six pm. Release candidate Thursday morning. QA regression Thursday and Friday. Staged rollout starts Tuesday the seventeenth at five percent, then twenty five percent on Thursday the nineteenth, then a hundred percent on Monday the twenty third, but only if crash free sessions stay above ninety nine point five percent. We're at ninety nine point two right now.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 163,
+        "kind": "voice",
+        "text": "QA lead interviews, Thursday the 19th, 10 o'clock, Mira does the screening call, 11 Kiran does the test automation round, 12.30 lunch with the team, 2 o'clock is me, the managerial round. And 3.30 with Ritu from HR for compensation.",
+        "said": "QA lead interviews, Thursday the nineteenth. Ten o'clock, Meera does the screening call. Eleven, Kiran does the test automation round. Twelve thirty, lunch with the team. Two o'clock is me, the managerial round. And three thirty with Ritu from HR for compensation.",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 227,
+        "kind": "voice",
+        "text": "So I'd go with Divya, do one thing, offer her 39 lakhs, that's 30% over her current 30, and keep Rohit as backup.",
+        "said": "So I'd go with Divya. Do one thing, offer her thirty nine lakhs, that's thirty percent over her current thirty, and keep Rohit as backup.",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 5,
+        "at": 268,
+        "kind": "voice",
+        "text": "and the rotation crash, ticket a TL4618, chat screen crashes on, Android 12 when you rotate with the keyboard open, Ananya is on it it has to be fixed before the release candidate.",
+        "said": "And the rotation crash, ticket A T L four six one eight. Chat screen crashes on Android twelve when you rotate with the keyboard open. Ananya is on it, it has to be fixed before the release candidate.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "forty two lakhs",
+          "42 lakhs",
+          "42 lakh",
+          "42 LPA"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Divya"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four point twelve point zero",
+          "4.12.0"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "five percent",
+          "5%",
+          "5 percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ninety nine point five percent",
+          "99.5%",
+          "99.5 percent",
+          "99.5"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Thursday the nineteenth",
+          "the nineteenth",
+          "19th",
+          "November 19"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Kiran"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "three thirty",
+          "3:30",
+          "3.30",
+          "half past three"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "thirty nine lakhs",
+          "39 lakhs",
+          "39 lakh",
+          "39 LPA"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "thirty percent",
+          "30%",
+          "30 percent"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "four six one eight",
+          "4618"
+        ]
+      },
+      {
+        "n": 5,
+        "any": [
+          "Android twelve",
+          "Android 12"
+        ]
+      }
+    ],
+    "never": []
+  },
+  {
+    "id": "fct-020",
+    "group": "facts",
+    "speaker": "nikhil",
+    "start": "2026-09-27T18:30:00",
+    "about": "Sunday evening, family errands: his parents' Diwali flights with numbers and fares and the airport cab, a washing machine decision between two models with the reason, and a typed electricity bill with its account number.",
+    "watch": "The flight thought holds dates, both flight numbers, the fare arithmetic and the booking reference. The washing machine is a comparison in which the dearer eight kilo model is chosen for a reason (the quilt). The cab and the bill are different matters from the flights: only the cab belongs with the arrival.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So mom and dad are flying in from Kolkata for Diwali. Friday the 6th of November, flight 6E537. Lands at 11.50. Return Tuesday the 10th 6E538, 6.20 in the evening. Two of them both weighs 5400A tickets so 21,600. The PNR is K7R2NP.",
+        "said": "So Mom and Dad are flying in from Kolkata for Diwali. Friday the sixth of November, flight six E five three seven, lands at eleven fifty. Return Tuesday the tenth, six E five three eight, six twenty in the evening. Two of them, both ways, five thousand four hundred a ticket, so twenty one thousand six hundred. The PNR is K seven R two N P.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 79,
+        "kind": "voice",
+        "text": "washing machine finally two options the 8k front loader is 34 900 and there's 10 off with the bank card the 7 kilo one is 29 500 i'm taking the 8 kilo even though it's dearer because the 7 kilo won't take a double quilt",
+        "said": "Washing machine, finally. Two options. The eight kilo front loader is thirty four thousand nine hundred, and there's ten percent off with the bank card. The seven kilo one is twenty nine thousand five hundred. I'm taking the eight kilo even though it's dearer, because the seven kilo won't take a double quilt.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 143,
+        "kind": "voice",
+        "text": "Cab from the airport terminal one Friday. Driver is Manjanath, his number is 9880072314.",
+        "said": "Cab from the airport, terminal one, Friday. Driver is Manjunath, his number is nine eight eight zero zero, seven two three one four.",
+        "folder": [
+          "Personal"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 4,
+        "at": 213,
+        "kind": "typed",
+        "text": "elec bill rs 2,840, due 5 Oct\nBESCOM a/c 94162 25031\npay on the app not at the counter",
+        "folder": [
+          "Personal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Friday the sixth of November",
+          "sixth of November",
+          "6th of November",
+          "November 6"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six E five three seven",
+          "6E537",
+          "6E 537"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty one thousand six hundred",
+          "21,600",
+          "21600"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "K seven R two N P",
+          "K7R2NP",
+          "K 7 R 2 N P"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "34 900",
+          "thirty four thousand nine hundred",
+          "34,900",
+          "34900"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "29 500",
+          "twenty nine thousand five hundred",
+          "29,500",
+          "29500"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ten percent",
+          "10%",
+          "10 percent"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight kilo",
+          "8 kg",
+          "8kg",
+          "8 kilo"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "nine eight eight zero zero seven two three one four",
+          "98800 72314",
+          "9880072314"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "2,840",
+          "2840"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "5 Oct",
+          "5th of October",
+          "October 5"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "94162 25031",
+          "9416225031"
+        ]
+      }
+    ],
+    "never": []
+  }
+]

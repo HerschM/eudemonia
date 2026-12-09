@@ -1,0 +1,232 @@
+{
+ "about": "Texts of the subject filing shared by the fast lab (tool/synthesis_lab) and the app (lib/features/synthesis/domain/subject_prompts.dart). A unit test compares the app's constants with this file. A note of more than focusMinWords words is shown to the question by its first focusHeadWords words, the stretch of focusMidWords words that shares most content stems with the new thought (windows start every focusStepWords words after the head and end before the tail; the first window with the highest count wins; without any shared stem the excerpt is the head and the last focusTailWords+focusMidWords words) and its last focusTailWords words.",
+ "sameMatterSystem": "You sort one person's spoken thoughts into notes. A note is about one matter: one task, event, problem, plan, decision or feeling. You are shown one note and one new thought. Decide whether the new thought belongs in that note.\nAnswer \"same\" when the new thought continues the matter of the note, adds a detail to it or corrects something in it.\nAnswer \"other\" when the new thought is about another matter, also when both involve the same person, client, project or place, or are the same kind of thing (two different errands, two different worries).\n\nExample:\nNote: The gig is on the 14th, the set list is nearly done and the van is booked.\nNew thought: Also ask Rhys if he can drive the van.\nAnswer: same\n\nExample:\nNote: The gig is on the 14th, the set list is nearly done and the van is booked.\nNew thought: The tomatoes need staking before the weekend.\nAnswer: other\n\nExample:\nNote: The invoice for the Harlow kitchen is still unpaid, send a reminder on Monday.\nNew thought: Harlow also want a quote for their bathroom, measure up on Tuesday.\nAnswer: other\n\nExample:\nNote: The tomatoes need staking before the weekend.\nNew thought: And the beans.\nAnswer: same\n\nExample:\nNote: I keep wondering whether I am any good at my job.\nNew thought: Mum sounded tired on the phone, I should visit more often.\nAnswer: other\n\nExample:\nNote: Dentist on Thursday at 8.30, bring the insurance card.\nNew thought: No, the dentist is Friday, not Thursday.\nAnswer: same",
+ "sameMatterGrammar": "root ::= \"same\" | \"other\"\n",
+ "sameMatterUserExample": {
+  "noteThoughts": [
+   "Dentist on Thursday at 8.30.",
+   "Bring the insurance card."
+  ],
+  "thought": "And the cake is not ours, her cousin brings it at four.",
+  "user": "Note: Dentist on Thursday at 8.30. Bring the insurance card.\nNew thought: And the cake is not ours, her cousin brings it at four.\nAnswer:"
+ },
+ "excerptCases": [
+  {
+   "thoughts": [
+    "Dentist on Thursday at 8.30.",
+    "Bring the insurance card."
+   ],
+   "excerpt": "Dentist on Thursday at 8.30. Bring the insurance card."
+  },
+  {
+   "thoughts": [
+    "Okay, the wedding. Saturday the 28th, at the barn, ceremony at two. This is the biggest job we have taken and I am a bit nervous about it.",
+    "Guest count for now is 180 but she says it will go up.",
+    "Menu. Two rice dishes side by side, grilled chicken, goat stew for people who want it, and plantain on the side.",
+    "Staff. Five of us, and I will ask the agency for more waiting staff, they were sixteen an hour last time."
+   ],
+   "excerpt": "Okay, the wedding. Saturday the 28th, at the barn, ceremony at two. This is the biggest job we have taken and I am a bit nervous about it. Guest count … rice dishes side by side, grilled chicken, goat stew for people who want it, and plantain on the side. Staff. Five of us, and I will ask the agency for more waiting staff, they were sixteen an hour last time."
+  },
+  {
+   "thoughts": [
+    "  spaced   out \n words  "
+   ],
+   "excerpt": "spaced out words"
+  }
+ ],
+ "thoughtWordLimit": 150,
+ "excerptWholeWords": 70,
+ "excerptHeadWords": 30,
+ "excerptTailWords": 40,
+ "stopWords": [
+  "about",
+  "after",
+  "again",
+  "also",
+  "back",
+  "because",
+  "been",
+  "before",
+  "could",
+  "from",
+  "going",
+  "have",
+  "into",
+  "just",
+  "more",
+  "need",
+  "only",
+  "over",
+  "really",
+  "should",
+  "some",
+  "still",
+  "than",
+  "that",
+  "their",
+  "them",
+  "then",
+  "there",
+  "they",
+  "thing",
+  "things",
+  "think",
+  "this",
+  "today",
+  "tomorrow",
+  "tonight",
+  "very",
+  "want",
+  "week",
+  "were",
+  "what",
+  "when",
+  "where",
+  "which",
+  "will",
+  "with",
+  "would",
+  "your"
+ ],
+ "stemCases": [
+  {
+   "text": "Hartley can do the brochure cheaper, 3,800, if we drop the matte laminate.",
+   "stems": [
+    "800",
+    "brochu",
+    "cheape",
+    "drop",
+    "hartle",
+    "lamina",
+    "matte"
+   ]
+  },
+  {
+   "text": "And ask them what the font is on the tagline.",
+   "stems": [
+    "font",
+    "taglin"
+   ]
+  },
+  {
+   "text": "It's two hours each way on the train, no thanks!",
+   "stems": [
+    "each",
+    "hours",
+    "thanks",
+    "train"
+   ]
+  },
+  {
+   "text": "Sorry, October was 1,100, not 900. The rent is 1450 and the meeting is the 19th at 11, room B2.",
+   "stems": [
+    "100",
+    "11",
+    "1450",
+    "19th",
+    "900",
+    "b2",
+    "meetin",
+    "octobe",
+    "rent",
+    "room",
+    "sorry"
+   ]
+  }
+ ],
+ "noteFolderSystemDefault": "You sort the spoken notes of one person into folders. They were transcribed by speech recognition, so some words may be wrong.\n\nFolders (each is a subject area of the speaker's life):\n- Work: the job and the app or software being built; colleagues, clients, meetings, budgets, invoices, design, features, product plans, work travel.\n- Personal: running the speaker's own life; shopping, errands, home, appointments, family plans, places and things to remember.\n- Journal: how the speaker feels; mood, sleep, health, exercise, reflections on the day.\n- Uncategorized: only when the text fits none of these or makes no sense.\n\nChoose by what the note is about, not by whether it is a task, a reminder or an idea. Each note is a separate matter; choose its folder on its own.\n\nExample:\nNotes:\n1. Ask Dana to cover my shift on Friday.\n2. Buy stamps and post the letter.\n3. Also the Hughes order has to go out on Monday.\n4. Slept badly, feeling low today.\nAnswer:\n1: Work\n2: Personal\n3: Work\n4: Journal",
+ "noteFolderUserExample": {
+  "notes": [
+   "Dentist on Thursday at 8.30. Bring the insurance card.",
+   "Ask Dana to cover my shift."
+  ],
+  "user": "Notes:\n1. Dentist on Thursday at 8.30. Bring the insurance card.\n2. Ask Dana to cover my shift.\nAnswer:"
+ },
+ "noteFolderWordLimit": 80,
+ "focusMinWords": 150,
+ "focusHeadWords": 25,
+ "focusMidWords": 30,
+ "focusTailWords": 25,
+ "focusStepWords": 10,
+ "focusCases": [
+  {
+   "thoughts": [
+    "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls out. The physio group has six clinics and they lose about one appointment in nine to people who simply do not turn up.",
+    "First idea, take a card when they book and charge a small fee for a missed slot, ten pounds maybe. The receptionists hate that idea because they are the ones who get shouted at on the phone.",
+    "Second idea, reminders. A text two days before and another one in the morning, with a link to move the appointment. Cheap to build and nobody gets angry about a reminder.",
+    "Third idea, let people on the waiting list grab a slot that opens late. That needs the rebooking screen to be much faster than it is now, three taps at most.",
+    "My feeling is reminders first, then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+   ],
+   "thought": "And for the meeting, payments first, then the fee, then the rebooking screen.",
+   "excerpt": "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls … appointment. Cheap to build and nobody gets angry about a reminder. Third idea, let people on the waiting list grab a slot that opens late. That needs the rebooking screen … then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+  },
+  {
+   "thoughts": [
+    "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls out. The physio group has six clinics and they lose about one appointment in nine to people who simply do not turn up.",
+    "First idea, take a card when they book and charge a small fee for a missed slot, ten pounds maybe. The receptionists hate that idea because they are the ones who get shouted at on the phone.",
+    "Second idea, reminders. A text two days before and another one in the morning, with a link to move the appointment. Cheap to build and nobody gets angry about a reminder.",
+    "Third idea, let people on the waiting list grab a slot that opens late. That needs the rebooking screen to be much faster than it is now, three taps at most.",
+    "My feeling is reminders first, then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+   ],
+   "thought": "Buy stamps on the way home.",
+   "excerpt": "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls … waiting list grab a slot that opens late. That needs the rebooking screen to be much faster than it is now, three taps at most. My feeling is reminders first, then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+  },
+  {
+   "thoughts": [
+    "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls out. The physio group has six clinics and they lose about one appointment in nine to people who simply do not turn up.",
+    "First idea, take a card when they book and charge a small fee for a missed slot, ten pounds maybe. The receptionists hate that idea because they are the ones who get shouted at on the phone.",
+    "Second idea, reminders. A text two days before and another one in the morning, with a link to move the appointment. Cheap to build and nobody gets angry about a reminder.",
+    "Third idea, let people on the waiting list grab a slot that opens late. That needs the rebooking screen to be much faster than it is now, three taps at most.",
+    "My feeling is reminders first, then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+   ],
+   "thought": "The receptionists will not like the card idea, they get shouted at.",
+   "excerpt": "Okay, the cancellation thing. I keep coming back to it, so I am going to say all of this out loud and see what falls … not turn up. First idea, take a card when they book and charge a small fee for a missed slot, ten pounds maybe. The receptionists hate that idea because they … then the waiting list, and the fee only if the numbers do not move by the spring. I will write that up for the meeting."
+  }
+ ],
+ "recentCandidates": 4,
+ "sharedWordCandidates": 3,
+ "numberFocusCases": [
+  {
+   "thoughts": [
+    "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years in Dublin and the Sunday evenings are still the hardest part.",
+    "And the money, I do not want to think about it but I do. October I earned almost nothing, 900 euro, and the rent is 1450. I keep telling myself it is a wave and the work comes back.",
+    "I should call Marta this weekend, she is the only one who understands what I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+   ],
+   "thought": "Sorry, October was 1,100, not 900, I forgot the little job from the museum.",
+   "excerpt": "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years … part. And the money, I do not want to think about it but I do. October I earned almost nothing, 900 euro, and the rent is 1450. I keep telling … I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+  },
+  {
+   "thoughts": [
+    "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years in Dublin and the Sunday evenings are still the hardest part.",
+    "And the money, I do not want to think about it but I do. October I earned almost nothing, 900 euro, and the rent is 1450. I keep telling myself it is a wave and the work comes back.",
+    "I should call Marta this weekend, she is the only one who understands what I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+   ],
+   "thought": "The Delmar contract is 42 pages and the deadline is Friday at noon.",
+   "excerpt": "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years in Dublin and the Sunday … back. I should call Marta this weekend, she is the only one who understands what I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+  },
+  {
+   "thoughts": [
+    "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years in Dublin and the Sunday evenings are still the hardest part.",
+    "And the money, I do not want to think about it but I do. October I earned almost nothing, 900 euro, and the rent is 1450. I keep telling myself it is a wave and the work comes back.",
+    "I should call Marta this weekend, she is the only one who understands what I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+   ],
+   "thought": "Call the landlord about the 1450 before Friday.",
+   "excerpt": "My mother called from Madrid and she talked and talked about the neighbour's grandchildren, and I sat on the sofa feeling far away. Eleven years … 900 euro, and the rent is 1450. I keep telling myself it is a wave and the work comes back. I should call Marta this weekend, she is the only … I mean when I say Sunday, and maybe we can walk the pier like we did in the spring before she moved out to Howth."
+  },
+  {
+   "thoughts": [
+    "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 900 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77"
+   ],
+   "thought": "Not 900, it was 1,100.",
+   "excerpt": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 900 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 word45 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77"
+  },
+  {
+   "thoughts": [
+    "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 word30 word31 word32 word33 word34 word35 word36 word37 word38 word39 word40 word41 word42 word43 word44 900 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77"
+   ],
+   "thought": "Not 900, it was 1,100.",
+   "excerpt": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12 word13 word14 word15 word16 word17 word18 word19 word20 word21 word22 word23 word24 word25 word26 word27 word28 word29 … word38 word39 word40 word41 word42 word43 word44 900 word46 word47 word48 word49 word50 word51 word52 word53 word54 word55 word56 word57 word58 word59 word60 word61 word62 word63 word64 word65 word66 word67 word68 word69 word70 word71 word72 word73 word74 word75 word76 word77"
+  }
+ ],
+ "numberTokenMinLength": 2
+}

@@ -18,11 +18,23 @@ import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_engine.dart';
+import 'package:eudaemonia/features/synthesis/domain/checklist_prompts.dart';
+import 'package:eudaemonia/features/synthesis/domain/subject_prompts.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _t0 = DateTime(2026, 11, 21, 9);
+
+/// The profile the runner's tests were written against: the Qwen3 4B as it shipped until 2026-12-09, one
+/// note per folder and time window, written in the structured form. User decision 2026-12-09 (second
+/// review of 40 sessions: "you can proceed with finishing whatever is pending"): the shipped 4B now files
+/// by subject and writes the checklist form, so these tests, which are about the run (turns, commits,
+/// attempts, stopping, wake lock, styles, ticks) and not about a profile, keep this one; the profiles as
+/// shipped are run in the group 'the shipped profiles'.
+final SynthesisModelProfile _folderStructured =
+    SynthesisModelProfile.qwen3_4b.withNoteStyle(NoteStyle.structured).withSubjectNotes(false);
 
 class FakeSTTService extends STTService {
   final List<String> log;
@@ -60,7 +72,7 @@ typedef Responder = FutureOr<String?> Function(String prompt);
 class FakeSession implements LlmPromptSession {
   final Completer<LlmPromptCompletion> _done = Completer<LlmPromptCompletion>();
 
-  FakeSession(Future<String?> reply) {
+  FakeSession(Future<String?> reply, {int restoredPromptTokens = 0}) {
     _done.future.ignore();
     reply.then((text) {
       if (text == null || _done.isCompleted) return;
@@ -70,6 +82,7 @@ class FakeSession implements LlmPromptSession {
         stopped: false,
         promptTokens: 300,
         reusedPromptTokens: 256,
+        restoredPromptTokens: restoredPromptTokens,
         outputTokens: 12,
         readMs: 2500,
         writeMs: 1500,
@@ -153,6 +166,12 @@ class FakeEngine implements LlmEngine {
   final List<String> prompts = [];
   final List<String?> grammars = [];
 
+  /// Every set of fixed prompt starts declared, with the number of prompts sent before it.
+  final List<({Set<String> starts, int promptsBefore})> fixedStarts = [];
+
+  /// Reported by every prompt as restored from a kept reading.
+  int restoredPromptTokens = 0;
+
   /// Called when a prompt is sent, before its reply is produced.
   void Function(String prompt)? onPrompt;
 
@@ -178,7 +197,13 @@ class FakeEngine implements LlmEngine {
     prompts.add(prompt);
     grammars.add(grammar);
     onPrompt?.call(prompt);
-    return FakeSession(Future(() => responder(prompt)));
+    return FakeSession(Future(() => responder(prompt)), restoredPromptTokens: restoredPromptTokens);
+  }
+
+  @override
+  void setFixedPromptStarts(Set<String> starts) {
+    if (!_loaded) throw StateError('FakeEngine used before load');
+    fixedStarts.add((starts: Set.of(starts), promptsBefore: prompts.length));
   }
 
   @override
@@ -251,7 +276,7 @@ void main() {
     llm = LLMService(engineFactory: () => engine, stopTimeout: const Duration(seconds: 2));
     captureActive = false;
     runningChanges = [];
-    activeProfile = SynthesisModelProfile.qwen3_4b;
+    activeProfile = _folderStructured;
     container = null;
   });
 
@@ -378,6 +403,67 @@ void main() {
         '[Synthesis] Turn: 300 prompt tokens (256 reused) read in 2.5s; 12 output tokens written in 1.5s; '
         'threads 6 reading / 2 writing on cores 0-5.',
       );
+    });
+
+    test('a turn that restored a kept reading logs how many of its reused tokens came from the file', () async {
+      await thought('Refactor the queue.', 0);
+      engine.restoredPromptTokens = 200;
+      final logger = RecordingLogger();
+
+      expect(await runner(logger: logger).run(manual: false), SynthesisRunResult.completed);
+
+      final turns = logger.infos.where((l) => l.startsWith('[Synthesis] Turn:')).toList();
+      expect(turns, isNotEmpty);
+      expect(
+        turns.first,
+        '[Synthesis] Turn: 300 prompt tokens (256 reused, 200 of them restored from a kept reading) read in 2.5s; '
+        '12 output tokens written in 1.5s; threads 6 reading / 2 writing on cores 0-5.',
+      );
+    });
+
+    test('a run declares the fixed starts of its prompts once the model is loaded, before its first turn', () async {
+      await thought('Refactor the queue.', 0);
+      await thought('Clean the home office.', 5);
+      const folders = [
+        FolderDefinition(name: 'Work', description: 'the job.'),
+        FolderDefinition(name: 'Personal', description: 'home and family.', defaultStyleId: 'journal'),
+      ];
+
+      expect(await runner(folders: () async => folders).run(manual: false), SynthesisRunResult.completed);
+
+      final declared = engine.fixedStarts.single;
+      expect(declared.promptsBefore, 0);
+      // Those of the engine the run works with: its profile and the folders as they are now.
+      expect(
+        declared.starts,
+        SynthesisEngine(
+          generate: (_, _, {grammar}) => throw StateError('not called'),
+          profile: activeProfile!,
+          folders: folders,
+        ).fixedPromptStarts(),
+      );
+      expect(log.indexOf('llm-load:/models/qwen3-4b.gguf'), greaterThanOrEqualTo(0));
+      // Every prompt of the run begins with one of them, and none of them holds a thought.
+      expect(engine.prompts, hasLength(3));
+      for (final prompt in engine.prompts) {
+        expect(declared.starts.any(prompt.startsWith), isTrue, reason: prompt);
+      }
+      for (final start in declared.starts) {
+        expect(start, isNot(contains('Refactor the queue.')));
+        expect(start, isNot(contains('Clean the home office.')));
+      }
+    });
+
+    test('every run declares the starts again: a newly loaded model has none', () async {
+      await thought('Refactor the queue.', 0);
+      final r = runner();
+      expect(await r.run(manual: false), SynthesisRunResult.completed);
+      await thought('Clean the home office.', 5);
+      expect(await r.run(manual: false), SynthesisRunResult.completed);
+
+      expect(engine.fixedStarts, hasLength(2));
+      expect(engine.fixedStarts[1].starts, engine.fixedStarts[0].starts);
+      expect(log.where((l) => l.startsWith('llm-load')), hasLength(2));
     });
 
     test('an organise failure creates no session and counts an attempt; the thought stays in Capture', () async {
@@ -549,7 +635,7 @@ void main() {
         llm: llm,
         lifecycle: lifecycle,
         arbiter: arbiter,
-        profile: () => SynthesisModelProfile.qwen3_4b,
+        profile: () => _folderStructured,
         isCaptureActive: () => false,
         modelsDir: () async => null,
       );
@@ -955,6 +1041,61 @@ void main() {
       expect(s.originNotes.map((o) => o.id), [a.id]);
       expect(s.synthesizedContent, 'Refactor the queue.', reason: 'rewritten from the thoughts that are left');
       expect(s.isReprocessing, isFalse);
+    });
+  });
+
+  // User decision 2026-12-09 (second review of 40 sessions: "you can proceed with finishing whatever is
+  // pending"), after 2026-12-04 (one note per subject), 2026-12-07 `b-shape` and `c-small`: a run with the
+  // profiles as shipped.
+  group('the shipped profiles', () {
+    /// Answers every turn of either filing: the same-matter question 'other', a folder turn Work for every
+    /// item, and a write turn with a title and each thought as a point, which the checklist form arranges.
+    String reply(String prompt) {
+      if (prompt.contains(sameMatterSystem)) return 'other';
+      if (isOrganise(prompt)) {
+        final items = RegExp(r'^(\d+)\. ', multiLine: true).allMatches(prompt.split(RegExp(r'(Thoughts|Notes):\n')).last);
+        return [for (final m in items) '${m[1]}: Work'].join('\n');
+      }
+      return '**Work items**\n\n${[for (final t in promptThoughts(prompt)) '- $t'].join('\n')}';
+    }
+
+    test('the Qwen3 4B files each subject into its own note, even in one folder and time window, and writes the checklist form',
+        () async {
+      await thought('Refactor the queue.', 0);
+      await thought('Fix the build script.', 5);
+      engine.responder = reply;
+      activeProfile = SynthesisModelProfile.qwen3_4b;
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(engine.prompts.where((p) => p.contains(sameMatterSystem)), hasLength(1), reason: 'the second thought is asked about the first');
+      expect(sessions(), hasLength(2));
+      expect({for (final s in sessions()) s.folder}, {'Work'});
+      expect({for (final s in sessions()) s.appliedStyleId}, {'organised'});
+      final writes = engine.prompts.where((p) => !p.contains(sameMatterSystem) && !isOrganise(p)).toList();
+      expect(writes, hasLength(2));
+      for (final p in writes) {
+        expect(p, contains(checklistWriteSystem));
+      }
+      expect({for (final s in sessions()) s.synthesizedContent.contains('Refactor the queue.')}, {true, false});
+    });
+
+    test('the Qwen3 1.7B keeps the grouping by folder and time: one note for both thoughts, written in the checklist form',
+        () async {
+      await thought('Refactor the queue.', 0);
+      await thought('Fix the build script.', 5);
+      engine.responder = reply;
+      activeProfile = SynthesisModelProfile.qwen3_1_7b;
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(engine.prompts.where((p) => p.contains(sameMatterSystem)), isEmpty, reason: 'no same-matter question');
+      expect(sessions(), hasLength(1));
+      expect(sessions().single.folder, 'Work');
+      expect(sessions().single.synthesizedContent, allOf(contains('Refactor the queue.'), contains('Fix the build script.')));
+      final writes = engine.prompts.where((p) => !isOrganise(p)).toList();
+      expect(writes, hasLength(1));
+      expect(writes.single, contains(checklistWriteSystem));
     });
   });
 
@@ -2518,6 +2659,138 @@ void main() {
         expect(byId('s1').appliedStyleId, defaultNoteStyleId);
         expect(byId(out.clusterId).synthesizedContent, 'Move it to Monday.');
       });
+    });
+  });
+
+  // User decision 2026-12-07 `b-shape`; PRODUCT_SPEC FR11.17 and FR11.19: the default note carries
+  // the things still to do as boxes under `**To do**`, ticks are stored in the note's text, and
+  // "Ticking a checklist box is not an edit". A model-written note that replaces a note carries the
+  // user's ticks over: kept when only thoughts were added, dropped when anything else changed.
+  group('ticks survive a rewrite', () {
+    const moveNote = '**Move**\n\n**To do**\n- [x] Call Marta on Saturday.\n- [ ] Buy milk.';
+
+    /// Organise as always; every write turn answers [note].
+    void writes(String note) => engine.responder = (p) => isOrganise(p) ? defaultReply(p) : note;
+
+    test('a thought that joins the note keeps the boxes ticked, although the model words the task differently', () async {
+      final old = await thought('Call Marta on Saturday.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', moveNote, [old]));
+      await thought('Ring Sam about the keys.', 10);
+      writes('**Move**\n\n**To do**\n- [ ] Call Marta on Saturday morning.\n- [ ] Buy milk.\n- [ ] Ring Sam about the keys.');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      final s = sessions().single;
+      expect(s.originNotes, hasLength(2));
+      expect(s.synthesizedContent,
+          '**Move**\n\n**To do**\n- [x] Call Marta on Saturday morning.\n- [ ] Buy milk.\n- [ ] Ring Sam about the keys.');
+      await app().read(synthesisRepositoryProvider.notifier).pendingWrites;
+      expect((await store.loadAll()).single.synthesizedContent, s.synthesizedContent);
+    });
+
+    test('a ticked task the new note no longer has is kept at the end of the list after a thought joined', () async {
+      final old = await thought('Call Marta on Saturday.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work',
+          '**Move**\n\n**To do**\n- [x] Book the removal van for the move.\n- [ ] Buy milk.', [old]));
+      await thought('Ring Sam about the keys.', 10);
+      writes('**Move**\n\n**To do**\n- [ ] Buy milk.\n- [ ] Ring Sam about the keys.');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent,
+          '**Move**\n\n**To do**\n- [ ] Buy milk.\n- [ ] Ring Sam about the keys.\n- [x] Book the removal van for the move.');
+    });
+
+    test('a ticked task the new note no longer has is dropped when a thought was deleted', () async {
+      final x = await thought('Call Marta on Saturday.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work',
+          '**Move**\n\n**To do**\n- [x] Book the removal van for the move.\n- [x] Call Marta on Saturday.\n- [ ] Buy milk.', [x],
+          reprocessing: true));
+      writes('**Move**\n\n**To do**\n- [ ] Call Marta on Saturday.');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      final s = sessions().single;
+      expect(s.synthesizedContent, '**Move**\n\n**To do**\n- [x] Call Marta on Saturday.');
+      expect(s.isReprocessing, isFalse);
+      expect(s.synthesizedContent, isNot(contains('removal van')));
+    });
+
+    test('Write again in the Actionable style keeps the ticks of the tasks the model words again', () async {
+      final x = await thought('Email Daniel the contract.', 0, state: ThoughtState.synthesized);
+      final y = await thought('Ring Sam.', 5, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', '**Next steps**\n\n- [x] Email Daniel.\n- [ ] Ring Sam.', [x, y],
+          reprocessing: true, style: 'actionable'));
+      writes('**Next steps**\n\n- [ ] Email Daniel the contract.\n- [ ] Ring Sam.');
+
+      expect(await runner().run(manual: true), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, '**Next steps**\n\n- [x] Email Daniel the contract.\n- [ ] Ring Sam.');
+    });
+
+    test('a session restyled into a form without boxes loses the ticks it cannot show', () async {
+      final x = await thought('Call Marta on Saturday.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', moveNote, [x], reprocessing: true, style: 'journal'));
+      writes('**Marta**\n\nCall Marta on Saturday.');
+
+      expect(await runner().run(manual: true), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, '**Marta**\n\nCall Marta on Saturday.');
+    });
+
+    test('a note with no ticks is stored exactly as the model wrote it, after a join and after a rewrite', () async {
+      const reply = '**Move**  \n\n\n**To do**\n- [ ] Call Marta on Saturday.   \n\n- [ ] Ring Sam about the keys.';
+      final old = await thought('Call Marta on Saturday.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', '**Move**\n\n**To do**\n- [ ] Call Marta on Saturday.', [old]));
+      await thought('Ring Sam about the keys.', 10);
+      writes(reply);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      expect(sessions().single.synthesizedContent, reply, reason: 'a thought joined');
+
+      app().read(synthesisRepositoryProvider.notifier).markForRewrite('s1');
+      expect(await runner().run(manual: true), SynthesisRunResult.completed);
+      expect(sessions().single.synthesizedContent, reply, reason: 'written again');
+    });
+
+    test('a long note that keeps its text and has the new thought added under it keeps each tick once', () async {
+      // The old thought alone is over the write limit of 500 words, so the new thought is written on
+      // its own and appended to the note: the ticks are already in the text.
+      final old = await thought(List.filled(520, 'word').join(' '), 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', moveNote, [old]));
+      await thought('Ring Sam about the keys.', 10);
+      const added = '**Keys**\n\n**To do**\n- [ ] Call Marta about the keys.';
+      writes(added);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, '$moveNote\n\n$added');
+    });
+
+    test('a note edited by hand keeps its own ticks once; the new thought is appended under it', () async {
+      const mine = '**My list**\n\n- [x] Call Marta.\n- [ ] Buy milk.';
+      final x = await thought('Call Marta.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', mine, [x], style: manualStyleId));
+      await thought('Ring Sam about the keys.', 10);
+      writes('**Keys**\n\nRing Sam about the keys.');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      final s = sessions().single;
+      expect(s.appliedStyleId, manualStyleId);
+      expect(s.synthesizedContent, '$mine\n\n**Added later**\n\nRing Sam about the keys.');
+    });
+
+    test('a note in Original words is made from its thoughts as captured; no tick is carried into it', () async {
+      final x = await thought('- [ ] Call Marta.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', '- [x] Call Marta.', [x], style: originalWordsStyleId));
+      await thought('Ring Sam.', 10);
+      writes('never used: Original words needs no model');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, '- [ ] Call Marta.\n\nRing Sam.');
+      expect(engine.prompts.where((p) => !isOrganise(p)), isEmpty);
     });
   });
 }

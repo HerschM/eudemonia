@@ -20,7 +20,7 @@ String _chatml(String system, String user) => '<|im_start|>system\n$system<|im_e
     '<|im_start|>assistant\n';
 
 /// Wraps [system] and [user] in the chat template of [format], ending at the assistant turn.
-String _wrap(ChatFormat format, String system, String user) => switch (format) {
+String wrapChat(ChatFormat format, String system, String user) => switch (format) {
       ChatFormat.chatml => _chatml(system, user),
       ChatFormat.chatmlNoThink => '${_chatml(system, user)}<think>\n\n</think>\n\n',
       // No <|begin_of_text|>: the tokenizer adds it (the engine tokenizes with add_special).
@@ -29,7 +29,18 @@ String _wrap(ChatFormat format, String system, String user) => switch (format) {
           '<|start_header_id|>assistant<|end_header_id|>\n\n',
     };
 
-String _numbered(List<String> thoughts) => [
+/// The start of every prompt [wrapChat] builds from [system] in [format]: exactly what stands
+/// before the user text, the system turn and the opening of the user turn. It is the same for
+/// every user text, so it is what a prompt kind declares as its fixed start (see
+/// `SynthesisEngine.fixedPromptStarts`); a thought, a note or a reply is never part of it.
+String chatPromptStart(ChatFormat format, String system) => switch (format) {
+      ChatFormat.chatml || ChatFormat.chatmlNoThink => '<|im_start|>system\n$system<|im_end|>\n<|im_start|>user\n',
+      ChatFormat.llama3 => '<|start_header_id|>system<|end_header_id|>\n\n$system<|eot_id|>'
+          '<|start_header_id|>user<|end_header_id|>\n\n',
+    };
+
+/// The thoughts as the numbered lines every write and organise turn shows, `1. first` onwards.
+String numberedThoughts(List<String> thoughts) => [
       for (var i = 0; i < thoughts.length; i++) '${i + 1}. ${thoughts[i]}',
     ].join('\n');
 
@@ -38,34 +49,41 @@ const String _organiseExample = 'Example:\nThoughts:\n1. Ask Dev to move the rel
     '3. Also the login button should be bigger.\n4. Slept badly, feeling low today.\n'
     'Answer:\n1: Work\n2: Personal\n3: Work\n4: Journal';
 
-String buildOrganisePrompt(
-  List<String> thoughts, {
-  List<FolderDefinition> folders = defaultFolders,
-  List<OpenSessionContext> openSessions = const [],
-  ChatFormat format = ChatFormat.chatml,
-}) {
+/// The system text of the organise turn: the folders with their descriptions, the rules and the
+/// worked example. The same for every turn of a run; no thought is in it.
+String buildOrganiseSystem(List<FolderDefinition> folders) {
   final rules = StringBuffer("Folders (each is a subject area of the speaker's life):\n");
   for (final f in folders) {
     rules.write('- ${f.name}: ${f.description}\n');
   }
   rules.write('\nChoose by what the thought is about, not by whether it is a task, a reminder or an idea.\n');
 
-  final system = 'You sort the spoken thoughts of one person into folders. The thoughts were transcribed by '
+  return 'You sort the spoken thoughts of one person into folders. The thoughts were transcribed by '
       'speech recognition, so some words may be wrong.\n\n'
       '$rules'
       '\nA short or unclear thought usually continues the subject of the thoughts next to it.\n\n'
       '$_organiseExample';
+}
+
+String buildOrganisePrompt(
+  List<String> thoughts, {
+  List<FolderDefinition> folders = defaultFolders,
+  List<OpenSessionContext> openSessions = const [],
+  ChatFormat format = ChatFormat.chatml,
+}) {
+  final system = buildOrganiseSystem(folders);
 
   final user = StringBuffer();
   if (openSessions.isNotEmpty) {
     user.write('Notes already in progress:\n'
         '${openSessions.map((s) => '[${s.folder}] ${s.note}').join('\n')}\n\n');
   }
-  user.write('Thoughts:\n${_numbered(thoughts)}\nAnswer:');
-  return _wrap(format, system, user.toString());
+  user.write('Thoughts:\n${numberedThoughts(thoughts)}\nAnswer:');
+  return wrapChat(format, system, user.toString());
 }
 
-const String _writeSystem =
+/// The system text of a write turn of the clean-up form ([NoteStyle.cleanUp]).
+const String cleanUpWriteSystem =
     'You turn spoken thoughts into one clear written note. The thoughts were dictated by one person, in order, and '
     'transcribed by speech recognition.\n\n'
     'Rules:\n'
@@ -78,7 +96,7 @@ const String _writeSystem =
     '- Output only the note. Begin with its first sentence, with no introduction.';
 
 String buildWritePrompt(List<String> thoughts, {ChatFormat format = ChatFormat.chatml}) =>
-    _wrap(format, _writeSystem, 'Thoughts:\n${_numbered(thoughts)}\n\nWrite the note.');
+    wrapChat(format, cleanUpWriteSystem, 'Thoughts:\n${numberedThoughts(thoughts)}\n\nWrite the note.');
 
 /// A thought of at least this many words (about a minute of speech) is long: its note is judged
 /// stretch by stretch ([longThoughtsWithMissingStretch]), and a write turn with one whose plain
@@ -91,11 +109,23 @@ int _wordCount(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEm
 /// numbered thoughts and the style's request. [longThoughtText] asks for the style's long-thought
 /// text ([NoteStyleSpec.longThoughtSystemPrompt]): the engine asks for it for a part of a split
 /// thought and for the one retry of a long thought; any other turn gets exactly its plain
-/// [NoteStyleSpec.systemPrompt].
+/// [NoteStyleSpec.systemPrompt]. [strict] ends the user turn with the style's
+/// [NoteStyleSpec.strictRequest] (the second try of a reply that was too long; the plain request
+/// for a style without one) instead of its request; [slipStrict] ends it with
+/// [NoteStyleSpec.slipStrictRequest] (the second try of a reply that still holds a spoken
+/// correction; likewise the plain request for a style without one). The engine never asks for both;
+/// [slipStrict] wins if both are given. The system text, and so the model's reading of it, is the
+/// same.
 String buildStyleWritePrompt(List<String> thoughts, NoteStyleSpec style,
-        {ChatFormat format = ChatFormat.chatml, bool longThoughtText = false}) =>
-    _wrap(format, style.systemPromptFor(longThought: longThoughtText),
-        'Thoughts:\n${_numbered(thoughts)}\n\n${style.request}');
+        {ChatFormat format = ChatFormat.chatml,
+        bool longThoughtText = false,
+        bool strict = false,
+        bool slipStrict = false}) =>
+    wrapChat(
+        format,
+        style.systemPromptFor(longThought: longThoughtText),
+        'Thoughts:\n${numberedThoughts(thoughts)}\n\n'
+        '${slipStrict ? style.slipStrictRequest ?? style.request : strict ? style.strictRequest ?? style.request : style.request}');
 
 /// Writes the thoughts as a titled note of bullets under topic headings ([NoteStyle.structured]),
 /// the organised style. Needs a model larger than Qwen2.5-1.5B to keep the facts (TASK-070). The

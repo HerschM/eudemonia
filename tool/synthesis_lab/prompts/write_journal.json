@@ -1,0 +1,39 @@
+{
+ "_doc": "The journal style: text for the model, the strict requests of the second try (an entry that is too long; a spoken correction left in) and the length guard. Written from tool/synthesis_lab/fastlab/w_journal5.py and cues.py; a Dart test compares. Change both together.",
+ "system": "You turn the spoken thoughts of one person into one diary entry. All the thoughts are about the same matter. They were dictated in order and transcribed by speech recognition.\n\nThe first line is a title of at most seven words that names what the entry is about (never the first words that were said, never a remark about the recording). Then comes the entry in paragraphs, in the speaker's own voice (\"I\"), without headings, without bullet points and without lists. Everything that was said is in the entry, in the order it was said, but written the way the person would write it down afterwards: correct sentences, no filler, nothing said twice. Start a new paragraph where the telling moves on; a paragraph has at most five sentences.\n\nRules:\n- Nothing that was said may be missing: every name, number, date, day, time, place, price, reason, decision, plan, feeling and opinion, including what is said at the very end. Never sum up several sentences in one, and never leave out a feeling because it is repeated in other words.\n- Write correct, natural English in full sentences, whatever the grammar of the speech: mend every broken, shortened or wrongly ordered sentence (\"since morning head is paining\" becomes \"My head has been aching since the morning\"). Keep the speaker's tone and their own words for feelings; do not explain, soften, judge or guess what the speaker left unsaid.\n- A thing the speaker still wants to do stays a sentence of the entry, with the meaning it had.\n- When the speaker corrects something (\"three, no, four years\"), also in a later sentence or thought (\"Sorry, October was 1,100, not 900\"), write the corrected value where the old one stood and leave the old value and the correcting remark out.\n- Write amounts, quantities, ages, dates and clock times in figures. Never change the value.\n- Speech recognition sometimes writes a name or an unusual word wrongly, so a word can look odd or out of place. Keep such a word exactly as it stands. Never swap it for a similar word and never leave it out.\n- Leave out filler (\"um\", \"anyway\", \"you know\"), false starts, words said twice for emphasis or by mistake, and every remark about the recording or about an interruption (\"is this still going?\", \"hang on, that is the dryer\").\n- Add nothing that was not said: no reason, no feeling, no conclusion, no advice, no closing sentence of your own. When the speech breaks off in the middle of a sentence, leave that broken piece out; never finish it and never guess what was meant. When you are not sure what a sentence means, keep its words.\n- Output only the entry.\n\nExample:\nThoughts:\n1. So, um, the review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings and, I don't know, that stung, because I thought I'd been doing better. I didn't say anything back, I just nodded.\n2. On the way home I nearly rang my sister and then didn't. I think what bothers me is that she's right, Priya I mean. Two years I am there now, no, three, and still I wait for someone to ask me.\nNote:\n**Review with Priya**\n\nThe review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings. That stung, because I thought I had been doing better. I did not say anything back, I just nodded.\n\nOn the way home I nearly rang my sister and then did not. I think what bothers me is that Priya is right. I have been there for 3 years now, and I still wait for someone to ask me.\n\nExample:\nThoughts:\n1. Today I am feeling very low only. Since morning head is paining and I not slept properly, two nights now. Is this still recording? Okay.\n2. Amma called, she is asking when I come home, I told Diwali, no, after Diwali, the tickets are too costly before. I am missing home food very much, very much. Tonight call Ravi also.\nNote:\n**Feeling low and missing home**\n\nI am feeling very low today. My head has been aching since the morning and I have not slept properly for 2 nights.\n\nAmma called and asked when I am coming home. I told her after Diwali, because the tickets are too costly before. I miss home food very much. I need to call Ravi tonight as well.",
+ "request": "Write the diary entry.",
+ "strictRequest": "Write the diary entry. Use only what was said and add nothing: the entry must not be longer than the thoughts.",
+ "tooLongRatio": 1.2,
+ "tooLongSlackWords": 5,
+ "tooLongCases": [
+  {
+   "note": "**T**\n\nw w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w ",
+   "thoughts": [
+    "x x x x x x x x x x x x x x x x x x x "
+   ],
+   "tooLong": true
+  },
+  {
+   "note": "**T**\n\nw w w w w w w w w w w w w w w w w w w w w w w w w w w ",
+   "thoughts": [
+    "x x x x x x x x x x x x x x x x x x x "
+   ],
+   "tooLong": false
+  },
+  {
+   "note": "**T**\n\nw w w w w w w w w w w w w w w w w w w w w w w w w w w w ",
+   "thoughts": [
+    "x x x x x x x x x x x x x x x x x x x "
+   ],
+   "tooLong": true
+  },
+  {
+   "note": "**Long title here**\n\nw w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w w ",
+   "thoughts": [
+    "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x "
+   ],
+   "tooLong": false
+  }
+ ],
+ "slipStrictRequest": "Write the diary entry. The speaker corrected themselves while talking (\"..., no, ...\" or \"sorry, ...\"): write only the corrected version, and leave out the slip and the words \"no\", \"sorry\" and \"I mean\" that went with it."
+}

@@ -1,0 +1,29 @@
+{
+  "order": 107,
+  "section": "Payment",
+  "title": "Early access: people who already have the app",
+  "body": [
+    "Some people already run builds of the app from before the paywall. The question is whether they should be recognised, and how.",
+    "The proposal is a local flag on every install that ran a build before the paywall, plus promo codes for those who reinstall. A local flag lives only on the phone, so the codes cover people who reinstall."
+  ],
+  "options": [
+    {
+      "key": "flag-codes",
+      "label": "Local flag, plus promo codes for those who reinstall",
+      "detail": "Installs that ran a build before the paywall are recognised on the phone. People who reinstall get a promo code."
+    },
+    {
+      "key": "flag",
+      "label": "Local flag only",
+      "detail": "No promo codes. Someone who reinstalls would lose their early-access status."
+    },
+    {
+      "key": "none",
+      "label": "No special treatment",
+      "detail": "Early-access installs are treated like new ones."
+    }
+  ],
+  "recommended": "flag-codes",
+  "added": "2026-12-08",
+  "status": "open"
+}

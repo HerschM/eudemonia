@@ -312,7 +312,9 @@ void main() {
       return finder.evaluate().isEmpty ? null : tester.widget<Text>(finder).data;
     }
 
-    testWidgets('the editor lists every selectable style by label, starts on the folder\'s and describes it',
+    // User decision 2026-12-07 (styles): "yes the styles you mentioned at launch are fine. we can hide
+    // the rest of them". This test listed all seven styles by label; it lists the offered three.
+    testWidgets('the editor lists the offered styles by label, starts on the folder\'s and describes it',
         (tester) async {
       await pumpFolders(tester);
       await openRow(tester, 'Work');
@@ -324,8 +326,11 @@ void main() {
       await tester.ensureVisible(styleField());
       await tester.tap(styleField());
       await tester.pumpAndSettle();
-      for (final s in noteStyles) {
+      for (final s in offeredNoteStyles) {
         expect(find.text(s.label), findsWidgets, reason: s.id);
+      }
+      for (final s in noteStyles.where((s) => !offeredNoteStyleIds.contains(s.id))) {
+        expect(find.text(s.label), findsNothing, reason: '${s.id} is hidden');
       }
       expect(find.text(manualStyleLabel), findsNothing);
       await tester.tap(find.text('Journal entry').last);
@@ -347,26 +352,67 @@ void main() {
       expect(rowStyle(tester, 'Personal'), isNull);
     });
 
+    // User decision 2026-12-07 (styles): a folder that already uses a hidden style keeps it and keeps working.
+    testWidgets('a folder on a hidden style keeps it when other fields are saved, and the picker lists it as an extra',
+        (tester) async {
+      store = InMemoryFolderStore(const [
+        FolderDefinition(name: 'Notes', description: 'old words.', defaultStyleId: 'professional'),
+        FolderDefinition(name: 'Uncategorized', description: 'u'),
+      ]);
+      await pumpFolders(tester);
+      expect(rowStyle(tester, 'Notes'), 'Style: Professional');
+      await openRow(tester, 'Notes');
+      expect(find.descendant(of: styleField(), matching: find.text('Professional')), findsOneWidget);
+
+      await tester.ensureVisible(styleField());
+      await tester.tap(styleField());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('folder_style_option_professional')), findsOneWidget);
+      for (final s in offeredNoteStyles) {
+        expect(find.byKey(Key('folder_style_option_${s.id}')), findsOneWidget, reason: s.id);
+      }
+      expect(find.byKey(const Key('folder_style_option_casual')), findsNothing);
+      expect(find.byKey(const Key('folder_style_option_bullets')), findsNothing);
+      expect(find.byKey(const Key('folder_style_option_concise')), findsNothing);
+      Navigator.of(tester.element(find.byKey(const Key('folder_style_option_professional')))).pop();
+      await tester.pumpAndSettle();
+
+      await typeDescription(tester, 'new words.');
+      await save(tester);
+
+      expect(find.byKey(const Key('folder_name_field')), findsNothing, reason: 'sheet closed');
+      final notes = container.read(foldersProvider).firstWhere((f) => f.name == 'Notes');
+      expect(notes.defaultStyleId, 'professional');
+      expect(notes.description, 'new words.');
+      expect(store.stored!.firstWhere((f) => f.name == 'Notes').defaultStyleId, 'professional');
+      expect(rowStyle(tester, 'Notes'), 'Style: Professional');
+    });
+
     testWidgets('a new folder is added with the style picked in its editor', (tester) async {
       await pumpFolders(tester);
       await openAdd(tester);
       await typeName(tester, 'Garden');
-      await pickStyle(tester, 'Actionable next steps');
+      // User decision 2026-12-09 (`style-actionable`, "then let's skip it"): this picked 'Actionable next
+      // steps', which leaves the pickers; it picks 'Journal entry'.
+      await pickStyle(tester, 'Journal entry');
       await save(tester);
 
-      expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Garden').defaultStyleId, 'actionable');
-      expect(rowStyle(tester, 'Garden'), 'Style: Actionable next steps');
+      expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Garden').defaultStyleId, 'journal');
+      expect(rowStyle(tester, 'Garden'), 'Style: Journal entry');
     });
 
     testWidgets('renaming and restyling together applies both', (tester) async {
       await pumpFolders(tester);
       await openRow(tester, 'Journal');
       await typeName(tester, 'Diary');
-      await pickStyle(tester, 'Casual note');
+      // User decision 2026-12-07 (styles): this picked 'Casual note', which is hidden now; it picked
+      // 'Actionable next steps'. User decision 2026-12-09 (`style-actionable`): that is hidden too. The
+      // Journal folder is already on 'journal', so the restyle is to 'Organised'.
+      await pickStyle(tester, 'Organised');
       await save(tester);
 
       final diary = container.read(foldersProvider).firstWhere((f) => f.name == 'Diary');
-      expect(diary.defaultStyleId, 'casual');
+      expect(diary.defaultStyleId, 'organised');
     });
 
     testWidgets('Uncategorized keeps its name and description read-only but its style can be changed',
@@ -376,13 +422,14 @@ void main() {
 
       expect(find.byKey(const Key('folder_name_field')), findsNothing);
       expect(find.byKey(const Key('folder_description_field')), findsNothing);
-      await pickStyle(tester, 'Key points');
+      // User decision 2026-12-07 (styles): this picked 'Key points', which is hidden now; it picks 'Journal entry'.
+      await pickStyle(tester, 'Journal entry');
 
-      expect(container.read(foldersProvider).last.defaultStyleId, 'bullets');
+      expect(container.read(foldersProvider).last.defaultStyleId, 'journal');
       expect(container.read(foldersProvider).last.description, defaultFolders.last.description);
       await tester.tap(find.byKey(const Key('folder_editor_close')));
       await tester.pumpAndSettle();
-      expect(rowStyle(tester, 'Uncategorized'), 'Style: Key points');
+      expect(rowStyle(tester, 'Uncategorized'), 'Style: Journal entry');
     });
   });
 
@@ -435,7 +482,7 @@ void main() {
       await tester.tap(find.byKey(const Key('folder_style_field')));
       await tester.pumpAndSettle();
 
-      for (final s in noteStyles) {
+      for (final s in offeredNoteStyles) {
         final label = find.text(s.label).last;
         final description = find.text(s.description).last;
         expect(description, findsOneWidget, reason: s.id);

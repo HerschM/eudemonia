@@ -137,7 +137,8 @@ class ModelCatalogue {
     id: 'qwen3-1.7b',
     kind: ModelKind.language,
     displayName: 'Qwen3 1.7B',
-    qualityLine: 'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then.',
+    qualityLine: 'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then. '
+        'It groups thoughts by folder and time, while the larger model also gives each subject its own note.',
     memoryLine: 'Uses about 1.8 GB of memory while writing (estimate)',
     minDeviceRamMb: 5200,
     requiredNominalGb: 6,

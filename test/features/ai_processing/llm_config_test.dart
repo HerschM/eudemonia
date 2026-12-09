@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudaemonia/features/ai_processing/llm_config.dart';
 
@@ -91,6 +92,60 @@ void main() {
       expect(longer.modelLoadTimeout, equals(const Duration(seconds: 300)));
       expect(longer.generationTimeout, equals(base.generationTimeout));
       expect(longer, isNot(equals(base)));
+    });
+
+    test('kept prompt readings are off by default, from 200 tokens and within 400 MB when on', () {
+      const base = LLMConfig();
+      expect(base.promptReadingsDirectory, isNull);
+      expect(base.promptReadingMinTokens, 200);
+      expect(base.promptReadingsMaxBytes, 400 * 1024 * 1024);
+      expect(base.promptReadingsBuildTag, '');
+    });
+
+    test('the prompt reading settings take part in copyWith, equality and toString', () {
+      const base = LLMConfig();
+      final on = base.copyWith(
+        promptReadingsDirectory: '/cache/prompt_readings',
+        promptReadingMinTokens: 100,
+        promptReadingsMaxBytes: 1000,
+        promptReadingsBuildTag: '7',
+      );
+      expect(on.promptReadingsDirectory, '/cache/prompt_readings');
+      expect(on.promptReadingMinTokens, 100);
+      expect(on.promptReadingsMaxBytes, 1000);
+      expect(on.promptReadingsBuildTag, '7');
+      expect(on.promptChunkTokens, base.promptChunkTokens);
+      // Preserved by a copy that changes something else.
+      expect(on.copyWith(kvCacheMaxSize: 1024).promptReadingsDirectory, '/cache/prompt_readings');
+      expect(on.copyWith(kvCacheMaxSize: 1024).promptReadingsBuildTag, '7');
+
+      expect(on, equals(base.copyWith(
+        promptReadingsDirectory: '/cache/prompt_readings',
+        promptReadingMinTokens: 100,
+        promptReadingsMaxBytes: 1000,
+        promptReadingsBuildTag: '7',
+      )));
+      expect(on.hashCode, equals(on.copyWith().hashCode));
+      expect(base, isNot(equals(base.copyWith(promptReadingsDirectory: '/cache/prompt_readings'))));
+      expect(base, isNot(equals(base.copyWith(promptReadingMinTokens: 100))));
+      expect(base, isNot(equals(base.copyWith(promptReadingsMaxBytes: 1000))));
+      expect(base, isNot(equals(base.copyWith(promptReadingsBuildTag: '7'))));
+
+      expect(base.toString(), contains('promptReadingsDirectory: null'));
+      expect(on.toString(), contains('promptReadingsDirectory: /cache/prompt_readings'));
+    });
+
+    test('the notifier starts from the configuration it is given', () {
+      const given = LLMConfig(promptReadingsDirectory: '/cache/prompt_readings', promptReadingsBuildTag: '7');
+      final container = ProviderContainer(
+        overrides: [llmConfigProvider.overrideWith(() => LLMConfigNotifier(given))],
+      );
+      addTearDown(container.dispose);
+      expect(container.read(llmConfigProvider), given);
+
+      final plain = ProviderContainer();
+      addTearDown(plain.dispose);
+      expect(plain.read(llmConfigProvider), const LLMConfig());
     });
   });
 }

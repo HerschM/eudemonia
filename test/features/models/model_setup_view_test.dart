@@ -85,8 +85,12 @@ void main() {
     expect(find.text('Best notes. Well organised and keeps the details.'), findsOneWidget);
     expect(find.text('2.5 GB download · Uses about 3.7 GB of memory while writing'), findsOneWidget);
     expect(find.text('Qwen3 1.7B'), findsOneWidget);
+    // User decisions 2026-12-07 `c-small` and 2026-12-09: the 1.7B's description says it groups
+    // thoughts by folder and time; its first two sentences are unchanged.
     expect(
-        find.text('Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then.'),
+        find.text(
+            'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then. '
+            'It groups thoughts by folder and time, while the larger model also gives each subject its own note.'),
         findsOneWidget);
     expect(find.text('Testing'), findsNothing);
     expect(find.text('Download'), findsNWidgets(3));

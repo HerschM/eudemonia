@@ -2,10 +2,10 @@
 /// data: its label and description for the picker, the system prompt of its write turn and the
 /// rules a reply must meet. A reply that breaks its style's rules is invalid: nothing is written.
 ///
-/// Every prompt ends with one worked example on the same invented thoughts, because the model
-/// follows an example far better than instructions. The organised prompt is the one tuned on the
-/// user's sessions (lab comparison 2026-11-22); change it together with
-/// tool/synthesis_prompt_lab/syn.py.
+/// Every prompt ends with a worked example, because the model follows an example far better than
+/// instructions; all but the journal's on the same invented thoughts. The organised prompt is the
+/// one tuned on the user's sessions (lab comparison 2026-11-22); change it together with
+/// tool/synthesis_prompt_lab/syn.py. The journal's is the fast lab's (`write_journal.json`).
 library;
 
 /// The style of a new session in a folder without another default, and of a stored session whose
@@ -139,6 +139,21 @@ class NoteStyleSpec {
   /// has content.
   final String? emptyBody;
 
+  /// The length guard of a style that tends to add what was not said (the journal): a reply that
+  /// has passed every check but is longer than [tooLongRatio] times the spoken words plus
+  /// [tooLongSlackWords] (see [isTooLong]) is asked for once more with [strictRequest] as the last
+  /// line of the user turn; the shorter valid reply is kept. Null for a style without the guard.
+  final String? strictRequest;
+  final double? tooLongRatio;
+  final int tooLongSlackWords;
+
+  /// The second try of a style whose reply can still hold a spoken correction ("..., no, ...", see
+  /// `hasSlip`): a valid reply that holds one, and is not too long, is asked for once more with this
+  /// as the last line of the user turn; the second reply is kept when it is valid, not too long and
+  /// clean. Only one second try is made per turn: the length guard goes first. Null for a style
+  /// without it.
+  final String? slipStrictRequest;
+
   const NoteStyleSpec({
     required this.id,
     required this.label,
@@ -153,12 +168,27 @@ class NoteStyleSpec {
     this.splittable = true,
     this.keepsPieceTitles = false,
     this.emptyBody,
+    this.strictRequest,
+    this.tooLongRatio,
+    this.tooLongSlackWords = 0,
+    this.slipStrictRequest,
   });
 
   /// The system text of a write turn: the long-thought text when it is asked for and this style
   /// has one, otherwise [systemPrompt].
   String systemPromptFor({required bool longThought}) =>
       longThought ? longThoughtSystemPrompt ?? systemPrompt : systemPrompt;
+
+  /// Whether [note], a valid reply to [thoughts], is longer than the thoughts allow: the words of
+  /// the note without its first line (the title) are more than [tooLongRatio] times the words of
+  /// the thoughts plus [tooLongSlackWords]. Always false for a style without the length guard.
+  bool isTooLong(String note, List<String> thoughts) {
+    final ratio = tooLongRatio;
+    if (ratio == null) return false;
+    final body = _wordCount(note.trim().split('\n').skip(1).join(' '));
+    final spoken = thoughts.fold<int>(0, (n, t) => n + _wordCount(t));
+    return body > ratio * spoken + tooLongSlackWords;
+  }
 
   /// [first] and [second], two pieces written in this style, as one note: one title, and for the
   /// actionable style at most one no-steps line. Organised and professional pieces are kept as
@@ -192,12 +222,32 @@ bool isKnownNoteStyle(String id) => noteStyles.any((s) => s.id == id);
 /// never [manualStyleId].
 bool isFolderDefaultStyle(String id) => id == originalWordsStyleId || isKnownNoteStyle(id);
 
-/// The styles that can be chosen, in picker order; the first is [defaultNoteStyleId].
+/// The ids of the styles the pickers offer, in picker order (user decision 2026-12-07, `styles`:
+/// "yes the styles you mentioned at launch are fine. we can hide the rest of them"; and 2026-12-09,
+/// `style-actionable`: Actionable next steps leaves the pickers, "then let's skip it"). The others
+/// are hidden until they are verified; they stay in [noteStyles], so a note or folder that already
+/// uses one keeps it and it keeps working.
+const List<String> offeredNoteStyleIds = ['organised', 'journal'];
+
+/// The styles of [noteStyles] the pickers offer ([offeredNoteStyleIds]), in picker order.
+final List<NoteStyleSpec> offeredNoteStyles = [for (final id in offeredNoteStyleIds) noteStyleById(id)];
+
+/// The styles a picker lists for a note or folder whose style is [currentId]: [offeredNoteStyles],
+/// then [currentId]'s own style as an extra when it is a style with a prompt that is not offered, so
+/// the user sees what is set and can keep it. [originalWordsStyleId] is the picker's own last row
+/// and [manualStyleId] is not a choice; neither is added.
+List<NoteStyleSpec> pickerNoteStyles(String currentId) => [
+      ...offeredNoteStyles,
+      if (isKnownNoteStyle(currentId) && !offeredNoteStyleIds.contains(currentId)) noteStyleById(currentId),
+    ];
+
+/// Every style with a prompt, in table order (the first is [defaultNoteStyleId]): the styles that
+/// are valid ids, whether or not the pickers offer them (see [offeredNoteStyles]).
 const List<NoteStyleSpec> noteStyles = [
   NoteStyleSpec(
     id: 'organised',
     label: 'Organised',
-    description: 'A title, short headings and bullet points, with every detail kept.',
+    description: 'A title, an opening line, points and a checklist of what is still to do, with every detail kept.',
     systemPrompt: _organisedSystem,
     longThoughtSystemPrompt: _organisedLongSystem,
     requiresEveryThought: true,
@@ -240,10 +290,17 @@ const List<NoteStyleSpec> noteStyles = [
     label: 'Journal entry',
     description: 'A title and paragraphs in your own voice, keeping feelings and reasons.',
     systemPrompt: _journalSystem,
-    longThoughtSystemPrompt: _journalLongSystem,
-    request: 'Write the journal entry in your own clean sentences, without the filler of speech.',
+    request: 'Write the diary entry.',
     requiresEveryThought: true,
     formProblem: _proseProblem,
+    // A second, strict try for an entry longer than the thoughts allow: in the judged sample the
+    // limit caught 8 of 10 additions and no clean entry (`write_journal.json`).
+    strictRequest: 'Write the diary entry. Use only what was said and add nothing: the entry must not be longer than the thoughts.',
+    tooLongRatio: 1.2,
+    tooLongSlackWords: 5,
+    // A second, strict try for an entry that still holds a spoken correction (`write_journal.json`).
+    slipStrictRequest:
+        'Write the diary entry. The speaker corrected themselves while talking ("..., no, ..." or "sorry, ..."): write only the corrected version, and leave out the slip and the words "no", "sorry" and "I mean" that went with it.',
   ),
   NoteStyleSpec(
     id: 'actionable',
@@ -299,6 +356,8 @@ String _withoutTitle(String piece) {
   if (first >= 0 && _isHeading(lines[first].trim())) lines.removeAt(first);
   return lines.join('\n').trim();
 }
+
+int _wordCount(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
 
 String? _anyForm(String note) => null;
 
@@ -487,38 +546,48 @@ const String _professionalTail =
     '- Sam and I will view it together on Sunday.\n'
     '- My one concern is noise from the main road.';
 
-const String _journalSystem = '$_journalHead$_journalTail';
-const String _journalLongSystem = '$_journalHead$longThoughtRules$_journalTail';
-
-const String _journalHead =
-    'You turn spoken thoughts into one journal entry. $_intro'
+/// The system text of the journal style: written for diary entries and shared with the fast lab
+/// (`tool/synthesis_lab/prompts/write_journal.json`, a test compares them; change both together).
+/// It has no separate long-thought text: a long thought and a part of a split thought are written
+/// with it too.
+const String _journalSystem =
+    'You turn the spoken thoughts of one person into one diary entry. All the thoughts are about the same matter. They were dictated in order and transcribed by speech recognition.\n'
     '\n'
-    'Write the note like this:\n'
-    '- First line: a title of at most six words.\n'
-    '- Then one or more paragraphs of full sentences in the first person, as the speaker, like a diary.\n'
-    '- Write each reminder as a sentence about yourself, such as "I need to call the bank."\n'
-    '- No bullet points, no lists and no headings.\n'
+    'The first line is a title of at most seven words that names what the entry is about (never the first words that were said, never a remark about the recording). Then comes the entry in paragraphs, in the speaker\'s own voice ("I"), without headings, without bullet points and without lists. Everything that was said is in the entry, in the order it was said, but written the way the person would write it down afterwards: correct sentences, no filler, nothing said twice. Start a new paragraph where the telling moves on; a paragraph has at most five sentences.\n'
     '\n'
     'Rules:\n'
-    '$_keepFacts'
-    "- Keep the speaker's feelings and the reasons they gave, in their own tone.\n"
-    '$_keepTense'
-    '$_leaveOut'
-    '$_corrections'
-    '$_everyThought';
-const String _journalTail =
-    '- Add nothing that was not said. No advice, no lessons, no summary sentence at the end.\n'
-    '- Output only the note.\n'
+    '- Nothing that was said may be missing: every name, number, date, day, time, place, price, reason, decision, plan, feeling and opinion, including what is said at the very end. Never sum up several sentences in one, and never leave out a feeling because it is repeated in other words.\n'
+    '- Write correct, natural English in full sentences, whatever the grammar of the speech: mend every broken, shortened or wrongly ordered sentence ("since morning head is paining" becomes "My head has been aching since the morning"). Keep the speaker\'s tone and their own words for feelings; do not explain, soften, judge or guess what the speaker left unsaid.\n'
+    '- A thing the speaker still wants to do stays a sentence of the entry, with the meaning it had.\n'
+    '- When the speaker corrects something ("three, no, four years"), also in a later sentence or thought ("Sorry, October was 1,100, not 900"), write the corrected value where the old one stood and leave the old value and the correcting remark out.\n'
+    '- Write amounts, quantities, ages, dates and clock times in figures. Never change the value.\n'
+    '- Speech recognition sometimes writes a name or an unusual word wrongly, so a word can look odd or out of place. Keep such a word exactly as it stands. Never swap it for a similar word and never leave it out.\n'
+    '- Leave out filler ("um", "anyway", "you know"), false starts, words said twice for emphasis or by mistake, and every remark about the recording or about an interruption ("is this still going?", "hang on, that is the dryer").\n'
+    '- Add nothing that was not said: no reason, no feeling, no conclusion, no advice, no closing sentence of your own. When the speech breaks off in the middle of a sentence, leave that broken piece out; never finish it and never guess what was meant. When you are not sure what a sentence means, keep its words.\n'
+    '- Output only the entry.\n'
     '\n'
-    '$_exampleThoughts'
-    '**Contract and Park Street Flat**\n'
+    'Example:\n'
+    'Thoughts:\n'
+    '1. So, um, the review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings and, I don\'t know, that stung, because I thought I\'d been doing better. I didn\'t say anything back, I just nodded.\n'
+    '2. On the way home I nearly rang my sister and then didn\'t. I think what bothers me is that she\'s right, Priya I mean. Two years I am there now, no, three, and still I wait for someone to ask me.\n'
+    'Note:\n'
+    '**Review with Priya**\n'
     '\n'
-    'I need to email Daniel the contract before Friday.\n'
+    'The review with Priya was today and I keep going over it. She said the report was fine but that I go quiet in meetings. That stung, because I thought I had been doing better. I did not say anything back, I just nodded.\n'
     '\n'
-    'Yesterday I went to see the flat on Park Street, and honestly I liked it a lot. It has two bedrooms and the rent '
-    'is 1,800 a month, which is 200 more than we pay now. The landlord said we need to decide by the 10th, and I '
-    'already sent him our documents this morning. Sam still wants to see it, so we will go together on Sunday. I am a '
-    'bit worried about the noise from the main road, though.';
+    'On the way home I nearly rang my sister and then did not. I think what bothers me is that Priya is right. I have been there for 3 years now, and I still wait for someone to ask me.\n'
+    '\n'
+    'Example:\n'
+    'Thoughts:\n'
+    '1. Today I am feeling very low only. Since morning head is paining and I not slept properly, two nights now. Is this still recording? Okay.\n'
+    '2. Amma called, she is asking when I come home, I told Diwali, no, after Diwali, the tickets are too costly before. I am missing home food very much, very much. Tonight call Ravi also.\n'
+    'Note:\n'
+    '**Feeling low and missing home**\n'
+    '\n'
+    'I am feeling very low today. My head has been aching since the morning and I have not slept properly for 2 nights.\n'
+    '\n'
+    'Amma called and asked when I am coming home. I told her after Diwali, because the tickets are too costly before. I miss home food very much. I need to call Ravi tonight as well.';
+
 
 const String _actionableSystem =
     'You turn spoken thoughts into one list of next steps. $_intro'

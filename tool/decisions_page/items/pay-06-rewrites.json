@@ -1,0 +1,23 @@
+{
+  "order": 106,
+  "section": "Payment",
+  "title": "Should rewriting an existing note always be free?",
+  "body": [
+    "A rewrite is when the app writes a note that already exists again. The proposal is that rewrites are always free."
+  ],
+  "options": [
+    {
+      "key": "free",
+      "label": "Yes, rewrites are always free",
+      "detail": "They never use up the weekly pass."
+    },
+    {
+      "key": "limited",
+      "label": "No, rewrites count like any other Synthesis",
+      "detail": "They would use the weekly pass, or need the paid plan."
+    }
+  ],
+  "recommended": "free",
+  "added": "2026-12-08",
+  "status": "open"
+}

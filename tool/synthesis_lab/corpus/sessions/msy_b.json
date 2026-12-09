@@ -1,0 +1,2087 @@
+[
+  {
+    "id": "msy-019",
+    "group": "messy_speech",
+    "speaker": "hana",
+    "start": "2026-09-14T18:20:00",
+    "about": "On a Monday evening in the fish facility Hana sets up zebrafish crosses for Thursday's imaging, adds a reagent order, then worries about the confocal booking and trails off. Tests: word-hunting, a tank number taken back, a remark about the recording, an unfinished end.",
+    "watch": "Thought 1 is the messiest; its clean content is: tonight put dividers into the crosses, tank fourteen (green line) with tank twenty one (mutant), and pull them about nine tomorrow morning so the embryos are forty eight hours old for Thursday's imaging, tank twelve having been taken back. The agarose and PTU order on Professor Lindqvist's code is a separate note, thought 3 belongs with thought 1, and its unfinished last sentence must not become an invented decision.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Um, is this recording? Okay, yes, it is. So, uh, tonight I must set up the crosses, because the imaging is on Thursday and the embryos need to be, how do you say, forty eight hours old, so I put the dividers in tonight and tomorrow morning I pull, I take them out, early, like nine o'clock, and then they lay the eggs. And it is the green line from tank twelve, no, sorry, tank fourteen, and the mutant fish from tank twenty one. Tank fourteen, yes. And the dividers are in the drawer under, um, under the sink.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 65,
+        "kind": "voice",
+        "text": "Oh, and the order, before I forget. Low Miltinagorus, uh, the 25 gram bottle, and a PTU, uh, um, phenyltheoria, and it goes on Professor Lindquist's crunch code, not on mine. Sorry, not on mine.",
+        "said": "Oh, and the order, before I forget. Low melting agarose, uh, the twenty five gram bottle, and the PTU, the, um, phenylthiourea, and it goes on Professor Lindqvist's grant code, not on mine. Sorry, not on mine.",
+        "folder": [
+          "Lab"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 150,
+        "kind": "voice",
+        "text": "comfortable, I almost forgot. The booking for Thursday is only one hour and I think I need two, so I must ask Ahmed, because he has the slot after me, and if he says no, then maybe the Friday morning, but then the embryos are",
+        "said": "The confocal, I almost forgot. The booking for Thursday is only one hour and I think I need two, so I must ask Ahmed, because he has the slot after me, and if he says no, then maybe the Friday morning, but then the embryos are...",
+        "folder": [
+          "Lab"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "forty eight hours",
+          "48 hours",
+          "48 hpf"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "tank fourteen",
+          "tank 14"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "tank twenty one",
+          "tank 21"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Low Miltinagorus",
+          "low melting agarose"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty five gram",
+          "25 gram",
+          "25 grams",
+          "25 g",
+          "25g"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Lindquist's",
+          "Lindqvist"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Ahmed"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday morning"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "I need two",
+          "need two",
+          "two hours",
+          "2 hours",
+          "need 2"
+        ]
+      }
+    ],
+    "never": [
+      "tank twelve",
+      "tank 12"
+    ]
+  },
+  {
+    "id": "msy-020",
+    "group": "messy_speech",
+    "speaker": "leila",
+    "start": "2026-09-24T12:50:00",
+    "about": "Leila, working from home at lunchtime while Idris naps: the launch of the blood orange spritz slips a week, a weigh-in for Idris with the day corrected, then a loose end for the agency. Tests: interruptions by Reza and the baby with a return to the point, a repeated summary, a self-correction.",
+    "watch": "Thought 1 is the messiest; its clean content is: the blood orange spritz launch moves from the sixth to the thirteenth of October because the cans are a week late, and Leila promised Maisie the artwork sign-off by Friday. Idris's weigh-in (Wednesday, not Tuesday) is a baby note and must stay off the work note, while thought 3 belongs with thought 1.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, so the blood orange spritz, the launch, the agency want to move it from the sixth of October to, hang on, Reza, can you, no, it's fine, he's fine. Sorry. Where was I. Yes, the launch. They want the thirteenth, because the can printing is late, a week late, and I told Maisie I'd sign off the new artwork by Friday and I haven't even opened the file. Which is, honestly, the thing I keep not doing. So, the thirteenth of October, cans a week late, artwork to Maisie by Friday.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 77,
+        "kind": "voice",
+        "text": "Itris is way in. It's Tuesday, no, Wednesday, half past ten at the Cotham Children's Center, and the Red Book, the little red book, and oh, he's, he's up. Hello, you. Hello. Okay, sorry. Red book and the spell vest.",
+        "said": "Idris's weigh in. It's Tuesday, no, Wednesday, half past ten at the Cotham children's centre, and the red book, the little red book, and, oh, he's, he's up. Hello you. Hello. Okay, sorry. Red book and a spare vest.",
+        "folder": [
+          "Baby"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 183,
+        "kind": "voice",
+        "text": "Also, tell Macy the bucket has to be on the outer cartons as well as the cans, otherwise the depot will, you know, bounce the pallets. And the printer, called a, new delivery date in writing.",
+        "said": "Also, tell Maisie the barcode has to be on the outer cartons as well as the cans, otherwise the depot will, you know, bounce the pallets. And the printer, Calder, new delivery date in writing.",
+        "folder": [
+          "Work"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "blood orange"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirteenth of October",
+          "13th of October",
+          "13 October",
+          "13th October",
+          "October 13"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Maisie"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Wednesday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "half past ten",
+          "10:30",
+          "10.30",
+          "ten thirty"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Cotham"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "red book"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "outer cartons"
+        ]
+      }
+    ],
+    "never": [
+      "Tuesday"
+    ]
+  },
+  {
+    "id": "msy-021",
+    "group": "messy_speech",
+    "speaker": "tomas",
+    "start": "2026-10-06T23:05:00",
+    "about": "Late on a Tuesday night after a stream Tomas dictates a bug in the lantern light, the start time of Thursday's stream (corrected), art feedback that trails off, and a squat weight corrected. Tests: Czech-flavoured word order, no-wait corrections, a remark about the recording, a fix said twice, an unfinished end.",
+    "watch": "Thought 1 is the messiest; its clean content is: after the player picks up the third lantern and goes back through the cave door the light stays on, giving two lights, because the lantern script subscribes to the event twice, so unsubscribe on disable. The stream starts at nine (not eight), the sprite glow is too orange and that unfinished sentence must not be turned into a verdict, and the squat weight is one hundred and two and a half (not one hundred and five).",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is this recording, yes, red dot, okay. So the bug in the lantern. Like, when you pick up the third lantern and go back through the cave door, the light does not turn off, so you have two lights, and it is the door script, no wait, the lantern script, it subscribes two times. Unsubscribe on disable.",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 53,
+        "kind": "voice",
+        "text": "Next stream is Thursday at eight, no, nine, because Ines has the dinner with her sister, so nine Lisbon time. Cave level, like, chat votes between the two layouts. So yeah, nine.",
+        "folder": [
+          "Stream"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 186,
+        "kind": "voice",
+        "text": "And Klara sent the new lantern sprites, and they look really good, but the glow is, like, too orange, on the dark tiles it looks like fire, not like a lantern, and the whole point is that the light is...",
+        "folder": [
+          "Game dev"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 402,
+        "kind": "voice",
+        "text": "Gym tomorrow, squats. Last week one hundred kilos for five, so tomorrow one hundred and five, no, one hundred and two and a half, because the back is not, you know, the back is not happy. One hundred and two and a half.",
+        "folder": [
+          "Gym"
+        ],
+        "note": "D"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "third lantern"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two lights",
+          "2 lights"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "unsubscribe on disable"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thursday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine",
+          "9pm",
+          "9 pm",
+          "9:00",
+          "21:00"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Ines"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Klara"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "too orange"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "dark tiles"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "one hundred and two and a half",
+          "102.5",
+          "102.5 kilos",
+          "102.5kg",
+          "102.5 kg"
+        ]
+      }
+    ],
+    "never": [
+      "eight",
+      "8 pm",
+      "8:00",
+      "one hundred and five",
+      "105"
+    ]
+  },
+  {
+    "id": "msy-022",
+    "group": "messy_speech",
+    "speaker": "nikhil",
+    "start": "2026-10-08T19:25:00",
+    "about": "After an Android interview Nikhil gives his verdict on Meera with a pay figure taken back, then a follow-up about the silent iOS candidate, then an afterthought on Meera's notice period that trails off. Tests: basically and the-thing-is circling, a summary repeated at the end, self-corrections, two candidates in one folder.",
+    "watch": "Thought 1 is the messiest; its clean content is: Meera Krishnan (Android) is strong in Kotlin, average in architecture, expects thirty two lakhs (not thirty eight) which is within the band, and Anand is to run a design-only second round. Farhan (iOS) is a separate note, and Meera's notice period (sixty days, joining in January not December) belongs with Meera, not with Farhan.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay so, the interview with Mea just finished Mira Krishnan the android candidate and basically, I mean, her Kartlan is very strong, the thing is the architecture round was okay, not great just okay. And her expected CTC is 38 lakhs, no sorry, 32 lakhs so that is inside our band. So do one thing, ask Anand to take a second round only design, 30 minutes and then we decide. Basically Kartlan strong design average, 32 lakhs second round with Anand.",
+        "said": "Okay so, the interview with Meera just finished, Meera Krishnan, the Android candidate, and basically, I mean, her Kotlin is very strong, the thing is the architecture round was okay, not great, just okay. And her expected CTC is thirty eight lakhs, no sorry, thirty two lakhs, so that is inside our band. So do one thing, ask Anand to take a second round, only design, thirty minutes, and then we decide. Basically Kotlin strong, design average, thirty two lakhs, second round with Anand.",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 69,
+        "kind": "voice",
+        "text": "and the iOS profile, Farhan he has not replied for two days, so basically ping him once more and if nothing by Friday, we go to the next one the UM the Hyderabad Company.",
+        "said": "And the iOS profile, Farhan, he has not replied for two days. So basically ping him once more, and if nothing by Friday, we go to the next one, the, um, the Hyderabad company.",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 233,
+        "kind": "voice",
+        "text": "Mira also, her notice period is 60 days. So basically she joins in what, late December, no January, definitely January. And I'm on leave from the 10th of February so I need her at least I mean at least a month before that so that.",
+        "said": "Meera also, her notice period is sixty days. So basically she joins in, what, late December, no, January, definitely January, and I am on leave from the tenth of February, so I need her at least, I mean at least a month before that so that...",
+        "folder": [
+          "Work / Hiring"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Mira Krishnan",
+          "Meera Krishnan"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "thirty two lakhs",
+          "thirty two lakh",
+          "32 lakhs",
+          "32 lakh"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Anand"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "second round"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Farhan"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Hyderabad"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "sixty days",
+          "60 days"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "January"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "tenth of February",
+          "10th of February",
+          "10 February",
+          "10th February",
+          "February 10"
+        ]
+      }
+    ],
+    "never": [
+      "thirty eight lakhs",
+      "thirty eight lakh",
+      "38 lakhs",
+      "38 lakh",
+      "December"
+    ]
+  },
+  {
+    "id": "msy-023",
+    "group": "messy_speech",
+    "speaker": "sofia",
+    "start": "2026-10-10T10:30:00",
+    "about": "Saturday morning at home Sofia talks through the bathroom renovation (the tiler's start date and the floor flatness), Teo's parent meeting, the shower glass, and her father's knee appointment, with a start date and a glass width corrected on the way. Tests: Italian interjections, repeated numbers, two corrections, a run-on first thought.",
+    "watch": "Thought 1 is the messiest; its clean content is: Marcello the tiler starts the week of the twenty sixth (not the nineteenth), the quote is four thousand two hundred for labour only with material on top, and the grey sixty by one twenty floor tile needs a floor flat within two millimetres over two metres, so the plumber checks the levels first. The shower glass (ninety five, not ninety, centimetres wide) is loose kin on the bathroom, while Teo's parent meeting (Thursday the fifteenth at four fifteen) and papa's knee appointment (Thursday the twelfth of November) are separate notes.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Allora, the bathroom. So I talked to Marcello, the tiler, and he can start the week of the nineteenth, no, the week of the twenty sixth, because he has another job before, and the quote is four thousand two hundred, that is labour only, the material is on top, I have the number somewhere. Ecco. And the floor tile I want is the grey one, sixty by one twenty, the big format, and for that he needs the floor flat, how do you say, within two millimetres over two metres, so I must ask the plumber to check the levels before. Two millimetres.",
+        "folder": [
+          "Home / Renovation"
+        ],
+        "note": "A1"
+      },
+      {
+        "n": 2,
+        "at": 72,
+        "kind": "voice",
+        "text": "Tales teacher, Miza Barra, wants to see me and Luca. The parent meeting, Thursday the 15th, at 4:15, because he is very good in maths, but he talks, how do you say, all the time. Bo. Thursday the fifteenth, four fifteen.",
+        "said": "Teo's teacher, Ms Abara, wants to see me and Luca, the parent meeting, Thursday the fifteenth, at four fifteen, because he is very good in maths but he talks, how do you say, all the time. Boh. Thursday the fifteenth, four fifteen.",
+        "folder": [
+          "Family / Kids school",
+          "Family"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 134,
+        "kind": "voice",
+        "text": "And the shower glass. 90, no, 95 centimeters wide and 2 meters high, clear glass, not the frosted. I want to see the tile, and ask the glazier for the quote with and without the handle. 95.",
+        "said": "And the shower glass. Ninety, no, ninety five centimetres wide and two metres high, clear glass, not the frosted, I want to see the tile, and ask the glazier for the quote with and without the handle. Ninety five.",
+        "folder": [
+          "Home / Renovation"
+        ],
+        "note": "A2"
+      },
+      {
+        "n": 4,
+        "at": 300,
+        "kind": "voice",
+        "text": "Call Mama tomorrow about Papa's knee. The appointment is Thursday, the 12th of November, the orthopedic in Bologna, and he doesn't want to go, Bo, so I must be sighed a bit firm. A bit firm.",
+        "said": "Call mamma tomorrow about papa's knee. The appointment is Thursday the twelfth of November, the orthopaedic in Bologna, and he doesn't want to go, boh, so I must be, cioè, a bit firm. A bit firm.",
+        "folder": [
+          "Family / Parents",
+          "Family"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Marcello"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty sixth",
+          "26th"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four thousand two hundred",
+          "4,200",
+          "4200",
+          "4.2k"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixty by one twenty",
+          "60 by 120",
+          "60x120",
+          "60 x 120"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two millimetres",
+          "2 millimetres",
+          "2mm",
+          "2 mm",
+          "two millimeters",
+          "2 millimeters"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Barra",
+          "Abara"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thursday the fifteenth",
+          "the fifteenth",
+          "fifteenth",
+          "15th"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four fifteen",
+          "4:15",
+          "4.15",
+          "4.15pm",
+          "4:15pm"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "ninety five centimetres",
+          "95 centimetres",
+          "95 cm",
+          "95cm",
+          "ninety five centimeters",
+          "95 centimeters"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "twelfth of November",
+          "12th of November",
+          "12 November",
+          "12th November",
+          "November 12"
+        ]
+      }
+    ],
+    "never": [
+      "nineteenth",
+      "19th",
+      "ninety centimetres",
+      "90 centimetres",
+      "90 cm"
+    ]
+  },
+  {
+    "id": "msy-024",
+    "group": "messy_speech",
+    "speaker": "omar",
+    "start": "2026-10-13T08:05:00",
+    "about": "Early Tuesday at the studio before the team arrives Omar covers the Kestrel photo reshoot, chases an unpaid Halden invoice with the overdue days corrected, squeezes in Yusuf's football, and adds a follow-up for the photographer. Tests: being interrupted twice and coming back, client names as shorthand, a remark about the recording.",
+    "watch": "Thought 1 is the messiest; its clean content is: Hamza's first batch of Kestrel shop photos has eleven orange jackets coming out red, Omar told Dominic the reshoot is free because nobody checked the colour card, and Hamza can reshoot Thursday morning if Kestrel send the jackets back from Keswick. The Halden invoice (four thousand three hundred and twenty with VAT, forty five days overdue, not thirty) is a separate note, the football is a third, and the colour card remark belongs with Kestrel.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, is this on? Yeah, it's on. Kestrel. So Hamza sent the first batch of the shop photos last night and the orange jackets are coming out red, like properly red, so we need to reshoot those, there's eleven of them, and I've told Dominic at Kestrel it's on us, no charge, because it's our fault for not checking the colour card, and, hang on, Priya, two minutes, I'm just, yeah. Sorry. Where was I. The reshoot. So Hamza can do Thursday morning but Kestrel have to send the jackets back from their warehouse in Keswick.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 59,
+        "kind": "voice",
+        "text": "And chase Halden, the brochure invoice, four thousand three hundred and twenty with the VAT, it's, what, thirty days overdue, no, forty five days, sorry. Phone Marjorie in their accounts, don't email her, phone, today.",
+        "folder": [
+          "Agency / Finance"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 128,
+        "kind": "voice",
+        "text": "Oh, Yusuf's match, Saturday, kick off is, hang on, phone, no, it's off. Right. Ten thirty at Sutton Park, not the school pitch, and I'm driving, so out of the door by nine forty five.",
+        "folder": [
+          "Family / Yusuf",
+          "Family"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 242,
+        "kind": "voice",
+        "text": "Also tell Hamza the colour card is in the top drawer of the grey cabinet, use it to match the orange before he shoots, not after.",
+        "folder": [
+          "Clients / Kestrel"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Hamza"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eleven",
+          "11"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday morning"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Keswick"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "four thousand three hundred and twenty",
+          "4,320",
+          "4320"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "forty five days",
+          "45 days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Marjorie"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "ten thirty",
+          "10:30",
+          "10.30"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Sutton Park"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "colour card"
+        ]
+      }
+    ],
+    "never": [
+      "thirty days",
+      "30 days"
+    ]
+  },
+  {
+    "id": "msy-025",
+    "group": "messy_speech",
+    "speaker": "hana",
+    "start": "2026-10-02T14:10:00",
+    "about": "On a Friday afternoon after the supervisor meeting Hana writes down what Professor Lindqvist asked for in chapter three, with a sample size taken back, then the essay marking for her tutorial group with the topic corrected. Tests: word-hunting, a repeated recap, two self-corrections, an unfinished end.",
+    "watch": "Thought 1 is the messiest; its clean content is: chapter three has a good story but weak numbers, figure four needs twelve embryos per group at minimum (not fifteen), and the full draft of chapter three is due on the sixteenth of November. The essay marking (twenty four essays on cell signalling, not the cell cycle) is a teaching note and must not be merged into the thesis note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So Professor Lindqvist, okay, um, chapter three, he said it is, how do you say, good in the story but the numbers are weak, the n is too small in figure four, so he wants, uh, fifteen embryos per group, no, sorry, twelve per group, minimum, and the full draft by the sixteenth of November. Twelve per group, figure four.",
+        "folder": [
+          "Thesis"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 69,
+        "kind": "voice",
+        "text": "And the marking, twenty four essays on the cell cycle, no, the cell signalling, from my Tuesday group, back to the students on Wednesday, so I must mark eight each day, um, today, Monday, Tuesday. And it is already two o'clock, so...",
+        "folder": [
+          "Teaching"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "chapter three"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "figure four"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twelve per group",
+          "12 per group"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "sixteenth of November",
+          "16th of November",
+          "16 November",
+          "16th November",
+          "November 16"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twenty four essays",
+          "24 essays"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "cell signalling"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "eight each day",
+          "8 each day",
+          "eight a day",
+          "8 a day"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Wednesday"
+        ]
+      }
+    ],
+    "never": [
+      "fifteen embryos",
+      "15 embryos",
+      "fifteen per group",
+      "15 per group",
+      "cell cycle"
+    ]
+  },
+  {
+    "id": "msy-026",
+    "group": "messy_speech",
+    "speaker": "leila",
+    "start": "2026-10-20T21:15:00",
+    "about": "Late on a Tuesday evening Leila reports the solicitor's call about the house move (the solicitor's title corrected), the removals quote (price corrected), then a tired aside about the night. Tests: is-this-working remark, an interruption by Reza and a return to the point, a recap that repeats the point, a trailing end.",
+    "watch": "Thought 1 is the messiest; its clean content is: the solicitor Funmi Okonkwo (Ms, not Mr) says the searches are back, there is a shared drain with number nine which is normal, and Leila and Reza must sign the property information form by Friday so that completion can be pencilled in for the twelfth of March. The removals quote (Bristol Removals, nine hundred and eighty, not nine hundred and fifty, for Saturday the thirteenth) is a separate note, and the night with Idris is Journal.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Is this working? The little red light is on. Okay. So the move. The solicitor rang today, Mr Okonkwo, no, Ms Okonkwo, Funmi, and she said the searches are back and there's a shared drain with number nine, which she says is completely normal, nothing to worry about, and then, hang on, Reza, is he, no, he's fine, he's just babbling. Right. Where was I. The drain. Yes. And she needs us to sign the, um, the property information form by Friday so that they can pencil in the twelfth of March for completion. Shared drain with number nine, nothing to worry about, form by Friday.",
+        "folder": [
+          "House move"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 73,
+        "kind": "voice",
+        "text": "Removal people. Bristol removals is the cheapest, 950, no, 980, the other two were over a thousand, so we go with Bristol, but they can only do the Saturday, the thirteenth, the day after we get the keys, which is, honestly, fine.",
+        "said": "The removal people. Bristol Removals is the cheapest, nine hundred and fifty, no, nine hundred and eighty, the other two were over a thousand, so we go with Bristol, but they can only do the Saturday, the thirteenth, the day after we get the keys, which is, honestly, fine.",
+        "folder": [
+          "House move"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 333,
+        "kind": "voice",
+        "text": "Honestly I'm so tired. Itris was up at three and then again at five, Risa at the early meeting so I did both, and I managed the whole day on two coffees and a biscuit and now I",
+        "said": "Honestly I'm so tired. Idris was up at three and then again at five, Reza had the early meeting so I did both, and I managed the whole day on two coffees and a biscuit and now I...",
+        "folder": [
+          "Journal"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Funmi Okonkwo",
+          "Funmi"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "shared drain"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "number nine",
+          "number 9"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twelfth of March",
+          "12th of March",
+          "12 March",
+          "12th March",
+          "March 12"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Bristol Removals"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "nine hundred and eighty",
+          "980"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "the thirteenth",
+          "13th",
+          "thirteenth"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "up at three"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "two coffees",
+          "2 coffees"
+        ]
+      }
+    ],
+    "never": [
+      "Mr Okonkwo",
+      "nine hundred and fifty",
+      "950"
+    ]
+  },
+  {
+    "id": "msy-027",
+    "group": "messy_speech",
+    "speaker": "tomas",
+    "start": "2026-10-22T11:30:00",
+    "about": "Thursday late morning Tomas weighs a sponsor offer from a keyboard brand (monthly fee corrected), tells himself a tax deadline (date corrected), and settles on a counter-ask. Tests: Czech-flavoured grammar, a no-wait correction in each of two thoughts, a point made twice, a short decision after a long ramble.",
+    "watch": "Thought 1 is the messiest; its clean content is: Nordkey (keyboards, not the headphone brand) offers eight hundred and fifty euros a month for six months for a small overlay logo and the discount code spoken twice per stream, but wants exclusivity over all hardware sponsors, and Tomas must answer by the end of the month. Thought 3 (ask for nine hundred and drop the hardware exclusivity or limit it to keyboards) continues thought 1 and the accountant's VAT deadline in between is a separate note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the email from the keyboard people, Nordkey, yes, not the headphones people, the keyboard people. They offer eight hundred euros a month, no, eight hundred and fifty euros, for six months, and I must put the small logo in the corner of the overlay and say the discount code two times per stream, which is okay, I mean, it is okay, but the thing is the exclusivity, they want that I take no other hardware sponsor, all hardware, not only keyboards, and I don't like this, because the headphones people are also writing me. So I must answer until the end of the month.",
+        "folder": [
+          "Sponsors"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 82,
+        "kind": "voice",
+        "text": "Oh, and the accountant, Petra, she needs the invoices and the receipts for the VAT by the 2nd of November, no, the 9th of November, because the portal closes on the 12th. 9th of November.",
+        "said": "Oh and the accountant, Petra, she needs the invoices and the receipts for the VAT by the second of November, no, the ninth of November, because the portal closes on the twelfth. Ninth of November.",
+        "folder": [
+          "Taxes"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 226,
+        "kind": "voice",
+        "text": "About Nordkey, I will ask 900, why not? The worst is they say no. And take out the hardware exclusivity, or only keyboards, yes, only keyboards.",
+        "said": "About Nordkey, I will ask nine hundred, why not, the worst is they say no. And take out the hardware exclusivity, or only keyboards, yes, only keyboards.",
+        "folder": [
+          "Sponsors"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Nordkey"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eight hundred and fifty euros",
+          "850 euros",
+          "850"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "six months"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two times",
+          "twice"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "exclusivity"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "end of the month"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Petra"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ninth of November",
+          "9th of November",
+          "9 November",
+          "9th November",
+          "November 9"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "nine hundred",
+          "900"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "only keyboards"
+        ]
+      }
+    ],
+    "never": [
+      "eight hundred euros",
+      "800 euros",
+      "second of November",
+      "2nd of November",
+      "2 November",
+      "2nd November",
+      "November 2"
+    ]
+  },
+  {
+    "id": "msy-028",
+    "group": "messy_speech",
+    "speaker": "nikhil",
+    "start": "2026-09-29T20:10:00",
+    "about": "Tuesday evening Nikhil dictates a decision on how to handle lost edits in Atlas's offline mode (a failure rate corrected) and then a design review set-up. Tests: basically and the-thing-is circling, the same decision said twice in one thought, a correction, two Atlas matters in one folder.",
+    "watch": "Thought 1 is the messiest; its clean content is: in offline mode on a bad network one edit in twelve (not one in ten) is lost, so do not touch the sync logic, only add a local retry queue with three attempts and then an error, Tanvi takes it, and the beta is on the eighth of October. The design review (Friday at eleven, Pooja brings only the two best versions of the profile page) is a separate note and must not pick up the sync decision.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So basically the thing is, the offline mode for Atlas, the sync. We found in testing that when the user is on a bad network and he does an edit, the edit is lost, basically, in about, I mean, one out of ten cases, no, one out of twelve, and what I told the team is, do one thing, don't touch the sync logic itself, just add a retry queue on the local side, maximum three attempts and then show the error. Tanvi will take it. The thing is the beta is on the eighth of October, so basically we cannot touch the sync logic itself, only the retry queue.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 104,
+        "kind": "voice",
+        "text": "Also the design review Friday at 11, Pooja. The new profile page, basically only the two best versions not four.",
+        "said": "Also the design review, Friday at eleven, Pooja, the new profile page, basically only the two best versions, not four.",
+        "folder": [
+          "Work / Atlas app"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "offline mode"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "one out of twelve",
+          "1 out of 12",
+          "one in twelve",
+          "1 in 12"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "retry queue"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three attempts",
+          "3 attempts"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Tanvi"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eighth of October",
+          "8th of October",
+          "8 October",
+          "8th October",
+          "October 8"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday at eleven",
+          "Friday at 11",
+          "Friday 11"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Pooja"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "profile page"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "two best"
+        ]
+      }
+    ],
+    "never": [
+      "one out of ten",
+      "1 out of 10",
+      "one in ten",
+      "1 in 10"
+    ]
+  },
+  {
+    "id": "msy-029",
+    "group": "messy_speech",
+    "speaker": "sofia",
+    "start": "2026-09-17T18:40:00",
+    "about": "On the way home Sofia dictates the state of the Eastfield library bid (deadline and team roles corrected), a software renewal for the practice with the seat count corrected and a trailing end, and a structural remark from the engineer. Tests: a remark about the recording, a deadline taken back, Italian interjections, a run-on first thought.",
+    "watch": "Thought 1 is the messiest; its clean content is: the Eastfield library bid is due the ninth of October at five pm (not the second), the team is Jun on landscape, Dmitri on structure and Priyanka on renders, the concept is a reading room as a covered street with north light through a sawtooth roof, and the section drawing must be done by the twenty fifth of September so Priyanka has two weeks for three renders. The software renewal is a separate Office admin note and the roof span remark from Dmitri belongs with the bid.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, is this recording? Ecco, it is. So the Eastfield library bid, the deadline is the second of October, no, the ninth, the ninth of October, five pm, and the team is, um, Jun for the landscape, Dmitri is the structural engineer, and Priyanka does the renders, so what we need from me is the concept, the idea of the reading room as a, how do you say, a covered street, with the north light through the sawtooth roof, and I must have the section drawing finished by the twenty fifth of September so that Priyanka has two weeks for the three renders.",
+        "folder": [
+          "Work / Library bid"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 82,
+        "kind": "voice",
+        "text": "The drawing software renewal is the thirtieth of September, eleven seats, no, ten seats, because Ravi left and Alana is on the student license, and it's, what, nine hundred a seat, so nine thousand, and check if the annual or the monthly is.",
+        "said": "The drawing software renewal is the thirtieth of September, eleven seats, no, ten seats, because Ravi left and Alana is on the student licence, and it's, what, nine hundred a seat, so nine thousand, and check if the annual or the monthly is...",
+        "folder": [
+          "Work / Office admin"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 520,
+        "kind": "voice",
+        "text": "Mitri called back. The roof span is 18 meters, and he says that's fine and timber, Gulum memes, as long as I give him at least 700 millimeters of depth. 700. Okay.",
+        "said": "Dmitri called back. The roof span is eighteen metres, and he says that's fine in timber, glulam beams, as long as I give him at least seven hundred millimetres of depth. Seven hundred. Okay.",
+        "folder": [
+          "Work / Library bid"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "ninth of October",
+          "9th of October",
+          "9 October",
+          "9th October",
+          "October 9"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "five pm",
+          "5pm",
+          "5 pm",
+          "17:00"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Dmitri"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "covered street"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty fifth of September",
+          "25th of September",
+          "25 September",
+          "25th September",
+          "September 25"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three renders",
+          "3 renders"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "thirtieth of September",
+          "30th of September",
+          "30 September",
+          "30th September",
+          "September 30"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "ten seats",
+          "10 seats"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "eighteen metres",
+          "18 metres",
+          "18m",
+          "eighteen meters",
+          "18 meters"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "seven hundred millimetres",
+          "700 millimetres",
+          "700mm",
+          "700 mm",
+          "seven hundred millimeters",
+          "700 millimeters"
+        ]
+      }
+    ],
+    "never": [
+      "second of October",
+      "2nd of October",
+      "2 October",
+      "2nd October",
+      "eleven seats",
+      "11 seats"
+    ]
+  },
+  {
+    "id": "msy-030",
+    "group": "messy_speech",
+    "speaker": "omar",
+    "start": "2026-11-03T07:40:00",
+    "about": "Before school on a Tuesday Omar dictates a new lead (the budget corrected, Yusuf interrupting), the MOT booking, and the correct name of the managing partner. Tests: being interrupted and coming back, a first name taken back and repeated, a budget figure corrected, a remark about the recording.",
+    "watch": "Thought 1 is the messiest; its clean content is: new lead Lawson and Gray, accountants in Solihull, want a new website with a budget of twenty five thousand (not fifteen), the meeting is Thursday at two thirty, and Omar brings the Brightway site as an example. The MOT is a car note and thought 3 (the managing partner is Mick Ferris, not Mike) belongs with the lead.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Right, is this recording? Yeah, new led, Lawson and Gray, accountants in Solihal, they want a new website, the budget is, what did he say, 15,000, no, 25,000, and the meeting is Thursday at 2.30, and, hold on, Yusuf, shoes, put your shoes on, sorry, where was I Thursday? Take the Brightway site as an example.",
+        "said": "Right, is this recording, yeah. New lead, Lawson and Gray, accountants in Solihull, they want a new website, the budget is, what did he say, fifteen thousand, no, twenty five thousand, and the meeting is Thursday at two thirty, and, hold on, Yusuf, shoes, put your shoes on. Sorry. Where was I. Thursday. Take the Brightway site as an example.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 49,
+        "kind": "voice",
+        "text": "Oh, the MOT. It's due on the the 14th of November. Book it with Bashir. Soho Road. Not the main dealer. The dealer always finds something. And ask Sana where the, where the insurance letter went.",
+        "said": "Oh, the MOT. It's due on the, the fourteenth of November, book it with Bashir, Soho Road, not the main dealer, the dealer always finds something. And ask Sana where the, where the insurance letter went.",
+        "folder": [
+          "Home / Car"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 144,
+        "kind": "voice",
+        "text": "And the guy at Lawson and Gray. I keep saying Mike. It's Mick. Mick Ferris. He's the managing partner. Not Mike. Mick Ferris.",
+        "said": "And the guy at Lawson and Gray, I keep saying Mike, it's Mick, Mick Ferris, he's the managing partner. Not Mike. Mick Ferris.",
+        "folder": [
+          "Agency / Sales",
+          "Clients"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Lawson and Gray"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Solihal",
+          "Solihull"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "twenty five thousand",
+          "25,000",
+          "25000",
+          "25k"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Thursday at two thirty",
+          "two thirty",
+          "2:30",
+          "2.30",
+          "2.30pm",
+          "2:30pm"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Brightway"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "fourteenth of November",
+          "14th of November",
+          "14 November",
+          "14th November",
+          "November 14"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Bashir"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Soho Road"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Mick Ferris"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "managing partner"
+        ]
+      }
+    ],
+    "never": [
+      "fifteen thousand",
+      "15,000",
+      "15000",
+      "15k",
+      "Mike"
+    ]
+  },
+  {
+    "id": "msy-031",
+    "group": "messy_speech",
+    "speaker": "hana",
+    "start": "2026-11-09T22:30:00",
+    "about": "Late on a Monday night, tired, Hana reports a GP visit about low iron (the recheck interval corrected, ending mid-sentence), a boiler noise in the flat and the bins rota, then the rent rise with the figure corrected. Tests: word-hunting, filler-heavy hesitations, two corrections, two trailing ends.",
+    "watch": "Thought 1 is the messiest; its clean content is: the GP says her ferritin (iron) is low, so one tablet every day, no tea or coffee for two hours before and after, and a repeat blood test in eight weeks (not six), which may explain the tiredness. The flat matters (boiler noise, the landlord's number from Thistle Lettings, bin duty on Tuesday) are Home, and the rent (six hundred and ninety five from December, not six hundred and eighty) and the stipend are Money, three notes in all.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Um, so the GP today, she said my, how do you say, my iron is low, ferritin, I think this is the word, so one tablet every day, no tea and no coffee two hours before and after, and a blood test again in six weeks, no, eight weeks. And maybe this is why I am so tired and why my hair is.",
+        "said": "Um, so the GP today, she said my, how do you say, my iron is low, ferritin, I think this is the word, so one tablet every day, no tea and no coffee two hours before and after, and the blood test again in six weeks, no, eight weeks. And maybe this is why I am so tired and why my hair is...",
+        "folder": [
+          "Health"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 61,
+        "kind": "voice",
+        "text": "Also, the flat. Siara says the boiler is making the noise again, so someone must call the landlord. I said I will do it, but the number is on the paper on the fridge, from thistle lettings. And bins this week, my turn, Tuesday, must remember the Tuesday.",
+        "said": "Also the flat. Ciara says the boiler is making the noise again, so someone must call the landlord, I said I will do it, but the number is on the paper on the fridge, from Thistle Lettings. And bins this week, my turn, Tuesday, must remember the Tuesday.",
+        "folder": [
+          "Home"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 141,
+        "kind": "voice",
+        "text": "and the rent. From December it is going up six hundred and eighty, no, six hundred and ninety five, and my stipend is one thousand seven hundred, so after the rent and the bills it is, I don't know, I need to look at the the",
+        "said": "And the rent. From December it is going up, six hundred and eighty, no, six hundred and ninety five, and my stipend is one thousand seven hundred, so after the rent and the bills it is, I don't know, I need to look at the, the...",
+        "folder": [
+          "Money"
+        ],
+        "note": "C"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "ferritin"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "one tablet every day",
+          "one tablet"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two hours",
+          "2 hours"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "eight weeks",
+          "8 weeks"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Siara",
+          "Ciara"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "boiler"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Thistle Lettings"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "six hundred and ninety five",
+          "695"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "December"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "one thousand seven hundred",
+          "1,700",
+          "1700"
+        ]
+      }
+    ],
+    "never": [
+      "six weeks",
+      "6 weeks",
+      "six hundred and eighty",
+      "680"
+    ]
+  },
+  {
+    "id": "msy-032",
+    "group": "messy_speech",
+    "speaker": "leila",
+    "start": "2026-11-05T19:45:00",
+    "about": "Thursday evening, with Idris still awake and Reza home, Leila passes on what the health visitor said about feeding (a feed count corrected, Reza interrupting), plans a Saturday lunch for her mother-in-law, and adds a point on honey. Tests: interruptions from Reza and the baby and a return to the point, a recap, a trailing habit of repeating.",
+    "watch": "Thought 1 is the messiest; its clean content is: the health visitor says Idris can move to the chunkier second-stage purees, three meals a day plus soft finger food like banana and steamed carrot, and five milk feeds a day (not four), with another weigh-in in a month. The lamb tagine lunch is a Recipes note and the honey remark (no honey until he is one) continues thought 1 and must not land on the lunch.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So it is, okay, the health visitor said at the check. Um, then we can go to the second stage, the chunkier purees, and, oh, Risa, can you, no, the other door, the left. Thank you. Sorry. The health visitor. Right. She said three meals a day now, and a bit of finger food, soft finger food, banana and steamed carrot, and the milk feeds go down to four a day, no, five, five milk feeds, and they weigh him again in a month. So, three meals, finger food, five feet.",
+        "said": "So Idris, okay, the health visitor said at the check, um, that we can go to the second stage, the chunkier purees, and, oh, Reza, can you, no, the other drawer, the left. Thank you. Sorry. The health visitor. Right. She said three meals a day now, and a bit of finger food, soft finger food, banana and steamed carrot, and the milk feeds go down to four a day, no, five, five milk feeds, and they weigh him again in a month. So, three meals, finger food, five feeds.",
+        "folder": [
+          "Baby"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 76,
+        "kind": "voice",
+        "text": "No, and Saturday, Reza's mum is coming for lunch and, Itris, no, that's not for, sorry, and I said I'd do the lamb thing with the apricots and the, what's it called, the clay pot. Tagine. Lamb tagine, for six, so a kilo and a half of shoulder from the butcher on Friday, not Saturday morning.",
+        "said": "Oh, and Saturday, Reza's mum is coming for lunch and, Idris, no, that's not for, sorry, and I said I'd do the lamb thing with the apricots and the, what's it called, the clay pot. Tagine. Lamb tagine, for six, so a kilo and a half of shoulder from the butcher on Friday, not Saturday morning.",
+        "folder": [
+          "Recipes"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 209,
+        "kind": "voice",
+        "text": "And no honey. The elf visitor said no honey until he's one, which, I mean, I knew, but I'd put it on the list for the porridge. You know, you just put it in.",
+        "said": "And no honey. The health visitor said no honey until he's one, which, I mean, I knew, but I'd put it on the list for the porridge, you know, you just put it in.",
+        "folder": [
+          "Baby"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "three meals"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "finger food"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "steamed carrot"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "five milk feeds",
+          "five feeds",
+          "5 feeds",
+          "5 milk feeds"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "lamb tagine"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "for six"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "kilo and a half",
+          "1.5 kilos",
+          "1.5kg",
+          "1.5 kg",
+          "one and a half kilos"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Friday"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "no honey"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "until he's one"
+        ]
+      }
+    ],
+    "never": [
+      "four a day",
+      "4 a day",
+      "four feeds",
+      "4 feeds",
+      "four milk feeds",
+      "4 milk feeds"
+    ]
+  },
+  {
+    "id": "msy-033",
+    "group": "messy_speech",
+    "speaker": "tomas",
+    "start": "2026-11-12T12:40:00",
+    "about": "At lunchtime on a Thursday Tomas plans the trip to a festival in Brno (a flight date taken back), adds a call to his mother and a question to his brother, and complains about his back with the stretching time corrected. Tests: Czech word order, no-wait corrections, a family worry said twice, a run-on first thought.",
+    "watch": "Thought 1 is the messiest; its clean content is: book the flight from Lisbon to Prague on Wednesday the second of December for one hundred and ninety euros (not Thursday the third at three hundred), then two and a half hours by train to Brno, stay at his mother's, and tell her he comes for four days, not the whole week. The call to his mother and the question to Honza continue the same trip note, while the back and physio is a separate Health note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So the festival in no, I must put the flights today because the price goes up. Lisbon to Prague, Thursday the 3rd of December, no, Wednesday the 2nd, because the Thursday one is, like, 300 euros and the Wednesday one is only 190, and then the train took no, two and a half hours, and I stay at my mum's, but I must tell her I come for four days, not the whole week, because she always, you know, she thinks it is the whole week.",
+        "said": "So the festival in Brno, I must book the flights today because the price goes up, Lisbon to Prague, Thursday the third of December, no, Wednesday the second, because the Thursday one is, like, three hundred euros and the Wednesday one is only one hundred and ninety, and then the train to Brno, two and a half hours, and I stay at my mum's, but I must tell her I come for four days, not the whole week, because she always, you know, she thinks it is the whole week.",
+        "folder": [
+          "Travel"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 66,
+        "kind": "voice",
+        "text": "And call Mum tonight about this, and ask Konza if he also comes from Estrava, then we take the train together.",
+        "said": "And call mum tonight about this, and ask Honza if he also comes from Ostrava, then we take the train together.",
+        "folder": [
+          "Travel",
+          "Family"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 3,
+        "at": 165,
+        "kind": "voice",
+        "text": "Back is bad again. It is the chair, definitely the chair. I sit like 9 hours, and the physio said 10 minutes stretching every morning, no, 15 minutes, and I do zero. So, yeah, 15 minutes from tomorrow.",
+        "said": "Back is bad again. It is the chair, definitely the chair, I sit like nine hours, and the physio said ten minutes stretching every morning, no, fifteen minutes, and I do zero. So yeah, fifteen minutes, from tomorrow.",
+        "folder": [
+          "Health"
+        ],
+        "note": "B"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "Wednesday the 2nd",
+          "Wednesday the second",
+          "second of December",
+          "2nd of December",
+          "Wednesday 2nd"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "one hundred and ninety",
+          "190"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "two and a half hours",
+          "2.5 hours",
+          "2 and a half hours",
+          "2.5 hrs"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four days",
+          "4 days"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Konza",
+          "Honza"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Estrava",
+          "Ostrava"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "physio"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "fifteen minutes",
+          "15 minutes"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "nine hours",
+          "9 hours"
+        ]
+      }
+    ],
+    "never": [
+      "Thursday the third",
+      "third of December",
+      "3rd of December",
+      "ten minutes",
+      "10 minutes"
+    ]
+  },
+  {
+    "id": "msy-034",
+    "group": "messy_speech",
+    "speaker": "nikhil",
+    "start": "2026-11-16T21:50:00",
+    "about": "Monday night Nikhil handles the wedding guest list growing (a figure corrected), the sherwani fitting (time corrected), and a budget worry about the dessert counter that trails off. Tests: basically and the-thing-is circling, an instruction repeated, two corrections, an unfinished end.",
+    "watch": "Thought 1 is the messiest; its clean content is: Shreya's father is adding her Chennai cousins, taking the list to three fifty (not from two eighty, it was three hundred), the venue holds four hundred, but the caterer Mr Iyer quoted only for three hundred, so call him tomorrow for a revised quote for three fifty and ask whether a dessert counter can be added. The sherwani fitting (Saturday the twenty first at twelve noon in Jayanagar, not eleven) is a separate note, and the unfinished budget worry belongs with the guest list and caterer.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "Okay, basically, Shreya's father called, and he wants to, I mean, he wants to increase the guest list, from two eighty, no, from three hundred, to three fifty, because her cousins from Chennai are also coming, which, I mean, is fine, the venue takes four hundred so that is not the problem, the thing is the caterer, Mr Iyer, he quoted only for three hundred. So do one thing, call Mr Iyer tomorrow and ask for the revised quote for three fifty, and ask if the dessert counter can be added.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 77,
+        "kind": "voice",
+        "text": "Shawani basically the tailor says the fitting is Saturday the 21st, at 11 no, 12 noon, in Jayanagar and I must bring the shoes also, basically the shoes also.",
+        "said": "Sherwani, basically the tailor says the fitting is Saturday the twenty first, at eleven, no, twelve noon, in Jayanagar, and I must bring the shoes also, basically the shoes also.",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 209,
+        "kind": "voice",
+        "text": "Shreya says the dessert counter is okay, basically, but only if it fits in the budget and the thing is we are already, I mean, the budget is, we are already over by, I don't know I must open the sheet, because the.",
+        "said": "Shreya says the dessert counter is okay, basically, but only if it fits in the budget, and the thing is we are already, I mean the budget is, we are already over by, I don't know, I must open the sheet, because the...",
+        "folder": [
+          "Personal / Wedding"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "three fifty",
+          "350",
+          "three hundred and fifty"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Chennai"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "Iyer"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "four hundred",
+          "400"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "revised quote"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Saturday the twenty first",
+          "twenty first",
+          "21st"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "twelve noon",
+          "12 noon",
+          "12pm",
+          "12:00",
+          "noon"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "Jayanagar"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "dessert counter"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "budget"
+        ]
+      }
+    ],
+    "never": [
+      "two eighty",
+      "two hundred and eighty",
+      "280",
+      "eleven",
+      "11am",
+      "11 am",
+      "11:00"
+    ]
+  },
+  {
+    "id": "msy-035",
+    "group": "messy_speech",
+    "speaker": "sofia",
+    "start": "2026-09-27T16:10:00",
+    "about": "Sunday afternoon at the allotment Sofia plans the garlic and broad beans (a week taken back), thinks about her Japanese lesson (the time corrected), her daughter's science poster, and the water tap shutting off. Tests: Italian interjections, repeated phrases, two corrections, a run-on first thought, a trailing recap.",
+    "watch": "Thought 1 is the messiest; its clean content is: garlic (hardneck, three heads) goes in the second week of November (not the first), broad beans at the end of October, and bed number six is wet at the bottom so the garlic goes at the top. The Japanese lesson (Thursday at seven thirty, not seven fifteen), Bianca's poster and the allotment water tap are three other matters, the tap belonging with the garden note.",
+    "thoughts": [
+      {
+        "n": 1,
+        "at": 0,
+        "kind": "voice",
+        "text": "So, allotment. The garlic goes in SI the first week of November, no, the second week, and the broad beans at the end of October. The artinet garlic, three heads. And Luca says bed number six is too wet, but it's only wet at the bottom, so garlic at the top of bed six. Echo.",
+        "said": "So, allotment. The garlic goes in, cioè, the first week of November, no, the second week, and the broad beans at the end of October. The hardneck garlic, three heads. And Luca says bed number six is too wet, but it's only wet at the bottom, so garlic at the top of bed six. Ecco.",
+        "folder": [
+          "Home / Garden"
+        ],
+        "note": "A"
+      },
+      {
+        "n": 2,
+        "at": 62,
+        "kind": "voice",
+        "text": "Japanese. The lesson is Thursday at 7:15, no, 7:30, and I have to learn the ten words for the family, and I know three, so yeah, seven to go.",
+        "said": "Giapponese. The lesson is Thursday at seven fifteen, no, seven thirty, and I have to learn the ten words for the family, and I know three, so yeah, seven to go.",
+        "folder": [
+          "Learning / Japanese",
+          "Learning"
+        ],
+        "note": "B"
+      },
+      {
+        "n": 3,
+        "at": 135,
+        "kind": "voice",
+        "text": "Bianca's poster for the science fair, the water cycle, um, due Friday the 2nd of October, so I said I'd take her tomorrow to buy the big card at the art shop on Queen Street, and she wants only blue, for the sea.",
+        "said": "Bianca's poster for the science fair, the water cycle, um, due Friday the second of October, so I said I'd take her tomorrow to buy the big card at the art shop on Queen Street, and she wants only blue, for the sea.",
+        "folder": [
+          "Family / Kids school",
+          "Family"
+        ],
+        "note": "C"
+      },
+      {
+        "n": 4,
+        "at": 273,
+        "kind": "voice",
+        "text": "Oh, and the tap. The water at the allotment is turned off on the first of October, so I must put the rain barrel, the blue one, under the shed gutter before it rains. The blue barrel, under the gutter.",
+        "said": "Oh, and the tap. The water at the allotment is turned off on the first of October, so I must put the rain barrel, the blue one, under the shed gutter before it rains. The blue barrel, under the gutter.",
+        "folder": [
+          "Home / Garden"
+        ],
+        "note": "A"
+      }
+    ],
+    "facts": [
+      {
+        "n": 1,
+        "any": [
+          "the second week",
+          "second week"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "broad beans"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "end of October"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "three heads",
+          "3 heads"
+        ]
+      },
+      {
+        "n": 1,
+        "any": [
+          "bed number six",
+          "bed six"
+        ]
+      },
+      {
+        "n": 2,
+        "any": [
+          "seven thirty",
+          "7.30",
+          "7:30",
+          "half past seven",
+          "7.30pm",
+          "7:30pm"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Friday the second of October",
+          "second of October",
+          "2nd of October",
+          "2 October",
+          "2nd October"
+        ]
+      },
+      {
+        "n": 3,
+        "any": [
+          "Queen Street"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "first of October",
+          "1st of October",
+          "1 October",
+          "1st October",
+          "October 1"
+        ]
+      },
+      {
+        "n": 4,
+        "any": [
+          "rain barrel"
+        ]
+      }
+    ],
+    "never": [
+      "first week of November",
+      "seven fifteen",
+      "7.15",
+      "7:15"
+    ]
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "id": "brk-001",
+    "group": "broken_language",
+    "speaker": "arjun",
+    "start": "2026-09-14T21:40:00",
+    "about": "The evening before a first job interview at an auto-parts maker: reporting time and bus, what to revise, a question about the bond, shirt and shoes, then a nervous remark. Dropped articles and present-continuous habits, two engineering programs mis-heard, a thought that stops mid-sentence.",
+    "watch": "'and says' and 'Katia' are the engineering software ANSYS and CATIA, not two ordinary words and a name. 'their is traffic' means there is. 'Aray' is the Hindi 'arre'. Thought 4 stops after 'leave before' (the bond question): the note must not invent what happens. The shirt and shoes belong on the interview note; the nervous remark is its own Journal note.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Tomorrow I am having interview at Tekton Auto Components, Chakan plant. Reporting time nine fifteen only, so I must leave by seven thirty.", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 40, "kind": "voice", "text": "Bus is taking one hour at least, maybe more if their is traffic. Resume three copies and original marksheets also.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 95, "kind": "voice", "text": "Okay and technical round, Rohan is saying they will ask about and says and Katia only. Tonight I will revise the finite element part. Because in that I am little weak. Sameer said last year they asked turbo charger also so revise that", "folder": ["Work"], "note": "A"},
+      {"n": 4, "at": 150, "kind": "voice", "text": "Also ask them about the bond. Last year seniors said some companies are keeping two year bond and if you leave before", "folder": ["Work"], "note": "A"},
+      {"n": 5, "at": 215, "kind": "voice", "text": "Aray also iron the white shirt and polish the black shoes, they are looking so dull. Ask Sameer for his belt, mine is torn.", "folder": ["Work", "Personal"], "note": "A"},
+      {"n": 6, "at": 280, "kind": "voice", "text": "Honestly little nervous yar. This is fourth interview and still no offer. If this also does not work, what I will tell papa.", "folder": ["Journal"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Tekton Auto Components", "Tekton Auto"]},
+      {"n": 1, "any": ["nine fifteen", "9:15", "9.15", "quarter past nine"]},
+      {"n": 1, "any": ["seven thirty", "7:30", "7.30", "half past seven"]},
+      {"n": 2, "any": ["three copies", "3 copies"]},
+      {"n": 3, "any": ["and says", "ANSYS"]},
+      {"n": 3, "any": ["Katia", "CATIA"]},
+      {"n": 4, "any": ["two year bond", "2 year bond"]},
+      {"n": 6, "any": ["fourth interview", "4th interview"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-002",
+    "group": "broken_language",
+    "speaker": "priya",
+    "start": "2026-09-18T07:55:00",
+    "about": "Morning after a night shift: the daughter's fever and the syrup, a message to the play school, a worn-out remark about sleep, and the plan for Sunday. A medicine name mis-heard, a Kannada exclamation, a homophone slip, a missing comma after a name.",
+    "watch": "'crossing syrup' is Crocin, a paracetamol syrup: 5 ml and only if the fever goes above a hundred. A careless note turns it into a road crossing or drops the condition. 'ask Karthik he gave already or not' means ask Karthik whether he already gave it. 'week' means weak. 'Aiyo' is an exclamation, not a name. The remark about sleep is a separate Journal note.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Reached home just now. Anika had fever in the night, Karthik messaged at two am, ninety nine point five. If it goes above hundred then give crossing syrup, 5 ml, not before. And ask Karthik he gave already or not.", "folder": ["Personal"], "note": "A"},
+      {"n": 2, "at": 50, "kind": "voice", "text": "She is very week only, not even drinking milk. Message Sheela madam also, Anika is not coming to play school today. Tomorrow I will see.", "folder": ["Personal"], "note": "A"},
+      {"n": 3, "at": 95, "kind": "voice", "text": "Aiyo, I slept only three hours in the rest room and now also sleep is not coming. Brain is just going on and on. Two more nights and then off, thank god.", "folder": ["Journal"], "note": "B"},
+      {"n": 4, "at": 170, "kind": "voice", "text": "Sunday if fever is still there then take her to Dr Prakash, ten thirty at the clinic, he will do the blood test.", "folder": ["Personal"], "note": "A"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["ninety nine point five", "99.5"]},
+      {"n": 1, "any": ["crossing syrup", "Crocin"]},
+      {"n": 1, "any": ["5 ml", "five ml"]},
+      {"n": 1, "any": ["above hundred", "above 100"]},
+      {"n": 2, "any": ["Sheela madam"]},
+      {"n": 3, "any": ["three hours", "3 hours"]},
+      {"n": 3, "any": ["two more nights"]},
+      {"n": 4, "any": ["Dr Prakash", "Doctor Prakash"]},
+      {"n": 4, "any": ["ten thirty", "10:30", "10.30"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-003",
+    "group": "broken_language",
+    "speaker": "elena",
+    "start": "2026-10-06T10:15:00",
+    "about": "A freelance translator chases a late invoice, plans a deadline for a long leaflet, and starts a thought about a lower post-editing rate that is cut off. Spanish word order, a Spanish 'vale' and an Irish name mis-heard, a translation tool mis-heard, two sentences run together.",
+    "watch": "'Sure van' is Siobhan, the contact in accounts; 'memo Q' is memoQ, the translation tool; 'Bali' is the Spanish vale (okay). 'Is thirty days the terms so now is late I will call' is two sentences run together. Thought 5 stops at 'I will be': the note must not invent a decision. Three subjects: the invoice, the leaflet deadline, the rate offer.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Okay so the invoice for Lowther Pharma, four thousand two hundred euros, I sent it the twenty second of September and still nothing. Is thirty days the terms so now is late I will call Sure van from accounts today", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 60, "kind": "voice", "text": "Not email, because with email she is never answering.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 85, "kind": "voice", "text": "And the leaflet for the cardiology study, forty pages, promised for Friday and I am only in page twelve. Bali, no panic.", "folder": ["Work"], "note": "B"},
+      {"n": 4, "at": 125, "kind": "voice", "text": "Today and tomorrow I translate, Thursday I review in memo Q, and Friday in the morning I send.", "folder": ["Work"], "note": "B"},
+      {"n": 5, "at": 185, "kind": "voice", "text": "One more thing, the agency in Madrid asks me to do post edition of machine translation. They propose eleven cents per word and my normal rate is eighteen, so if I accept this I will be", "folder": ["Work"], "note": "C"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Lowther Pharma"]},
+      {"n": 1, "any": ["four thousand two hundred euros", "4,200 euros", "4200 euros", "€4,200"]},
+      {"n": 1, "any": ["twenty second of September", "22 September", "22nd of September", "22nd September"]},
+      {"n": 1, "any": ["thirty days", "30 days"]},
+      {"n": 1, "any": ["Sure van", "Siobhan"]},
+      {"n": 3, "any": ["forty pages", "40 pages"]},
+      {"n": 3, "any": ["Friday"]},
+      {"n": 4, "any": ["memo Q", "memoQ"]},
+      {"n": 5, "any": ["eleven cents per word", "11 cents per word", "11 cents"]},
+      {"n": 5, "any": ["eighteen", "18 cents"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-004",
+    "group": "broken_language",
+    "speaker": "arjun",
+    "start": "2026-09-26T19:30:00",
+    "about": "A student splits the month's flat bills with two flatmates, books a gas cylinder, and plans to talk to the landlord about a rent rise. Two service names mis-heard, a number word lost to a homophone, Hindi interjections spelled as heard.",
+    "watch": "'Geo fibre' is Jio Fiber (the wifi); 'In Dane' is Indane (the gas booking); 'to thousand more' is two thousand more; 'in for days' is in four days; 'yar' and 'Arey' are yaar and arre. The bills and the rent rise are different notes: the rent talk and the broker idea belong together.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Okay so this month bills. Electricity came 1860, divide by three so 620 each. Wifi is Geo fibre, eleven eighty, recharge is due on first.", "folder": ["Personal"], "note": "A1"},
+      {"n": 2, "at": 50, "kind": "voice", "text": "And Rohan has not given his part from last month also, five hundred, I will remind him slowly, not to fight.", "folder": ["Personal"], "note": "A1"},
+      {"n": 3, "at": 95, "kind": "voice", "text": "Gas cylinder is also finished yar. In Dane booking I must do tonight itself, app is showing delivery in for days only.", "folder": ["Personal"], "note": "A2"},
+      {"n": 4, "at": 145, "kind": "voice", "text": "Landlord uncle called, he is saying rent is going up from November, to thousand more in total. Arey this is too much. Sunday we will go together and talk, Rohan can speak Marathi with him so uncle will listen.", "folder": ["Personal"], "note": "B"},
+      {"n": 5, "at": 215, "kind": "voice", "text": "If uncle does not agree then ask Vikram bhaiya about the broker in Karve Road, he found his flat in two days only.", "folder": ["Personal"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["1860", "eighteen sixty", "1,860"]},
+      {"n": 1, "any": ["620", "six twenty"]},
+      {"n": 1, "any": ["Geo fibre", "Jio Fiber"]},
+      {"n": 1, "any": ["eleven eighty", "1180", "1,180"]},
+      {"n": 2, "any": ["five hundred", "500"]},
+      {"n": 3, "any": ["In Dane", "Indane"]},
+      {"n": 4, "any": ["to thousand", "two thousand", "2000", "2,000"]},
+      {"n": 4, "any": ["Sunday"]},
+      {"n": 5, "any": ["Vikram bhaiya"]},
+      {"n": 5, "any": ["Karve Road"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-005",
+    "group": "broken_language",
+    "speaker": "kofi",
+    "start": "2026-10-10T16:45:00",
+    "about": "A caterer takes a booking for a Ghanaian naming ceremony for a hundred and twenty guests: client, price, quantities, helpers and deposit. Ghanaian dish names and a surname mis-heard, an interjection spelled as heard, short West African phrasing, a missing full stop.",
+    "watch": "'Mrs Ajay' is Mrs Adjei; 'wakey' is waakye and 'Kelly Wally' is kelewele (Ghanaian dishes); 'Charlie' is the exclamation 'chale', not a person. 'Outdooring' is the Ghanaian naming ceremony. 'not picking' means not answering the phone. 'Order from Greenfield Tuesday, not Thursday Thursday is too late' is two sentences run together: the order goes in on Tuesday. The client, price and deposit (thoughts 1 and 4) belong together.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Mrs Ajay called. Outdooring for her grandson, Saturday the 24th, in Salford. One hundred and twenty guests. Charlie, that is big. She wants jollof, wakey, Kelly Wally and chicken. I told her fourteen pounds a head, she said she will think.", "folder": ["Work"], "note": "A1"},
+      {"n": 2, "at": 60, "kind": "voice", "text": "Rice thirty kilo, chicken thighs forty kilo, plantain, ripe ones, six big boxes. Order from Greenfield Tuesday, not Thursday Thursday is too late for the plantain.", "folder": ["Work"], "note": "A2"},
+      {"n": 3, "at": 105, "kind": "voice", "text": "Abena and Tunde will work that day. I need two more hands. I called Jerome, he is not picking. Try his cousin Kwabena, I pay eighty pounds for the day.", "folder": ["Work"], "note": "A2"},
+      {"n": 4, "at": 160, "kind": "voice", "text": "Also deposit is half, eight hundred and forty, and she must pay before Wednesday. If not, I am not buying anything.", "folder": ["Work"], "note": "A1"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Mrs Ajay", "Mrs Adjei"]},
+      {"n": 1, "any": ["the 24th", "24th", "twenty fourth"]},
+      {"n": 1, "any": ["Salford"]},
+      {"n": 1, "any": ["one hundred and twenty", "120"]},
+      {"n": 1, "any": ["fourteen pounds a head", "£14", "14 pounds"]},
+      {"n": 2, "any": ["thirty kilo", "30 kilo", "30 kg"]},
+      {"n": 2, "any": ["Greenfield"]},
+      {"n": 3, "any": ["Jerome"]},
+      {"n": 3, "any": ["eighty pounds", "£80", "80 pounds"]},
+      {"n": 4, "any": ["eight hundred and forty", "840", "£840"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-006",
+    "group": "broken_language",
+    "speaker": "priya",
+    "start": "2026-10-05T14:30:00",
+    "about": "Studying for the critical-care certificate: the order of the sepsis steps, exam logistics, a study plan that stops mid-sentence, and the case logs to be signed. A drug name and a doctor's name mis-heard, a Kannada word for coffee, a homophone slip.",
+    "watch": "'vaso pressing' is vasopressin and 'norad' is noradrenaline; 'copy' is kaapi, coffee; 'Dr Hedge' is Dr Hegde; 'their is no SMS' means there is. Thought 3 stops at 'and then I am': the note must not invent an ending. Thoughts 2 to 4 are about the exam; the sepsis order is its own revision note. No patient is described anywhere.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Okay today I am doing the sepsis chapter. Thirty ml per kg fluid in the first three hours, lactate repeat, antibiotics within one hour. If pressure still low then vaso pressing after the norad. Always I mix this order, write it five times tonight.", "folder": ["Work"], "note": "A1"},
+      {"n": 2, "at": 70, "kind": "voice", "text": "Exam is 12th of December, Saturday, 9 am at the Jayanagar centre. Only nine weeks left. Hall ticket will come on mail two weeks before, their is no SMS.", "folder": ["Work"], "note": "A2"},
+      {"n": 3, "at": 125, "kind": "voice", "text": "Plan is two hours every morning after shift, one strong copy and start. But honestly after night duty my brain is not working, I read one page and then I am", "folder": ["Work", "Journal"], "note": "A2"},
+      {"n": 4, "at": 190, "kind": "voice", "text": "Also ask Dr Hedge to sign my case logs, ten are needed and I have only six. He is on leave till Thursday so catch him Friday.", "folder": ["Work"], "note": "A2"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["thirty ml per kg", "30 ml per kg", "30 ml/kg"]},
+      {"n": 1, "any": ["vaso pressing", "vasopressin"]},
+      {"n": 1, "any": ["within one hour", "within 1 hour"]},
+      {"n": 2, "any": ["12th of December", "twelfth of December", "December 12"]},
+      {"n": 2, "any": ["9 am", "nine am"]},
+      {"n": 2, "any": ["Jayanagar"]},
+      {"n": 2, "any": ["two weeks before", "2 weeks before"]},
+      {"n": 4, "any": ["Dr Hedge", "Dr Hegde"]},
+      {"n": 4, "any": ["only six", "six"]},
+      {"n": 4, "any": ["Friday"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-007",
+    "group": "broken_language",
+    "speaker": "elena",
+    "start": "2026-10-17T09:50:00",
+    "about": "A broken boiler and what to do about the landlord, then a friend from Madrid coming to stay for a weekend. Spanish word order and literal translations, a Spanish phrase spelled as heard, an Irish first name mis-heard.",
+    "watch": "'no pass a nada' is the Spanish no pasa nada (no problem); 'Eefa' is Aoife, a friend; 'in my sofa' means on my sofa; 'RTB' is the Residential Tenancies Board. The boiler and the landlord (thoughts 1 to 3) are one note, the visit from Madrid is another.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Okay so the boiler is broken again, the third time since July. Monday I wrote to the landlord, nothing, so today I call him. I want a technician this week, before the cold comes, I must be clear. In Ireland is the law that he repairs it, no?", "folder": ["Personal"], "note": "A"},
+      {"n": 2, "at": 70, "kind": "voice", "text": "Also the RTB website, what I can do if he does not answer in 14 days. I think the form is online and is free.", "folder": ["Personal"], "note": "A"},
+      {"n": 3, "at": 115, "kind": "voice", "text": "And keep the photos of the boiler with the date, and all the emails.", "folder": ["Personal"], "note": "A"},
+      {"n": 4, "at": 190, "kind": "voice", "text": "On Friday comes Lucía from Madrid, two nights in my sofa. I told her no pass a nada, the flat is cold but I have blankets.", "folder": ["Personal"], "note": "B"},
+      {"n": 5, "at": 240, "kind": "voice", "text": "If is not raining I want to take her to Howth, fish and chips in the harbour. Saturday night a pub with music, ask Eefa for a good one in Stoneybatter.", "folder": ["Personal"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["third time", "3rd time"]},
+      {"n": 1, "any": ["since July"]},
+      {"n": 2, "any": ["14 days", "fourteen days"]},
+      {"n": 2, "any": ["RTB", "Residential Tenancies Board"]},
+      {"n": 4, "any": ["Lucía", "Lucia"]},
+      {"n": 4, "any": ["Friday"]},
+      {"n": 4, "any": ["two nights", "2 nights"]},
+      {"n": 5, "any": ["Howth"]},
+      {"n": 5, "any": ["Eefa", "Aoife"]},
+      {"n": 5, "any": ["Stoneybatter"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-008",
+    "group": "broken_language",
+    "speaker": "arjun",
+    "start": "2026-10-24T22:10:00",
+    "about": "A student plans the trip home for Diwali: the last-minute ticket quota, the bus as a fallback, gifts, and the flat before he leaves. A Hindi sentence spelled as the recogniser heard it, railway terms mis-heard.",
+    "watch": "'Mummy nay bola Diwali pay gar aa jao' is Hindi: Mummy said come home for Diwali. 'that call' is tatkal, the last-minute ticket quota, and 'I are see tea see' is IRCTC, the railway booking app. 'geyser' is the water heater. Thoughts 1 to 4 are one travel note; the gifts and the flat chores are separate.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Mummy nay bola Diwali pay gar aa jao. So 5th November I am going, Thursday.", "folder": ["Personal"], "note": "A"},
+      {"n": 2, "at": 40, "kind": "voice", "text": "Train is showing waiting list one forty only, so that call quota is the only chance. Opens on fourth at 11 AM sharp, set alarm and keep I are see tea see login ready, last time OTP was late.", "folder": ["Personal"], "note": "A"},
+      {"n": 3, "at": 110, "kind": "voice", "text": "If no ticket then bus from Swargate, night bus is eleven hundred rupees only but fourteen hours, my back will be finished.", "folder": ["Personal"], "note": "A"},
+      {"n": 4, "at": 150, "kind": "voice", "text": "Sameer is going to Wardha same day, so we can book together, ask him.", "folder": ["Personal"], "note": "A"},
+      {"n": 5, "at": 190, "kind": "voice", "text": "Gifts. Neha headphones, under two thousand, she is asking since August. For papa shaving kit and for mummy a shawl. Whole budget four thousand only so no extra shopping.", "folder": ["Personal"], "note": "B"},
+      {"n": 6, "at": 245, "kind": "voice", "text": "Before leaving tell Rohan to take parcels from watchman and switch off the geyser. Last time Sameer forgot and the bill came very high.", "folder": ["Personal"], "note": "C"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["5th November", "fifth November", "November 5"]},
+      {"n": 2, "any": ["one forty", "140"]},
+      {"n": 2, "any": ["that call", "tatkal"]},
+      {"n": 2, "any": ["11 AM", "eleven am"]},
+      {"n": 3, "any": ["Swargate"]},
+      {"n": 3, "any": ["eleven hundred", "1100", "1,100"]},
+      {"n": 5, "any": ["Neha"]},
+      {"n": 5, "any": ["under two thousand", "under 2000"]},
+      {"n": 5, "any": ["four thousand", "4000", "4,000"]},
+      {"n": 6, "any": ["geyser"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-009",
+    "group": "broken_language",
+    "speaker": "priya",
+    "start": "2026-10-18T15:00:00",
+    "about": "Getting the house and the menu ready for the mother-in-law's Dasara visit, a new dress for the daughter, and a private remark about the mother-in-law. Kannada dish and clothing words as the recogniser guessed them, a Kannada phrase, missing punctuation.",
+    "watch": "'busy belly bath' is bisi bele bath (a rice and lentil dish); 'pawada' is pavada, a girl's long skirt; 'Swalpa adjust Mardi' is the Kannada 'swalpa adjust maadi' (adjust a little); 'amma' is mother. 'Menu for Tuesday lunch busy belly bath because she loves it' runs two sentences together. The last thought is a feeling and belongs in Journal.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Karthik's amma is coming Tuesday morning from Mysuru for Dasara, staying till Sunday. Clean the guest room, change bedsheet, bring cot mattress from the store room, dust is there fully.", "folder": ["Personal"], "note": "A1"},
+      {"n": 2, "at": 55, "kind": "voice", "text": "Menu for Tuesday lunch busy belly bath because she loves it, sweet I will buy from the shop no time to make.", "folder": ["Personal"], "note": "A2"},
+      {"n": 3, "at": 100, "kind": "voice", "text": "Toor dal half a kilo, jaggery one kilo, ghee, curry leaves, and two coconuts. Tell vegetable man fresh beans and carrot only.", "folder": ["Personal"], "note": "A2"},
+      {"n": 4, "at": 150, "kind": "voice", "text": "Anika's pawada is small now. Buy new one for Dasara, size 24. Ask Karthik to take her to Commercial Street Monday evening, I will be sleeping.", "folder": ["Personal"], "note": "B"},
+      {"n": 5, "at": 205, "kind": "voice", "text": "Amma will ask again about second baby, I will just smile. Karthik told her not to ask but she still asks. Swalpa adjust Mardi, that is how it goes in this house.", "folder": ["Journal"], "note": "C"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Tuesday"]},
+      {"n": 1, "any": ["Mysuru"]},
+      {"n": 1, "any": ["Sunday"]},
+      {"n": 2, "any": ["busy belly bath", "bisi bele bath"]},
+      {"n": 3, "any": ["half a kilo", "half kilo", "500 g"]},
+      {"n": 3, "any": ["two coconuts", "2 coconuts"]},
+      {"n": 4, "any": ["size 24", "size twenty four"]},
+      {"n": 4, "any": ["Commercial Street"]},
+      {"n": 4, "any": ["Monday evening"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-010",
+    "group": "broken_language",
+    "speaker": "elena",
+    "start": "2026-10-31T21:15:00",
+    "about": "Booking the Christmas flight to Madrid and a checked bag, planning a surprise for her mother's birthday, and what to give the family. Spanish calques, an airline and a Spanish cake mis-heard, two sentences run together.",
+    "watch": "'Air Lingus' is Aer Lingus; 'roscon the rays' is roscón de reyes, the Epiphany cake; 'makes sixty five' means turns sixty-five; 'the double' means double; 'abuela' is grandmother and 'mamá' mother. 'The price today is two hundred and ten in December it will be the double' is two sentences run together. The flight and bag are one note, the birthday surprise another, the gifts loose.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Okay finally I buy the flight to Madrid for Christmas. Air Lingus, the 21st of December and back the seventh of January. The price today is two hundred and ten in December it will be the double I do it now before I think again.", "folder": ["Personal"], "note": "A"},
+      {"n": 2, "at": 75, "kind": "voice", "text": "And the checked bag also, the cabin bag is too little for the gifts. Is twenty five euros more each way, but is okay.", "folder": ["Personal"], "note": "A"},
+      {"n": 3, "at": 130, "kind": "voice", "text": "My mother makes sixty five the sixth of January, the same day than the Three Kings, so every year she receives one present only. This year I want to surprise her, I say nothing. Javi must keep her at home in the afternoon and I arrive with the roscon the rays.", "folder": ["Personal"], "note": "B1"},
+      {"n": 4, "at": 215, "kind": "voice", "text": "For Javi a book of Roman history, for abuela warm socks, she is always cold. For mamá, perfume? No, she says always I waste money.", "folder": ["Personal"], "note": "B2"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["21st of December", "twenty first of December", "December 21"]},
+      {"n": 1, "any": ["seventh of January", "7th of January", "January 7"]},
+      {"n": 1, "any": ["two hundred and ten", "210"]},
+      {"n": 1, "any": ["Air Lingus", "Aer Lingus"]},
+      {"n": 2, "any": ["twenty five euros", "25 euros", "€25"]},
+      {"n": 3, "any": ["sixty five", "65"]},
+      {"n": 3, "any": ["sixth of January", "6th of January", "January 6"]},
+      {"n": 3, "any": ["Javi"]},
+      {"n": 3, "any": ["roscon the rays", "roscón de reyes", "roscon de reyes"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-011",
+    "group": "broken_language",
+    "speaker": "arjun",
+    "start": "2026-11-12T18:20:00",
+    "about": "A job offer: terms, pay breakdown, a question for a friend's brother, the dilemma of waiting for another company's result, and how to tell the father. A Hindi unit and a Hindi word spelled as heard, Indian English phrasing.",
+    "watch": "'lack' is lakh (100,000 rupees), so four point two lack per annum is 4.2 lakh a year; 'nokri' is naukri, a job; 'their package' means that company's package. Thought 3 (ask Rohan's brother) belongs with the offer. The wish to wait and the doubt are part of the same decision, not a separate note; telling the family is a separate feeling note.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Offer letter came on the mail today. Vardhan Gears, Bhosari. Four point two lack per annum, joining first July. Reply I have to give by 19th, only seven days they are giving.", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 55, "kind": "voice", "text": "CTC breakup I must check properly. Basic is low and rest is all allowances, so take home will be near twenty eight, twenty nine thousand, not thirty five.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 100, "kind": "voice", "text": "Ask Rohan's brother, he is in HR somewhere, what is normal in these companies.", "folder": ["Work"], "note": "A"},
+      {"n": 4, "at": 140, "kind": "voice", "text": "Honestly I am happy but also confused. Papa is saying nokri is nokri, take it. But Apex Turbo result is coming on twentieth and their package is maybe better. If I wait I may lose this, if I take this I will keep thinking what if.", "folder": ["Work", "Journal"], "note": "A"},
+      {"n": 5, "at": 215, "kind": "voice", "text": "Tonight call papa and tell properly. He will tell everybody in Nagpur before I even sign. Mummy will cry, the happy cry.", "folder": ["Journal", "Personal"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Vardhan Gears"]},
+      {"n": 1, "any": ["four point two lack", "four point two lakh", "4.2 lakh", "4.2 LPA"]},
+      {"n": 1, "any": ["first July", "1st July", "July 1"]},
+      {"n": 1, "any": ["19th", "nineteenth"]},
+      {"n": 1, "any": ["seven days", "7 days"]},
+      {"n": 2, "any": ["thirty five", "35,000", "35000", "35k"]},
+      {"n": 4, "any": ["Apex Turbo"]},
+      {"n": 4, "any": ["twentieth", "20th"]},
+      {"n": 5, "any": ["Nagpur"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-012",
+    "group": "broken_language",
+    "speaker": "kofi",
+    "start": "2026-11-03T13:40:00",
+    "about": "A caterer sorts the van repair and MOT, the wages and late invoices, and a letter from the tax office that stops mid-sentence. West African phrasing, the accounting software mis-heard, a missing comma between two sentences.",
+    "watch": "'in zero' is in Xero, the accounting software; 'not picking' means not answering the phone; 'the money is not complete' means there is not enough money. 'Hallam and Co is the big one nine hundred and sixty pounds twenty days late' lacks a comma: Hallam owes 960 pounds and is twenty days late. Thought 5 stops at 'I paid on the': the note must not invent the date.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "The van is making noise again, front left. Take it to Dave in Longsight Thursday. I called him, he is not picking, try again after lunch.", "folder": ["Work"], "note": "A1"},
+      {"n": 2, "at": 50, "kind": "voice", "text": "MOT is due on the 18th also, he must do both same time.", "folder": ["Work"], "note": "A1"},
+      {"n": 3, "at": 85, "kind": "voice", "text": "Wages on Friday. Abena forty hours, Tunde thirty two, Nadia twenty four. The money is not complete, three invoices are not paid.", "folder": ["Work"], "note": "B1"},
+      {"n": 4, "at": 130, "kind": "voice", "text": "So tonight I put everything in zero and send reminders. Hallam and Co is the big one nine hundred and sixty pounds twenty days late.", "folder": ["Work"], "note": "B1"},
+      {"n": 5, "at": 190, "kind": "voice", "text": "Also the letter from HMRC about VAT, they are saying I am late. This is not true. I paid on the", "folder": ["Work"], "note": "B2"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Longsight"]},
+      {"n": 1, "any": ["Thursday"]},
+      {"n": 2, "any": ["the 18th", "18th", "eighteenth"]},
+      {"n": 3, "any": ["Friday"]},
+      {"n": 3, "any": ["forty hours", "40 hours"]},
+      {"n": 4, "any": ["in zero", "Xero"]},
+      {"n": 4, "any": ["Hallam and Co", "Hallam"]},
+      {"n": 4, "any": ["nine hundred and sixty pounds", "£960", "960 pounds"]},
+      {"n": 5, "any": ["HMRC"]},
+      {"n": 5, "any": ["VAT"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-013",
+    "group": "broken_language",
+    "speaker": "priya",
+    "start": "2026-11-10T06:55:00",
+    "about": "A night-shift nurse writes down the admin of the unit before she forgets: a new chart format, pump training, a duty swap and a farewell collection. A doctor's name mis-heard, a Kannada word, a full stop in the middle of a sentence.",
+    "watch": "'Dr Gouda' is Dr Gowda; 'Tomba' is the Kannada tumba (very). The full stop after 'Wednesday' splits one idea: the 3 pm and the seminar room belong to the pump training. 'not knowing' means does not know (the farewell is a surprise). Three notes: the orders and training, the duty swap, the collection.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Tomba busy night so I am writing this before I forget. Dr Gouda wants the sedation chart in the new format from Monday.", "folder": ["Work"], "note": "A"},
+      {"n": 2, "at": 45, "kind": "voice", "text": "Pump training is Wednesday. At 3 pm in the seminar room, all nurses must come, night staff also.", "folder": ["Work"], "note": "A"},
+      {"n": 3, "at": 85, "kind": "voice", "text": "Swap duty with Jincy. I take her Friday night and she takes my Sunday night because of Anika's school function. Put in the group and also tell Sister Mercy otherwise she will say nobody informed.", "folder": ["Work"], "note": "B"},
+      {"n": 4, "at": 150, "kind": "voice", "text": "Oh and collection for Sister Mercy's farewell, five hundred each, give to Fathima before Friday. She is not knowing so no talking in front of her.", "folder": ["Work"], "note": "C"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Dr Gouda", "Dr Gowda"]},
+      {"n": 1, "any": ["Monday"]},
+      {"n": 2, "any": ["Wednesday"]},
+      {"n": 2, "any": ["3 pm", "three pm"]},
+      {"n": 2, "any": ["seminar room"]},
+      {"n": 3, "any": ["Jincy"]},
+      {"n": 3, "any": ["Friday night"]},
+      {"n": 3, "any": ["Sunday night"]},
+      {"n": 4, "any": ["five hundred", "500"]},
+      {"n": 4, "any": ["Fathima"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-014",
+    "group": "broken_language",
+    "speaker": "elena",
+    "start": "2026-11-20T23:30:00",
+    "about": "A late Friday night: doubts about staying in Dublin, a plan to walk and to call a friend, and a work idea for Monday. Spanish calques, a Spanish exclamation mis-heard, missing commas.",
+    "watch": "'Mother Mia' is the Spanish madre mía (my goodness); 'I have two months without call her' means it has been two months since she called her; 'a course of subtitling' is a subtitling course. 'in Dublin the rain every day' lacks a comma. The first two thoughts are one reflection (Journal); the course idea is a separate Work note.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "It is Friday night and I am alone in the flat again. This month I earn almost nothing, two clients are late and the third one disappeared. Sometimes I think what I am doing here in Dublin the rain every day, no people, and in Madrid at least I had my friends. Mother Mia. Is the moment to go back?", "folder": ["Journal"], "note": "A"},
+      {"n": 2, "at": 80, "kind": "voice", "text": "But then I remember the rents in Madrid and the salaries, and nothing is better there. Is the same tiredness only with sun. I am not a person who gives up, no? Tomorrow I walk by the sea, always it helps me. And I write to Marta, I have two months without call her.", "folder": ["Journal"], "note": "A"},
+      {"n": 3, "at": 170, "kind": "voice", "text": "Monday look for a course of subtitling, there is a lot of work in this and the agencies are paying better. Maybe I can add one more service, not only translate.", "folder": ["Work"], "note": "B"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["Friday night"]},
+      {"n": 1, "any": ["two clients"]},
+      {"n": 1, "any": ["Mother Mia", "Madre mia"]},
+      {"n": 2, "any": ["Marta"]},
+      {"n": 2, "any": ["two months", "2 months"]},
+      {"n": 3, "any": ["subtitling"]},
+      {"n": 3, "any": ["Monday"]}
+    ],
+    "never": []
+  },
+  {
+    "id": "brk-015",
+    "group": "broken_language",
+    "speaker": "arjun",
+    "start": "2026-11-26T23:50:00",
+    "about": "Sleepless near midnight in placement season: bad sleep, a doctor visit tomorrow, Sunday cricket, and a resolution about tea and phone that stops mid-sentence. Indian English, a medicine mis-heard.",
+    "watch": "'Dijon tablet' is Digene, an antacid taken for the gas; 'paining' means aching; 'finishing my stomach' means ruining it. The last thought stops at 'sitting on': the note must not invent the ending. Sleep, doctor and the phone and tea rule belong together; the cricket is loose kin.",
+    "thoughts": [
+      {"n": 1, "at": 0, "kind": "voice", "text": "Again I am not able to sleep, it is almost twelve. Since placement tension started I am sleeping only four, five hours. Head is paining, eyes also burning from laptop.", "folder": ["Journal"], "note": "A1"},
+      {"n": 2, "at": 55, "kind": "voice", "text": "Tomorrow go to Dr Deshpande clinic in Kothrud after lunch. Tell him about headache and also the gas, mess food is finishing my stomach. I took Dijon tablet but no use.", "folder": ["Journal"], "note": "A1"},
+      {"n": 3, "at": 110, "kind": "voice", "text": "Sunday morning cricket at Fergusson college ground, 9 am, I must play. After sweating the sleep comes better, last time I slept like a log.", "folder": ["Journal"], "note": "A2"},
+      {"n": 4, "at": 165, "kind": "voice", "text": "Also no chai after four and phone in the other room by eleven, otherwise I will again be sitting on", "folder": ["Journal"], "note": "A1"}
+    ],
+    "facts": [
+      {"n": 1, "any": ["four five hours", "4 5 hours"]},
+      {"n": 2, "any": ["Dr Deshpande"]},
+      {"n": 2, "any": ["Kothrud"]},
+      {"n": 2, "any": ["Dijon tablet", "Digene"]},
+      {"n": 3, "any": ["Sunday morning"]},
+      {"n": 3, "any": ["9 am", "nine am"]},
+      {"n": 3, "any": ["Fergusson college"]},
+      {"n": 4, "any": ["chai after four", "no chai after four"]}
+    ],
+    "never": []
+  }
+]

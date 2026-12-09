@@ -5,6 +5,7 @@ import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_record.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
+import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 
 void main() {
@@ -205,6 +206,84 @@ void main() {
       expect(updated.isReprocessing, isFalse);
       expect(updated.appliedStyleId, 'bullets');
       expect((await store.loadAll()).single.synthesizedContent, 'Rewritten.');
+    });
+
+    // User decision 2026-12-07 `b-shape`; PRODUCT_SPEC FR11.17 and FR11.19: ticks are stored in the
+    // note's text, and ticking a box is not an edit. A model-written note that replaces the text
+    // carries the ticks over (see `carryTicksOnRewrite`).
+    group('updateSession carries the ticks of the note it replaces', () {
+      const old = '**Flat**\n\nI saw the flat.\n\n**To do**\n- [ ] Call Marta on Saturday.\n- [ ] Book the removal van for the move.\n- [ ] Buy milk.';
+      const rewritten = '**Flat visit**\n\nI saw the flat on Park Street.\n\n**To do**\n- [ ] Buy milk.\n- [ ] Call Marta on Saturday morning.\n- [ ] Ring Sam.';
+
+      /// A session whose note is [old] with its first two tasks ticked by the user.
+      Future<(ProviderContainer, SynthesisRepository, SynthesisCluster, Note)> tickedSession() async {
+        final container = launchApp();
+        final a = await savedNote('A', DateTime(2026, 11, 5, 9, 0));
+        final b = await savedNote('B', DateTime(2026, 11, 5, 9, 20));
+        final session = await commitSession(container, [a], note: old);
+        final repo = container.read(synthesisRepositoryProvider.notifier);
+        repo.setTaskChecked(session.clusterId, 0, true);
+        repo.setTaskChecked(session.clusterId, 1, true);
+        return (container, repo, session, b);
+      }
+
+      test('with keepUnmatched a ticked task that is no longer there is kept, ticked, at the end of the list', () async {
+        final (container, repo, session, b) = await tickedSession();
+
+        repo.updateSession(session.clusterId,
+            note: rewritten, addedOrigins: [SynthesisOriginNote.fromNote(b)], ticks: TickCarry.keepUnmatched);
+        await repo.pendingWrites;
+
+        const expected = '**Flat visit**\n\nI saw the flat on Park Street.\n\n**To do**\n- [ ] Buy milk.\n- [x] Call Marta on Saturday morning.\n'
+            '- [ ] Ring Sam.\n- [x] Book the removal van for the move.';
+        expect(container.read(synthesisRepositoryProvider).single.synthesizedContent, expected);
+        expect((await store.loadAll()).single.synthesizedContent, expected);
+      });
+
+      test('with dropUnmatched a ticked task that is no longer there does not come back', () async {
+        final (container, repo, session, _) = await tickedSession();
+
+        repo.updateSession(session.clusterId, note: rewritten, ticks: TickCarry.dropUnmatched);
+
+        expect(container.read(synthesisRepositoryProvider).single.synthesizedContent,
+            '**Flat visit**\n\nI saw the flat on Park Street.\n\n**To do**\n- [ ] Buy milk.\n- [x] Call Marta on Saturday morning.\n- [ ] Ring Sam.');
+      });
+
+      test('by default the note is stored exactly as written, whatever the old one had ticked', () async {
+        final (container, repo, session, _) = await tickedSession();
+
+        repo.updateSession(session.clusterId, note: rewritten);
+
+        expect(container.read(synthesisRepositoryProvider).single.synthesizedContent, rewritten);
+      });
+
+      test('a note without ticks is stored byte for byte as the model wrote it, in every mode', () async {
+        final container = launchApp();
+        final a = await savedNote('A', DateTime(2026, 11, 5, 9, 0));
+        final session = await commitSession(container, [a], note: old);
+        final repo = container.read(synthesisRepositoryProvider.notifier);
+        const odd = '**Flat visit**  \r\n\r\n\r\nI saw it.\n\n**To do**\n- [ ] Buy milk.\n- [ ] Call Marta on Saturday.\n';
+        for (final carry in TickCarry.values) {
+          repo.updateSession(session.clusterId, note: odd, ticks: carry);
+
+          expect(container.read(synthesisRepositoryProvider).single.synthesizedContent, odd, reason: carry.name);
+        }
+      });
+
+      test('a tick the user sets while the model writes is still carried: the stored text at the moment of the update counts',
+          () async {
+        final container = launchApp();
+        final a = await savedNote('A', DateTime(2026, 11, 5, 9, 0));
+        final session = await commitSession(container, [a], note: old);
+        final repo = container.read(synthesisRepositoryProvider.notifier);
+        // The model was asked for the note while it had no tick; the user ticks the third task meanwhile.
+        repo.setTaskChecked(session.clusterId, 2, true);
+
+        repo.updateSession(session.clusterId, note: rewritten, ticks: TickCarry.dropUnmatched);
+
+        expect(container.read(synthesisRepositoryProvider).single.synthesizedContent,
+            '**Flat visit**\n\nI saw the flat on Park Street.\n\n**To do**\n- [x] Buy milk.\n- [ ] Call Marta on Saturday morning.\n- [ ] Ring Sam.');
+      });
     });
 
     test('removeEmptySession removes only a session without thoughts', () async {

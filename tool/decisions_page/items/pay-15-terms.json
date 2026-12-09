@@ -1,0 +1,23 @@
+{
+  "order": 115,
+  "section": "Payment",
+  "title": "A Terms of Service page before the paywall build",
+  "body": [
+    "The proposal is to have a short Terms of Service page ready before the build that contains the paywall. It is also on your list of Play Console work."
+  ],
+  "options": [
+    {
+      "key": "yes",
+      "label": "Yes, a short page before the paywall build",
+      "detail": "The page is ready before the paywall build is made."
+    },
+    {
+      "key": "no",
+      "label": "No, not before the paywall build",
+      "detail": "The paywall build does not wait for the page."
+    }
+  ],
+  "recommended": "yes",
+  "added": "2026-12-08",
+  "status": "open"
+}

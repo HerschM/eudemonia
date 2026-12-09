@@ -1,0 +1,24 @@
+{
+  "order": 101,
+  "section": "Payment",
+  "title": "Free weekly Synthesis, with lifetime and monthly upgrades?",
+  "body": [
+    "The plan is that everyone gets Synthesis free once a week, and people who want more upgrade through Google Play. The question is whether the upgrade is a one-time lifetime purchase, a monthly plan, or both.",
+    "The decision recorded so far by the business work is \"lifetime only, no subscription\". The plan would replace that with the free weekly allowance, a lifetime purchase and one monthly plan together."
+  ],
+  "options": [
+    {
+      "key": "both",
+      "label": "Weekly allowance, lifetime purchase and one monthly plan",
+      "detail": "Synthesis is free once a week. To go beyond that, buy lifetime once or subscribe monthly. This replaces \"lifetime only, no subscription\"."
+    },
+    {
+      "key": "lifetime",
+      "label": "Keep lifetime only, no subscription",
+      "detail": "The earlier decision stands: there is no monthly plan."
+    }
+  ],
+  "recommended": "both",
+  "added": "2026-12-08",
+  "status": "open"
+}

@@ -15,6 +15,7 @@ import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -255,7 +256,9 @@ class SynthesisRunner {
           if (_rewriteStopped) throw const _RewriteStopped();
           rethrow;
         }
-        _logger?.info('[Synthesis] Turn: ${g.promptTokens} prompt tokens (${g.reusedPromptTokens} reused) read in '
+        final restored =
+            g.restoredPromptTokens > 0 ? ', ${g.restoredPromptTokens} of them restored from a kept reading' : '';
+        _logger?.info('[Synthesis] Turn: ${g.promptTokens} prompt tokens (${g.reusedPromptTokens} reused$restored) read in '
             '${_seconds(g.readMs)}s; ${g.outputTokens} output tokens written in ${_seconds(g.writeMs)}s; '
             'threads ${g.readingThreads} reading / ${g.writingThreads} writing on cores ${g.allowedCores}.');
         return (text: g.text, hitOutputCap: g.hitOutputCap);
@@ -265,6 +268,9 @@ class SynthesisRunner {
       onRejected: (kind, ids, reason) =>
           _logger?.warning('[Synthesis] Rejected $kind reply for thought ids $ids: $reason'),
     );
+    // The instruction texts of this run's prompts, declared to the model just loaded: only the
+    // model's reading of these may be kept in a file between runs (user decision 2026-12-07).
+    _llm.setFixedPromptStarts(engine.fixedPromptStarts());
 
     // The style and thoughts each session's note was last written from in this run. The user may
     // delete or edit a thought, or choose another style, while a note is being written; such a
@@ -334,7 +340,10 @@ class SynthesisRunner {
               .createSession(folder: plan.folder, note: note, origins: origins, styleId: plan.styleId)
               .clusterId;
         } else {
-          _sessions.updateSession(existingId, note: note, addedOrigins: origins);
+          // New thoughts joined and nothing was taken away: a ticked task the model no longer
+          // lists is kept at the end of the list (see [TickCarry]).
+          _sessions.updateSession(existingId,
+              note: note, addedOrigins: origins, ticks: _tickCarry(plan.styleId, newThoughtsJoined: true));
           sessionId = existingId;
         }
         // Written from thoughts that changed meanwhile: rewritten from the current ones below. A note
@@ -394,7 +403,10 @@ class SynthesisRunner {
         // Deleted, or its thoughts or style changed while the note was written: the next pass handles it.
         if (current == null || _writtenKey(current.appliedStyleId, current) != key) continue;
         if (note != null) {
-          _sessions.updateSession(s.clusterId, note: note);
+          // Written again (a thought edited, deleted or moved, the style or the folder changed, or
+          // Write again): a ticked task whose text no longer appears must not come back.
+          _sessions.updateSession(s.clusterId,
+              note: note, ticks: _tickCarry(s.appliedStyleId, newThoughtsJoined: false));
           _onRewriteFinished?.call(s.clusterId, s.appliedStyleId, null);
         } else {
           // No fallback text: the note stays as it was, and the session is not retried forever.
@@ -452,6 +464,16 @@ class SynthesisRunner {
 
   /// What a note written in [styleId] from the thoughts of [s] was written from.
   static String _writtenKey(String styleId, SynthesisCluster s) => '$styleId\u0002${_thoughtKey(s)}';
+
+  /// How the ticks of the note a model-written note of [styleId] replaces carry over (FR11.17: ticks
+  /// are stored in the note's text). A note edited by hand and a note in Original words are not the
+  /// model's text: their paths do not carry ticks. Otherwise a ticked task is kept when
+  /// [newThoughtsJoined] (nothing was taken away) and dropped when it is not found in any other
+  /// rewrite.
+  static TickCarry _tickCarry(String styleId, {required bool newThoughtsJoined}) {
+    if (styleId == manualStyleId || styleId == originalWordsStyleId) return TickCarry.none;
+    return newThoughtsJoined ? TickCarry.keepUnmatched : TickCarry.dropUnmatched;
+  }
 
   static String _seconds(int ms) => (ms / 1000).toStringAsFixed(1);
 

@@ -1,0 +1,317 @@
+<title>Note review 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Round 2 page (build.py --round 2). Same look and the same save logic as the first page (template.html, which is
+   finished and not touched): one column of review sheets, what was said beside what the new version wrote, a folded
+   "What the app writes today" block under the new notes, then the answer controls. A slim sticky bar counts answers
+   and shows whether they are saved. Answers go to the collection "round2" and the browser key "note-review-two". */
+:root {
+  --bg: #eef1ee; --sheet: #fbfcfa; --ink: #1b211d; --muted: #5d6860; --line: #d5dbd5;
+  --said: #f1f4f0; --accent: #0f6e5c; --accent-ink: #ffffff; --accent-soft: #dcefe9;
+  --good: #23783f; --ok: #8a6a12; --bad: #b23a2e; --chip: #e6ebe6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141815; --sheet: #1c211d; --ink: #e7ece7; --muted: #9aa69d; --line: #2f3731;
+    --said: #171c18; --accent: #56c2ab; --accent-ink: #0c1512; --accent-soft: #1d332d;
+    --good: #63c487; --ok: #d8b354; --bad: #ee8376; --chip: #262d28; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141815; --sheet: #1c211d; --ink: #e7ece7; --muted: #9aa69d; --line: #2f3731;
+  --said: #171c18; --accent: #56c2ab; --accent-ink: #0c1512; --accent-soft: #1d332d;
+  --good: #63c487; --ok: #d8b354; --bad: #ee8376; --chip: #262d28; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { padding-block: 28px 12px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+.lede { max-width: 66ch; color: var(--muted); margin: 0 0 8px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; padding-block: 8px; font-size: 0.9rem; }
+#progress { font-weight: 700; font-variant-numeric: tabular-nums; }
+#saveState { color: var(--muted); }
+#saveState.warn { color: var(--bad); }
+main { display: flex; flex-direction: column; gap: 40px; padding-block: 24px 64px; }
+section > h2 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; margin: 0 0 4px; text-wrap: balance; }
+section > p { max-width: 66ch; color: var(--muted); margin: 0 0 16px; }
+.items { display: flex; flex-direction: column; gap: 20px; }
+.item { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.item.answered { border-color: var(--accent); }
+.item > header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.num { font-family: var(--display); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.item h3 { font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin: 0; }
+.who { color: var(--muted); font-size: 0.9rem; flex-basis: 100%; }
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; }
+.label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+.said { background: var(--said); border-radius: 8px; padding: 12px; min-width: 0; }
+.said ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.said li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: 4px; }
+.said .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.said .t { white-space: pre-wrap; overflow-wrap: anywhere; }
+.said .meta { display: block; color: var(--muted); font-size: 0.78rem; }
+.said .vo { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; min-width: 0; }
+.said .vo-line { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+.said .vo audio { display: block; width: 100%; max-width: 100%; min-width: 0; height: 32px; }
+.wrote { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.note { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.folder { display: inline-block; font-size: 0.75rem; font-weight: 700; background: var(--chip); border-radius: 999px; padding: 1px 9px; margin-bottom: 6px; }
+.note-title { font-weight: 700; font-size: 1.08rem; margin: 0 0 6px; overflow-wrap: anywhere; }
+.note-heading { font-weight: 700; margin: 10px 0 2px; overflow-wrap: anywhere; }
+.note-todo { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin: 12px 0 4px; }
+.note ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.note li, .note p { overflow-wrap: anywhere; }
+.note li.task { list-style: none; margin-left: -1.2em; display: grid; grid-template-columns: 1.2em minmax(0, 1fr); gap: 4px; }
+.box { display: inline-block; width: 0.85em; height: 0.85em; border: 1.5px solid var(--muted); border-radius: 3px; margin-top: 0.3em; }
+.note p { margin: 0 0 6px; white-space: pre-wrap; }
+/* The folded block of today's notes. It is closed until the reader opens it. */
+.today { border: 1px dashed var(--line); border-radius: 8px; min-width: 0; }
+.today > summary { cursor: pointer; padding: 8px 12px; font-weight: 700; color: var(--muted); border-radius: 8px; }
+.today[open] > summary { color: var(--ink); }
+.today > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.today-body { display: flex; flex-direction: column; gap: 12px; padding: 0 12px 12px; min-width: 0; }
+button { font: inherit; color: inherit; }
+.verdict button, .tags button { cursor: pointer; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 6px 14px; }
+.rate { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.verdict, .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.verdict button { font-weight: 700; }
+.verdict button[data-v="great"][aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--sheet); }
+.verdict button[data-v="ok"][aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: var(--sheet); }
+.verdict button[data-v="bad"][aria-pressed="true"] { background: var(--bad); border-color: var(--bad); color: var(--sheet); }
+.tags button { font-size: 0.88rem; padding: 4px 11px; }
+.tags button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+textarea { font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 2.6em; resize: vertical; box-sizing: border-box; }
+button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fallback { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fallback button { cursor: pointer; border: 1.5px solid var(--line); background: var(--sheet); border-radius: 8px; padding: 6px 12px; }
+@media (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 1.55rem; } }
+@media (prefers-reduced-motion: no-preference) { .item { transition: border-color 0.15s; } }
+</style>
+
+<header class="top"><div class="wrap">
+  <h1>The new notes: second review</h1>
+  <p class="lede">The notes below were written by the new version of the app's note writing. There is one note per matter, with a title, an opening line, points, and the things still to do as boxes under "To do". Notes in a Journal folder are diary entries. The English is corrected.</p>
+  <p class="lede">Every thought here is invented test data. Where a thought shows a second line, a computer voice spoke that sentence and the app's own speech model wrote down the first line. For each session, say whether the notes are right, tick what is wrong, and add a comment if you like.</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <span id="progress">0 answered</span><span id="saveState">Connecting…</span>
+</div></div>
+<main class="wrap">
+  <section id="sessions"><div class="items" id="items"></div></section>
+  <section id="part-end">
+    <h2>Anything else</h2>
+    <p>Whatever the questions above did not let you say.</p>
+    <div class="item"><textarea id="overall" aria-label="Overall comment" placeholder="Optional"></textarea>
+      <div class="fallback"><button type="button" id="copyBtn">Copy my answers as text</button><span class="hint" id="copyNote">Only needed if the bar above says your answers are not being saved to the page.</span></div>
+      <textarea id="copyArea" aria-label="Your answers as text" hidden></textarea></div>
+  </section>
+</main>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var COLLECTION = "round2";             // the page's database collection: one document per session id
+  var LOCAL_KEY = "note-review-two";     // the browser copy of the answers; the first page uses another key
+  var TAGS = [
+    ["lost", "Lost something"], ["added", "Added or changed something"], ["mixed", "Mixed things that belong apart"],
+    ["split", "Split things that belong together"], ["folder", "Wrong folder"], ["title", "Poor title or headings"],
+    ["reads", "Reads badly"], ["long", "Too long"], ["short", "Too short"],
+    ["taskmissed", "Task missed"], ["nottask", "Not a task"]
+  ];
+  var state = {};          // item id -> {verdict, tags, choice, comment}
+  var total = 0;
+  var db = null, saving = {}, dirty = {};
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function entry(id) { if (!state[id]) state[id] = {}; return state[id]; }
+
+  function inline(parent, text) {
+    var parts = text.split("**");
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      if (i % 2 === 1 && parts.length > 2) parent.appendChild(el("strong", null, parts[i])); else parent.appendChild(document.createTextNode(parts[i]));
+    }
+  }
+  // A note as the app writes it. A first line "**Title**" is the title; a plain line is a paragraph; "- " lines are
+  // bullets; "- [ ] task" lines are a list with an empty box (shown, not clickable); a line "**To do**" is a small
+  // heading; any other "**Heading**" or "# Heading" line is a heading (today's notes use them).
+  function renderNote(note) {
+    var box = el("div", "note");
+    if (note.folder) box.appendChild(el("span", "folder", note.folder));
+    var lines = note.text.split("\n"), first = true, list = null, para = [];
+    function flush() { if (para.length) { var p = el("p"); inline(p, para.join("\n")); box.appendChild(p); para = []; } }
+    lines.forEach(function (raw) {
+      var line = raw.trim(), m;
+      if (!line) { flush(); list = null; return; }
+      if ((m = /^\*\*([^*]+)\*\*:?$/.exec(line)) || (m = /^#{1,6}\s+(.+)$/.exec(line))) {
+        flush(); list = null;
+        var heading = m[1].trim(), cls = first ? "note-title" : (/^to do$/i.test(heading) ? "note-todo" : "note-heading");
+        box.appendChild(el("div", cls, heading)); first = false; return;
+      }
+      first = false;
+      if ((m = /^[-*]\s+\[([ xX])\]\s+(.*)$/.exec(line))) {
+        flush(); if (!list) { list = el("ul"); box.appendChild(list); }
+        var li = el("li", "task"); var glyph = el("span", "box"); glyph.setAttribute("aria-hidden", "true"); li.appendChild(glyph);
+        var s = el("span"); inline(s, m[2]); li.appendChild(s); list.appendChild(li); return;
+      }
+      if ((m = /^[-*•]\s+(.*)$/.exec(line))) {
+        flush(); if (!list) { list = el("ul"); box.appendChild(list); }
+        var b = el("li"); inline(b, m[1]); list.appendChild(b); return;
+      }
+      list = null; para.push(line);
+    });
+    flush();
+    return box;
+  }
+  function clock(s) { var m = Math.floor(s / 60), r = s % 60; return "+" + m + ":" + (r < 10 ? "0" : "") + r; }
+  // A thought a computer voice spoke. "said" is what the voice was given when it differs from the first line
+  // (what the app's speech model wrote down); "audio" is the clip, when there is one.
+  function renderVoice(t) {
+    var box = el("div", "vo");
+    box.appendChild(el("span", "vo-line", t.said ? "Spoken by a computer voice: " + t.said : "Computer voice"));
+    if (t.audio) {
+      var a = document.createElement("audio");
+      a.controls = true; a.preload = "none"; a.src = t.audio;
+      a.setAttribute("aria-label", "Hear thought " + t.n + " as the computer voice spoke it");
+      box.appendChild(a);
+    }
+    return box;
+  }
+  function renderSaid(thoughts) {
+    var box = el("div", "said"); box.appendChild(el("p", "label", "What was said"));
+    var ol = el("ol");
+    thoughts.forEach(function (t) {
+      var li = el("li"); li.appendChild(el("span", "n", t.n + "."));
+      var body = el("div"); body.appendChild(el("span", "t", t.text));
+      body.appendChild(el("span", "meta", (t.kind === "typed" ? "typed" : "spoken") + " · " + clock(t.at)));
+      if (t.computer) body.appendChild(renderVoice(t));
+      li.appendChild(body); ol.appendChild(li);
+    });
+    box.appendChild(ol); return box;
+  }
+  // Today's notes for the same session, folded away until the reader opens the block (no "open" attribute).
+  function renderToday(notes) {
+    var d = el("details", "today"); d.appendChild(el("summary", null, "What the app writes today"));
+    var body = el("div", "today-body");
+    notes.forEach(function (n) { body.appendChild(renderNote(n)); });
+    if (!notes.length) body.appendChild(el("p", "hint", "Nothing was written."));
+    d.appendChild(body); return d;
+  }
+  function commentBox(id, placeholder) {
+    var ta = el("textarea"); ta.id = "c-" + id; ta.placeholder = placeholder; ta.setAttribute("aria-label", "Comment");
+    var timer = null;
+    ta.addEventListener("input", function () { entry(id).comment = ta.value; clearTimeout(timer); timer = setTimeout(function () { save(id); }, 900); });
+    ta.addEventListener("blur", function () { clearTimeout(timer); if (entry(id).comment !== undefined) save(id); });
+    return ta;
+  }
+  function head(index, title, who) {
+    var h = el("header"); h.appendChild(el("span", "num", String(index))); h.appendChild(el("h3", null, title));
+    if (who) h.appendChild(el("span", "who", who)); return h;
+  }
+
+  function buildItem(item, index) {
+    var art = el("article", "item"); art.id = "item-" + item.id; total++;
+    art.appendChild(head(index, item.title, item.who));
+    var pair = el("div", "pair"); pair.appendChild(renderSaid(item.thoughts));
+    var wrote = el("div", "wrote"); wrote.appendChild(el("p", "label", "What the app wrote"));
+    item.notes.forEach(function (n) { wrote.appendChild(renderNote(n)); });
+    if (!item.notes.length) wrote.appendChild(el("p", "hint", "Nothing was written."));
+    wrote.appendChild(renderToday(item.today || []));
+    pair.appendChild(wrote); art.appendChild(pair);
+    var rate = el("div", "rate");
+    var verdict = el("div", "verdict"); verdict.setAttribute("role", "group"); verdict.setAttribute("aria-label", "Verdict");
+    [["great", "Great"], ["ok", "OK"], ["bad", "Not good"]].forEach(function (v) {
+      var b = el("button", null, v[1]); b.type = "button"; b.dataset.v = v[0]; b.id = "v-" + item.id + "-" + v[0]; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { var e = entry(item.id); e.verdict = e.verdict === v[0] ? null : v[0]; paint(item.id); save(item.id); });
+      verdict.appendChild(b);
+    });
+    rate.appendChild(verdict);
+    rate.appendChild(el("p", "hint", "What is wrong, if anything:"));
+    var tags = el("div", "tags");
+    TAGS.forEach(function (t) {
+      var b = el("button", null, t[1]); b.type = "button"; b.dataset.t = t[0]; b.id = "t-" + item.id + "-" + t[0]; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        var e = entry(item.id), list = e.tags || [], at = list.indexOf(t[0]);
+        if (at >= 0) list.splice(at, 1); else list.push(t[0]);
+        e.tags = list; paint(item.id); save(item.id);
+      });
+      tags.appendChild(b);
+    });
+    rate.appendChild(tags); rate.appendChild(commentBox(item.id, "Comment (optional)"));
+    art.appendChild(rate); return art;
+  }
+
+  function paint(id) {
+    var e = state[id] || {}, art = document.getElementById("item-" + id);
+    if (!art) return;
+    art.querySelectorAll(".verdict button").forEach(function (b) { b.setAttribute("aria-pressed", String(e.verdict === b.dataset.v)); });
+    art.querySelectorAll(".tags button").forEach(function (b) { b.setAttribute("aria-pressed", String((e.tags || []).indexOf(b.dataset.t) >= 0)); });
+    var ta = document.getElementById("c-" + id);
+    if (ta && document.activeElement !== ta && (e.comment || "") !== ta.value) ta.value = e.comment || "";
+    art.classList.toggle("answered", !!(e.verdict || e.choice));
+    count();
+  }
+  function count() {
+    var done = 0; Object.keys(state).forEach(function (k) { if (k !== "overall" && (state[k].verdict || state[k].choice)) done++; });
+    document.getElementById("progress").textContent = done + " of " + total + " answered";
+  }
+  function status(text, warn) { var s = document.getElementById("saveState"); s.textContent = text; s.classList.toggle("warn", !!warn); }
+  function keepLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) { /* storage may be blocked */ } }
+
+  function save(id) {
+    keepLocal();
+    if (!db) return;
+    if (saving[id]) { dirty[id] = true; return; }
+    saving[id] = true; status("Saving…");
+    var e = state[id] || {};
+    var docData = { verdict: e.verdict || null, tags: e.tags || [], choice: e.choice || null, comment: e.comment || "", at: new Date().toISOString() };
+    db.collection(COLLECTION).doc(id).set(docData).then(function () {
+      status("Saved to the page. Claude can read your answers.");
+    }, function () {
+      status("Could not save to the page. Your answers are kept in this browser; use the copy button at the end.", true);
+    }).then(function () { saving[id] = false; if (dirty[id]) { dirty[id] = false; save(id); } });
+  }
+
+  function start() {
+    var items = document.getElementById("items");
+    DATA.items.forEach(function (it, i) { items.appendChild(buildItem(it, i + 1)); });
+    var overall = document.getElementById("overall"), timer = null;
+    overall.addEventListener("input", function () { entry("overall").comment = overall.value; clearTimeout(timer); timer = setTimeout(function () { save("overall"); }, 900); });
+    overall.addEventListener("blur", function () { clearTimeout(timer); if (entry("overall").comment !== undefined) save("overall"); });
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      var text = JSON.stringify(state, null, 1), area = document.getElementById("copyArea"), note = document.getElementById("copyNote");
+      function fallback() { area.hidden = false; area.value = text; area.focus(); area.select(); note.textContent = "Copy the selected text and paste it to Claude."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied. Paste it to Claude."; }, fallback); else fallback();
+    });
+    try { var kept = JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}"); if (kept && typeof kept === "object") state = kept; } catch (e) { /* none kept */ }
+    Object.keys(state).forEach(paint); if (state.overall && state.overall.comment) overall.value = state.overall.comment;
+    count();
+    connect();
+  }
+  function connect() {
+    var waited = setTimeout(function () { if (!db) status("Not connected: answers are kept in this browser only. Use the copy button at the end.", true); }, 10000);
+    var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+    use.then(function (found) {
+      clearTimeout(waited);
+      if (!found) { status("Not connected: answers are kept in this browser only. Use the copy button at the end.", true); return; }
+      db = found;
+      return db.collection(COLLECTION).get().then(function (snap) {
+        snap.docs.forEach(function (d) {
+          var v = d.data() || {};
+          state[d.id] = { verdict: v.verdict || null, tags: Array.isArray(v.tags) ? v.tags.slice() : [], choice: v.choice || null, comment: typeof v.comment === "string" ? v.comment : "" };
+          paint(d.id);
+        });
+        if (state.overall) document.getElementById("overall").value = state.overall.comment || "";
+        count(); status("Connected. Answers save as you go.");
+      });
+    }).catch(function () { clearTimeout(waited); status("Could not load saved answers. New answers are kept in this browser; use the copy button at the end.", true); });
+  }
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start();
+})();
+</script>

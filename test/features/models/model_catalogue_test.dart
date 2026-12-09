@@ -92,6 +92,20 @@ void main() {
       expect(ModelCatalogue.qwen3_1_7b.profile, SynthesisModelProfile.qwen3_1_7b);
     });
 
+    // User decision 2026-12-09 (second review of 40 sessions: "you can proceed with finishing whatever
+    // is pending"), after 2026-12-07 `b-shape` and `c-small`: both Qwen3 models write the checklist
+    // note; only the 4B gives each subject its own note, the 1.7B groups by folder and time.
+    test('the shipped writing models are bound to the checklist form; only the 4B files by subject', () {
+      final big = ModelCatalogue.qwen3_4b.profile!;
+      final small = ModelCatalogue.qwen3_1_7b.profile!;
+      expect(big.noteStyle, NoteStyle.checklist);
+      expect(big.subjectNotes, isTrue);
+      expect(small.noteStyle, NoteStyle.checklist);
+      expect(small.subjectNotes, isFalse);
+      expect(big.writeWordLimit, 500);
+      expect(small.writeWordLimit, 400);
+    });
+
     test('byId finds a model or returns null', () {
       expect(ModelCatalogue.byId('qwen3-4b'), ModelCatalogue.qwen3_4b);
       expect(ModelCatalogue.byId('nope'), isNull);
@@ -104,10 +118,16 @@ void main() {
       expect(ModelCatalogue.languageModels, [ModelCatalogue.qwen3_4b, ModelCatalogue.qwen3_1_7b]);
     });
 
-    test('the 1.7B carries a quality note and keeps its memory requirement', () {
+    // User decisions 2026-12-07 `c-small` ("keeps today's grouping and its description says so") and
+    // 2026-12-09: the description gained its last sentence; the two before it are unchanged.
+    test('the 1.7B carries a quality note, which says it groups by folder and time, and keeps its memory requirement', () {
       final small = ModelCatalogue.qwen3_1_7b;
-      expect(small.qualityLine,
-          'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then.');
+      expect(small.qualityLine, startsWith(
+          'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then.'));
+      expect(
+          small.qualityLine,
+          'Smaller and faster, for phones with 6 GB of memory. Notes are less tidy and can miss a detail now and then. '
+          'It groups thoughts by folder and time, while the larger model also gives each subject its own note.');
       expect(small.memoryLine, 'Uses about 1.8 GB of memory while writing (estimate)');
       expect(small.minDeviceRamMb, 5200);
       expect(small.requiredNominalGb, 6);

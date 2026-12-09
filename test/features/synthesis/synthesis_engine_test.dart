@@ -259,12 +259,15 @@ void main() {
 
     group('a single thought longer than one write turn', () {
       // 175 sentences of 10 words: 1750 words, 2.5 times the 700-word limit of the default profile.
+      // User decision 2026-12-04 (consent to update the tests that pin today's numbers and texts of the
+      // write workflow): the parts were the greedy 70, 70 and 35 sentences. They are now of equal size:
+      // 3 parts, each closed at the first sentence end at or after 584 words, so 59, 59 and 57 sentences.
       final sentences = [for (var k = 0; k < 175; k++) 'Sentence $k has a few more words in it now.'];
       final long = sentences.join(' ');
       final parts = [
-        sentences.sublist(0, 70).join(' '),
-        sentences.sublist(70, 140).join(' '),
-        sentences.sublist(140).join(' '),
+        sentences.sublist(0, 59).join(' '),
+        sentences.sublist(59, 118).join(' '),
+        sentences.sublist(118).join(' '),
       ];
       final organised = noteStyleById(defaultNoteStyleId);
 
@@ -273,6 +276,27 @@ void main() {
         final result = await SynthesisEngine(generate: model.call).write(plan([th(1, 0, long)]));
         expect(model.prompts, [for (final part in parts) buildWritePrompt([part])]);
         expect(result, organised.join(organised.join(parts[0], parts[1]), parts[2]));
+      });
+
+      test('a thought a little over the limit is written in two pieces of about the same size, not a full piece and a sliver',
+          () async {
+        // 402 words (67 sentences of 6) with a limit of 400: 369 + 33 words before, 204 + 198 now.
+        const profile = SynthesisModelProfile(
+          modelFileName: 'x.gguf',
+          chatFormat: ChatFormat.chatml,
+          noteStyle: NoteStyle.cleanUp,
+          organiseBatchSize: 5,
+          writeWordLimit: 400,
+          minOutputRatio: 0.5,
+          maxOutputRatio: 1.3,
+        );
+        final text = [for (var k = 0; k < 67; k++) 'Sentence $k has four more words.'].join(' ');
+        final expected = splitAtSentenceEnds(text, 400);
+        expect(expected.map((p) => p.split(' ').length), [204, 198]);
+        final model = FakeModel((p, i) => ok(expected[i]));
+        final result = await SynthesisEngine(generate: model.call, profile: profile).write(plan([th(1, 0, text)]));
+        expect(model.prompts, [for (final part in expected) buildWritePrompt([part])]);
+        expect(result, organised.join(expected[0], expected[1]));
       });
 
       test('keeps its place between shorter thoughts', () async {
@@ -402,24 +426,28 @@ void main() {
         );
 
     test('the parts of a split thought get the long-thought text; the short thoughts around them do not', () async {
+      // User decision 2026-12-04: the parts were the greedy 70, 70 and 35 sentences; they are of equal
+      // size now (59, 59 and 57: see 'a single thought longer than one write turn' above).
       final sentences = [for (var k = 0; k < 175; k++) 'Sentence $k has a few more words in it now.'];
       final parts = [
-        sentences.sublist(0, 70).join(' '),
-        sentences.sublist(70, 140).join(' '),
-        sentences.sublist(140).join(' '),
+        sentences.sublist(0, 59).join(' '),
+        sentences.sublist(59, 118).join(' '),
+        sentences.sublist(118).join(' '),
       ];
       final texts = ['First short thought.', ...parts, 'Last short thought.'];
       final model = FakeModel((p, i) => ok(texts[i]));
       final all = [th(1, 0, texts.first), th(2, 1, sentences.join(' ')), th(3, 2, texts.last)];
-      final journal = noteStyleById('journal');
-      final result = await SynthesisEngine(generate: model.call, profile: structured).write(styled(all, 'journal'));
+      // The Casual style: the Journal style has one text only since the user's decision 2026-12-07
+      // (`b-journal`); the parts of a split journal thought are pinned in journal_style_test.dart.
+      final casual = noteStyleById('casual');
+      final result = await SynthesisEngine(generate: model.call, profile: structured).write(styled(all, 'casual'));
       expect(model.prompts, [
-        buildStyleWritePrompt([texts[0]], journal),
-        for (final part in parts) buildStyleWritePrompt([part], journal, longThoughtText: true),
-        buildStyleWritePrompt([texts[4]], journal),
+        buildStyleWritePrompt([texts[0]], casual),
+        for (final part in parts) buildStyleWritePrompt([part], casual, longThoughtText: true),
+        buildStyleWritePrompt([texts[4]], casual),
       ]);
       expect([for (final p in model.prompts) p.contains(longThoughtRules)], [false, true, true, true, false]);
-      expect(result, texts.reduce(journal.join));
+      expect(result, texts.reduce(casual.join));
     });
 
     // Orchestrator decision 2026-11-28: long text only for split parts or as a retry. An unsplit
@@ -669,8 +697,60 @@ void main() {
   group('splitAtSentenceEnds', () {
     List<String> wordsOf(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
 
-    test('cuts at the last sentence end that keeps a part within the limit', () {
-      expect(splitAtSentenceEnds('a b c d e. f g h i j k l? m n!', 10), ['a b c d e.', 'f g h i j k l? m n!']);
+    /// A sentence of [n] words, ended by a full stop.
+    String sentence(int n) => [...List.filled(n - 1, 'w'), 'w.'].join(' ');
+
+    /// [count] sentences of [each] words.
+    String sentences(int count, int each) => [for (var k = 0; k < count; k++) sentence(each)].join(' ');
+
+    // User decision 2026-12-04 (consent to update the tests that pin today's numbers and texts of the
+    // write workflow): this pinned the greedy cut, 'a b c d e.' and 'f g h i j k l? m n!'. A part is
+    // now closed at the first sentence end at or after the equal share (14 words in 2 parts: 7), and
+    // before the sentence that would take it over the limit (5 + 7 words is over 10).
+    test('closes a part before the sentence that would take it over the limit', () {
+      expect(splitAtSentenceEnds('a b c d e. f g h i j k l? m n!', 10), ['a b c d e.', 'f g h i j k l?', 'm n!']);
+    });
+
+    test('a thought a little over the limit is cut into two parts of about the same size, not a full one and a sliver', () {
+      // 402 words in 6-word sentences, limit 400: 2 parts, closed at the first sentence end at or after 201 words.
+      final text = sentences(67, 6);
+      expect(wordsOf(text), hasLength(402));
+      final parts = splitAtSentenceEnds(text, 400);
+      expect(parts, hasLength(2));
+      expect(parts.map((p) => wordsOf(p).length), [204, 198]);
+      expect(parts.expand(wordsOf).toList(), wordsOf(text));
+    });
+
+    test('1,050 words with a limit of 500 give three parts, each under 500 and none under 250', () {
+      final text = sentences(70, 15);
+      expect(wordsOf(text), hasLength(1050));
+      final parts = splitAtSentenceEnds(text, 500);
+      expect(parts, hasLength(3));
+      for (final p in parts) {
+        final n = wordsOf(p).length;
+        expect(n, lessThan(500));
+        expect(n, greaterThanOrEqualTo(250));
+      }
+      expect(parts.map((p) => wordsOf(p).length), [360, 360, 330]);
+      expect(parts.expand(wordsOf).toList(), wordsOf(text));
+    });
+
+    test('a part is closed at the first sentence end at or after the equal share, so the parts are not greedy', () {
+      // 3 sentences of 20 words and 9 of 10 (150 words), limit 100: 2 parts, share 75. The sentence
+      // ends fall at 20, 40, 60, 70 and 80 words: the first part is closed at 80 (greedy: 100).
+      final text = [sentence(20), sentence(20), sentence(20), for (var k = 0; k < 9; k++) sentence(10)].join(' ');
+      expect(wordsOf(text), hasLength(150));
+      final parts = splitAtSentenceEnds(text, 100);
+      expect(parts.map((p) => wordsOf(p).length), [80, 70]);
+      for (final p in parts) {
+        expect(p, endsWith('.'));
+      }
+      expect(parts.expand(wordsOf).toList(), wordsOf(text));
+    });
+
+    test('a text of exactly the limit, or under it, is one part', () {
+      expect(splitAtSentenceEnds(sentences(10, 4), 40), [sentences(10, 4)]);
+      expect(splitAtSentenceEnds(sentences(10, 4), 400), [sentences(10, 4)]);
     });
 
     test('a sentence longer than the limit is cut at the limit and the rest runs on', () {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:eudaemonia/features/ai_processing/llama_isolate_engine.dart';
 import 'package:eudaemonia/features/ai_processing/llm_service.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -77,7 +78,7 @@ void main() {
     }, timeout: const Timeout(Duration(minutes: 5)));
 
     test('the same prompt again reuses its memory and returns the identical text', () async {
-      // Longer than one chunk: only whole chunks are reused.
+      // Longer than one chunk, so its fixed start is reused and the last chunk is read again.
       final prompt = chatml(_sharedSystem, 'How many benches are in the park on street number 9?');
       final cold = await ask(engine, prompt);
       final warm = await ask(engine, prompt);
@@ -86,7 +87,7 @@ void main() {
           '${warm.reusedPromptTokens}; read ${cold.readMs} then ${warm.readMs} ms');
       expect(cold.reusedPromptTokens, 0);
       expect(warm.reusedPromptTokens, greaterThan(0));
-      expect(warm.reusedPromptTokens % 64, 0);
+      expect(warm.reusedPromptTokens, lessThan(warm.promptTokens));
       expect(warm.text, cold.text);
     }, timeout: const Timeout(Duration(minutes: 5)));
 
@@ -152,5 +153,133 @@ void main() {
       expect(second.reusedPromptTokens, 0);
       expect(second.text, first.text);
     }, timeout: const Timeout(Duration(minutes: 5)));
+  });
+
+  // The model's reading of a declared fixed prompt start, kept in a file by one backend and
+  // restored by another (user decision 2026-12-07; IMPLEMENTATION.md 4.D).
+  group('readings of fixed prompt starts kept in files (host)', skip: _skip, () {
+    late Directory dir;
+    final engines = <LlamaIsolateEngine>[];
+
+    setUp(() => dir = Directory.systemTemp.createTempSync('llama_readings_host_test'));
+    tearDown(() async {
+      for (final e in engines) {
+        await e.dispose();
+      }
+      engines.clear();
+      dir.deleteSync(recursive: true);
+    });
+
+    /// A new backend and loop over the same store, with the shared system text declared as fixed.
+    Future<LlamaIsolateEngine> load({bool readings = true}) async {
+      final config = LLMConfig(
+        kvCacheMaxSize: 4096,
+        promptReadingsDirectory: readings ? dir.path : null,
+        promptReadingsBuildTag: 'host-test',
+      );
+      final e = LlamaIsolateEngine(config, null, _library!);
+      engines.add(e);
+      await e.load(_model!);
+      e.setFixedPromptStarts({chatPromptStart(ChatFormat.chatml, _sharedSystem)});
+      return e;
+    }
+
+    Future<LlmPromptCompletion> ask(LlamaIsolateEngine e, String prompt) async {
+      final session = await e.sendPrompt(prompt, maxOutputTokens: 256);
+      return session.completion.timeout(_turnTimeout);
+    }
+
+    List<File> readingFiles() => dir.listSync(recursive: true).whereType<File>().toList();
+
+    final promptA = chatml(_sharedSystem, 'How many benches are in the park on street number 9?');
+    final promptB = chatml(_sharedSystem, 'When does the bakery on street number 7 open?');
+
+    test('a prompt read cold, then by a new backend from the kept reading: the same reply', () async {
+      // What a backend without any store replies: the reference for both prompts.
+      final plain = await load(readings: false);
+      final referenceA = await ask(plain, promptA);
+      final referenceB = await ask(plain, promptB);
+      await plain.dispose();
+      // The system part, as the in-memory reuse of the second prompt measures it.
+      final fixedTokens = referenceB.reusedPromptTokens;
+      expect(fixedTokens, greaterThanOrEqualTo(200));
+
+      // Cold, with an empty store: the reading is saved.
+      final first = await load();
+      expect(readingFiles(), isEmpty);
+      final cold = await ask(first, promptA);
+      expect(cold.restoredPromptTokens, 0);
+      expect(cold.reusedPromptTokens, 0);
+      expect(cold.text, referenceA.text);
+      final files = readingFiles();
+      expect(files, hasLength(1));
+      expect(files.single.path, endsWith('.reading'));
+      final bytes = files.single.lengthSync();
+      // The same backend goes on from its memory, not from the file.
+      final warm = await ask(first, promptB);
+      expect(warm.reusedPromptTokens, fixedTokens);
+      expect(warm.restoredPromptTokens, 0);
+      expect(warm.text, referenceB.text);
+      await first.dispose();
+
+      // A new backend and loop with the same store: both prompts, each restored from the file.
+      final second = await load();
+      final restoredA = await ask(second, promptA);
+      expect(restoredA.restoredPromptTokens, fixedTokens);
+      expect(restoredA.reusedPromptTokens, fixedTokens);
+      expect(restoredA.promptTokens, cold.promptTokens);
+      expect(restoredA.text, referenceA.text);
+      await second.dispose();
+
+      final third = await load();
+      final restoredB = await ask(third, promptB);
+      expect(restoredB.restoredPromptTokens, fixedTokens);
+      expect(restoredB.text, referenceB.text);
+      expect(readingFiles(), hasLength(1));
+
+      // ignore: avoid_print
+      print('kept reading: $fixedTokens of ${cold.promptTokens} prompt tokens in a file of $bytes bytes '
+          '(${(bytes / fixedTokens / 1024).toStringAsFixed(1)} KB per token); read ${cold.readMs} ms cold, '
+          '${restoredA.readMs} ms and ${restoredB.readMs} ms restored; "${restoredA.text}"');
+    }, timeout: const Timeout(Duration(minutes: 10)));
+
+    test('a file cut short is deleted and the prompt is read cold, with the same reply', () async {
+      final first = await load();
+      final cold = await ask(first, promptA);
+      await first.dispose();
+      final file = readingFiles().single;
+      final whole = file.lengthSync();
+      // As after a write the system cut off: the first half of the file.
+      file.writeAsBytesSync(file.readAsBytesSync().sublist(0, whole ~/ 2));
+
+      final second = await load();
+      final again = await ask(second, promptA);
+      expect(again.restoredPromptTokens, 0);
+      expect(again.reusedPromptTokens, 0);
+      expect(again.text, cold.text);
+      expect(readingFiles(), isEmpty);
+
+      // The next prompt keeps the system part from memory and writes the file again, complete.
+      final next = await ask(second, promptB);
+      expect(next.reusedPromptTokens, greaterThanOrEqualTo(200));
+      expect(readingFiles().single.lengthSync(), whole);
+      // ignore: avoid_print
+      print('damaged reading: a file of ${whole ~/ 2} of $whole bytes was deleted, the prompt read cold in '
+          '${again.readMs} ms and the reading written again');
+    }, timeout: const Timeout(Duration(minutes: 10)));
+
+    test('a file that is no reading at all is deleted and the prompt is read cold', () async {
+      final first = await load();
+      final cold = await ask(first, promptA);
+      await first.dispose();
+      final file = readingFiles().single;
+      file.writeAsStringSync('not a reading');
+
+      final second = await load();
+      final again = await ask(second, promptA);
+      expect(again.restoredPromptTokens, 0);
+      expect(again.text, cold.text);
+      expect(readingFiles(), isEmpty);
+    }, timeout: const Timeout(Duration(minutes: 10)));
   });
 }
