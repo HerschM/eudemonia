@@ -33,6 +33,8 @@ tool/synthesis_lab/
 test/native/synthesis_corpus_host_eval_test.dart   the runner: real SynthesisEngine on the host llama.cpp library
 test/native/support/corpus_replay.dart             pure helpers of the runner (run planning)
 test/native/support/corpus_folders.dart            the folders of a corpus speaker as the runner gives them to the engine (Section 2)
+integration_test/support/corpus_session_runner.dart  plays one corpus session through the engine and builds its result file; shared by the Mac runner and the on-phone timing test
+integration_test/synthesis_run_timing_test.dart    on-phone timing of whole runs without and with kept readings (Section "Timing on the phone")
 test/native/synthesis_filing_lab_host_test.dart    the filing lab: other ways to choose folder and note (Section 7)
 test/native/support/filing_lab.dart                its prompts, grammars, parsers and note assignment
 ```
@@ -259,3 +261,19 @@ The ports were also checked against the Python by differential tests (random and
 difference found, `IMPLEMENTATION.md` 4.F). Dart reads patterns differently from Python (`\d`, `\b`,
 `\s`, `strip`, string indices), which is why `python_pattern.dart` exists; a pattern added to a
 fixture must be one that the port reads the same way.
+
+## Timing on the phone (`integration_test/synthesis_run_timing_test.dart`, 2026-12-10)
+
+The same session runner on the phone, through `LLMService` as the app's run uses it, with the shipped profile as it is (Qwen3 4B: subject filing and the checklist form). It plays every pushed session in replay mode twice: pass `off` keeps no reading, pass `on` keeps the readings of the fixed instruction texts in a folder of its own (`synthesis_timing_readings` in the app's cache directory, deleted before and after; never the app's `prompt_readings`). It opens no database. Only tuning-split sessions go to the phone.
+
+1. The phone must hold a build with the debug signature (a `flutter drive` build replaces the installed app; with another signature the Flutter tool uninstalls the app and its data). The model file must be in the app's files folder (`/sdcard/Android/data/org.hashilabs.eudaemonia/files/qwen3-4b.gguf`; the Mac's `models/eval/qwen3-4b.gguf` is the catalogue file).
+2. Push the input and let the app write next to it:
+   `adb shell mkdir -p <files>/synthesis_eval/timing/sessions`, `adb push <corpus>/speakers.json <files>/synthesis_eval/timing/speakers.json`, `adb push <a json list of sessions> <files>/synthesis_eval/timing/sessions/`, `adb shell chmod -R 777 <files>/synthesis_eval`.
+3. `adb shell svc power stayon true` (put `settings put global stay_on_while_plugged_in` back to its earlier value afterwards), then
+   `~/flutter/bin/flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/synthesis_run_timing_test.dart -d <device> --keep-app-running`
+   (`--dart-define=TIMING_PROFILE=qwen3_1_7b` and `TIMING_MODEL=<file>` choose another profile and model). Three sessions of 14 thoughts took 36 minutes.
+4. `adb pull <files>/synthesis_eval/timing <dir>`: `timing_summary.json` (every run's milliseconds, turns and tokens; per pass the load time, memory, thermal state and the readings' size) and `out_off/`, `out_on/` in the Mac runner's format. Then install the normal build again (`adb install -r`) and remove `<files>/synthesis_eval`.
+
+Two traps met on 2026-12-10: (a) what the app writes belongs to its own user and group, which `adb` cannot read; the test now opens its results to every user when it ends, and `--dart-define=TIMING_EXPORT_ONLY=true` does only that for the results of an earlier run (it runs and deletes nothing); (b) a profile build's log shows no `SYN_TIMING|` lines (a debug build's does), so read the figures from `timing_summary.json`. `adb shell run-as` cannot reach the folder even with a debuggable build.
+
+Result of 2026-12-10 (Pixel 7a, screen on, `evd-007`, `evd-026`, `msy-005`): 215 s per run without kept readings, 135 s with them; replies identical in both passes; `check.py`'s on-screen estimates 7 % and 11 % low (`IMPLEMENTATION.md` 4.D).

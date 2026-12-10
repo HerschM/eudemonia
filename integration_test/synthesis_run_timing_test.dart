@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:eudaemonia/features/ai_processing/llm_service.dart';
 import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart' show promptReadingsFolder;
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
@@ -33,6 +35,13 @@ import 'support/corpus_session_runner.dart';
 //   TIMING_PROFILE=qwen3_1_7b   the shipped profile to run (default qwen3_4b), looked up as the Mac runner does
 //   TIMING_MODEL=<file>         the model file in the external files directory, or an absolute path
 //                               (default: the profile's own model file name, qwen3-4b.gguf for qwen3_4b)
+//   TIMING_EXPORT_ONLY=true     runs nothing and deletes nothing: only opens the results of an earlier
+//                               run to `adb pull` (see below)
+//
+// What the test writes belongs to the app's own user and group, which `adb` is not in, so the test
+// opens its results to every user when it ends (`chmod`), and `adb pull` can then fetch them. Push the
+// input with `adb push` and make its folders writable for the app first:
+//   adb shell chmod -R 777 /sdcard/Android/data/org.hashilabs.eudaemonia/files/synthesis_eval
 //
 // The profile is the shipped one, as it is: its own `subjectNotes` and note form. Folders carry the
 // journal style as the Mac runner's `checklist` form gives them. The test opens no database and
@@ -40,6 +49,7 @@ import 'support/corpus_session_runner.dart';
 // never the app's own `prompt_readings`.
 const _modelOption = String.fromEnvironment('TIMING_MODEL');
 const _profileOption = String.fromEnvironment('TIMING_PROFILE', defaultValue: 'qwen3_4b');
+const _exportOnly = bool.fromEnvironment('TIMING_EXPORT_ONLY');
 
 /// The test's own readings folder inside the temporary directory (the app's cache directory on
 /// Android, where the app's real readings are in [promptReadingsFolder]: a different folder).
@@ -80,6 +90,23 @@ void _deleteDirectory(Directory directory) {
   if (directory.existsSync()) directory.deleteSync(recursive: true);
 }
 
+final int Function(Pointer<Utf8>, int) _chmod = DynamicLibrary.process()
+    .lookupFunction<Int32 Function(Pointer<Utf8>, Uint32), int Function(Pointer<Utf8>, int)>('chmod');
+
+/// Opens [root] and everything in it that the app owns to every user, so that `adb pull` can read
+/// what the test wrote (the files pushed with `adb` belong to the shell and stay as they are).
+void _openToAdb(Directory root) {
+  if (!root.existsSync()) return;
+  for (final entry in [root, ...root.listSync(recursive: true, followLinks: false)]) {
+    final path = entry.path.toNativeUtf8();
+    try {
+      _chmod(path, entry is Directory ? 0x1ff : 0x1b6); // 0777 and 0666
+    } finally {
+      malloc.free(path);
+    }
+  }
+}
+
 void _print(String line) {
   // ignore: avoid_print
   print('SYN_TIMING|$line');
@@ -93,6 +120,12 @@ void main() {
     final profile = corpusProfileNamed(_profileOption, optionName: 'TIMING_PROFILE');
     final external = (await getExternalStorageDirectory())!;
     final root = Directory('${external.path}/synthesis_eval/timing');
+    if (_exportOnly) {
+      // Before anything is read or deleted: the results of the earlier run stay as they are.
+      _openToAdb(root);
+      _print('export|opened ${root.path}');
+      return;
+    }
     final speakersFile = File('${root.path}/speakers.json');
     final sessionsDirectory = Directory('${root.path}/sessions');
     if (!speakersFile.existsSync()) {
@@ -255,6 +288,7 @@ void main() {
       await runPass('on', readings: readingsDirectory);
     } finally {
       _deleteDirectory(readingsDirectory);
+      _openToAdb(root);
     }
 
     expect(passes.length, 2);
