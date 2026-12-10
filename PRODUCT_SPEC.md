@@ -451,7 +451,11 @@ The app shell separates machine pipeline tasks from human consumption:
 4. **Action**: Execution hub featuring extracted commitment checkboxes, calendar time-blocking, and external calendar sync status.
 
 ### B. Isolated Component Sandbox (`previews/`)
-All visual prototypes and UI design iterations are built in `previews/screens/` and verified with mock datasets before promotion into `lib/features/`:
+Since 2026-12-08 (user decision: no hand-made copies of screens that exist) the sandbox runs the production screens of `lib/` on mock data and in-memory stand-ins (`previews/main_preview.dart`; `IMPLEMENTATION.md` Section 2). A screen or stage that is not built yet is prototyped as a design mock in `previews/screens/` and verified with mock datasets before promotion into `lib/features/`. The design mocks that exist:
+- `insights_screen_preview.dart` (Screen 3)
+- `action_screen_preview.dart` (Screen 4)
+
+Until 2026-12-08 all visual prototypes and UI design iterations were built in `previews/screens/`; the files below were deleted when the production screens took their place in the sandbox (the two above remain):
 - `capture_screen_preview.dart` (Screen 1)
 - `synthesis_screen_preview.dart` (Screen 2: with Dual Dropdown Filters & Tri-Color Cards)
 - `insights_screen_preview.dart` (Screen 3)

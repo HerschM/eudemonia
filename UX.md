@@ -784,16 +784,16 @@ Triggered instantaneously (<5ms) upon dual-volume button hardware press or lock 
 
 ---
 
-## 10. Screen 6: Settings, Calendar Sync & Diagnostics Console
+## 10. Screen 6: Settings (Folders, Automatic Synthesis, Notes, On-Device Models, Capture, Phone Memory & Temperature, Permissions, Backup; Calendar Sync & the Log Viewer Parked)
 
 ### Screen Overview
-Controls background resilience, physical hardware button listener status, synthesis batching thresholds, calendar synchronization setup, audio retention policies, model lifecycle memory telemetry, and real-time rotating diagnostic logs.
+Controls, in the order the production `SettingsScreen` shows them (FR17, `IMPLEMENTATION.md` 1.K): the folders Synthesis files notes under, when automatic synthesis starts, whether notes are shown opened, the speech and writing models, capture (the home-screen widget, the Quick Settings tile, keeping capture ready in the background, how long original recordings are kept), the collapsed phone memory and temperature readings, the collapsed microphone and notification permissions, the Google backup switch, and three small links (introduction, privacy policy, open-source licences). The earlier overview also named the hardware button listener status, calendar synchronization setup and real-time rotating diagnostic logs; they are not in the first public release (see `Parked, not in the first public release` below the wireframe).
 
 ### Visual ASCII Wireframe
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  [ ‹ Back ]       Settings & Diagnostics               │
+│  [ ← ]  Settings                                       │ ◄── App bar: the back arrow and the title `Settings`
 ├────────────────────────────────────────────────────────┤
 │  FOLDERS                                               │ ◄── Section header; the first section of Settings
 │  ┌──────────────────────────────────────────────────┐  │
@@ -802,14 +802,16 @@ Controls background resilience, physical hardware button listener status, synthe
 │  │ there.                                           │  │
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Work                                           ✎ │  │ ◄── Top-level folder: name, description (2 lines at most)
-│  │ the job and the app or software being built; ... │  │
+│  │ the speaker's job, business, trade or studies,   │  │
+│  │ whatever it is: customers and clients, ...       │  │
 │  │   ────────────────────────────────────────────── │  │ ◄── A folder inside another: row and divider indented 20 dp
 │  │   Atlas                                        ✎ │  │
 │  │   the Atlas app; its sprints, bugs, ...          │  │
 │  │   Style: Original words                          │  │ ◄── Only when the default style is not Organised
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Journal                                        ✎ │  │
-│  │ how the speaker feels; mood, sleep, health, ...  │  │
+│  │ how the speaker feels: mood, worries, anger or   │  │
+│  │ joy about a day or a person, sleep and ...       │  │
 │  │ Style: Journal entry                             │  │
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Uncategorized                                  ⚿ │  │ ◄── Always last; only its default style can be chosen
@@ -817,53 +819,139 @@ Controls background resilience, physical hardware button listener status, synthe
 │  │ + Add folder                                     │  │ ◄── Disabled at 24 folders, with the hint below it
 │  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  HARDWARE & BACKGROUND PERMISSIONS                     │
-│  Accessibility Interceptor:        [ ENABLED (Green) ] │ ◄── Hardware button listener
-│  Battery Optimization Exemption:   [ ENABLED (Green) ] │ ◄── Prevent OS Doze
-│  Keep Alive Foreground Service:    [ Toggle ON ]       │
+│  AUTOMATIC SYNTHESIS                                   │ ◄── When Synthesis starts by itself, and the button to start it now
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Synthesis turns waiting thoughts into notes by   │  │ ◄── Intro line
+│  │ itself. Choose when it starts.                   │  │
+│  │ Start after this many thoughts     [ 3 notes ▾ ] │  │ ◄── Accumulation threshold: 1, 2, 3, 5, 8 or 10 notes
+│  │ Synthesis starts once this many thoughts are     │  │
+│  │ waiting.                                         │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Or after a quiet period            [ 15 mins ▾ ] │  │ ◄── Quiet period: 5, 10, 15, 30, 45 or 60 mins
+│  │ Synthesis also starts when no new thought has    │  │
+│  │ arrived for this long.                           │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ┌──────────────────────────────────────────────┐ │  │ ◄── Buffer status and the manual override
+│  │ │ 2 thoughts ready for                         │ │  │ ◄── `No thoughts waiting` when none are
+│  │ │ Synthesis                 [ Synthesize Now ] │ │  │ ◄── Disabled while none wait or a run goes; then `Synthesizing…`
+│  │ │ Starts by itself when the settings above     │ │  │
+│  │ │ are met                                      │ │  │
+│  │ └──────────────────────────────────────────────┘ │  │
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  AUTOMATIC SYNTHESIS TRIGGER & BATCHING                │ ◄── Mobile Compute & Battery Safeguards
-│  Trigger after X captures:         [ 3 notes ▾ ]       │ ◄── Accumulation threshold (1–10)
-│  Trigger after Y minutes of quiet: [ 15 mins ▾ ]       │ ◄── Session inactivity window (5–60m)
-│  Unprocessed Thoughts in Buffer:   2 notes ready       │
-│  [ ⚡ Synthesize Buffer Now ]                           │ ◄── Manual batch override
+│  NOTES                                                 │ ◄── How the Synthesis list shows notes
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Show notes opened                        [ ○── ] │  │ ◄── Switch, off by default
+│  │ Off: a list of titles that open when tapped. On: │  │
+│  │ every note is shown in full.                     │  │
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  CALENDAR SYNCHRONIZATION                              │
-│  Sync Action Items with Calendar:  [ Toggle ON ]       │ ◄── Calendar Sync Toggle
-│  Active Calendar Provider:         [ Google Calendar ▾]│ ◄── Provider Dropdown
-│  Target Calendar:                  [ Personal (Default)│
-│  Auto-Sync on Task Extraction:     [ Toggle ON ]       │
+│  ON-DEVICE MODELS                                      │ ◄── Each row opens the models screen (Section 13)
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Speech model · Parakeet v2 (English)           › │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Writing model · Qwen3 4B                       › │  │ ◄── `Not chosen` when no writing model is chosen
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  AUDIO CAPTURE STORAGE                                 │
-│  Keep Raw WAV Audio Files:         [ Toggle ON ]       │
+│  CAPTURE                                               │ ◄── Ways to start a capture without opening the app
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ ▦ Add a widget to the home screen                │  │ ◄── Opens the widget chooser: Record, Write or both
+│  │   Record, Write, or both together.               │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ▦ Add Record tile to Quick Settings              │  │
+│  │   One swipe and one tap records a thought, also  │  │
+│  │   on the lock screen.                            │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ☁ Keep capture ready in the background   [ ──● ] │  │ ◄── Replaces `Keep Alive Foreground Service`; on by default
+│  │   Instant capture from your notifications and    │  │
+│  │   lock screen, and your notes are finished in    │  │ ◄── One text per state: on, off, Android hiding the notification
+│  │   the background. ...                            │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ⌫ Keep original recordings                     › │  │ ◄── Chooser: Always, 90 days, 30 days, 7 days
+│  │   Always                                         │  │
+│  │ A recording takes about 1.9 MB per minute. Only  │  │
+│  │ the audio is removed; the text and your notes    │  │
+│  │ always stay.                                     │  │
+│  │ Recordings on this phone: 12 MB in 18 recordings │  │ ◄── When the size is known
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  DEVICE THERMAL & INFERENCE GATING                     │
-│  Thermal Headroom: 84% (Nominal)   Status: NORMAL      │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ PHONE MEMORY AND TEMPERATURE                   ▾ │  │ ◄── Collapsed until tapped; readings are taken only while it is open
+│  └──────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ PERMISSIONS               [ Needs attention ]  ▾ │  │ ◄── Collapsed until tapped; the badge shows only while a permission is missing
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  ON-DEVICE AI MEMORY TELEMETRY                         │
-│  Model State: READY  •  RAM: 1.58 GB                   │ ◄── Live RAM Telemetry Gauge
-│  Inactivity Eviction Countdown: 02:44 (to <60MB)       │
-│  [ Evict Models Now (<60 MB) ]                         │ ◄── Manual memory reclamation
+│  BACKUP                                                │ ◄── Google backup is the user's choice (FR17.4)
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ Google backup                            [ ○── ] │  │ ◄── Switch, off by default
+│  │ Off. Your notes are not included in this phone's │  │
+│  │ Google backup. Copying this phone directly to a  │  │
+│  │ new phone still brings them along.               │  │ ◄── A different line when on
+│  └──────────────────────────────────────────────────┘  │
 │                                                        │
-│  DIAGNOSTIC LOGGING (2MB ROTATING)                     │
-│  [ 👁️ View Live Logs ]  [ 📋 Copy Dump ]  [ 🗑️ Clear ] │
+│                   Show introduction                    │ ◄── Small links: replays the introduction (FR18.2)
+│                     Privacy policy                     │ ◄── Opens the privacy policy in the browser (FR17.5)
+│                 Open-source licences                   │ ◄── Models and libraries (FR17.3)
 └────────────────────────────────────────────────────────┘
 ```
+
+The two collapsed sections, opened (a tap on the header; another tap closes them):
+
+```
+┌────────────────────────────────────────────────────────┐
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ PHONE MEMORY AND TEMPERATURE                   ▴ │  │ ◄── Opened: its readings refresh every 5 s while it stays open
+│  │ ──────────────────────────────────────────────── │  │
+│  │ Thermal Headroom               [ 84% (Nominal) ] │  │ ◄── Live OS reading; `Unavailable on this device` when there is none
+│  │ ──────────────────────────────────────────────── │  │
+│  │ App Memory In Use                         412 MB │  │ ◄── Green with no model loaded, amber while one is
+│  │ AI models unloaded                               │  │ ◄── Or: Speech model loading / loaded, Writing model loading / loaded
+│  │ Device: 2.10 GB free of 7.60 GB                  │  │ ◄── Adds `low memory` when Android reports it
+│  │ ┌──────────────────────────────────────────────┐ │  │
+│  │ │            Free model memory now             │ │  │ ◄── Frees the AI models; a snackbar says what came of it
+│  │ └──────────────────────────────────────────────┘ │  │
+│  └──────────────────────────────────────────────────┘  │
+│                                                        │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ PERMISSIONS                                    ▴ │  │ ◄── Opened: with a permission missing the header also carries `Needs attention`
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ✓ Microphone                         [ Enabled ] │  │ ◄── When missing: `Disabled`, `Needed to capture thoughts. Tap to allow.`
+│  │   Thoughts are recorded on this device.          │  │
+│  │ ──────────────────────────────────────────────── │  │
+│  │ ✓ Notifications (lock-screen Record  [ Enabled ] │  │ ◄── Blocked in Android's settings: that page opens on a tap
+│  │   button)                                        │  │
+│  │   Start a capture from the lock screen.          │  │
+│  └──────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
+
+**Parked, not in the first public release** (the production screen shows none of these; each returns with what it belongs to):
+- `Accessibility Interceptor` status row (the hardware button listener): the dual-volume-button trigger and its Accessibility Service are parked until after the first public release (user decision 2026-11-26; `PRODUCT_SPEC.md` Section 5 R1 and FR1; the code is in `android/app/src/parked/hardware_trigger/`). The row returns with the trigger.
+- `CALENDAR SYNCHRONIZATION` block (`Sync Action Items with Calendar` toggle, `Active Calendar Provider` dropdown, `Target Calendar`, `Auto-Sync on Task Extraction` toggle): it belongs to the Action stage, deferred with it (FR14.3; `PRODUCT_SPEC.md` Section 5 R1, decision 2026-11-26). The mock `Google Calendar` control was removed from the production Settings on 2026-11-26 (`IMPLEMENTATION.md` 1.K). The block returns with Action.
+- `DIAGNOSTIC LOGGING (2MB ROTATING)` row (`View Live Logs`, `Copy Dump`, `Clear`): the in-app log viewer is parked (FR17.3; 2026-11-27) with its code and tests in `parked/diagnostic_log_viewer/`; `AppLogger` still writes the rotating log file for support.
+
+**Removed or replaced in the first public release** (an earlier version of this wireframe showed them):
+- `Battery Optimization Exemption` status row: removed by user decision 2026-11-26; the exemption is no longer requested (Google Play restricts it; `AGENTS.md` 4.D, `IMPLEMENTATION.md` 1.K).
+- `Inactivity Eviction Countdown: 02:44 (to <60MB)` line: a figure only the design mock showed (`previews/screens/settings_preview.dart`, deleted 2026-12-08); the production screen never counted down and now says which model is loaded (`AI models unloaded`, `Speech model loaded`, ...); the eviction itself still runs after the inactivity period (`IMPLEMENTATION.md` 1.D).
+- `Keep Alive Foreground Service` toggle: now the switch `Keep capture ready in the background` in `CAPTURE` (user decision 2026-12-04).
+- `AUDIO CAPTURE STORAGE`, `Keep Raw WAV Audio Files` toggle: now `Keep original recordings` in `CAPTURE` (Always, 90, 30 or 7 days; the `Keep Raw Audio Files` mock control was removed on 2026-11-26, `KeepRecordingsRow` was built on 2026-11-28, `IMPLEMENTATION.md` 1.K).
+- `DEVICE THERMAL & INFERENCE GATING` (`Thermal Headroom` with `Status: NORMAL`) and `ON-DEVICE AI MEMORY TELEMETRY` (`Model State`, `RAM`, `[ Evict Models Now (<60 MB) ]`): now the one collapsed section `PHONE MEMORY AND TEMPERATURE` with the live thermal headroom, the memory in use, the device memory and `Free model memory now`.
+- `AUTOMATIC SYNTHESIS TRIGGER & BATCHING`: now `AUTOMATIC SYNTHESIS`; `Trigger after X captures` is `Start after this many thoughts`, `Trigger after Y minutes of quiet` is `Or after a quiet period`, `Unprocessed Thoughts in Buffer: 2 notes ready` is `2 thoughts ready for Synthesis` and `Synthesize Buffer Now` is `Synthesize Now`.
+- The app bar read `Settings & Diagnostics` with a `‹ Back` button; it reads `Settings` with a back arrow.
 
 ### Component Contract & Sandbox
 - **Sandbox**: the production `SettingsScreen`, reached with the gear of the preview entry `The app (Capture, Synthesis, Settings)` (`previews/preview_entries.dart`), on in-memory settings stores; no hand-made copy exists (`previews/screens/settings_preview.dart` was deleted 2026-12-08).
 - **Production Target**: [`lib/features/settings/settings_screen.dart`](file:///Users/harshmavani/Documents/Eudemonia/lib/features/settings/settings_screen.dart)
-- **Key Parameters**:
-  - `bool isAccessibilityGranted`: Controls Accessibility status badge.
-  - `bool isBatteryExemptGranted`: Controls Battery Exemption status badge.
-  - `int synthesisNoteThreshold`: Accumulated note count trigger (default: 3).
-  - `int synthesisInactivityMinutes`: Inactivity timeout trigger (default: 15).
-  - `int unprocessedCaptureCount`: Number of capture notes ready for synthesis.
-  - `bool isCalendarSyncEnabled`: Controls calendar sync master toggle.
-  - `String selectedCalendarProvider`: e.g. "Google Calendar", "Device Local Calendar".
-  - `String modelLifecycleState`: `Unloaded`, `Loading`, or `Ready`.
-  - `String activeRamFootprint`: e.g. `< 60 MB` (idle) or `~1.58 GB` (active).
-  - Callbacks: `onToggleCalendarSync`, `onSelectCalendarProvider`, `onUpdateSynthesisThresholds`, `onTriggerSynthesisNow`, `onEvictModels`, `onViewLogs`.
+- **Key Parameters**: the production `SettingsScreen` takes none; it composes one widget per section from `lib/features/settings/presentation/`, and each reads its own providers:
+  - `foldersProvider` (`FoldersSection`; at most `maxFolderCount` = 24 folders).
+  - `synthesisSettingsProvider`: `noteThreshold` (default 3; offered 1, 2, 3, 5, 8, 10) and `inactivityMinutes` (default 15; offered 5, 10, 15, 30, 45, 60); `rawNotesReadyToClusterCountProvider`: thoughts ready for synthesis; `synthesisBusyProvider`: a run is going; action `startManualSynthesis`.
+  - `notesViewPrefsProvider` (`notesOpenByDefault`, default off).
+  - `selectedSpeechModelProvider`, `speechModelAvailabilityProvider` and `activeSynthesisProfileProvider`: the two model rows.
+  - `backgroundPermissionStatusProvider` (microphone, notifications, `keepCaptureReady`, `notificationBlock`) and `recordingRetentionProvider` (Always, 90 days, 30 days, 7 days; default Always).
+  - `residentModelProvider` and `systemTelemetryProvider` (refreshed every 5 s while `PHONE MEMORY AND TEMPERATURE` is open); action `ModelLifecycleManager.evictModels` (`Free model memory now`).
+  - `androidBackupEnabledProvider` (default off).
+- **Parameters of the earlier mock of this screen** (kept so that none of that contract is lost): `bool isAccessibilityGranted` (Accessibility status badge), `bool isBatteryExemptGranted` (Battery Exemption status badge), `bool isCalendarSyncEnabled` (calendar sync master toggle), `String selectedCalendarProvider` (e.g. "Google Calendar", "Device Local Calendar"), callbacks `onToggleCalendarSync`, `onSelectCalendarProvider`, `onViewLogs`: parked or removed with their rows (above). `int synthesisNoteThreshold` (default 3), `int synthesisInactivityMinutes` (default 15), `int unprocessedCaptureCount`, `String modelLifecycleState` (`Unloaded`, `Loading`, `Ready`), `String activeRamFootprint` (`< 60 MB` idle or `~1.58 GB` active) and callbacks `onUpdateSynthesisThresholds`, `onTriggerSynthesisNow`, `onEvictModels`: replaced by the providers and actions above.
 
 ### Folders Section & Folder Editor Wireframes (Two Folder Levels, Inside Field, Default Style, Delete)
 The `FOLDERS` section is the first section of the production Settings screen (`FoldersSection`); the folder panel's `+` and Settings' `Add folder` open the same editor.
@@ -877,14 +965,16 @@ The `FOLDERS` section is the first section of the production Settings screen (`F
 │  │ there.                                           │  │
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Work                                           ✎ │  │ ◄── Top-level folder: name, description (2 lines at most)
-│  │ the job and the app or software being built; ... │  │
+│  │ the speaker's job, business, trade or studies,   │  │ ◄── The starter text since 2026-12-10 (FR11.41); the earlier one began `the job and the app or software being built;`
+│  │ whatever it is: customers and clients, ...       │  │
 │  │   ────────────────────────────────────────────── │  │ ◄── A folder inside another: row and divider indented 20 dp
 │  │   Atlas                                        ✎ │  │
 │  │   the Atlas app; its sprints, bugs, ...          │  │
 │  │   Style: Original words                          │  │ ◄── Only when the default style is not Organised
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Journal                                        ✎ │  │
-│  │ how the speaker feels; mood, sleep, health, ...  │  │
+│  │ how the speaker feels: mood, worries, anger or   │  │ ◄── The starter text since 2026-12-10; the earlier one began `how the speaker feels; mood, sleep, health,`
+│  │ joy about a day or a person, sleep and ...       │  │
 │  │ Style: Journal entry                             │  │
 │  │ ──────────────────────────────────────────────── │  │
 │  │ Uncategorized                                  ⚿ │  │ ◄── Always last; only its default style can be chosen
@@ -897,7 +987,7 @@ The `FOLDERS` section is the first section of the production Settings screen (`F
 **Folder list contract**
 - One row per folder in list order: a folder inside another directly after its parent, its row and its divider indented 20 dp. A row shows the name (bold), the description on two lines at most, and a line `Style: <style>` only when the folder's default style is not `Organised`; a pencil icon, or a lock for `Uncategorized`. Tapping a row opens the editor.
 - **Asking for keywords (FR11.41, user decision 2026-12-09 `fold-keywords`)**: the empty description field shows the hint `A few keywords, e.g. clients, invoices, staff rota`. When a NEW folder is saved with an empty description, the first `Save` does not save: under the field, above the help text, the line `Add a few keywords so Synthesis knows what belongs here, or tap Save again to keep it empty.` appears in the warning colour (key `folder_description_ask`); a second `Save` keeps it empty, and typing in the description withdraws the line. A folder that exists is never asked. A description may have up to 300 characters (200 until 2026-12-10).
-- `Add folder` is disabled at 24 folders (`Uncategorized` included) and `You can have up to 24 folders.` appears under it. A name is unique across both levels ignoring case, up to 24 characters; a description is up to 200 characters.
+- `Add folder` is disabled at 24 folders (`Uncategorized` included) and `You can have up to 24 folders.` appears under it. A name is unique across both levels ignoring case, up to 24 characters; a description is up to 300 characters (200 until 2026-12-10).
 - Rules kept on load and in every change: two levels at most; a folder can be put only inside an existing top-level folder other than `Uncategorized`; `Uncategorized` is always last, holds no folders and cannot be renamed, moved or deleted (only its default style can be chosen, saved as soon as it is picked, with no Save button); a renamed parent keeps its folders.
 - **Delete a folder**: a dialog `Delete folder?` says `Notes in "Work" will move to Uncategorized.`; for a parent it adds `The folders inside it keep their notes and move to the top level.` The folders of a deleted parent become top-level folders, at its place in the list.
 
