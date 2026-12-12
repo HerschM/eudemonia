@@ -1,5 +1,6 @@
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
@@ -9,7 +10,8 @@ import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 /// and the recordings still in the queue. All of it are production models, dated relative to
 /// today so the day headers read `TODAY`, `YESTERDAY` and a date.
 class PreviewDataSet {
-  /// Every stored thought: the ones the notes were written from, and the two still waiting.
+  /// Every stored thought: the ones the notes were written from, the two still waiting and the one
+  /// Synthesis could not write.
   final List<Note> thoughts;
   final List<SynthesisCluster> notes;
 
@@ -154,6 +156,18 @@ class SynthesisPreviewData {
       )..id = nextId++,
     ];
 
+    // A thought the model could not write into a note (Round 8, decision 4): from its first failure
+    // it is listed under Failed, with what happened and a way to try again. Yesterday evening, after
+    // the others of that day, so that the daily numbers of every other thought stay as they were.
+    final unwritten = Note(
+      rawText: 'Sam said the vendor invoice shows two different totals, check both before paying.',
+      correctedText: 'Sam said the vendor invoice shows two different totals, check both before paying.',
+      createdAt: _at(1, 20, 10),
+      originalAudioPath: '/preview/recordings/rec_$nextId.wav',
+      failureReason: synthesisFailureReply,
+      isRead: true,
+    )..id = nextId++;
+
     // A recording being transcribed and one that failed: they live in the queue, not in the store.
     final queue = [
       AudioQueueItem(
@@ -171,7 +185,7 @@ class SynthesisPreviewData {
       ),
     ];
 
-    final stored = [for (final list in synthesized.values) ...list, ...waiting];
+    final stored = [for (final list in synthesized.values) ...list, ...waiting, unwritten];
     _numberByDay(stored, queue);
 
     return PreviewDataSet(

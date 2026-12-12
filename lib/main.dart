@@ -17,6 +17,7 @@ import 'features/notes/application/read_state_migration.dart';
 import 'features/notes/data/notes_repository.dart';
 import 'features/settings/background_permission_service.dart';
 import 'features/settings/model_credits.dart';
+import 'features/synthesis/application/synthesis_failure_reset.dart';
 import 'features/synthesis/application/synthesis_trigger_controller.dart';
 import 'features/theme/app_theme.dart';
 import 'core/database/app_database.dart';
@@ -101,8 +102,18 @@ void main() async {
     migrateReadFollowsViewing(
       container.read(notesRepositoryProvider),
       logger: container.read(appLoggerProvider),
-    ).then((_) => container.read(synthesisTriggerControllerProvider).start()),
+    )
+        // A thought Synthesis could not write gets one new try with a new build of the app (its
+        // instruction texts changed) and whenever another writing model is chosen (Round 8, decision 2).
+        // Before the trigger looks, so such a thought counts as waiting; it never throws.
+        .then((_) => container.read(synthesisFailureResetProvider).start())
+        .then((_) => container.read(synthesisTriggerControllerProvider).start()),
   );
+  // The phone may have slept through the quiet period; every return to the foreground checks it
+  // again (Round 8, decision 1).
+  CaptureResumeScanner(
+    onResumed: () async => container.read(synthesisTriggerControllerProvider).onAppResumed(),
+  ).start();
 
   runApp(
     UncontrolledProviderScope(

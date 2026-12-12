@@ -106,6 +106,14 @@
             android:name=".CaptureNotificationReposter"
             android:exported="false" />
 
+        <!-- The inexact alarm that wakes the app for the next check of automatic synthesis (Round 8,
+             decision 1). Reached only through that alarm's explicit PendingIntent. With a Flutter engine
+             alive it holds a bounded wake lock and tells Dart; with none it does nothing. It never starts
+             an activity or a service. No alarm permission is needed. -->
+        <receiver
+            android:name=".SynthesisWakeReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".CaptureWidgetProvider"
             android:label="@string/capture_widget_label"

@@ -3,6 +3,7 @@ import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import '../../previews/mock_data.dart';
@@ -87,8 +88,11 @@ void main() {
     });
 
     test('the thoughts are in every state of Capture: written into a note, waiting, transcribing and failed', () {
-      final waiting = data.thoughts.where((t) => t.state == ThoughtState.processed).toList();
+      // Round 8, decision 4: was every processed thought (2); a thought Synthesis could not write is
+      // processed too, and is counted apart.
+      final waiting = data.thoughts.where(isWaitingForSynthesis).toList();
       expect(waiting, hasLength(2));
+      expect(data.thoughts.where((t) => t.state == ThoughtState.processed), hasLength(3));
       expect(waiting.any((t) => t.isWritten), isTrue, reason: 'a typed thought waits too');
       expect(waiting.every((t) => !t.isRead), isTrue);
       expect(data.thoughts.where((t) => t.state == ThoughtState.synthesized && t.isWritten), isNotEmpty);
@@ -114,6 +118,28 @@ void main() {
       for (final n in notes) {
         expect(n.sequenceNumber, matches(r'^#S-\d{2}$'));
       }
+    });
+
+    test('one thought is one Synthesis could not write: processed, with its reason, last of its day', () {
+      final unwritten = data.thoughts.where(isSynthesisFailed).toList();
+      expect(unwritten, hasLength(1));
+      final thought = unwritten.single;
+      expect(thought.failureReason, synthesisFailureReply);
+      expect(thought.state, ThoughtState.processed);
+      expect(thought.correctedText, isNotEmpty);
+      expect(thought.originalAudioPath, isNotEmpty, reason: 'a voice thought: its recording can be played');
+      expect(thought.isRead, isTrue);
+      expect(isWaitingForSynthesis(thought), isFalse);
+      final day = DateTime(thought.createdAt!.year, thought.createdAt!.month, thought.createdAt!.day);
+      final sameDay = data.thoughts.where((t) {
+        final at = t.createdAt!;
+        return DateTime(at.year, at.month, at.day) == day && t.id != thought.id;
+      });
+      expect(sameDay, isNotEmpty);
+      expect(sameDay.every((t) => t.createdAt!.isBefore(thought.createdAt!)), isTrue,
+          reason: 'the daily numbers of the other thoughts are as they were; today\'s are untouched');
+      expect(thought.createdAt!.isBefore(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)), isTrue,
+          reason: 'under yesterday, below today\'s thoughts in the list');
     });
 
     test('every call builds fresh thoughts, so one world never changes another', () {

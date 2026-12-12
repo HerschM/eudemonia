@@ -13,7 +13,9 @@ import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dar
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_retry.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
@@ -509,17 +511,27 @@ void main() {
       expect((await reload(a)).state, ThoughtState.synthesized);
     });
 
-    test('automatic runs skip thoughts that failed 3 times; the manual action retries them', () async {
+    // Round 8, decision 2 ("Thoughts that couldn't be synthesised should be marked as failed after a
+    // synthesis failure"): was 'automatic runs skip thoughts that failed 3 times; the manual action
+    // retries them' and a manual run completed it. A thought left at the limit is now marked failed
+    // and no run, manual either, takes it; `retryThought` is what brings it back.
+    test('a thought that failed 3 times is marked failed; no run takes it until it is retried', () async {
       final a = await thought('Refactor the queue.', 0, attempts: 3);
 
       expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
       expect(log, isEmpty);
+      expect((await reload(a)).failureReason, synthesisFailureStopped);
 
+      expect(await runner().run(manual: true), SynthesisRunResult.nothingToDo);
+      expect(log, isEmpty);
+
+      expect(await SynthesisRetry(notes: notes).retryThought(a.id), 1);
       expect(await runner().run(manual: true), SynthesisRunResult.completed);
       expect(sessions(), hasLength(1));
       final r = await reload(a);
       expect(r.state, ThoughtState.synthesized);
       expect(r.synthesisAttempts, 0);
+      expect(r.failureReason, isNull);
     });
 
     test('nothing to do without eligible thoughts or flagged sessions', () async {
@@ -1836,25 +1848,39 @@ void main() {
   });
 
   group('attempt counting', () {
-    test('a thought the model could not file counts one attempt per run: 1 after the first, 2 after the second', () async {
+    // Round 8, decision 2: was 'a thought the model could not file counts one attempt per run: 1 after
+    // the first, 2 after the second'. The first failed run now marks the thought failed, so the second
+    // run does not take it (attempts stay 1, the run has nothing to do); it counts again only after a retry.
+    test('a thought the model could not file counts one attempt in the run that took it; the next run leaves it alone',
+        () async {
       final a = await thought('Refactor the queue.', 0);
       engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
 
       expect(await runner().run(manual: false), SynthesisRunResult.completed);
       expect((await reload(a)).synthesisAttempts, 1);
 
-      expect(await runner().run(manual: false), SynthesisRunResult.completed);
-      expect((await reload(a)).synthesisAttempts, 2);
+      expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
+      expect((await reload(a)).synthesisAttempts, 1);
       expect((await reload(a)).state, ThoughtState.processed);
+      expect((await reload(a)).failureReason, synthesisFailureReply);
+
+      await SynthesisRetry(notes: notes).retryThought(a.id);
+      expect((await reload(a)).synthesisAttempts, 0);
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      expect((await reload(a)).synthesisAttempts, 1);
     });
 
-    test('a thought synthesized on a later run has its counter reset to 0', () async {
+    // Round 8, decision 2: was 'a thought synthesized on a later run has its counter reset to 0', the
+    // later run being a plain second run; the failed thought is taken again after `retryThought`.
+    test('a thought synthesized after a retry has its counter reset to 0', () async {
       final a = await thought('Refactor the queue.', 0);
       engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
       await runner().run(manual: false);
       expect((await reload(a)).synthesisAttempts, 1);
 
       engine.responder = defaultReply;
+      expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
+      await SynthesisRetry(notes: notes).retryThought(a.id);
       expect(await runner().run(manual: false), SynthesisRunResult.completed);
 
       final r = await reload(a);
@@ -1962,6 +1988,250 @@ void main() {
 
       expect(await run, SynthesisRunResult.preempted);
       expect((await reload(a)).synthesisAttempts, 0);
+    });
+  });
+
+  // Round 8, decision 2 (the user's review of 2026-12-12): "there should not be a persistent error message
+  // always which cannot be dismissed"; "show this thought from the first failure itself of synthesis in the
+  // failure folder on capture screen. right now it stays in processed"; "the failed thoughts should not always
+  // keep showing '1 thought pending synthesis'"; "Thoughts that couldn't be synthesised should be marked as
+  // failed after a synthesis failure."
+  group('a thought that could not be written is marked failed (Round 8, decision 2)', () {
+    SynthesisRetry retry() => SynthesisRetry(notes: notes);
+
+    /// The reply of a model that files every thought but writes nothing usable.
+    String writeRejected(String p) => isOrganise(p) ? defaultReply(p) : '';
+
+    void expectFailed(Note n, String reason, {required int attempts}) {
+      expect(n.state, ThoughtState.processed, reason: 'it stays in Capture');
+      expect(n.failureReason, reason);
+      expect(n.synthesisAttempts, attempts);
+      expect(isSynthesisFailed(n), isTrue);
+      expect(isWaitingForSynthesis(n), isFalse);
+    }
+
+    test('a rejected write marks the thought from its first run; no run takes it until it is retried', () async {
+      final a = await thought('Refactor the queue.', 0);
+      engine.responder = writeRejected;
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      expect(sessions(), isEmpty);
+      final prompts = engine.prompts.length;
+
+      expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
+      expect(await runner().run(manual: true), SynthesisRunResult.nothingToDo);
+      expect(engine.prompts, hasLength(prompts), reason: 'no run asks the model about it again');
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+
+      expect(await retry().retryThought(a.id), 1);
+      final r = await reload(a);
+      expect(r.failureReason, isNull);
+      expect(r.synthesisAttempts, 0);
+      expect(isWaitingForSynthesis(r), isTrue);
+
+      engine.responder = defaultReply;
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      final written = await reload(a);
+      expect(written.state, ThoughtState.synthesized);
+      expect(written.failureReason, isNull);
+      expect(written.synthesisAttempts, 0);
+    });
+
+    test('a thought with no valid folder reply is marked the same way from its first run', () async {
+      final a = await thought('Refactor the queue.', 0);
+      engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
+      expect(await runner().run(manual: true), SynthesisRunResult.nothingToDo);
+      expect(await retry().retryThought(a.id), 1);
+      engine.responder = defaultReply;
+      expect(await runner().run(manual: true), SynthesisRunResult.completed);
+      expect((await reload(a)).state, ThoughtState.synthesized);
+    });
+
+    test('only the thoughts whose reply failed are marked; the others of the run are written', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5);
+      // The Work session is the one whose write is rejected.
+      engine.responder = (p) => !isOrganise(p) && p.contains('Refactor') ? '' : defaultReply(p);
+      final logger = RecordingLogger();
+
+      expect(await runner(logger: logger).run(manual: false), SynthesisRunResult.completed);
+
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      final rb = await reload(b);
+      expect(rb.state, ThoughtState.synthesized);
+      expect(rb.failureReason, isNull);
+      expect(logger.infos, contains('[Synthesis] Marked thought ids [${a.id}] as failed ($synthesisFailureReply).'));
+    });
+
+    test('an edit while the run works keeps the thought waiting: it was judged on its old text', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final gate = Completer<void>();
+      final writeSent = Completer<void>();
+      engine.responder = (p) async {
+        if (!isOrganise(p) && !writeSent.isCompleted) {
+          writeSent.complete();
+          await gate.future;
+          return '';
+        }
+        return defaultReply(p);
+      };
+
+      final run = runner().run(manual: false);
+      await writeSent.future;
+      await notes.updateNoteText(a.id, 'Refactor the queue, then the cache.');
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      final r = await reload(a);
+      expect(r.failureReason, isNull);
+      expect(isWaitingForSynthesis(r), isTrue);
+      expect(r.synthesisAttempts, 0);
+    });
+
+    test('three runs that fail with an exception mark the thought stopped on the third', () async {
+      final a = await thought('Refactor the queue.', 0);
+      engine.responder = (p) => throw Exception('native fault');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.failed);
+      var r = await reload(a);
+      expect(r.synthesisAttempts, 1);
+      expect(r.failureReason, isNull);
+      expect(isWaitingForSynthesis(r), isTrue);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.failed);
+      r = await reload(a);
+      expect(r.synthesisAttempts, 2);
+      expect(r.failureReason, isNull);
+      expect(isWaitingForSynthesis(r), isTrue);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.failed);
+      expectFailed(await reload(a), synthesisFailureStopped, attempts: 3);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
+      expect(await runner().run(manual: true), SynthesisRunResult.nothingToDo);
+      expect(await retry().retryThought(a.id), 1);
+      engine.responder = defaultReply;
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+      expect((await reload(a)).state, ThoughtState.synthesized);
+    });
+
+    test('a run that fails to load the model counts for every thought; the third such run marks them all', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5, attempts: 1);
+      engine.loadError = Exception('out of memory');
+
+      expect(await runner().run(manual: false), SynthesisRunResult.failed);
+      expect((await reload(a)).failureReason, isNull);
+      expect((await reload(b)).failureReason, isNull);
+      expect(await runner().run(manual: false), SynthesisRunResult.failed);
+      expect((await reload(a)).failureReason, isNull);
+      expectFailed(await reload(b), synthesisFailureStopped, attempts: 3);
+    });
+
+    test('a thought already at the limit is marked before the model loads; the run has nothing to do', () async {
+      final a = await thought('Refactor the queue.', 0, attempts: 3);
+      final logger = RecordingLogger();
+
+      expect(await runner(logger: logger).run(manual: false), SynthesisRunResult.nothingToDo);
+
+      expect(log, isEmpty, reason: 'no model was evicted or loaded');
+      expect(runningChanges, isEmpty);
+      expectFailed(await reload(a), synthesisFailureStopped, attempts: 3);
+      expect(logger.infos, contains('[Synthesis] Marked thought ids [${a.id}] as failed ($synthesisFailureStopped).'));
+    });
+
+    test('a thought at the limit is no candidate of a run that has other work', () async {
+      final a = await thought('Refactor the queue.', 0, attempts: 3);
+      final b = await thought('Clean the home office.', 5);
+
+      expect(await runner().run(manual: true), SynthesisRunResult.completed);
+
+      expectFailed(await reload(a), synthesisFailureStopped, attempts: 3);
+      expect((await reload(b)).state, ThoughtState.synthesized);
+      expect(engine.prompts.every((p) => !p.contains('Refactor the queue.')), isTrue);
+    });
+
+    test('a run without a chosen model marks nothing', () async {
+      final a = await thought('Refactor the queue.', 0, attempts: 3);
+      activeProfile = null;
+
+      expect(await runner().run(manual: true), SynthesisRunResult.noModel);
+
+      expect((await reload(a)).failureReason, isNull);
+    });
+
+    test('a completed run gives the attempt back to a thought it never tried (its session was deleted meanwhile)',
+        () async {
+      final old = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', 'Old note.', [old]));
+      final a = await thought('Move it to Monday.', 10);
+      final gate = Completer<void>();
+      final writeSent = Completer<void>();
+      engine.responder = (p) async {
+        if (!isOrganise(p) && !writeSent.isCompleted) {
+          writeSent.complete();
+          await gate.future;
+        }
+        return defaultReply(p);
+      };
+      final r = runner();
+
+      final run = r.run(manual: false);
+      await writeSent.future;
+      await app().read(synthesisRepositoryProvider.notifier).deleteCluster('s1');
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      final ra = await reload(a);
+      expect(ra.state, ThoughtState.processed);
+      expect(ra.failureReason, isNull);
+      expect(ra.synthesisAttempts, 0, reason: 'it was never tried');
+      expect(isWaitingForSynthesis(ra), isTrue);
+    });
+
+    test('a preempted run marks the thought whose reply failed and gives the others their attempt back', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5, attempts: 1);
+      var writes = 0;
+      final held = Completer<void>();
+      final release = Completer<void>();
+      engine.responder = (p) {
+        if (isOrganise(p)) return defaultReply(p);
+        if (++writes > 1) return defaultReply(p);
+        held.complete();
+        return release.future.then((_) => '');
+      };
+
+      final run = runner().run(manual: false);
+      await held.future;
+      final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+      release.complete();
+      await speech;
+
+      expect(await run, SynthesisRunResult.preempted);
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      final rb = await reload(b);
+      expect(rb.state, ThoughtState.processed);
+      expect(rb.failureReason, isNull);
+      expect(rb.synthesisAttempts, 1, reason: 'its attempt was given back');
+      expect(isWaitingForSynthesis(rb), isTrue);
+    });
+
+    test('a written thought has no failure and no attempts', () async {
+      final a = await thought('Refactor the queue.', 0, attempts: 2);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      final r = await reload(a);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.failureReason, isNull);
+      expect(r.synthesisAttempts, 0);
     });
   });
 

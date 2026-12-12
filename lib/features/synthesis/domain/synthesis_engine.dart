@@ -430,14 +430,38 @@ class SynthesisEngine {
         noteForm == NoteStyle.structured &&
         style.longThoughtSystemPrompt != null &&
         texts.any((t) => _words(t) >= longThoughtWords);
-    if (turn.note == null) _onRejected?.call('write', ids, retry ? '${turn.reason}; retrying with the long-thought rules' : turn.reason);
+    // A piece that cannot be split any further and whose reply was too long has nothing smaller to
+    // fall back to: a style with a strict request is asked once more with it (Round 8, decision 2:
+    // a lone thought of a few words is padded by the model, and could never be written). A piece
+    // that can be split is halved as before; a reply rejected for any other reason is not asked again.
+    final canSplit = thoughts.length > 1 && style.splittable;
+    final strictAgain = turn.note == null &&
+        !retry &&
+        !canSplit &&
+        turn.tooLong &&
+        noteForm == NoteStyle.structured &&
+        style.strictRequest != null;
+    if (turn.note == null) {
+      _onRejected?.call(
+          'write',
+          ids,
+          retry
+              ? '${turn.reason}; retrying with the long-thought rules'
+              : strictAgain
+                  ? '${turn.reason}; asking again with the strict request'
+                  : turn.reason);
+    }
     if (retry) {
       turn = await _writeTurn(texts, style, noteForm: noteForm, longThoughtText: true);
+      if (turn.note == null) _onRejected?.call('write', ids, turn.reason);
+    } else if (strictAgain) {
+      turn = await _askAndJudge(texts, style,
+          noteForm: noteForm, longThoughtText: longText, request: _Request.strictLength);
       if (turn.note == null) _onRejected?.call('write', ids, turn.reason);
     }
     final note = turn.note;
     if (note != null) return note;
-    if (thoughts.length == 1 || !style.splittable) return null;
+    if (!canSplit) return null;
     final mid = (thoughts.length + 1) ~/ 2;
     final a = await _writePiece(thoughts.sublist(0, mid), style);
     if (a == null) return null;
@@ -497,18 +521,29 @@ class SynthesisEngine {
     };
     final budget = noteForm == NoteStyle.cleanUp ? writeOutputBudget(inputWords) : structuredOutputBudget(inputWords);
     final reply = await _call(prompt, budget);
-    if (reply == null) return (note: null, reason: 'timed out', leftSomethingOut: false, slipped: false);
-    if (reply.hitOutputCap) return (note: null, reason: 'reached the output limit', leftSomethingOut: false, slipped: false);
+    if (reply == null) return (note: null, reason: 'timed out', leftSomethingOut: false, slipped: false, tooLong: false);
+    if (reply.hitOutputCap) {
+      return (note: null, reason: 'reached the output limit', leftSomethingOut: false, slipped: false, tooLong: true);
+    }
     final text = reply.text.trim();
     final out = _words(text);
     final minRatio = style.minOutputRatio ?? profile.minOutputRatio;
     final maxRatio = style.maxOutputRatio ?? profile.maxOutputRatio;
-    final ok = text.isNotEmpty && out <= maxRatio * inputWords + 30 && (inputWords < 30 || out >= minRatio * inputWords);
-    if (!ok) return (note: null, reason: '$out words written from $inputWords', leftSomethingOut: true, slipped: false);
+    final overCeiling = text.isNotEmpty && out > maxRatio * inputWords + 30;
+    final ok = text.isNotEmpty && !overCeiling && (inputWords < 30 || out >= minRatio * inputWords);
+    if (!ok) {
+      return (
+        note: null,
+        reason: '$out words written from $inputWords',
+        leftSomethingOut: true,
+        slipped: false,
+        tooLong: overCeiling
+      );
+    }
     if (style.requiresEveryThought) {
       final missing = thoughtsMissingFrom(text, texts);
       if (missing.isNotEmpty) {
-        return (note: null, reason: 'the note leaves out thought(s) $missing', leftSomethingOut: true, slipped: false);
+        return (note: null, reason: 'the note leaves out thought(s) $missing', leftSomethingOut: true, slipped: false, tooLong: false);
       }
       // A long thought is also judged stretch by stretch: a note can keep half of it and still
       // pass as a whole.
@@ -518,31 +553,34 @@ class SynthesisEngine {
           note: null,
           reason: 'the note leaves out a stretch of thought(s) $stretch',
           leftSomethingOut: true,
-          slipped: false
+          slipped: false,
+          tooLong: false
         );
       }
     }
     final form = style.formProblem(text);
     if (form != null) {
-      return (note: null, reason: 'not in the ${style.label} form: $form', leftSomethingOut: false, slipped: false);
+      return (note: null, reason: 'not in the ${style.label} form: $form', leftSomethingOut: false, slipped: false, tooLong: false);
     }
     if (noteForm == NoteStyle.checklist) {
       // The text for points says "No headings"; the long-thought text is written as paragraphs.
       final problem = longThoughtText ? null : checklistReplyProblem(text);
-      if (problem != null) return (note: null, reason: problem, leftSomethingOut: false, slipped: false);
+      if (problem != null) return (note: null, reason: problem, leftSomethingOut: false, slipped: false, tooLong: false);
       // The slip is looked for in the reply as the model wrote it, not in the arranged note.
-      return (note: arrangeChecklistNote(text, texts), reason: '', leftSomethingOut: false, slipped: hasSlip(text));
+      return (note: arrangeChecklistNote(text, texts), reason: '', leftSomethingOut: false, slipped: hasSlip(text), tooLong: false);
     }
-    return (note: text, reason: '', leftSomethingOut: false, slipped: hasSlip(text));
+    return (note: text, reason: '', leftSomethingOut: false, slipped: hasSlip(text), tooLong: false);
   }
 }
 
 /// What the user turn of a write turn ends with: the plain request of the text, the strict request
-/// for an entry longer than the thoughts allow, or the strict request for a spoken correction left
-/// in the reply.
+/// for an entry longer than the thoughts allow (also asked once for a piece that cannot be split
+/// whose plain reply was rejected for being too long, see `_writePiece`), or the strict request for
+/// a spoken correction left in the reply.
 enum _Request { plain, strictLength, strictSlip }
 
 /// One write turn: the note, or why the reply was rejected and whether that was for leaving
 /// something out (the length, every-thought or stretch check); and, for a note, whether the reply
-/// still holds a spoken correction ([hasSlip]).
-typedef _WriteTurn = ({String? note, String reason, bool leftSomethingOut, bool slipped});
+/// still holds a spoken correction ([hasSlip]). [tooLong]: the reply was rejected for being too
+/// long, an over-long reply or one that reached the output limit.
+typedef _WriteTurn = ({String? note, String reason, bool leftSomethingOut, bool slipped, bool tooLong});

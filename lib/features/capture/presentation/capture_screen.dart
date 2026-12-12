@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/capture/capture_status_request.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_bar.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_filter.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_panel.dart';
@@ -20,9 +21,12 @@ import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_retry.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 import 'package:eudaemonia/features/synthesis/presentation/folder_panel.dart';
+import 'package:eudaemonia/features/synthesis/presentation/manual_synthesis.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/widgets/clipboard_copy.dart';
 import 'package:eudaemonia/features/theme/widgets/confirm_delete_dialog.dart';
@@ -78,7 +82,9 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       // A request made before this screen existed (first visit through a Synthesis note's thought).
-      if (mounted) unawaited(_handleFocusRequest(ref.read(captureFocusRequestProvider)));
+      if (!mounted) return;
+      unawaited(_handleFocusRequest(ref.read(captureFocusRequestProvider)));
+      _handleStatusRequest(ref.read(captureStatusRequestProvider));
     });
   }
 
@@ -150,6 +156,19 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     );
   }
 
+  /// Shows the thoughts of [status] and all of them whatever their seen state: the Show choice is
+  /// reset. The request is consumed (Round 8, decision 2: the `View` of a finished run's message).
+  void _handleStatusRequest(CaptureStatusFilter? status) {
+    if (status == null) return;
+    ref.read(captureStatusRequestProvider.notifier).clear();
+    setState(() {
+      _statusFilter = status;
+      _triageFilter = CaptureTriageFilter.all;
+      _keptUnderTriage.clear();
+      _panelOpen = false;
+    });
+  }
+
   /// Brings thought [noteId] into view: it is looked for among all stored thoughts, any filter
   /// that would hide it is reset, its card is scrolled to and glows for a moment. The request is
   /// consumed either way.
@@ -204,6 +223,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
   Widget build(BuildContext context) {
     super.build(context);
     ref.listen(captureFocusRequestProvider, (_, noteId) => unawaited(_handleFocusRequest(noteId)));
+    ref.listen(captureStatusRequestProvider, (_, status) => _handleStatusRequest(status));
     final notesAsync = ref.watch(recentNotesProvider);
     final queueItems = ref.watch(queueItemsProvider);
 
@@ -512,6 +532,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
         }
       },
       onRetry: () => ref.read(audioQueueServiceProvider).retryFailed(),
+      onRetrySynthesis: isSynthesisFailed(note) && isPersisted ? () => unawaited(_retrySynthesis(note)) : null,
       onTap: markRead,
       highlighted: _highlightedId == note.id,
     );
@@ -526,6 +547,14 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
         child: card,
       ),
     );
+  }
+
+  /// `Try again` on a thought Synthesis could not write (Round 8, decision 4): it waits again, then a
+  /// manual run is asked for, as `Synthesize Now` does.
+  Future<void> _retrySynthesis(Note note) async {
+    await ref.read(synthesisRetryProvider).retryThought(note.id);
+    if (!mounted) return;
+    await startManualSynthesis(context);
   }
 
   /// A synthesized thought is edited in its note (Round 6, decision 14): a tap on its text says so,

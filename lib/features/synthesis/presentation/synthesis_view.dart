@@ -49,8 +49,6 @@ class SynthesisView extends StatelessWidget {
   final bool hasWritingModel;
   final int pendingThoughts;
 
-  /// How many of the waiting thoughts already failed a run (the banner's second line, FR11.28).
-  final int unwrittenThoughts;
   final bool synthesisBusy;
   final ScrollController? scrollController;
 
@@ -127,7 +125,6 @@ class SynthesisView extends StatelessWidget {
     required this.onDelete,
     required this.onMoveOut,
     this.folderParents = const {},
-    this.unwrittenThoughts = 0,
     this.editingId,
     this.draftText,
     this.onSaveText,
@@ -155,7 +152,6 @@ class SynthesisView extends StatelessWidget {
       if (pendingThoughts > 0)
         PendingThoughtsBanner(
           pendingThoughts: pendingThoughts,
-          unwrittenThoughts: unwrittenThoughts,
           busy: synthesisBusy,
           onSynthesizeNow: onSynthesizeNow,
         ),

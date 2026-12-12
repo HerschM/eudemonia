@@ -314,7 +314,8 @@ class AudioQueueService {
 
     try {
       while (true) {
-        if (_isSpeechModelReady?.call() == false) break;
+        // The owner may be gone while the loop is still on its way round (its callbacks read the owner).
+        if (_disposed || _isSpeechModelReady?.call() == false) break;
         final pendingItems = _items
             .where((i) => i.status == AudioQueueStatus.pending && !_awaitingFile.contains(i.id))
             .toList();

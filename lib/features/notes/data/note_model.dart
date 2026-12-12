@@ -28,9 +28,13 @@ class Note {
 
   bool isRead = false;
 
+  /// Why the thought failed: a failed transcription (state `failed`) says so in words; a processed
+  /// thought Synthesis could not write holds one of the codes of `thought_synthesis_state.dart`.
   String? failureReason;
 
-  /// Synthesis runs that got a model answer but could not file or write this thought.
+  /// Synthesis runs that took this thought: a run counts one when it starts, so a run that dies
+  /// still counts, takes it back from a thought it never tried or that capture interrupted, and a
+  /// written thought, a retry and a changed text reset it to 0.
   int synthesisAttempts = 0;
 
   /// Typed in the app instead of spoken: it has no recording (`originalAudioPath` is null) and is

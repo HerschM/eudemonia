@@ -14,6 +14,7 @@ import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
@@ -35,13 +36,13 @@ const String noValidReply = 'no valid reply';
 /// Automatic runs give up on a thought after this many runs failed to file or write it.
 const int maxAutomaticSynthesisAttempts = 3;
 
-String _thoughtText(Note n) => n.correctedText.isNotEmpty ? n.correctedText : n.rawText;
-
-/// True when [note] waits in Capture for synthesis and the run kind may take it.
+/// True when [note] waits in Capture for synthesis (see [isWaitingForSynthesis]) and has been
+/// taken by fewer than [maxAttempts] runs. A thought Synthesis could not write is marked failed
+/// (see [isSynthesisFailed]) and is taken by no run, manual or automatic, until it is retried, so
+/// [manual] no longer changes the answer (Round 8, decision 2; it was "a manual run retries thoughts
+/// that failed [maxAttempts] times").
 bool isSynthesisCandidate(Note note, {required bool manual, int maxAttempts = maxAutomaticSynthesisAttempts}) =>
-    note.state == ThoughtState.processed &&
-    _thoughtText(note).trim().isNotEmpty &&
-    (manual || note.synthesisAttempts < maxAttempts);
+    isWaitingForSynthesis(note) && note.synthesisAttempts < maxAttempts;
 
 /// Runs one synthesis pass: organise new thoughts into the user's folders, write each touched
 /// session and commit it (a new one in its folder's default style), then rewrite sessions flagged
@@ -58,6 +59,13 @@ bool isSynthesisCandidate(Note note, {required bool manual, int maxAttempts = ma
 /// Every thought of a run is counted as one attempt when the run starts, so a run that dies
 /// mid-way (process killed) still counts; a thought that gets synthesized has its count reset,
 /// and a run preempted by capture takes the count back from the thoughts it did not write.
+///
+/// A thought Synthesis could not write is a stored state (Round 8, decision 2): one the model's
+/// reply could not file or write is marked [synthesisFailureReply] at the end of the run that
+/// failed it, from its first failure; one that was taken by [maxAutomaticAttempts] runs that
+/// died or failed is marked [synthesisFailureStopped]. A failed thought stays in Capture, is
+/// taken by no later run and is no longer counted as waiting, until `SynthesisRetry` clears it or
+/// its text changes.
 ///
 /// The user may stop the rewrite of a flagged session ([stopRewrite]); only that interrupts a
 /// write turn. The note stays as it was and the run goes on with its other work.
@@ -126,7 +134,7 @@ class SynthesisRunner {
 
   static Future<List<FolderDefinition>> _defaultFolderList() async => defaultFolders;
 
-  /// Never throws. [manual] runs also retry thoughts that failed [maxAutomaticAttempts] times.
+  /// Never throws. A manual and an automatic run take the same thoughts (see [isSynthesisCandidate]).
   Future<SynthesisRunResult> run({required bool manual}) async {
     if (_running) return SynthesisRunResult.busy;
     _running = true;
@@ -152,7 +160,10 @@ class SynthesisRunner {
     final folders = await _folders();
     // Before deciding there is work: a flag on a note edited by hand never needs the model.
     _clearHandEditedFlags();
-    final candidates = (await _notes.getAllNotes())
+    final stored = await _notes.getAllNotes();
+    // Left at the limit by runs that died or failed: marked now, before there is any work to look for.
+    await _markStoppedAtLimit(stored);
+    final candidates = stored
         .where((n) => isSynthesisCandidate(n, manual: manual, maxAttempts: maxAutomaticAttempts))
         .toList();
     final hasFlagged = _readSessions().any((s) => s.isReprocessing);
@@ -172,8 +183,10 @@ class SynthesisRunner {
     _logger?.info('[Synthesis] Run started (${manual ? 'manual' : 'automatic'}): model ${profile.modelFileName}, '
         '${candidates.length} thought(s) waiting, ${flagged.length} session(s) to rewrite'
         '${flagged.isEmpty ? '' : ' (styles ${flagged.map((s) => '${s.sequenceNumber} ${s.appliedStyleId}').join(', ')})'}.');
-    // Thoughts a model answer could not file or write; they keep the attempt counted at the start.
+    // Thoughts a model answer could not file or write; they are marked failed when the work ends.
     final failedIds = <int>{};
+    // What each thought said when the run took it: a thought edited meanwhile was not judged.
+    final startTexts = {for (final n in candidates) n.id: synthesisThoughtText(n)};
     var result = SynthesisRunResult.completed;
     try {
       await _wakeLock?.hold(wakeLockWindow);
@@ -193,13 +206,7 @@ class SynthesisRunner {
       _arbiter.releaseLanguage();
       _released = null;
       released.complete();
-      if (result == SynthesisRunResult.preempted) {
-        try {
-          await _undoAttempts(candidates);
-        } catch (e, stack) {
-          _logger?.error('[Synthesis] Could not undo the attempts of a preempted run', error: e, stackTrace: stack);
-        }
-      }
+      await _settleThoughts(candidates, failedIds, startTexts, result);
       await _wakeLock?.release();
       _onRunningChanged?.call(false);
     }
@@ -279,7 +286,7 @@ class SynthesisRunner {
     if (candidates.isNotEmpty) {
       final now = DateTime.now();
       final thoughts = [
-        for (final n in candidates) SynthesisThought(id: n.id, text: _thoughtText(n), time: n.createdAt ?? now),
+        for (final n in candidates) SynthesisThought(id: n.id, text: synthesisThoughtText(n), time: n.createdAt ?? now),
       ];
       final organisedFrom = {for (final s in _readSessions()) s.clusterId: _thoughtKey(s)};
       final outcome = await engine.organise(thoughts, [
@@ -318,7 +325,7 @@ class SynthesisRunner {
         var newThoughtsChanged = false;
         for (final t in plan.newThoughts) {
           final current = await _notes.getNoteById(t.id);
-          if (current == null || _thoughtText(current) != t.text) newThoughtsChanged = true;
+          if (current == null || synthesisThoughtText(current) != t.text) newThoughtsChanged = true;
           if (current != null) added.add(current);
         }
         stale = stale || newThoughtsChanged;
@@ -357,6 +364,7 @@ class SynthesisRunner {
         for (final n in added) {
           n.state = ThoughtState.synthesized;
           n.synthesisAttempts = 0;
+          n.failureReason = null;
           await _notes.saveNote(n);
         }
       }
@@ -489,11 +497,90 @@ class SynthesisRunner {
     }
   }
 
-  /// Takes the start-of-run attempt back from thoughts that are still waiting in Capture.
-  Future<void> _undoAttempts(List<Note> candidates) async {
-    for (final n in candidates) {
+  /// Marks every thought still waiting that already has [maxAutomaticAttempts] attempts counted
+  /// (left by runs that died or failed) as [synthesisFailureStopped], in [stored] and in the notes.
+  Future<void> _markStoppedAtLimit(List<Note> stored) async {
+    final worn = [
+      for (final n in stored)
+        if (isWaitingForSynthesis(n) && n.synthesisAttempts >= maxAutomaticAttempts) n,
+    ];
+    await _markFailed(worn, synthesisFailureStopped);
+  }
+
+  /// Marks [thoughts] failed for [reason] and saves them; they must be waiting thoughts.
+  Future<void> _markFailed(List<Note> thoughts, String reason) async {
+    if (thoughts.isEmpty) return;
+    for (final n in thoughts) {
+      n.failureReason = reason;
+      await _notes.saveNote(n);
+    }
+    _logger?.info('[Synthesis] Marked thought ids [${thoughts.map((n) => n.id).join(', ')}] as failed ($reason).');
+  }
+
+  /// What a run's end leaves on its thoughts (Round 8, decision 2). Never throws: a step that cannot
+  /// be saved is logged and the next one still runs.
+  ///
+  /// - Every thought a model reply could not file or write ([failedIds]) and that is still waiting
+  ///   with the text the run read is marked [synthesisFailureReply], from its first failure.
+  /// - A completed run gives the attempt back to a thought it never tried (its session was deleted
+  ///   or edited by hand meanwhile, or its text changed).
+  /// - A failed run (an error, not a reply) keeps the attempt of the thoughts it took; those at
+  ///   [maxAutomaticAttempts] are marked [synthesisFailureStopped] at once.
+  /// - A run preempted by capture takes its attempts back, except from the thoughts it failed.
+  Future<void> _settleThoughts(
+    List<Note> candidates,
+    Set<int> failedIds,
+    Map<int, String> startTexts,
+    SynthesisRunResult result,
+  ) async {
+    Future<void> step(String what, Future<void> Function() body) async {
+      try {
+        await body();
+      } catch (e, stack) {
+        _logger?.error('[Synthesis] Could not $what', error: e, stackTrace: stack);
+      }
+    }
+
+    await step('mark the thoughts a reply could not write as failed', () async {
+      final unwritten = <Note>[];
+      for (final id in failedIds) {
+        final note = await _notes.getNoteById(id);
+        if (note == null || !isWaitingForSynthesis(note)) continue;
+        // A thought edited while the run worked was judged on its old text: it waits again.
+        if (synthesisThoughtText(note) != startTexts[id]) continue;
+        unwritten.add(note);
+      }
+      await _markFailed(unwritten, synthesisFailureReply);
+    });
+    switch (result) {
+      case SynthesisRunResult.completed:
+        await step('give the attempts back to the thoughts a completed run never tried', () async {
+          await _takeAttemptsBack([for (final n in candidates) if (!failedIds.contains(n.id)) n]);
+        });
+      case SynthesisRunResult.failed:
+        await step('mark the thoughts a failed run wore out as failed', () async {
+          final worn = <Note>[];
+          for (final n in candidates) {
+            final note = await _notes.getNoteById(n.id);
+            if (note != null && isWaitingForSynthesis(note) && note.synthesisAttempts >= maxAutomaticAttempts) {
+              worn.add(note);
+            }
+          }
+          await _markFailed(worn, synthesisFailureStopped);
+        });
+      case SynthesisRunResult.preempted:
+        await step('undo the attempts of a preempted run', () => _takeAttemptsBack(candidates));
+      case SynthesisRunResult.nothingToDo || SynthesisRunResult.busy || SynthesisRunResult.noModel:
+        break;
+    }
+  }
+
+  /// Takes the start-of-run attempt back from those of [thoughts] that are still waiting in Capture
+  /// (not written, not failed, not deleted).
+  Future<void> _takeAttemptsBack(List<Note> thoughts) async {
+    for (final n in thoughts) {
       final note = await _notes.getNoteById(n.id);
-      if (note == null || note.state != ThoughtState.processed || note.synthesisAttempts <= 0) continue;
+      if (note == null || !isWaitingForSynthesis(note) || note.synthesisAttempts <= 0) continue;
       note.synthesisAttempts--;
       await _notes.saveNote(note);
     }

@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/core/platform/external_link_opener.dart';
 import 'package:eudaemonia/core/platform/mail_composer.dart';
+import 'package:eudaemonia/core/platform/synthesis_wake_scheduler.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
@@ -21,6 +22,7 @@ import 'package:eudaemonia/features/settings/background_permission_service.dart'
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_arrange.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -318,7 +320,8 @@ class PreviewSynthesisRunner implements SynthesisRunner {
     if (_running) return SynthesisRunResult.busy;
     final notes = _ref.read(notesRepositoryProvider);
     final sessions = _ref.read(synthesisRepositoryProvider.notifier);
-    final waiting = [for (final n in await notes.getAllNotes()) if (n.state == ThoughtState.processed) n];
+    // As the real run: a thought Synthesis could not write waits for a retry, it is not taken again.
+    final waiting = [for (final n in await notes.getAllNotes()) if (isWaitingForSynthesis(n)) n];
     final flagged = [for (final c in _ref.read(synthesisRepositoryProvider)) if (c.isReprocessing) c];
     if (waiting.isEmpty && flagged.isEmpty) return SynthesisRunResult.nothingToDo;
 
@@ -514,4 +517,19 @@ class PreviewLogger extends AppLogger {
 
   @override
   Future<void> clearLogs() async {}
+}
+
+/// Asks Android for nothing: the sandbox never reaches the real channel, and automatic synthesis
+/// is not started there anyway.
+class PreviewSynthesisWakeScheduler implements SynthesisWakeScheduler {
+  const PreviewSynthesisWakeScheduler();
+
+  @override
+  Future<void> schedule(Duration delay) async {}
+
+  @override
+  Future<void> cancel() async {}
+
+  @override
+  void setListener(void Function()? onWake) {}
 }

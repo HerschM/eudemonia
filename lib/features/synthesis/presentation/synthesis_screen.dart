@@ -9,7 +9,6 @@ import 'package:eudaemonia/features/settings/presentation/folder_editor_sheet.da
 import 'package:eudaemonia/features/settings/settings_screen.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
-import 'package:eudaemonia/features/synthesis/application/unwritten_thoughts.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
@@ -301,7 +300,6 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     final prefs = ref.watch(notesViewPrefsProvider);
     final repo = ref.read(synthesisRepositoryProvider.notifier);
     final pendingThoughts = ref.watch(rawNotesReadyToClusterCountProvider).value ?? 0;
-    final unwrittenThoughts = ref.watch(unwrittenThoughtsCountProvider).value ?? 0;
     final synthesisBusy = ref.watch(synthesisBusyProvider);
     final hasWritingModel = ref.watch(activeSynthesisProfileProvider) != null;
     final tabActive = ref.watch(shellTabActiveProvider(ShellTab.synthesis));
@@ -344,7 +342,6 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         tabActive: tabActive,
         hasWritingModel: hasWritingModel,
         pendingThoughts: pendingThoughts,
-        unwrittenThoughts: unwrittenThoughts,
         synthesisBusy: synthesisBusy,
         scrollController: _scrollController,
         rowKeyFor: (id) => _rowKeys.putIfAbsent(id, () => GlobalKey(debugLabel: id)),

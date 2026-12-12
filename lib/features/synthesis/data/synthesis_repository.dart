@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/session_numbering_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/style_reset_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
@@ -517,8 +518,12 @@ final synthesisRepositoryProvider =
   return SynthesisRepository();
 });
 
+/// How many thoughts wait for Synthesis (the chip, the status sheet, Settings and the Synthesis
+/// banner). A thought Synthesis could not write is not waiting (Round 8, decision 2: "the failed
+/// thoughts should not always keep showing '1 thought pending synthesis'"); see
+/// `failedSynthesisThoughtsCountProvider` for those.
 final rawNotesReadyToClusterCountProvider = FutureProvider<int>((ref) async {
   ref.watch(notesRevisionProvider);
   final notes = await ref.watch(notesRepositoryProvider).getAllNotes();
-  return notes.where((n) => n.state == ThoughtState.processed).length;
+  return notes.where(isWaitingForSynthesis).length;
 });

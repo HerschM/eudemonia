@@ -129,22 +129,35 @@ class NotesRepository {
     onChanged?.call();
   }
 
+  /// Replaces the thought's text. A new text on a processed thought makes it wait for Synthesis
+  /// again (Round 8, decision 2): a failure it had and the attempts counted for the old text are
+  /// cleared. The same text, as a run reads it, changes nothing else.
   Future<void> updateNoteText(Id id, String newText) async {
     if (_isar != null) {
       await _isar!.writeTxn(() async {
         final note = await _isar!.notes.get(id);
         if (note != null) {
-          note.correctedText = newText;
+          _applyNewText(note, newText);
           await _isar!.notes.put(note);
         }
       });
     } else {
       final note = _inMemoryNotes.where((n) => n.id == id).firstOrNull;
-      if (note != null) {
-        note.correctedText = newText;
-      }
+      if (note != null) _applyNewText(note, newText);
     }
     onChanged?.call();
+  }
+
+  /// The text a run reads for a thought: the correction, the transcript when it is empty.
+  static String _effectiveText(String corrected, String raw) => corrected.isNotEmpty ? corrected : raw;
+
+  static void _applyNewText(Note note, String newText) {
+    final changed = _effectiveText(note.correctedText, note.rawText) != _effectiveText(newText, note.rawText);
+    note.correctedText = newText;
+    if (changed && note.state == ThoughtState.processed) {
+      note.failureReason = null;
+      note.synthesisAttempts = 0;
+    }
   }
 
   Future<void> markAsRead(Id id) async {

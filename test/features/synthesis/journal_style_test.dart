@@ -317,6 +317,150 @@ void main() {
     });
   });
 
+  // Round 8, decision 2 (user review 2026-12-12: "Thoughts that couldn't be synthesised should be marked as
+  // failed after a synthesis failure"): a lone journal thought of a few words is padded with invented
+  // sentences by the model, so its plain reply is over the ceiling and the thought could never be written.
+  // A piece that cannot be split gets one more try with the style's strict request.
+  group('a dead end that was too long gets one more try with the strict request', () {
+    final words = _numbers(7); // the ceiling of the profile: 1.3 * 7 + 30 = 39 words
+    final thought = words.join(' ');
+    String prompt({bool strict = false}) => buildStyleWritePrompt([thought], _journal, format: _format, strict: strict);
+    const again = '; asking again with the strict request';
+
+    test('a plain reply over the ceiling is asked again with the strict request, whose valid reply is the note', () async {
+      final first = _reply(words, 50); // 58 words with the title
+      final second = _reply(words, 5);
+      final model = FakeModel((p, i) => ok(i == 0 ? first : second));
+      final rejected = <String>[];
+      expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, thought)])), second);
+      expect(model.prompts, [prompt(), prompt(strict: true)]);
+      expect(model.prompts[1], contains('\n\n${_journal.strictRequest}<|im_end|>'));
+      expect(model.budgets, [structuredOutputBudget(7), structuredOutputBudget(7)]);
+      expect(model.grammars, [null, null]);
+      final start = chatPromptStart(_format, _journal.systemPrompt);
+      expect(model.prompts.every((p) => p.startsWith(start)), isTrue, reason: 'one system text, one reading of it');
+      expect(rejected, ['write [1] 58 words written from 7$again']);
+    });
+
+    test('a plain reply that reached the output limit is asked again the same way', () async {
+      final second = _reply(words, 5);
+      final model = FakeModel((p, i) => i == 0 ? (text: _reply(words, 30), hitOutputCap: true) : ok(second));
+      final rejected = <String>[];
+      expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, thought)])), second);
+      expect(model.prompts, [prompt(), prompt(strict: true)]);
+      expect(rejected, ['write [1] reached the output limit$again']);
+    });
+
+    test('a strict reply that is also too long ends the write: two rejections, no third call', () async {
+      final model = FakeModel((p, i) => ok(i == 0 ? _reply(words, 50) : _reply(words, 40)));
+      final rejected = <String>[];
+      expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, thought)])), isNull);
+      expect(model.prompts, [prompt(), prompt(strict: true)]);
+      expect(rejected, ['write [1] 58 words written from 7$again', 'write [1] 48 words written from 7']);
+    });
+
+    test('a strict reply that hits the output limit or times out ends the write too', () async {
+      for (final (name, second, reason) in <(String, FutureOr<SynthesisReply> Function(), String)>[
+        ('output limit', () => (text: _reply(words, 3), hitOutputCap: true), 'write [1] reached the output limit'),
+        ('timeout', () => throw TimeoutException('slow'), 'write [1] timed out'),
+      ]) {
+        final model = FakeModel((p, i) => i == 0 ? ok(_reply(words, 50)) : second());
+        final rejected = <String>[];
+        expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, thought)])), isNull, reason: name);
+        expect(model.prompts, hasLength(2), reason: name);
+        expect(rejected, ['write [1] 58 words written from 7$again', reason], reason: name);
+      }
+    });
+
+    test('a strict reply that passes every check is the note even when the length guard would still call it long', () async {
+      final second = _reply(words, 25); // 33 words: within the ceiling, over 1.2 * 7 + 5 for the guard
+      expect(_journal.isTooLong(second, [thought]), isTrue);
+      final model = FakeModel((p, i) => ok(i == 0 ? _reply(words, 50) : second));
+      expect(await _engine(model).write(_plan([th(1, 0, thought)])), second);
+      expect(model.prompts, [prompt(), prompt(strict: true)], reason: 'never a third turn');
+    });
+
+    test('a plain reply rejected for another reason is not asked again', () async {
+      for (final (name, first) in <(String, FutureOr<SynthesisReply> Function())>[
+        ('empty', () => ok('')),
+        ('not in the form', () => ok('**Entry**\n\n- ${words.join(' ')}')),
+        ('leaves the thought out', () => ok('**Entry**\n\nThe landlord rang.')),
+        ('timed out', () => throw TimeoutException('slow')),
+      ]) {
+        final model = FakeModel((p, i) => i == 0 ? first() : ok(_reply(words, 2)));
+        final rejected = <String>[];
+        expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, thought)])), isNull, reason: name);
+        expect(model.prompts, [prompt()], reason: name);
+        expect(rejected, hasLength(1), reason: name);
+        expect(rejected.single, isNot(contains(again)), reason: name);
+      }
+    });
+
+    test('a style without a strict request, or written with the organised prompt, is not asked again', () async {
+      final tooLong = '**T**\n\n${[...words, ...List.filled(50, 'filler')].join(' ')}';
+      final casual = noteStyleById('casual');
+      for (final (name, plan, profile) in <(String, SessionPlan, SynthesisModelProfile)>[
+        (
+          'casual',
+          SessionPlan(existingSessionId: null, folder: 'Work', currentNote: null, thoughts: [th(1, 0, thought)], newThoughts: [th(1, 0, thought)], styleId: casual.id),
+          _profile
+        ),
+        (
+          'organised, structured form',
+          SessionPlan(existingSessionId: null, folder: 'Work', currentNote: null, thoughts: [th(1, 0, thought)], newThoughts: [th(1, 0, thought)]),
+          _profile
+        ),
+        (
+          'organised, checklist form',
+          SessionPlan(existingSessionId: null, folder: 'Work', currentNote: null, thoughts: [th(1, 0, thought)], newThoughts: [th(1, 0, thought)]),
+          _profile.withNoteStyle(NoteStyle.checklist)
+        ),
+      ]) {
+        final model = FakeModel((p, _) => ok(tooLong));
+        final rejected = <String>[];
+        expect(await _engine(model, rejected: rejected, profile: profile).write(plan), isNull, reason: name);
+        expect(model.prompts, hasLength(1), reason: name);
+        expect(rejected.single, isNot(contains(again)), reason: name);
+      }
+    });
+
+    test('a piece of two thoughts whose plain reply is too long is halved as before, with no strict call on the whole piece', () async {
+      final a = _numbers(7);
+      final b = _numbers(7, 2000);
+      final replyA = _reply(a, 2);
+      final replyB = _reply(b, 2);
+      // The pair: 14 words, a ceiling of 1.3 * 14 + 30 = 48 words; 65 words are too long.
+      final model = FakeModel((p, i) => ok(switch (i) { 0 => _reply([...a, ...b], 50), 1 => replyA, _ => replyB }));
+      final rejected = <String>[];
+      expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, a.join(' ')), th(2, 1, b.join(' '))])),
+          _journal.join(replyA, replyB));
+      expect(model.prompts, [
+        buildStyleWritePrompt([a.join(' '), b.join(' ')], _journal, format: _format),
+        buildStyleWritePrompt([a.join(' ')], _journal, format: _format),
+        buildStyleWritePrompt([b.join(' ')], _journal, format: _format),
+      ]);
+      expect(rejected, ['write [1, 2] 65 words written from 14']);
+    });
+
+    test('a half that is a lone thought gets its own strict try', () async {
+      final a = _numbers(7);
+      final b = _numbers(7, 2000);
+      final replyA = _reply(a, 2);
+      final replyB = _reply(b, 3);
+      final model = FakeModel((p, i) => ok(switch (i) { 0 => _reply([...a, ...b], 50), 1 => _reply(a, 50), 2 => replyA, _ => replyB }));
+      final rejected = <String>[];
+      expect(await _engine(model, rejected: rejected).write(_plan([th(1, 0, a.join(' ')), th(2, 1, b.join(' '))])),
+          _journal.join(replyA, replyB));
+      expect(model.prompts, [
+        buildStyleWritePrompt([a.join(' '), b.join(' ')], _journal, format: _format),
+        buildStyleWritePrompt([a.join(' ')], _journal, format: _format),
+        buildStyleWritePrompt([a.join(' ')], _journal, format: _format, strict: true),
+        buildStyleWritePrompt([b.join(' ')], _journal, format: _format),
+      ]);
+      expect(rejected, ['write [1, 2] 65 words written from 14', 'write [1] 58 words written from 7$again']);
+    });
+  });
+
   group('a spoken correction left in the entry', () {
     final words = _numbers(40); // 40 spoken words: more than 53 words after the title is too long
     final thought = words.join(' ');

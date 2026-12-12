@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
 import 'package:eudaemonia/features/settings/settings_screen.dart';
 import 'package:eudaemonia/features/capture/capture_controller.dart';
+import 'package:eudaemonia/features/capture/capture_status_request.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_screen.dart';
 import 'package:eudaemonia/features/home/presentation/edit_commit_frame.dart';
@@ -121,6 +122,10 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
     // A raw thought asked for (from a Synthesis note or the search): show the Capture tab.
     ref.listen(captureFocusRequestProvider, (previous, noteId) {
       if (noteId != null) _tabController.animateTo(ShellTab.capture.index);
+    });
+    // A status asked for (the View of a finished run's message, Round 8, decision 2): show Capture.
+    ref.listen(captureStatusRequestProvider, (previous, status) {
+      if (status != null) _tabController.animateTo(ShellTab.capture.index);
     });
     if (!_startTabDecided) return const Scaffold(backgroundColor: AppColors.background);
     final pendingQueueCount = ref.watch(pipelineStatusProvider.select((s) => s.transcribing));

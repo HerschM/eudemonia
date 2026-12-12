@@ -4,6 +4,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/core/platform/external_link_opener.dart';
 import 'package:eudaemonia/core/platform/mail_composer.dart';
+import 'package:eudaemonia/core/platform/synthesis_wake_scheduler.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/ai_processing/llm_config.dart';
 import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
@@ -248,6 +249,8 @@ class PreviewWorld {
       systemTelemetryServiceProvider.overrideWithValue(const PreviewSystemTelemetryService()),
       externalLinkOpenerProvider.overrideWithValue(const PreviewExternalLinkOpener()),
       mailComposerProvider.overrideWithValue(const PreviewMailComposer()),
+      // Automatic synthesis asks Android to wake the app for its next check; the sandbox has no Android.
+      synthesisWakeSchedulerProvider.overrideWithValue(const PreviewSynthesisWakeScheduler()),
     ];
   }
 }

@@ -1,5 +1,6 @@
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 
 /// Which thoughts the Capture view shows by whether they were seen: all, only unread or only read.
 enum CaptureTriageFilter { all, unread, read }
@@ -16,13 +17,15 @@ bool matchesCaptureTriage(Note n, CaptureTriageFilter filter) => switch (filter)
     };
 
 /// A recording with no speech in it is not a failure, so the Failed status leaves it out; it has
-/// its own status, Empty.
+/// its own status, Empty. A thought Synthesis could not write (see [isSynthesisFailed]) is a failure
+/// from its first one and is listed under Failed, not under Captured (Round 8, decision 4).
 bool matchesCaptureStatus(Note n, CaptureStatusFilter filter) => switch (filter) {
       CaptureStatusFilter.all => true,
       CaptureStatusFilter.processing => n.state == ThoughtState.enqueued,
-      CaptureStatusFilter.processed => n.state == ThoughtState.processed,
+      CaptureStatusFilter.processed => n.state == ThoughtState.processed && !isSynthesisFailed(n),
       CaptureStatusFilter.synthesized => n.state == ThoughtState.synthesized,
-      CaptureStatusFilter.failed => n.state == ThoughtState.failed && !isSilentRecordingMessage(n.failureReason),
+      CaptureStatusFilter.failed =>
+        (n.state == ThoughtState.failed && !isSilentRecordingMessage(n.failureReason)) || isSynthesisFailed(n),
       CaptureStatusFilter.empty => n.state == ThoughtState.failed && isSilentRecordingMessage(n.failureReason),
     };
 

@@ -53,9 +53,13 @@ final synthesisSettingsStoreProvider =
 class SynthesisSettingsNotifier extends Notifier<SynthesisSettings> {
   bool _changedBeforeLoad = false;
 
+  /// Completes once the stored settings have been read (or could not be). Until then the state is the
+  /// defaults, so the automatic trigger, which must follow the stored settings, awaits this first.
+  late Future<void> ready;
+
   @override
   SynthesisSettings build() {
-    unawaited(_load());
+    ready = _load();
     return const SynthesisSettings();
   }
 

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/home/presentation/in_place_text_editor.dart';
+import 'package:eudaemonia/features/notes/presentation/synthesis_failure_texts.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/app_icons.dart';
 import 'package:eudaemonia/features/theme/widgets/unread_dot.dart';
@@ -14,6 +16,10 @@ class ThoughtCard extends StatefulWidget {
   final VoidCallback? onPlayAudio;
   final ValueChanged<String>? onEdit;
   final VoidCallback? onRetry;
+
+  /// Asks for another go at writing this thought into a note (Round 8, decision 4): the button of a
+  /// thought Synthesis could not write. A failed recording keeps its own [onRetry].
+  final VoidCallback? onRetrySynthesis;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final VoidCallback? onDelete;
@@ -46,6 +52,7 @@ class ThoughtCard extends StatefulWidget {
     this.onPlayAudio,
     this.onEdit,
     this.onRetry,
+    this.onRetrySynthesis,
     this.onTap,
     this.onLongPress,
     this.onDelete,
@@ -121,6 +128,9 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
     painter.dispose();
     return offset;
   }
+
+  /// Synthesis could not write this thought (Round 8, decision 4): it is drawn as a failed thought.
+  bool get _isSynthesisFailed => isSynthesisFailed(widget.note);
 
   /// A recording that held no speech: shown as a calm note, not as a failure.
   bool get _isSilent =>
@@ -368,22 +378,7 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
           children: [
             _buildStateBadge('⚠️ Failed', AppColors.accentError),
             const SizedBox(width: 6),
-            ElevatedButton.icon(
-              key: const Key('retry_button'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.accentError,
-                foregroundColor: AppColors.onAccent,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                visualDensity: VisualDensity.compact,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: const Icon(Icons.refresh, size: 13),
-              label: const Text('Retry', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
-              onPressed: widget.onRetry,
-            ),
+            _buildRetryButton(const Key('retry_button'), 'Retry', widget.onRetry),
           ],
         );
       case ThoughtState.synthesized:
@@ -422,9 +417,43 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
           onPressed: _isEditing ? null : _startEditing,
         );
         // While editing the button is gone but keeps its room, so the card keeps its length.
-        if (!_isEditing) return edit;
-        return ExcludeSemantics(child: Visibility.maintain(visible: false, child: edit));
+        final editSlot = _isEditing ? ExcludeSemantics(child: Visibility.maintain(visible: false, child: edit)) : edit;
+        if (!_isSynthesisFailed) return editSlot;
+        // Synthesis could not write it: the failed chip and the way to try again, then Edit. They
+        // wrap onto a second line where the phone is narrow.
+        return Wrap(
+          alignment: WrapAlignment.end,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            _buildStateBadge('⚠️ Failed', AppColors.accentError),
+            _buildRetryButton(Key('thought_synthesis_retry_${note.id}'), synthesisRetryLabel, widget.onRetrySynthesis),
+            editSlot,
+          ],
+        );
     }
+  }
+
+  /// The red button of a failed thought that asks for another go: a failed recording's `Retry`, and
+  /// the `Try again` of a thought Synthesis could not write.
+  Widget _buildRetryButton(Key key, String label, VoidCallback? onPressed) {
+    return ElevatedButton.icon(
+      key: key,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: AppColors.accentError,
+        foregroundColor: AppColors.onAccent,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+      icon: const Icon(Icons.refresh, size: 13),
+      label: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11)),
+      onPressed: onPressed,
+    );
   }
 
   Widget _buildStateBadge(String label, Color tint, {Widget? trailing}) {
@@ -490,8 +519,28 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
       );
     }
 
-    // Processed or Synthesized Thought, read or edited in place (Round 6, decision 3). The read text
-    // leaves the editor's caret room at the end of its lines, so the editor wraps it alike.
+    final body = _buildTextBody(context);
+    final failure = _isSynthesisFailed ? describeSynthesisFailure(note.failureReason) : null;
+    if (failure == null) return body;
+    // What happened, in one line under the text (Round 8, decision 4).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        body,
+        const SizedBox(height: 8),
+        Text(
+          failure,
+          key: Key('thought_synthesis_failure_${note.id}'),
+          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, height: 1.35, color: AppColors.accentError),
+        ),
+      ],
+    );
+  }
+
+  /// The text of a processed or synthesized thought, read or edited in place (Round 6, decision 3).
+  Widget _buildTextBody(BuildContext context) {
+    final note = widget.note;
+    // The read text leaves the editor's caret room at the end of its lines, so the editor wraps it alike.
     final style = _bodyTextStyle(context);
     if (_isEditing) {
       return InPlaceTextEditor(

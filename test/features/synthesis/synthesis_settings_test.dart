@@ -1,3 +1,4 @@
+import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,19 @@ class MemorySettingsStore implements SynthesisSettingsStore {
 
   @override
   Future<void> save(SynthesisSettings settings) async => stored = settings;
+}
+
+class _QuietLogger extends AppLogger {
+  @override
+  Future<void> warning(String message) async {}
+}
+
+class _FailingSettingsStore implements SynthesisSettingsStore {
+  @override
+  Future<SynthesisSettings?> load() async => throw StateError('unreadable');
+
+  @override
+  Future<void> save(SynthesisSettings settings) async {}
 }
 
 void main() {
@@ -47,6 +61,28 @@ void main() {
     c.read(synthesisSettingsProvider.notifier).setInactivityMinutes(1);
     expect(c.read(synthesisSettingsProvider).noteThreshold, 10);
     expect(c.read(synthesisSettingsProvider).inactivityMinutes, 5);
+  });
+
+  test('ready completes once the stored settings are in the state (Round 8, decision 1)', () async {
+    final c = launch(MemorySettingsStore(const SynthesisSettings(noteThreshold: 6, inactivityMinutes: 40)));
+    final notifier = c.read(synthesisSettingsProvider.notifier);
+
+    expect(c.read(synthesisSettingsProvider).inactivityMinutes, 15, reason: 'defaults until the load is done');
+    await notifier.ready;
+
+    expect(c.read(synthesisSettingsProvider).noteThreshold, 6);
+    expect(c.read(synthesisSettingsProvider).inactivityMinutes, 40);
+  });
+
+  test('ready completes, with the defaults, when the stored settings cannot be read', () async {
+    final c = ProviderContainer(overrides: [
+      synthesisSettingsStoreProvider.overrideWithValue(_FailingSettingsStore()),
+      appLoggerProvider.overrideWithValue(_QuietLogger()),
+    ]);
+    addTearDown(c.dispose);
+    await c.read(synthesisSettingsProvider.notifier).ready;
+
+    expect(c.read(synthesisSettingsProvider).noteThreshold, 3);
   });
 
   test('the shared-preferences store round-trips', () async {

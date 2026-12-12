@@ -4,10 +4,12 @@ import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/home/presentation/main_navigation_shell.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/home/presentation/shell_top_bar.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/presentation/style_rewriter_sheet.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_screen.dart';
 import '../../previews/synthesis_preview_data.dart';
+import '../features/capture/capture_view_test_helpers.dart';
 import 'preview_test_harness.dart';
 
 /// "The app" entry of the previews: the production shell, Capture, Synthesis and the screens they
@@ -342,6 +344,44 @@ void main() {
       expect(find.text('#14'), findsOneWidget);
       expect(find.text('#13'), findsOneWidget);
       expect(find.text('#15'), findsNothing, reason: 'a failed recording counts as seen');
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    // Round 8, decisions 2 and 4: a thought the model could not write into a note is under Failed from
+    // its first failure, says what happened and offers Try again; it is not under Captured.
+    testWidgets('a thought Synthesis could not write is under Failed with its line and Try again, and Try again writes it', (tester) async {
+      final unwritten = data.thoughts.firstWhere(isSynthesisFailed);
+      await pumpPreview(tester);
+      await tester.tap(find.textContaining('Capture ('));
+      await settle(tester, const Duration(milliseconds: 600));
+
+      // Yesterday evening, below today's thoughts: in the failed look, with the line under its text.
+      final scrollable = find.descendant(of: find.byType(CaptureScreen), matching: find.byType(Scrollable)).first;
+      await tester.scrollUntilVisible(find.text(unwritten.correctedText), 200, scrollable: scrollable);
+      await settle(tester, const Duration(milliseconds: 300));
+      expect(find.byKey(Key('thought_synthesis_failure_${unwritten.id}')), findsOneWidget);
+      expect(find.text("Could not be written into a note: the model's answer was not usable."), findsOneWidget);
+      expect(find.byKey(Key('thought_synthesis_retry_${unwritten.id}')), findsOneWidget);
+      expect(find.text('⚠️ Failed'), findsWidgets);
+
+      await pickCaptureView(tester, status: 'failed');
+      expect(find.text(unwritten.correctedText), findsOneWidget);
+      expect(find.text('Speech recognition stopped unexpectedly.'), findsOneWidget);
+      expect(find.text('Maybe ask Sam whether the staging build can wait until Monday.'), findsNothing);
+
+      await pickCaptureView(tester, status: 'processed');
+      expect(find.text('Maybe ask Sam whether the staging build can wait until Monday.'), findsOneWidget);
+      expect(find.text(unwritten.correctedText), findsNothing, reason: 'it is not a captured thought any more');
+
+      await pickCaptureView(tester, status: 'failed');
+      await tester.tap(find.byKey(Key('thought_synthesis_retry_${unwritten.id}')));
+      await tester.pump();
+      expect(find.text('Synthesis started.'), findsOneWidget);
+      await settle(tester, const Duration(milliseconds: 3000));
+      expect(find.byKey(Key('thought_synthesis_failure_${unwritten.id}')), findsNothing);
+      expect(find.text(unwritten.correctedText), findsNothing, reason: 'it was written into a note, so it is no longer failed');
+      expect(find.text('Speech recognition stopped unexpectedly.'), findsOneWidget, reason: 'a failed recording stays');
       expect(tester.takeException(), isNull);
       await leavePreview(tester);
     });

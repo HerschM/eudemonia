@@ -6,7 +6,9 @@ import 'package:eudaemonia/features/ai_processing/llm_config.dart';
 import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
+import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
+import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
@@ -45,6 +47,24 @@ void main() {
         '\n'
         '**To do**\n'
         '- [ ] Renew the passport before the trip, the form takes three weeks.',
+      );
+    });
+  });
+
+  group('the synthesis run of the preview leaves a thought that could not be written alone', () {
+    test('as the real run does (Round 8, decision 2): it stays processed and failed, and is in no note', () async {
+      final container = await PreviewWorld.create(PreviewWorldSpec.populated());
+      addTearDown(container.dispose);
+      await container.read(foldersProvider.notifier).loaded;
+      final before = (await container.read(notesRepositoryProvider).getAllNotes()).where(isSynthesisFailed).single;
+
+      await container.read(synthesisRunnerProvider).run(manual: true);
+
+      final after = (await container.read(notesRepositoryProvider).getNoteById(before.id))!;
+      expect(isSynthesisFailed(after), isTrue);
+      expect(
+        [for (final c in container.read(synthesisRepositoryProvider)) for (final o in c.originNotes) o.id],
+        isNot(contains(before.id)),
       );
     });
   });

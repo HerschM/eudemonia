@@ -40,6 +40,8 @@ class MainActivity: FlutterActivity() {
     private var captureListener: CaptureListener? = null
     private var writtenNoteListener: (() -> Unit)? = null
     private var modelFilesChannel: ModelFilesChannel? = null
+    private var synthesisWakeChannel: MethodChannel? = null
+    private var synthesisWakeListener: (() -> Unit)? = null
 
     /** A Quick Settings tile request is waiting for Android's answer; see [requestAddRecordTile]. */
     private var tileRequestPending = false
@@ -164,6 +166,7 @@ class MainActivity: FlutterActivity() {
             }
 
         configureCaptureChannel(flutterEngine)
+        configureSynthesisWakeChannel(flutterEngine)
 
         modelFilesChannel?.dispose()
         modelFilesChannel = ModelFilesChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
@@ -340,6 +343,42 @@ class MainActivity: FlutterActivity() {
         }
         WrittenNoteEvents.addListener(onWrittenNote)
         writtenNoteListener = onWrittenNote
+    }
+
+    /**
+     * `org.hashilabs.eudaemonia/synthesis_wake`: Dart asks for the one wake-up of the next synthesis check
+     * (`schedule` with `delayMs`, `cancel`); native calls `onWake` when the alarm goes off, while this
+     * engine is attached ([SynthesisWakeReceiver] does nothing when no engine is).
+     */
+    private fun configureSynthesisWakeChannel(flutterEngine: FlutterEngine) {
+        val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SynthesisWakeAlarm.CHANNEL)
+        synthesisWakeChannel = channel
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                SynthesisWakeAlarm.METHOD_SCHEDULE -> {
+                    // Dart ints arrive as Integer when they fit in 32 bits, Long otherwise.
+                    val delayMs = call.argument<Number>(SynthesisWakeAlarm.ARGUMENT_DELAY_MS)?.toLong()
+                    if (delayMs == null) {
+                        result.error("INVALID_ARGUMENT", "The argument 'delayMs' is required", null)
+                    } else {
+                        SynthesisWakeAlarm.schedule(applicationContext, delayMs)
+                        result.success(null)
+                    }
+                }
+                SynthesisWakeAlarm.METHOD_CANCEL -> {
+                    SynthesisWakeAlarm.cancel(applicationContext)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        synthesisWakeListener?.let { SynthesisWakeEvents.removeListener(it) }
+        val onWake: () -> Unit = {
+            synthesisWakeChannel?.invokeMethod(SynthesisWakeAlarm.METHOD_ON_WAKE, null)
+        }
+        SynthesisWakeEvents.addListener(onWake)
+        synthesisWakeListener = onWake
     }
 
     private fun handleCaptureCall(
@@ -600,6 +639,10 @@ class MainActivity: FlutterActivity() {
         writtenNoteListener = null
         captureChannel?.setMethodCallHandler(null)
         captureChannel = null
+        synthesisWakeListener?.let { SynthesisWakeEvents.removeListener(it) }
+        synthesisWakeListener = null
+        synthesisWakeChannel?.setMethodCallHandler(null)
+        synthesisWakeChannel = null
         modelFilesChannel?.dispose()
         modelFilesChannel = null
     }
