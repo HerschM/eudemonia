@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/features/ai_processing/resident_model.dart';
 import 'package:eudaemonia/features/home/application/pipeline_status.dart';
+import 'package:eudaemonia/features/notices/presentation/notice_section.dart';
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
@@ -48,6 +49,10 @@ class PipelineHudModal extends StatelessWidget {
   /// A synthesis run is going: the button is disabled and shows the AI thinking in its place.
   final bool synthesizing;
 
+  /// The `Messages` section (Round 8, decision 5): shown above the stage tiles, with its own gap
+  /// below. Null, or one that draws nothing, while there is nothing to say.
+  final Widget? messages;
+
   const PipelineHudModal({
     super.key,
     required this.captureTranscribingCount,
@@ -56,6 +61,7 @@ class PipelineHudModal extends StatelessWidget {
     this.memoryLine,
     this.rewritingCount = 0,
     this.synthesizing = false,
+    this.messages,
   });
 
   /// Opens the sheet. It reads the live status itself ([pipelineStatusProvider]) for as long as
@@ -78,7 +84,8 @@ class PipelineHudModal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
+      // The sheet scrolls: with several messages it is taller than a small screen.
+      child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -129,6 +136,9 @@ class PipelineHudModal extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
+
+            // Round 8, decision 5: what the app has to say, above what it is doing.
+            ?messages,
 
             // Stage 1: Capture STT
             _buildStageTile(
@@ -329,6 +339,7 @@ class _LivePipelineHudState extends ConsumerState<LivePipelineHud> {
       rewritingCount: status.rewriting,
       synthesizing: status.synthesizing,
       onSynthesizeNow: widget.onSynthesizeNow,
+      messages: NoticeSection(onTryRunAgain: widget.onSynthesizeNow),
       memoryLine: _hasReading
           ? describePipelineMemoryLine(status.residentModel, _telemetry)
           : '${describeResidentModel(status.residentModel)} • Reading device memory…',

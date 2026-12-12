@@ -11,3 +11,11 @@ final failedSynthesisThoughtsCountProvider = FutureProvider<int>((ref) async {
   final notes = await ref.watch(notesRepositoryProvider).getAllNotes();
   return notes.where(isSynthesisFailed).length;
 });
+
+/// The ids of those thoughts, for the list of messages (Round 8, decision 5): its message about
+/// them is dismissed for the thoughts that were failed then, and comes back for another one.
+final failedSynthesisThoughtIdsProvider = FutureProvider<Set<int>>((ref) async {
+  ref.watch(notesRevisionProvider);
+  final notes = await ref.watch(notesRepositoryProvider).getAllNotes();
+  return {for (final n in notes) if (isSynthesisFailed(n)) n.id};
+});

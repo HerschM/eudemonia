@@ -41,6 +41,10 @@ const String emptyNoteRefusal = 'A note cannot be empty.';
 /// Said when a second note is asked to be edited while another one is being edited.
 const String finishEditingFirstNotice = 'Save or cancel the note you are editing first.';
 
+/// What a run, or the choice of a style, that needs a writing model says when none is chosen; its
+/// action `Choose` opens the model setup (FR16.5).
+const String chooseWritingModelFirst = 'Choose a writing model first';
+
 /// The last word of a manual run that completed and failed [count] more thoughts than it began with
 /// (Round 8, decision 2): said once, in a message that goes by itself, with `View` beside it.
 String describeRunThatFailedThoughts(int count) =>

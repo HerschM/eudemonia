@@ -1,6 +1,9 @@
 import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
+import 'package:eudaemonia/features/notices/application/notice_log.dart';
+import 'package:eudaemonia/features/notices/application/notice_log_store.dart';
+import 'package:eudaemonia/features/notices/domain/app_notice.dart';
 import 'package:eudaemonia/features/settings/android_backup_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
@@ -66,6 +69,22 @@ class PreviewNotesViewPrefsStore implements NotesViewPrefsStore {
 
   @override
   Future<void> save(NotesViewPrefs prefs) async => _stored = prefs;
+}
+
+/// The notice log (Round 8, decision 5): the messages of a rewrite and of a run that failed, kept in
+/// memory and starting with [events], so that the status chip shows its red dot and the sheet its
+/// Messages at once.
+class PreviewNoticeLogStore implements NoticeLogStore {
+  String? _stored;
+
+  PreviewNoticeLogStore([List<AppNotice> events = const []])
+      : _stored = events.isEmpty ? null : NoticeLogState(events: events).encode();
+
+  @override
+  Future<String?> load() async => _stored;
+
+  @override
+  Future<void> save(String json) async => _stored = json;
 }
 
 class PreviewAndroidBackupStore implements AndroidBackupStore {

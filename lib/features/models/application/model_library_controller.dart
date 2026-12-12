@@ -219,7 +219,7 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
       if (state.files[file.relativePath]?.state == ModelFileState.ready) continue;
       await _channel.download(
         relativePath: file.relativePath,
-        url: file.url,
+        urls: file.urls,
         sha256: file.sha256,
         sizeBytes: file.sizeBytes,
         title: spec.displayName,

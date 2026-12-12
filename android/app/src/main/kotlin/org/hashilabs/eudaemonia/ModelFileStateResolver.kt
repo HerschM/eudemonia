@@ -100,8 +100,9 @@ object ModelFileStateResolver {
         else -> REASON_UNKNOWN
     }
 
+    /** The reason Dart is told for a `STATUS_FAILED` row whose DownloadManager reason is [reason]. */
     // DownloadManager reports an HTTP failure as the bare status code.
-    private fun failedReason(reason: Int): String = when (reason) {
+    fun failedReason(reason: Int): String = when (reason) {
         in 100..599 -> HTTP_REASON_PREFIX + reason
         DownloadManager.ERROR_INSUFFICIENT_SPACE -> REASON_INSUFFICIENT_SPACE
         DownloadManager.ERROR_FILE_ERROR,

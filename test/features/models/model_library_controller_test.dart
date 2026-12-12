@@ -254,7 +254,7 @@ void main() {
       expect(channel.downloads.map((d) => d['relativePath']),
           speech.files.skip(1).map((f) => f.relativePath).toList());
       expect(channel.downloads.every((d) => d['wifiOnly'] == true && d['title'] == 'Parakeet v2 (English)'), isTrue);
-      expect(channel.downloads.first['url'], speech.files[1].url);
+      expect(channel.downloads.first['urls'], speech.files[1].urls);
       expect(library().of(speech.id).isBusy, isTrue);
 
       controller().setWifiOnly(false);

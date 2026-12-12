@@ -83,7 +83,7 @@ void main() {
       mockNative((_) async => true);
       final started = await native.download(
         relativePath: 'a.bin',
-        url: 'https://x/a',
+        urls: ['https://x/a', 'https://y/a'],
         sha256: 'ab',
         sizeBytes: 10,
         title: 'Speech model',
@@ -93,7 +93,7 @@ void main() {
       expect(calls.single.method, 'download');
       expect(calls.single.arguments, {
         'relativePath': 'a.bin',
-        'url': 'https://x/a',
+        'urls': ['https://x/a', 'https://y/a'],
         'sha256': 'ab',
         'sizeBytes': 10,
         'title': 'Speech model',
@@ -119,7 +119,7 @@ void main() {
           [('a.bin', ModelFileState.absent), ('b.bin', ModelFileState.absent)]);
       expect(
         await native.download(
-            relativePath: 'a.bin', url: 'u', sha256: 's', sizeBytes: 1, title: 't', wifiOnly: true),
+            relativePath: 'a.bin', urls: ['u'], sha256: 's', sizeBytes: 1, title: 't', wifiOnly: true),
         isFalse,
       );
       await native.cancel('a.bin');

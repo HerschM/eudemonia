@@ -70,7 +70,7 @@ Future<void> startManualSynthesis(BuildContext context) async {
   if (early == SynthesisRunResult.noModel) {
     _show(
       messenger,
-      'Choose a writing model first',
+      chooseWritingModelFirst,
       actionLabel: 'Choose',
       onAction: () => openModelSetup(navigator),
     );
@@ -92,7 +92,7 @@ Future<void> startManualSynthesis(BuildContext context) async {
       SynthesisRunResult.nothingToDo => 'Nothing to synthesize.',
       SynthesisRunResult.failed => 'Synthesis could not start.',
       SynthesisRunResult.completed || SynthesisRunResult.preempted => 'Synthesis finished.',
-      SynthesisRunResult.noModel => 'Choose a writing model first',
+      SynthesisRunResult.noModel => chooseWritingModelFirst,
     },
   );
 }

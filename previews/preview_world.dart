@@ -20,6 +20,7 @@ import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
 import 'package:eudaemonia/features/models/domain/model_availability.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
+import 'package:eudaemonia/features/notices/application/notice_log_store.dart';
 import 'package:eudaemonia/features/notes/audio_playback_controller.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/settings/android_backup_settings.dart';
@@ -191,6 +192,10 @@ class PreviewWorld {
       notesViewPrefsStoreProvider.overrideWithValue(PreviewNotesViewPrefsStore()),
       androidBackupStoreProvider.overrideWithValue(PreviewAndroidBackupStore()),
       recordingRetentionStoreProvider.overrideWithValue(PreviewRecordingRetentionStore()),
+      // The list of messages: a rewrite and a run that failed, in memory (never shared preferences).
+      noticeLogStoreProvider.overrideWithValue(
+        PreviewNoticeLogStore(data == null ? const [] : SynthesisPreviewData.messages(data)),
+      ),
       // The one-time switch of the Journal folder to its default style has nothing to do on the
       // mock folders and must not read shared preferences: the flag is in memory and already set.
       journalDefaultFlagStoreProvider.overrideWithValue(InMemoryJournalDefaultFlagStore(done: true)),

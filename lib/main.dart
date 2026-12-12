@@ -15,6 +15,7 @@ import 'features/home/presentation/first_run_gate.dart';
 import 'features/models/application/model_library_controller.dart';
 import 'features/notes/application/read_state_migration.dart';
 import 'features/notes/data/notes_repository.dart';
+import 'features/notices/application/notice_sources.dart';
 import 'features/settings/background_permission_service.dart';
 import 'features/settings/model_credits.dart';
 import 'features/synthesis/application/synthesis_failure_reset.dart';
@@ -94,6 +95,10 @@ void main() async {
 
   // Coming back from Android's notification settings changes what Settings shows (user report 2026-12-04).
   CaptureResumeScanner(onResumed: () async => container.invalidate(backgroundPermissionStatusProvider)).start();
+
+  // The list of messages (Round 8, decision 5) notes what goes wrong with no screen showing: an automatic
+  // run that fails while the app is in the background, a note that goes. Before any run can start.
+  container.read(noticeSourcesProvider);
 
   // Automatic synthesis (FR11.8): thoughts left from the previous session may already meet a trigger.
   // It starts after the one-time read-state migration, so a thought it synthesizes is never taken

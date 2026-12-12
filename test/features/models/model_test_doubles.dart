@@ -70,14 +70,14 @@ class FakeModelFilesChannel implements ModelFilesChannel {
   @override
   Future<bool> download({
     required String relativePath,
-    required String url,
+    required List<String> urls,
     required String sha256,
     required int sizeBytes,
     required String title,
     required bool wifiOnly,
   }) async {
     _requireInitialised();
-    downloads.add({'relativePath': relativePath, 'url': url, 'title': title, 'wifiOnly': wifiOnly});
+    downloads.add({'relativePath': relativePath, 'urls': urls, 'title': title, 'wifiOnly': wifiOnly});
     if (refuseDownloads) {
       setFile(relativePath, ModelFileState.failed, total: sizeBytes, reason: 'insufficient_space');
       return false;

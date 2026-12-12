@@ -67,7 +67,7 @@ void main() {
       expect(
         await channel.download(
           relativePath: file.relativePath,
-          url: file.url,
+          urls: file.urls,
           sha256: file.sha256,
           sizeBytes: file.sizeBytes,
           title: speech.displayName,
@@ -91,7 +91,7 @@ void main() {
       final channel = PreviewModelFilesChannel(totalRamMb: 7600);
       await channel.download(
         relativePath: file.relativePath,
-        url: file.url,
+        urls: file.urls,
         sha256: file.sha256,
         sizeBytes: file.sizeBytes,
         title: speech.displayName,

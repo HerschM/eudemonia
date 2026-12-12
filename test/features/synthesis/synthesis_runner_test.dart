@@ -13,7 +13,9 @@ import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dar
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_retry.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_run_history.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
@@ -302,6 +304,10 @@ void main() {
     AppLogger? logger,
     Future<List<FolderDefinition>> Function()? folders,
     void Function(String clusterId, String styleId, String? failure)? onRewriteFinished,
+    void Function(SynthesisProgress? progress)? onProgress,
+    Future<void> Function(SynthesisRunRecord record)? onRunRecorded,
+    bool Function()? isAppInForeground,
+    DateTime Function()? now,
   }) {
     final c = app();
     return SynthesisRunner(
@@ -319,6 +325,10 @@ void main() {
       logger: logger,
       onRunningChanged: runningChanges.add,
       onRewriteFinished: onRewriteFinished,
+      onProgress: onProgress,
+      onRunRecorded: onRunRecorded,
+      isAppInForeground: isAppInForeground,
+      now: now ?? DateTime.now,
     );
   }
 
@@ -3061,6 +3071,753 @@ void main() {
 
       expect(sessions().single.synthesizedContent, '- [ ] Call Marta.\n\nRing Sam.');
       expect(engine.prompts.where((p) => !isOrganise(p)), isEmpty);
+    });
+  });
+
+  // Round 8, decision 12 ("showing exact steps (Sorting 5 thoughts, Writing note 2 of 3) plus a rough range
+  // learned from the phone's own earlier runs"): the run publishes its step, and reports one record of
+  // every completed run that wrote a note, which is all the phone ever learns its speed from.
+  group('the step of a run and the record of a completed run (Round 8, decision 12)', () {
+    late List<SynthesisProgress?> seen;
+    late List<SynthesisRunRecord> recorded;
+    late DateTime clock;
+    final start = DateTime(2026, 12, 12, 9);
+    const model = 'qwen3-4b.gguf';
+
+    setUp(() {
+      seen = [];
+      recorded = [];
+      clock = start;
+    });
+
+    /// A runner that reports into [seen] (also marked in [log]) and [recorded], on a clock the tests move.
+    SynthesisRunner tracked({
+      void Function(SynthesisProgress? progress)? onProgress,
+      Future<void> Function(SynthesisRunRecord record)? onRunRecorded,
+      bool Function()? isAppInForeground,
+    }) =>
+        runner(
+          onProgress: onProgress ??
+              (p) {
+                log.add('progress:${p?.step.name}');
+                seen.add(p);
+              },
+          onRunRecorded: onRunRecorded ?? (r) async => recorded.add(r),
+          isAppInForeground: isAppInForeground ?? () => true,
+          now: () => clock,
+        );
+
+    SynthesisProgress step(SynthesisStep step, int words, {int thoughts = 0, int index = 0, int total = 0}) =>
+        SynthesisProgress(
+          step: step,
+          words: words,
+          modelFile: model,
+          startedAt: start,
+          thoughts: thoughts,
+          index: index,
+          total: total,
+        );
+
+    /// Ten seconds pass at every model turn.
+    void slowTurns() => engine.onPrompt = (_) => clock = clock.add(const Duration(seconds: 10));
+
+    group('the step', () {
+      test('is published for 3 new thoughts written into 2 notes: preparing, sorting, each note, then nothing', () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        await thought('Ship the capsule.', 10);
+        engine.onPrompt = (p) => log.add(isOrganise(p) ? 'turn:organise' : 'turn:write');
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 10),
+          step(SynthesisStep.sorting, 10, thoughts: 3),
+          step(SynthesisStep.writing, 10, index: 1, total: 2),
+          step(SynthesisStep.writing, 10, index: 2, total: 2),
+          null,
+        ]);
+        // Each step is published at its moment: preparing before the model loads, sorting before the
+        // organise turn, a note before its write turn, and nothing once the model is freed.
+        final events = log.where((e) => e.startsWith('progress:') || e.startsWith('turn:') || e.startsWith('llm-')).toList();
+        expect(events, [
+          'progress:preparing',
+          'llm-load:/models/qwen3-4b.gguf',
+          'progress:sorting',
+          'turn:organise',
+          'progress:writing',
+          'turn:write',
+          'progress:writing',
+          'turn:write',
+          'llm-dispose',
+          'progress:null',
+        ]);
+      });
+
+      test('is published for a run with only one flagged note: preparing, rewriting 1 of 1, then nothing', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x], reprocessing: true));
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 3),
+          step(SynthesisStep.rewriting, 3, index: 1, total: 1),
+          null,
+        ]);
+        expect(seen.whereType<SynthesisProgress>().where((p) => p.step == SynthesisStep.sorting), isEmpty,
+            reason: 'no thought waits, so nothing is sorted');
+      });
+
+      test('is published for a run with new thoughts and a flagged note, the words of both counted', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x], reprocessing: true));
+        await thought('Clean the home office.', 300);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 7),
+          step(SynthesisStep.sorting, 7, thoughts: 1),
+          step(SynthesisStep.writing, 7, index: 1, total: 1),
+          step(SynthesisStep.rewriting, 7, index: 1, total: 1),
+          null,
+        ]);
+      });
+
+      test('counts the corrected text of a thought (its transcript when there is none) and every thought of a flagged note',
+          () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x, y], reprocessing: true));
+        await notes.saveNote(Note(
+            rawText: 'uh  ship   it', correctedText: 'Ship it now please.', createdAt: _t0.add(const Duration(days: 1))));
+        await notes.saveNote(Note(rawText: 'one  two\nthree', createdAt: _t0.add(const Duration(days: 2))));
+
+        await tracked().run(manual: false);
+
+        expect(seen.first, step(SynthesisStep.preparing, 3 + 4 + 4 + 3));
+        expect(recorded.single.words, 14);
+        expect(recorded.single.thoughts, 4);
+      });
+
+      test('names each flagged note of a pass by its position; a note that is skipped still counts as one', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Empty.', [], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale.', [x], reprocessing: true));
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+        final order = [for (final s in sessions()) s.clusterId];
+        expect(order, hasLength(2));
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 3),
+          step(SynthesisStep.rewriting, 3, index: order.indexOf('s2') + 1, total: 2),
+          null,
+        ]);
+        expect(sessions().map((s) => s.clusterId), ['s2'], reason: 'the empty note was removed');
+      });
+
+      test('a rewrite the user stopped still counts as its position', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Book the venue.', 300, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale one.', [x], reprocessing: true));
+        await storeSession(session('s2', 'Work', 'Stale two.', [y], reprocessing: true));
+        final held = Completer<void>();
+        engine.responder = (p) {
+          if (!promptThoughts(p).contains('Plan the release.')) return defaultReply(p);
+          if (!held.isCompleted) held.complete();
+          return null; // holds until the generation is stopped
+        };
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+        final r = tracked();
+
+        final run = r.run(manual: false);
+        await held.future;
+        // As SessionActions.stopRewrite does: the flag is cleared, then the runner is told.
+        app().read(synthesisRepositoryProvider.notifier).clearReprocessing('s1');
+        await r.stopRewrite('s1');
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(seen, [
+          step(SynthesisStep.preparing, 6),
+          step(SynthesisStep.rewriting, 6, index: 1, total: 2),
+          step(SynthesisStep.rewriting, 6, index: 2, total: 2),
+          null,
+        ]);
+      });
+
+      test('a second pass over notes flagged during the run starts again at 1 of its own total', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        final z = await thought('Tell the team.', 20, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Old.', [x, y, z], reprocessing: true));
+        final r = tracked();
+        final gate = Completer<void>();
+        final firstWriteSent = Completer<void>();
+        engine.responder = (p) async {
+          if (!firstWriteSent.isCompleted) {
+            firstWriteSent.complete();
+            await gate.future;
+          }
+          return defaultReply(p);
+        };
+
+        final run = r.run(manual: false);
+        await firstWriteSent.future;
+        await ThoughtActions(
+          notes: notes,
+          sessions: app().read(synthesisRepositoryProvider.notifier),
+          startRewrite: () => r.run(manual: true),
+        ).delete(z);
+        gate.complete();
+
+        expect(await run, SynthesisRunResult.completed);
+        // The second pass reads the 7 words of the thoughts that are left, on top of the 10 of the first.
+        expect(seen, [
+          step(SynthesisStep.preparing, 10),
+          step(SynthesisStep.rewriting, 10, index: 1, total: 1),
+          step(SynthesisStep.rewriting, 17, index: 1, total: 1),
+          null,
+        ]);
+        expect(recorded.single.words, 17);
+      });
+
+      test('a thought that joins an existing note: the steps from writing on carry the words of the whole note', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Old note.', [x]));
+        await thought('Move it to Monday.', 10);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        // 4 words are new; the note is written whole from its 3 old and 4 new words.
+        expect(seen, [
+          step(SynthesisStep.preparing, 4),
+          step(SynthesisStep.sorting, 4, thoughts: 1),
+          step(SynthesisStep.writing, 7, index: 1, total: 1),
+          null,
+        ]);
+        expect(recorded.single.words, 7);
+        expect(recorded.single.thoughts, 1);
+      });
+
+      test('a session over the write limit that has a note reads only its new thoughts', () async {
+        activeProfile = const SynthesisModelProfile(
+          modelFileName: 'qwen3-4b.gguf',
+          chatFormat: ChatFormat.chatmlNoThink,
+          noteStyle: NoteStyle.structured,
+          organiseBatchSize: 5,
+          writeWordLimit: 10,
+          minOutputRatio: 0.4,
+          maxOutputRatio: 1.3,
+        );
+        final x = await thought('one two three four five six seven eight nine', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Old note.', [x]));
+        await thought('ten eleven twelve', 10);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 3),
+          step(SynthesisStep.sorting, 3, thoughts: 1),
+          step(SynthesisStep.writing, 3, index: 1, total: 1),
+          null,
+        ]);
+        expect(recorded.single.words, 3);
+      });
+
+      test('a flagged note that a thought joins is read once, in its write turn', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x], reprocessing: true));
+        await thought('Move it to Monday.', 10);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(seen, [
+          step(SynthesisStep.preparing, 7),
+          step(SynthesisStep.sorting, 7, thoughts: 1),
+          step(SynthesisStep.writing, 7, index: 1, total: 1),
+          null,
+        ]);
+        expect(recorded.single.words, 7);
+      });
+
+      test('a note flagged while the run works adds its words when the pass that rewrites it starts', () async {
+        final y1 = await thought('Call the bank today.', 0, state: ThoughtState.synthesized);
+        final y2 = await thought('Pay the invoice.', 5, state: ThoughtState.synthesized);
+        await storeSession(session('s2', 'Personal', 'Old note.', [y1, y2]));
+        await thought('Refactor the queue.', 300);
+        final r = tracked();
+        final gate = Completer<void>();
+        final writeSent = Completer<void>();
+        engine.responder = (p) async {
+          if (!isOrganise(p) && !writeSent.isCompleted) {
+            writeSent.complete();
+            await gate.future;
+          }
+          return defaultReply(p);
+        };
+
+        final run = r.run(manual: false);
+        await writeSent.future;
+        await ThoughtActions(
+          notes: notes,
+          sessions: app().read(synthesisRepositoryProvider.notifier),
+          startRewrite: () => r.run(manual: true),
+        ).delete(y2);
+        gate.complete();
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(seen, [
+          step(SynthesisStep.preparing, 3),
+          step(SynthesisStep.sorting, 3, thoughts: 1),
+          step(SynthesisStep.writing, 3, index: 1, total: 1),
+          // The 4 words of the thought that is left in the note flagged meanwhile.
+          step(SynthesisStep.rewriting, 7, index: 1, total: 1),
+          null,
+        ]);
+        expect(recorded.single.words, 7);
+        expect((recorded.single.thoughts, recorded.single.notes), (1, 2));
+      });
+
+      test('carries the model file the run resolved at its start, whatever is chosen meanwhile', () async {
+        await thought('Refactor the queue.', 0);
+        engine.onPrompt = (_) => activeProfile = SynthesisModelProfile.qwen3_1_7b;
+
+        await tracked().run(manual: false);
+
+        expect({for (final p in seen.whereType<SynthesisProgress>()) p.modelFile}, {'qwen3-4b.gguf'});
+        expect(recorded.single.modelFile, 'qwen3-4b.gguf');
+      });
+
+      test('a run that fails in the model load publishes preparing, then nothing', () async {
+        await thought('Refactor the queue.', 0);
+        engine.loadError = Exception('no memory');
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.failed);
+
+        expect(seen, [step(SynthesisStep.preparing, 3), null]);
+      });
+
+      test('a run that fails in a model turn ends with nothing', () async {
+        await thought('Refactor the queue.', 0);
+        engine.responder = (p) => throw Exception('the engine died');
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.failed);
+
+        expect(seen.first, step(SynthesisStep.preparing, 3));
+        expect(seen.last, isNull);
+        expect(seen.whereType<SynthesisProgress>().map((p) => p.step), [SynthesisStep.preparing, SynthesisStep.sorting]);
+      });
+
+      test('a run preempted during the model load publishes preparing, then nothing', () async {
+        await thought('Refactor the queue.', 0);
+        engine.loadGate = Completer<void>();
+
+        final run = tracked().run(manual: false);
+        await until(() => log.any((e) => e.startsWith('llm-load')));
+        final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+        engine.loadGate!.complete();
+
+        expect(await run, SynthesisRunResult.preempted);
+        await speech;
+        expect(seen, [step(SynthesisStep.preparing, 3), null]);
+      });
+
+      test('a run preempted between two notes ends with nothing, and never names the note it did not start', () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        final held = Completer<void>();
+        final release = Completer<void>();
+        var writes = 0;
+        engine.responder = (p) {
+          if (isOrganise(p)) return defaultReply(p);
+          if (++writes > 1) return defaultReply(p);
+          held.complete();
+          return release.future.then((_) => defaultReply(p));
+        };
+
+        final run = tracked().run(manual: false);
+        await held.future;
+        final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+        release.complete();
+
+        expect(await run, SynthesisRunResult.preempted);
+        await speech;
+        expect(seen, [
+          step(SynthesisStep.preparing, 7),
+          step(SynthesisStep.sorting, 7, thoughts: 2),
+          step(SynthesisStep.writing, 7, index: 1, total: 2),
+          null,
+        ]);
+      });
+
+      test('starts when the run takes the model slot, on the clock the runner was given', () async {
+        await thought('Refactor the queue.', 0);
+        clock = DateTime(2026, 12, 12, 17, 30, 5);
+
+        await tracked().run(manual: false);
+
+        expect(seen.first!.startedAt, DateTime(2026, 12, 12, 17, 30, 5));
+        expect(seen.whereType<SynthesisProgress>().map((p) => p.startedAt).toSet(), {DateTime(2026, 12, 12, 17, 30, 5)});
+      });
+
+      test('is never published by a run that does nothing, finds no model, or is refused', () async {
+        final r = tracked();
+        expect(await r.run(manual: false), SynthesisRunResult.nothingToDo);
+
+        await thought('Refactor the queue.', 0);
+        activeProfile = null;
+        expect(await r.run(manual: false), SynthesisRunResult.noModel);
+
+        activeProfile = _folderStructured;
+        captureActive = true;
+        expect(await r.run(manual: false), SynthesisRunResult.busy);
+
+        expect(seen, isEmpty);
+      });
+
+      test('a callback that throws changes nothing about the run, and every later step is still published', () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        await thought('Ship the capsule.', 10);
+        var calls = 0;
+        final logger = RecordingLogger();
+
+        final result = await runner(
+          logger: logger,
+          onProgress: (_) {
+            calls++;
+            throw StateError('a broken listener');
+          },
+        ).run(manual: false);
+
+        expect(result, SynthesisRunResult.completed);
+        expect(calls, 5, reason: 'preparing, sorting, two notes, nothing');
+        expect(sessions().map((s) => s.folder), ['Personal', 'Work']);
+        expect(sessions().firstWhere((s) => s.folder == 'Work').synthesizedContent, 'Refactor the queue. Ship the capsule.');
+        expect(engine.prompts, hasLength(3));
+        expect(runningChanges, [true, false]);
+        for (final n in await notes.getAllNotes()) {
+          expect(n.state, ThoughtState.synthesized);
+        }
+        expectModelReleased();
+      });
+
+      test('the provider holds the step and is null when no run works', () {
+        final c = ProviderContainer();
+        addTearDown(c.dispose);
+        expect(c.read(synthesisProgressProvider), isNull);
+
+        c.read(synthesisProgressProvider.notifier).set(step(SynthesisStep.sorting, 10, thoughts: 3));
+        expect(c.read(synthesisProgressProvider), step(SynthesisStep.sorting, 10, thoughts: 3));
+
+        c.read(synthesisProgressProvider.notifier).set(null);
+        expect(c.read(synthesisProgressProvider), isNull);
+      });
+
+      test('has value equality', () {
+        expect(step(SynthesisStep.writing, 10, index: 1, total: 2), step(SynthesisStep.writing, 10, index: 1, total: 2));
+        expect(step(SynthesisStep.writing, 10, index: 1, total: 2).hashCode,
+            step(SynthesisStep.writing, 10, index: 1, total: 2).hashCode);
+        expect(step(SynthesisStep.writing, 10, index: 1, total: 2), isNot(step(SynthesisStep.writing, 10, index: 2, total: 2)));
+        expect(step(SynthesisStep.writing, 10, index: 1, total: 2), isNot(step(SynthesisStep.rewriting, 10, index: 1, total: 2)));
+        expect(step(SynthesisStep.sorting, 10, thoughts: 3), isNot(step(SynthesisStep.sorting, 11, thoughts: 3)));
+        expect(
+          step(SynthesisStep.sorting, 10, thoughts: 3),
+          isNot(SynthesisProgress(
+            step: SynthesisStep.sorting,
+            words: 10,
+            modelFile: model,
+            startedAt: start.add(const Duration(seconds: 1)),
+            thoughts: 3,
+          )),
+        );
+        expect(
+          step(SynthesisStep.sorting, 10, thoughts: 3),
+          isNot(SynthesisProgress(
+            step: SynthesisStep.sorting,
+            words: 10,
+            modelFile: 'qwen3-1.7b.gguf',
+            startedAt: start,
+            thoughts: 3,
+          )),
+        );
+      });
+    });
+
+    group('the record of a run', () {
+      test('is reported for a completed run that wrote notes: its words, thoughts, notes, model, place and seconds',
+          () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        await thought('Ship the capsule.', 10);
+        slowTurns();
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(recorded, [
+          SynthesisRunRecord(
+            modelFile: model,
+            words: 10,
+            thoughts: 3,
+            notes: 2,
+            seconds: 30,
+            foreground: true,
+            at: start.add(const Duration(seconds: 30)),
+          ),
+        ]);
+      });
+
+      // Half speed in the background: a run that was in the foreground for a part of its time and in the
+      // background for the rest belongs to neither group, so it teaches the phone nothing.
+      test('says where the app was while the run worked: read at the start and at the end', () async {
+        await thought('Refactor the queue.', 0);
+        var asked = 0;
+
+        await tracked(isAppInForeground: () {
+          asked++;
+          return true;
+        }).run(manual: false);
+
+        expect(recorded.single.foreground, isTrue);
+        expect(asked, 2, reason: 'at the start and at the end');
+      });
+
+      test('is not reported by a run that began in the foreground and ended in the background', () async {
+        await thought('Refactor the queue.', 0);
+        var foreground = true;
+        engine.onPrompt = (_) => foreground = false; // the user leaves the app during the run
+
+        expect(await tracked(isAppInForeground: () => foreground).run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions(), hasLength(1));
+        expect(recorded, isEmpty);
+      });
+
+      test('is not reported by a run that began in the background and ended in the foreground', () async {
+        await thought('Refactor the queue.', 0);
+        var foreground = false;
+        engine.onPrompt = (_) => foreground = true; // the user opens the app during the run
+
+        expect(await tracked(isAppInForeground: () => foreground).run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions(), hasLength(1));
+        expect(recorded, isEmpty);
+      });
+
+      test('a run that left and came back to the same place is reported for it: only the two ends are read', () async {
+        await thought('Refactor the queue.', 0);
+        var foreground = true;
+        engine.onPrompt = (p) => foreground = isOrganise(p) ? false : true;
+
+        await tracked(isAppInForeground: () => foreground).run(manual: false);
+
+        expect(recorded.single.foreground, isTrue);
+      });
+
+      test('says background when the app was not in the foreground, and when that is not known', () async {
+        await thought('Refactor the queue.', 0);
+        await tracked(isAppInForeground: () => false).run(manual: false);
+        expect(recorded.single.foreground, isFalse);
+
+        recorded.clear();
+        await thought('Clean the home office.', 5);
+        await tracked(isAppInForeground: () => throw StateError('no binding')).run(manual: false);
+        expect(recorded.single.foreground, isFalse);
+        expect(recorded.single.notes, 1);
+
+        recorded.clear();
+        await thought('Ship the capsule.', 10);
+        await runner(onRunRecorded: (r) async => recorded.add(r), now: () => clock).run(manual: false);
+        expect(recorded.single.foreground, isFalse, reason: 'a runner not told says nothing it does not know');
+      });
+
+      test('counts a rewritten note as a note written: a run with only a flagged note', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x], reprocessing: true));
+        slowTurns();
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(recorded.single.words, 3);
+        expect(recorded.single.thoughts, 1);
+        expect(recorded.single.notes, 1);
+        expect(recorded.single.seconds, 10);
+      });
+
+      test('counts both the notes written from new thoughts and the notes rewritten', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Move it to Monday.', 10, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x, y], reprocessing: true));
+        await thought('Clean the home office.', 300);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        final record = recorded.single;
+        expect((record.words, record.thoughts, record.notes), (11, 3, 2));
+      });
+
+      test('a run that wrote one note and could not write another is a completed run with 1 note and all its words',
+          () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        engine.responder = (p) => !isOrganise(p) && p.contains('Refactor the queue.') ? '' : defaultReply(p);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        final record = recorded.single;
+        expect((record.words, record.thoughts, record.notes), (7, 2, 1));
+      });
+
+      test('is not reported by a run in which no write turn read a word: a note made in Original words', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Release**\n\nPlan the release.', [x], style: originalWordsStyleId));
+        await thought('Move it to Monday.', 10);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions().single.synthesizedContent, '**Release**\n\nPlan the release.\n\nMove it to Monday.');
+        expect(engine.prompts.where((p) => !isOrganise(p)), isEmpty);
+        expect(recorded, isEmpty, reason: 'its time is the sorting, not the words of a note: it would teach a false speed');
+      });
+
+      test('is not reported by a run that failed', () async {
+        await thought('Refactor the queue.', 0);
+        engine.loadError = Exception('no memory');
+        expect(await tracked().run(manual: false), SynthesisRunResult.failed);
+
+        engine.loadError = null;
+        engine.responder = (p) => throw Exception('the engine died');
+        expect(await tracked().run(manual: false), SynthesisRunResult.failed);
+
+        expect(recorded, isEmpty);
+      });
+
+      test('is not reported by a run that was preempted, not even after it wrote a note', () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        final held = Completer<void>();
+        final release = Completer<void>();
+        var writes = 0;
+        engine.responder = (p) {
+          if (isOrganise(p)) return defaultReply(p);
+          if (++writes > 1) return defaultReply(p);
+          held.complete();
+          return release.future.then((_) => defaultReply(p));
+        };
+
+        final run = tracked().run(manual: false);
+        await held.future;
+        final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+        release.complete();
+
+        expect(await run, SynthesisRunResult.preempted);
+        await speech;
+        expect(sessions(), hasLength(1), reason: 'a note was written before the stop');
+        expect(recorded, isEmpty);
+      });
+
+      test('is not reported by a run with nothing to do, no model, or one that is refused', () async {
+        final r = tracked();
+        expect(await r.run(manual: false), SynthesisRunResult.nothingToDo);
+
+        await thought('Refactor the queue.', 0);
+        activeProfile = null;
+        expect(await r.run(manual: false), SynthesisRunResult.noModel);
+
+        activeProfile = _folderStructured;
+        captureActive = true;
+        expect(await r.run(manual: false), SynthesisRunResult.busy);
+
+        expect(recorded, isEmpty);
+      });
+
+      test('is not reported by a completed run that wrote nothing: no valid reply to sort', () async {
+        await thought('Refactor the queue.', 0);
+        engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions(), isEmpty);
+        expect(recorded, isEmpty);
+      });
+
+      test('is not reported by a completed run that wrote nothing: no valid rewrite', () async {
+        final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', 'Stale.', [x], reprocessing: true));
+        engine.responder = (p) => '';
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions().single.synthesizedContent, 'Stale.');
+        expect(recorded, isEmpty);
+      });
+
+      test('a recorder that throws, synchronously or later, changes nothing about the run or its result', () async {
+        await thought('Refactor the queue.', 0);
+        await thought('Clean the home office.', 5);
+        final logger = RecordingLogger();
+
+        final result = await runner(
+          logger: logger,
+          onRunRecorded: (_) => throw StateError('the store is gone'),
+          isAppInForeground: () => true,
+          now: () => clock,
+        ).run(manual: false);
+
+        expect(result, SynthesisRunResult.completed);
+        expect(sessions(), hasLength(2));
+        expect(runningChanges, [true, false]);
+        expectModelReleased();
+
+        await thought('Ship the capsule.', 10);
+        final later = await runner(
+          logger: logger,
+          onRunRecorded: (_) async => throw StateError('the store failed while writing'),
+          isAppInForeground: () => true,
+          now: () => clock,
+        ).run(manual: false);
+
+        expect(later, SynthesisRunResult.completed);
+        expect(runningChanges, [true, false, true, false]);
+        expectModelReleased();
+      });
+
+      test('is not reported by a run whose clock was set back meanwhile: it measured nothing', () async {
+        await thought('Refactor the queue.', 0);
+        engine.onPrompt = (_) => clock = clock.subtract(const Duration(hours: 1));
+
+        expect(await tracked().run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions(), hasLength(1));
+        expect(recorded, isEmpty);
+      });
+
+      test('never holds up the end of the run, even when the store is stuck', () async {
+        await thought('Refactor the queue.', 0);
+        final stuck = Completer<void>();
+
+        expect(await tracked(onRunRecorded: (_) => stuck.future).run(manual: false), SynthesisRunResult.completed);
+
+        expect(runningChanges, [true, false]);
+        stuck.complete();
+      });
+
+      test('is reported once the model is freed and the screens are told the run is over', () async {
+        await thought('Refactor the queue.', 0);
+        bool? modelFreed;
+        bool? screensTold;
+
+        await tracked(onRunRecorded: (record) async {
+          modelFreed = !llm.isInitialized && arbiter.holder == null;
+          screensTold = runningChanges.last == false;
+        }).run(manual: false);
+
+        expect(modelFreed, isTrue);
+        expect(screensTold, isTrue);
+      });
     });
   });
 }

@@ -12,8 +12,11 @@ import 'package:eudaemonia/features/capture/capture_controller.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/synthesis/application/app_foreground.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_run_history.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
@@ -88,6 +91,25 @@ class SynthesisRunner {
   final CpuWakeLock? _wakeLock;
   final void Function(bool running)? _onRunningChanged;
 
+  /// Told which step the run is in (Round 8, decision 12): [SynthesisStep.preparing] once the
+  /// language model slot is held, [SynthesisStep.sorting] before the organise turns,
+  /// [SynthesisStep.writing] before each note written from new thoughts, [SynthesisStep.rewriting]
+  /// before each flagged note of a pass, and null when the run ends, whatever the result. Never
+  /// told anywhere else; a callback that throws is logged and ignored.
+  final void Function(SynthesisProgress? progress)? _onProgress;
+
+  /// Told once about a run that ended [SynthesisRunResult.completed] and wrote or rewrote at least
+  /// one note, after the model is freed (see [SynthesisRunRecord]): the only thing the phone learns
+  /// its own speed from. Not waited for, and a callback that throws or fails is logged and ignored.
+  final Future<void> Function(SynthesisRunRecord record)? _onRunRecorded;
+
+  /// Whether the app is in the foreground now; read once, when the run starts. Unknown (not given,
+  /// or throwing) counts as not in the foreground.
+  final bool Function()? _isAppInForeground;
+
+  /// The clock of [SynthesisProgress.startedAt] and of the seconds a [SynthesisRunRecord] holds.
+  final DateTime Function() _now;
+
   /// Told every time a session's note is written in its style (also when new thoughts join it)
   /// and every time a flagged session's rewrite fails, so a restyle can be confirmed or undone.
   final RewriteFinished? _onRewriteFinished;
@@ -125,6 +147,10 @@ class SynthesisRunner {
     this._logger,
     this._wakeLock,
     this._onRunningChanged,
+    this._onProgress,
+    this._onRunRecorded,
+    this._isAppInForeground,
+    this._now = DateTime.now,
     this._onRewriteFinished,
     this._onRunEnded,
     this.maxAutomaticAttempts = maxAutomaticSynthesisAttempts,
@@ -179,7 +205,20 @@ class SynthesisRunner {
 
     _onRunningChanged?.call(true);
     final watch = Stopwatch()..start();
+    final startedAt = _now();
+    final foreground = _readForeground();
     final flagged = [for (final s in _readSessions()) if (s.isReprocessing) s];
+    // Everything the run sets out to write: the thoughts waiting and those of the notes flagged now.
+    final plannedTexts = [
+      for (final n in candidates) synthesisThoughtText(n),
+      for (final s in flagged) for (final o in s.originNotes) o.cleanedText,
+    ];
+    final steps = _RunSteps(
+      publish: _publish,
+      modelFile: profile.modelFileName,
+      startedAt: startedAt,
+      words: plannedTexts.fold<int>(0, (sum, text) => sum + SynthesisEngine.wordCount(text)),
+    );
     _logger?.info('[Synthesis] Run started (${manual ? 'manual' : 'automatic'}): model ${profile.modelFileName}, '
         '${candidates.length} thought(s) waiting, ${flagged.length} session(s) to rewrite'
         '${flagged.isEmpty ? '' : ' (styles ${flagged.map((s) => '${s.sequenceNumber} ${s.appliedStyleId}').join(', ')})'}.');
@@ -188,10 +227,12 @@ class SynthesisRunner {
     // What each thought said when the run took it: a thought edited meanwhile was not judged.
     final startTexts = {for (final n in candidates) n.id: synthesisThoughtText(n)};
     var result = SynthesisRunResult.completed;
+    var notesWritten = 0;
     try {
+      steps.report(SynthesisStep.preparing);
       await _wakeLock?.hold(wakeLockWindow);
       await _countAttempts(candidates);
-      await _work(candidates, failedIds, profile, folders);
+      notesWritten = await _work(candidates, failedIds, profile, folders, steps);
     } catch (e, stack) {
       if (_preempted || e is LlmCancelledException) {
         _logger?.info('[Synthesis] Run preempted by capture; uncommitted work is redone next run.');
@@ -208,15 +249,63 @@ class SynthesisRunner {
       released.complete();
       await _settleThoughts(candidates, failedIds, startTexts, result);
       await _wakeLock?.release();
+      _publish(null);
       _onRunningChanged?.call(false);
     }
     _logger?.info('[Synthesis] Run ended: ${result.name} after ${watch.elapsed.inSeconds}s; '
         '${failedIds.length} thought(s) not synthesized.');
+    // A run in which no write turn read a word (every note made without the model) has a time that is
+    // the sorting, not the words of a note: recorded, it would teach the phone a speed that is false.
+    if (result == SynthesisRunResult.completed && notesWritten > 0 && steps.wordsRead > 0) {
+      final endedAt = _now();
+      final seconds = (endedAt.difference(startedAt).inMilliseconds / 1000).round();
+      // A clock set back during the run measured nothing, and a run that began in the foreground and ended
+      // in the background (or the other way round) ran partly at full speed and partly at about half:
+      // it belongs to neither group of runs, so it teaches nothing; a wrong figure would only skew the range.
+      if (seconds >= 0 && _readForeground() == foreground) {
+        // Not waited for: a store that is slow or stuck must never hold up the end of the run.
+        unawaited(_record(SynthesisRunRecord(
+          modelFile: profile.modelFileName,
+          words: steps.wordsRead,
+          thoughts: candidates.length + flagged.fold<int>(0, (sum, s) => sum + s.originNotes.length),
+          notes: notesWritten,
+          seconds: seconds,
+          foreground: foreground,
+          at: endedAt,
+        )));
+      }
+    }
     return result;
   }
 
   void _checkPreempted() {
     if (_preempted) throw const LlmCancelledException();
+  }
+
+  /// Tells [_onProgress] where the run is. A listener that throws never breaks the run.
+  void _publish(SynthesisProgress? progress) {
+    try {
+      _onProgress?.call(progress);
+    } catch (e, stack) {
+      _logger?.error('[Synthesis] A progress listener failed', error: e, stackTrace: stack);
+    }
+  }
+
+  /// Hands [record] to [_onRunRecorded]. What it does or fails to do never changes the run's result.
+  Future<void> _record(SynthesisRunRecord record) async {
+    try {
+      await _onRunRecorded?.call(record);
+    } catch (e, stack) {
+      _logger?.error('[Synthesis] Could not record the run for the time estimate', error: e, stackTrace: stack);
+    }
+  }
+
+  bool _readForeground() {
+    try {
+      return _isAppInForeground?.call() ?? false;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// The user stopped the rewrite of [clusterId] (`SessionActions.stopRewrite` has already cleared
@@ -230,11 +319,14 @@ class SynthesisRunner {
     await _llm.cancelActiveGeneration();
   }
 
-  Future<void> _work(
+  /// Does the run's work and returns how many notes it wrote or rewrote. [steps] tells the run's
+  /// progress to [_onProgress] at the start of each step and counts the words its write turns read.
+  Future<int> _work(
     List<Note> candidates,
     Set<int> failedIds,
     SynthesisModelProfile profile,
     List<FolderDefinition> folders,
+    _RunSteps steps,
   ) async {
     final dir = await _modelsDir();
     if (dir == null) throw Exception('Could not resolve models directory path.');
@@ -283,12 +375,26 @@ class SynthesisRunner {
     // delete or edit a thought, or choose another style, while a note is being written; such a
     // note is not committed as final.
     final writtenFrom = <String, String>{};
+    var notesWritten = 0;
+    // The sessions whose words are already in the figure the steps publish: each is added once, when its
+    // first write turn is known, and again only by a further pass that reads it again.
+    final counted = <String>{};
+    // The words of the notes flagged for rewrite now that no earlier count holds, added to [steps].
+    void countFlagged() {
+      for (final s in _readSessions()) {
+        if (s.isReprocessing && !s.isHandEdited && counted.add(s.clusterId)) {
+          steps.words += engine.wordsReadByWrite(_rewritePlan(s));
+        }
+      }
+    }
+
     if (candidates.isNotEmpty) {
       final now = DateTime.now();
       final thoughts = [
         for (final n in candidates) SynthesisThought(id: n.id, text: synthesisThoughtText(n), time: n.createdAt ?? now),
       ];
       final organisedFrom = {for (final s in _readSessions()) s.clusterId: _thoughtKey(s)};
+      steps.report(SynthesisStep.sorting, thoughts: candidates.length);
       final outcome = await engine.organise(thoughts, [
         for (final s in _readSessions())
           ExistingSession(
@@ -300,11 +406,17 @@ class SynthesisRunner {
           ),
       ]);
       failedIds.addAll(outcome.failedThoughtIds);
+      // The notes to write are known: what their turns read replaces the figure of the start of the run.
+      steps.words = outcome.plans.fold<int>(0, (n, plan) => n + engine.wordsReadByWrite(plan));
+      counted.addAll([for (final plan in outcome.plans) if (plan.existingSessionId != null) plan.existingSessionId!]);
+      countFlagged();
       _logger?.info('[Synthesis] Organised into ${outcome.plans.length} session(s)'
           '${outcome.failedThoughtIds.isEmpty ? '' : '; no valid folder reply for thought ids ${outcome.failedThoughtIds}'}.');
 
-      for (final plan in outcome.plans) {
+      for (final (position, plan) in outcome.plans.indexed) {
         _checkPreempted();
+        steps.report(SynthesisStep.writing, index: position + 1, total: outcome.plans.length);
+        steps.wordsRead += engine.wordsReadByWrite(plan);
         // Committed below even when a recording asked for the speech model meanwhile.
         final note = await _writeTurn(engine, plan);
         if (note == null) {
@@ -360,6 +472,7 @@ class SynthesisRunner {
         } else {
           writtenFrom[sessionId] = _writtenKey(plan.styleId, _sessionById(sessionId)!);
         }
+        notesWritten++;
         _onRewriteFinished?.call(sessionId, plan.styleId, null);
         for (final n in added) {
           n.state = ThoughtState.synthesized;
@@ -370,9 +483,16 @@ class SynthesisRunner {
       }
     }
 
+    // Without new thoughts there are no plans: the words are those of the flagged notes alone.
+    if (candidates.isEmpty) {
+      steps.words = 0;
+      countFlagged();
+    }
+
     // Flagged sessions are rewritten from their thoughts in their style, also those flagged while
     // this run was working. Every pass only takes sessions whose thoughts or style changed since
     // they were last written, so the loop ends once the user stops changing them.
+    var pass = 0;
     while (true) {
       _clearHandEditedFlags();
       final due = [
@@ -380,7 +500,13 @@ class SynthesisRunner {
           if (s.isReprocessing && writtenFrom[s.clusterId] != _writtenKey(s.appliedStyleId, s)) s,
       ];
       if (due.isEmpty) break;
+      pass++;
       for (final s in due) {
+        // A note flagged since the notes to write were known is read for the first time now; in a
+        // further pass every note is read again.
+        if (counted.add(s.clusterId) || pass > 1) steps.words += engine.wordsReadByWrite(_rewritePlan(s));
+      }
+      for (final (position, s) in due.indexed) {
         final key = writtenFrom[s.clusterId] = _writtenKey(s.appliedStyleId, s);
         if (s.originNotes.isEmpty) {
           _sessions.removeEmptySession(s.clusterId);
@@ -389,16 +515,10 @@ class SynthesisRunner {
         _checkPreempted();
         // Stopped by the user since this pass began: there is nothing to write.
         if (!(_sessionById(s.clusterId)?.isReprocessing ?? false)) continue;
-        final all = _thoughtsOf(s);
-        final plan = SessionPlan(
-          existingSessionId: s.clusterId,
-          folder: s.folder,
-          currentNote: null,
-          thoughts: all,
-          newThoughts: all,
-          styleId: s.appliedStyleId,
-        );
+        final plan = _rewritePlan(s);
         _logger?.info('[Synthesis] Rewriting session ${s.sequenceNumber} in the ${s.appliedStyleId} style.');
+        steps.report(SynthesisStep.rewriting, index: position + 1, total: due.length);
+        steps.wordsRead += engine.wordsReadByWrite(plan);
         final turn = await _rewriteTurn(engine, plan, s.clusterId);
         if (turn.stopped) {
           // No fallback text (FR5.5): the note stays as it was. Written again only when flagged again.
@@ -415,6 +535,7 @@ class SynthesisRunner {
           // Write again): a ticked task whose text no longer appears must not come back.
           _sessions.updateSession(s.clusterId,
               note: note, ticks: _tickCarry(s.appliedStyleId, newThoughtsJoined: false));
+          notesWritten++;
           _onRewriteFinished?.call(s.clusterId, s.appliedStyleId, null);
         } else {
           // No fallback text: the note stays as it was, and the session is not retried forever.
@@ -425,6 +546,20 @@ class SynthesisRunner {
         }
       }
     }
+    return notesWritten;
+  }
+
+  /// The plan that writes flagged session [s] again from all its thoughts, in its style.
+  SessionPlan _rewritePlan(SynthesisCluster s) {
+    final all = _thoughtsOf(s);
+    return SessionPlan(
+      existingSessionId: s.clusterId,
+      folder: s.folder,
+      currentNote: null,
+      thoughts: all,
+      newThoughts: all,
+      styleId: s.appliedStyleId,
+    );
   }
 
   /// One write or rewrite turn. A preemption that arrives during it waits for it (see [_preempt]).
@@ -609,6 +744,35 @@ class SynthesisRunner {
   }
 }
 
+/// What one run tells about itself: the step it is in, published to the run's owner, and the words its
+/// write turns read.
+class _RunSteps {
+  final void Function(SynthesisProgress progress) _publish;
+  final String _modelFile;
+  final DateTime _startedAt;
+
+  /// The words published with every step (`SynthesisProgress.words`): the figure of the start of the run
+  /// (the thoughts waiting and those of the notes flagged), until the notes to write are known, then the
+  /// words the turns will read.
+  int words;
+
+  /// The words of the write and rewrite turns started so far: what a `SynthesisRunRecord` holds. A turn
+  /// that is rejected still cost its time, so it counts; a note made without the model reads nothing.
+  int wordsRead = 0;
+
+  _RunSteps({required this._publish, required this._modelFile, required this._startedAt, required this.words});
+
+  void report(SynthesisStep step, {int thoughts = 0, int index = 0, int total = 0}) => _publish(SynthesisProgress(
+        step: step,
+        words: words,
+        modelFile: _modelFile,
+        startedAt: _startedAt,
+        thoughts: thoughts,
+        index: index,
+        total: total,
+      ));
+}
+
 /// Thrown inside a rewrite turn the user stopped; caught by `_rewriteTurn`, never leaves the run.
 class _RewriteStopped implements Exception {
   const _RewriteStopped();
@@ -655,6 +819,9 @@ final Provider<SynthesisRunner> synthesisRunnerProvider = Provider<SynthesisRunn
     logger: ref.watch(appLoggerProvider),
     wakeLock: ref.watch(synthesisWakeLockProvider),
     onRunningChanged: (running) => ref.read(synthesisRunningProvider.notifier).setRunning(running),
+    onProgress: (progress) => ref.read(synthesisProgressProvider.notifier).set(progress),
+    onRunRecorded: (record) => ref.read(synthesisRunHistoryProvider.notifier).record(record),
+    isAppInForeground: () => ref.read(appForegroundProvider),
     // Read when a rewrite ends, so the runner does not build the actions up front.
     onRewriteFinished: (id, style, failure) => ref.read(sessionActionsProvider).rewriteFinished(id, style, failure),
     onRunEnded: (result) => ref.read(synthesisRunEndProvider.notifier).ended(result),

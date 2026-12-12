@@ -1,5 +1,6 @@
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
+import 'package:eudaemonia/features/notices/domain/app_notice.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
@@ -116,6 +117,25 @@ class SynthesisPreviewData {
     _NoteSpec('n08', 1, 4, 9, 'Journal', '**Gratitude**\n\nThankful for the quiet morning and good coffee.',
         ['Thankful for the quiet morning and good coffee.']),
   ];
+
+  /// The stored messages the preview starts with (Round 8, decision 5), beside the three it derives
+  /// from [data] (the thought Synthesis could not write, the recording that could not be
+  /// transcribed, the notes not read yet): a rewrite of a Journal note that was refused, and a run
+  /// that failed. Both a while ago, and neither seen.
+  static List<AppNotice> messages(PreviewDataSet data) {
+    final journal = data.notes.firstWhere((n) => n.folder == 'Journal');
+    return [
+      AppNotice.rewriteFailed(
+        clusterId: journal.clusterId,
+        label: journal.sequenceNumber,
+        styleId: 'journal',
+        styleLabel: noteStyleLabel('journal'),
+        rewrite: RewriteFailureKind.styleChange,
+        time: DateTime.now().subtract(const Duration(minutes: 25)),
+      ),
+      AppNotice.runFailed(time: DateTime.now().subtract(const Duration(minutes: 40))),
+    ];
+  }
 
   /// A fresh copy of the data set. Stored thoughts are mutable, so every preview world builds its own.
   static PreviewDataSet build() {

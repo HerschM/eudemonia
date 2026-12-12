@@ -36,7 +36,7 @@ class ModelFilesChannelCodecTest {
         val request = ModelFilesChannelCodec.decodeDownload(
             mapOf(
                 "relativePath" to "qwen3-4b.gguf",
-                "url" to "https://example.org/q.gguf",
+                "urls" to listOf("https://example.org/q.gguf"),
                 "sha256" to "ab".repeat(32),
                 "sizeBytes" to 2_500_000_000L,
                 "title" to "Language model",
@@ -46,10 +46,60 @@ class ModelFilesChannelCodecTest {
 
         assertEquals(
             ModelDownloadRequest(
-                "qwen3-4b.gguf", "https://example.org/q.gguf", "ab".repeat(32), 2_500_000_000L, "Language model", false
+                "qwen3-4b.gguf",
+                listOf("https://example.org/q.gguf"),
+                "ab".repeat(32),
+                2_500_000_000L,
+                "Language model",
+                false
             ),
             request
         )
+    }
+
+    private fun downloadArguments(urls: Any?) = mapOf(
+        "relativePath" to "qwen3-4b.gguf",
+        "urls" to urls,
+        "sha256" to "ab".repeat(32),
+        "sizeBytes" to 2_500_000_000L,
+        "title" to "Language model",
+        "wifiOnly" to false
+    )
+
+    @Test
+    fun decodesTheAddressesInTheOrderTheyAreTried() {
+        val request = ModelFilesChannelCodec.decodeDownload(
+            downloadArguments(listOf("https://first.example/q.gguf", "https://second.example/q.gguf?x=1"))
+        )
+
+        assertEquals(listOf("https://first.example/q.gguf", "https://second.example/q.gguf?x=1"), request.urls)
+    }
+
+    @Test
+    fun badAddressListsAreRejected() {
+        val bad = listOf(
+            "no list at all" to null,
+            "a string instead of a list" to "https://example.org/q.gguf",
+            "an empty list" to emptyList<String>(),
+            "a blank entry" to listOf("https://example.org/q.gguf", " "),
+            "an empty entry" to listOf(""),
+            "a plain http entry" to listOf("http://example.org/q.gguf"),
+            "a non-http scheme" to listOf("ftp://example.org/q.gguf", "https://example.org/q.gguf"),
+            "an entry that is not a string" to listOf("https://example.org/q.gguf", 5),
+            "a null entry" to listOf("https://example.org/q.gguf", null)
+        )
+        for ((label, urls) in bad) {
+            assertThrows(label, IllegalArgumentException::class.java) {
+                ModelFilesChannelCodec.decodeDownload(downloadArguments(urls))
+            }
+        }
+    }
+
+    @Test
+    fun theOldSingleUrlKeyIsNotAccepted() {
+        val old = downloadArguments(null) - "urls" + ("url" to "https://example.org/q.gguf")
+
+        assertThrows(IllegalArgumentException::class.java) { ModelFilesChannelCodec.decodeDownload(old) }
     }
 
     @Test

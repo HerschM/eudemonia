@@ -438,7 +438,7 @@ class PreviewModelFilesChannel implements ModelFilesChannel {
   @override
   Future<bool> download({
     required String relativePath,
-    required String url,
+    required List<String> urls,
     required String sha256,
     required int sizeBytes,
     required String title,

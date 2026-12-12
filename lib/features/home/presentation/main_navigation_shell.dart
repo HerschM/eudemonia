@@ -14,6 +14,7 @@ import 'package:eudaemonia/features/capture/capture_controller.dart';
 import 'package:eudaemonia/features/capture/capture_status_request.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_screen.dart';
+import 'package:eudaemonia/features/synthesis/synthesis_triage_request.dart';
 import 'package:eudaemonia/features/home/presentation/edit_commit_frame.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/home/presentation/shell_top_bar.dart';
@@ -126,6 +127,10 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
     // A status asked for (the View of a finished run's message, Round 8, decision 2): show Capture.
     ref.listen(captureStatusRequestProvider, (previous, status) {
       if (status != null) _tabController.animateTo(ShellTab.capture.index);
+    });
+    // A triage choice asked for (the View of the message about unread notes, Round 8, decision 5): show Synthesis.
+    ref.listen(synthesisTriageRequestProvider, (previous, triage) {
+      if (triage != null) _tabController.animateTo(ShellTab.synthesis.index);
     });
     if (!_startTabDecided) return const Scaffold(backgroundColor: AppColors.background);
     final pendingQueueCount = ref.watch(pipelineStatusProvider.select((s) => s.transcribing));

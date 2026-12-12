@@ -9,7 +9,11 @@ enum ModelKind { speech, language }
 class ModelFileSpec {
   /// Path below the app's external files directory, where the app loads the file from.
   final String relativePath;
-  final String url;
+
+  /// Where the file can be fetched from, as `https://` addresses, never empty. The first is tried
+  /// first; when it fails because of the source (the address no longer answers or serves a wrong
+  /// copy), native tries the next one (Round 8, decision 16). Every file has one address today.
+  final List<String> urls;
 
   /// Lower-case hex SHA-256 of the complete file.
   final String sha256;
@@ -17,7 +21,7 @@ class ModelFileSpec {
 
   const ModelFileSpec({
     required this.relativePath,
-    required this.url,
+    required this.urls,
     required this.sha256,
     required this.sizeBytes,
   });
@@ -85,25 +89,25 @@ class ModelCatalogue {
     files: [
       ModelFileSpec(
         relativePath: 'parakeet-v2/encoder.int8.onnx',
-        url: '$_parakeetV2Base/encoder.int8.onnx',
+        urls: ['$_parakeetV2Base/encoder.int8.onnx'],
         sha256: '92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b',
         sizeBytes: 652282309,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/decoder.int8.onnx',
-        url: '$_parakeetV2Base/decoder.int8.onnx',
+        urls: ['$_parakeetV2Base/decoder.int8.onnx'],
         sha256: '4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41',
         sizeBytes: 7257753,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/joiner.int8.onnx',
-        url: '$_parakeetV2Base/joiner.int8.onnx',
+        urls: ['$_parakeetV2Base/joiner.int8.onnx'],
         sha256: '77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428',
         sizeBytes: 1739080,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/tokens.txt',
-        url: '$_parakeetV2Base/tokens.txt',
+        urls: ['$_parakeetV2Base/tokens.txt'],
         sha256: 'ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d',
         sizeBytes: 9384,
       ),
@@ -124,8 +128,10 @@ class ModelCatalogue {
     files: [
       ModelFileSpec(
         relativePath: 'qwen3-4b.gguf',
-        url: 'https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/'
-            '22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf',
+        urls: [
+          'https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/'
+              '22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf',
+        ],
         sha256: 'f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a',
         sizeBytes: 2497281312,
       ),
@@ -145,8 +151,10 @@ class ModelCatalogue {
     files: [
       ModelFileSpec(
         relativePath: 'qwen3-1.7b.gguf',
-        url: 'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/'
-            'd7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf',
+        urls: [
+          'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/'
+              'd7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf',
+        ],
         sha256: 'b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897',
         sizeBytes: 1107409472,
       ),

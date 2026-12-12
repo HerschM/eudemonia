@@ -23,6 +23,7 @@ import 'package:eudaemonia/features/synthesis/presentation/style_rewriter_sheet.
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_view.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/synthesis/synthesis_triage_request.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/widgets/confirm_delete_dialog.dart';
 
@@ -83,6 +84,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     // session number, a restyle that failed while another tab was in front).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      _handleTriageRequest(ref.read(synthesisTriageRequestProvider));
       _handleFocusRequest(ref.read(synthesisFocusRequestProvider));
       _showRestyleNotice(ref.read(restyleNoticeProvider));
     });
@@ -106,10 +108,44 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     );
   }
 
+  /// True when a note can be written in [styleId]. Without a chosen writing model a rewrite can never
+  /// run, so the style is refused here, as Synthesize Now is, instead of flagging the note for a
+  /// rewrite that nothing will do (Round 8, decision 5). Original words needs no model.
+  bool _canWriteIn(String styleId) {
+    if (styleId == originalWordsStyleId || ref.read(activeSynthesisProfileProvider) != null) return true;
+    final navigator = Navigator.of(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: AppColors.surfaceElevated,
+        duration: const Duration(seconds: 4),
+        content: const Text(chooseWritingModelFirst, style: TextStyle(color: AppColors.textPrimary)),
+        action: SnackBarAction(
+          label: 'Choose',
+          textColor: AppColors.accentAction,
+          onPressed: () => openModelSetup(navigator),
+        ),
+      ),
+    );
+    return false;
+  }
+
   void _showRestyleNotice(RestyleNotice? notice) {
     if (notice == null) return;
     ref.read(restyleNoticeProvider.notifier).clear();
     _showMessage(notice.message);
+  }
+
+  /// Lists the notes under the triage choice asked for (Round 8, decision 5: the `View` of the message
+  /// about the notes not read yet), in every folder. The request is consumed.
+  void _handleTriageRequest(SynthesisTriage? triage) {
+    if (triage == null) return;
+    ref.read(synthesisTriageRequestProvider.notifier).clear();
+    setState(() {
+      _folder = null;
+      _panelOpen = false;
+      _kept.clear();
+      _triage = triage;
+    });
   }
 
   /// Brings the session [clusterId] into view: it is looked for among all notes, the triage
@@ -202,10 +238,12 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       onWriteAgain: note.isHandEdited || note.isOriginalWords
           ? null
           : () {
+              if (!_canWriteIn(note.appliedStyleId)) return;
               unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, note.appliedStyleId));
               _showMessage('Writing ${note.sequenceNumber} again as "${noteStyleLabel(note.appliedStyleId)}"...');
             },
       onSelectPreset: (preset) {
+        if (!_canWriteIn(preset.id)) return;
         unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, preset.id));
         _showMessage('Applying style "${preset.name}" to ${note.sequenceNumber}...');
       },
@@ -292,6 +330,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   Widget build(BuildContext context) {
     super.build(context);
     ref.listen(synthesisFocusRequestProvider, (_, clusterId) => _handleFocusRequest(clusterId));
+    ref.listen(synthesisTriageRequestProvider, (_, triage) => _handleTriageRequest(triage));
     ref.listen(restyleNoticeProvider, (_, notice) => _showRestyleNotice(notice));
     final notes = ref.watch(synthesisRepositoryProvider);
     final folders = ref.watch(foldersProvider);

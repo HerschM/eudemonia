@@ -196,6 +196,9 @@ class SynthesisEngine {
 
   static int _words(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
 
+  /// The words of [text] as the engine counts them: runs of characters between white space.
+  static int wordCount(String text) => _words(text);
+
   /// The fixed start of every prompt this engine can send: for each instruction text of its
   /// profile, folders and note styles, what a prompt begins with before the thoughts (see
   /// [chatPromptStart]). The engine's owner declares them to the language model service, which
@@ -325,6 +328,23 @@ class SynthesisEngine {
   }
 
   // ---- write ----
+
+  /// The words the model reads when [plan] is written (see [write]), added over its turns: the
+  /// thoughts of the whole session when the note is written whole (also those already in it), and
+  /// only the new thoughts when the engine writes only those (a session over the write limit that has
+  /// a current note, or a note edited by hand). 0 when no model call is made: a style that needs no
+  /// model, or a session refused before any call (see [unwritableReason]). Pure; it must follow the
+  /// rule of [write], which `synthesis_write_words_test.dart` checks against what `write` sends.
+  int wordsReadByWrite(SessionPlan plan) {
+    int wordsOf(List<SynthesisThought> thoughts) => thoughts.fold<int>(0, (n, t) => n + _words(t.text));
+    if (plan.styleId == originalWordsStyleId) return 0;
+    if (plan.styleId == manualStyleId) return wordsOf(plan.newThoughts);
+    if (unwritableReason(plan) != null) return 0;
+    final total = wordsOf(plan.thoughts);
+    final note = plan.currentNote;
+    if (total > profile.writeWordLimit && note != null && note.trim().isNotEmpty) return wordsOf(plan.newThoughts);
+    return total;
+  }
 
   /// Why [plan] cannot be written in its style at all, before any model call; null when it can.
   /// A short summary is never written in pieces, so a session over one write turn cannot have one.

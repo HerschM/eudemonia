@@ -8,7 +8,21 @@ void main() {
       final pinned = RegExp(r'^https://huggingface\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/[^/]+$');
       for (final model in ModelCatalogue.all) {
         for (final file in model.files) {
-          expect(pinned.hasMatch(file.url), isTrue, reason: file.url);
+          for (final url in file.urls) {
+            expect(pinned.hasMatch(url), isTrue, reason: url);
+          }
+        }
+      }
+    });
+
+    test('every file has at least one address, every address is https and none repeats within a file', () {
+      for (final model in ModelCatalogue.all) {
+        for (final file in model.files) {
+          expect(file.urls, isNotEmpty, reason: file.relativePath);
+          for (final url in file.urls) {
+            expect(url.startsWith('https://'), isTrue, reason: '${file.relativePath}: $url');
+          }
+          expect(file.urls.toSet().length, file.urls.length, reason: '${file.relativePath} repeats an address');
         }
       }
     });
@@ -67,11 +81,11 @@ void main() {
     test('v2 is pinned to one commit of its repository and carries the verified hashes', () {
       const repo = 'https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/'
           '84b478d541cdbf0c296a7ab5f1e20a6f8f998114';
-      expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.url}, {
-        'parakeet-v2/encoder.int8.onnx': '$repo/encoder.int8.onnx',
-        'parakeet-v2/decoder.int8.onnx': '$repo/decoder.int8.onnx',
-        'parakeet-v2/joiner.int8.onnx': '$repo/joiner.int8.onnx',
-        'parakeet-v2/tokens.txt': '$repo/tokens.txt',
+      expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.urls}, {
+        'parakeet-v2/encoder.int8.onnx': ['$repo/encoder.int8.onnx'],
+        'parakeet-v2/decoder.int8.onnx': ['$repo/decoder.int8.onnx'],
+        'parakeet-v2/joiner.int8.onnx': ['$repo/joiner.int8.onnx'],
+        'parakeet-v2/tokens.txt': ['$repo/tokens.txt'],
       });
       expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.sha256}, {
         'parakeet-v2/encoder.int8.onnx': '92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b',

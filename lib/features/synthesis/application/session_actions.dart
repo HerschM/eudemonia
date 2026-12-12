@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/notices/application/notice_log.dart';
+import 'package:eudaemonia/features/notices/domain/app_notice.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
@@ -48,6 +50,10 @@ enum NoteTextEdit {
 ///
 /// The previous style is remembered only in memory, so nothing new is persisted: after a restart
 /// a pending restyle that fails falls back to organised.
+///
+/// Every rewrite that ends with the note unchanged is also told to the list of messages
+/// ([rewriteFailed], Round 8, decision 5), also when it has no [RestyleNotice]; a note written, or
+/// replaced by the user's own text, takes its message away ([rewritten]).
 class SessionActions {
   final SynthesisRepository _sessions;
 
@@ -62,6 +68,13 @@ class SessionActions {
   /// Tells the runner that the rewrite of a session was stopped (`SynthesisRunner.stopRewrite`).
   final Future<void> Function(String clusterId) _stopRun;
 
+  /// A rewrite ended with the note unchanged: the message for the list of messages.
+  final void Function(AppNotice failure) _rewriteFailed;
+
+  /// The note of this session was written or replaced by the user's text: no message about it is true.
+  final void Function(String clusterId) _rewritten;
+  final DateTime Function() _now;
+
   /// Restyles not yet written: the style the note is still written in and the one asked for.
   final Map<String, ({String previous, String requested})> _pending = {};
 
@@ -74,11 +87,18 @@ class SessionActions {
     required this._notify,
     this._folders = _defaultFolderList,
     this._stopRun = _noRun,
+    this._rewriteFailed = _ignoreFailure,
+    this._rewritten = _ignoreWritten,
+    this._now = DateTime.now,
   });
 
   static Future<List<FolderDefinition>> _defaultFolderList() async => defaultFolders;
 
   static Future<void> _noRun(String clusterId) async {}
+
+  static void _ignoreFailure(AppNotice failure) {}
+
+  static void _ignoreWritten(String clusterId) {}
 
   /// Flags the session to be rewritten in [styleId] and starts a run without waiting for it; the
   /// style already applied writes it again from its thoughts. A note edited by hand is
@@ -131,6 +151,7 @@ class SessionActions {
     // A restyle not yet written is dropped: the user's text replaces it.
     _pending.remove(clusterId);
     _sessions.setHandEditedNote(clusterId, kept);
+    _rewritten(clusterId);
     return NoteTextEdit.saved;
   }
 
@@ -155,6 +176,7 @@ class SessionActions {
     if (!(_sessions.sessionById(clusterId)?.isReprocessing ?? false)) {
       // Written at once without the model (Original words): there is nothing to wait for.
       _pending.remove(clusterId);
+      _rewritten(clusterId);
       if (wasFlagged) unawaited(_stopRun(clusterId));
       return;
     }
@@ -175,15 +197,36 @@ class SessionActions {
   }
 
   /// Called by the runner (see [RewriteFinished]). A failed restyle puts the previous style back
-  /// and publishes a notice; the runner has already kept the note and cleared the flag.
+  /// and publishes a notice; the runner has already kept the note and cleared the flag. Whatever
+  /// the notice, a rewrite that failed is a message in the list of messages, and one that was
+  /// written takes the message about its note away.
   void rewriteFinished(String clusterId, String styleId, String? failure) {
     final pending = _pending[clusterId];
     if (failure == null) {
       _written[clusterId] = styleId;
       if (pending?.requested == styleId) _pending.remove(clusterId);
+      _rewritten(clusterId);
       return;
     }
-    if (!_restorePrevious(clusterId, styleId)) return;
+    // A style the user chose is told as such; a note written again in the style it had is not.
+    final styleChange = pending != null && pending.requested == styleId && pending.previous != styleId;
+    final restored = _restorePrevious(clusterId, styleId);
+    final session = _sessions.sessionById(clusterId);
+    if (session != null) {
+      _rewriteFailed(AppNotice.rewriteFailed(
+        clusterId: clusterId,
+        label: session.sequenceNumber,
+        styleId: styleId,
+        styleLabel: noteStyleLabel(styleId),
+        rewrite: failure == tooLongForShortSummary
+            ? RewriteFailureKind.tooLong
+            : styleChange
+                ? RewriteFailureKind.styleChange
+                : RewriteFailureKind.again,
+        time: _now(),
+      ));
+    }
+    if (!restored) return;
     _notify(RestyleNotice(
       clusterId: clusterId,
       message: failure == tooLongForShortSummary
@@ -200,6 +243,8 @@ final Provider<SessionActions> sessionActionsProvider = Provider<SessionActions>
     startRun: () => ref.read(synthesisRunnerProvider).run(manual: true),
     notify: (notice) => ref.read(restyleNoticeProvider.notifier).publish(notice),
     stopRun: (clusterId) => ref.read(synthesisRunnerProvider).stopRewrite(clusterId),
+    rewriteFailed: (failure) => ref.read(noticeLogProvider.notifier).add(failure),
+    rewritten: (clusterId) => ref.read(noticeLogProvider.notifier).resolveRewrite(clusterId),
     folders: () async {
       await ref.read(foldersProvider.notifier).loaded;
       return ref.read(foldersProvider);

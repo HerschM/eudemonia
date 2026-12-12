@@ -13,6 +13,7 @@ object ModelFilesChannelCodec {
     const val METHOD_ON_CHANGED = "onChanged"
 
     private const val BYTES_PER_MB = 1024L * 1024L
+    private const val HTTPS_PREFIX = "https://"
 
     fun decodeQueries(arguments: Any?): List<ModelFileQuery> {
         val files = (arguments as? Map<*, *>)?.get("files") as? List<*>
@@ -27,7 +28,7 @@ object ModelFilesChannelCodec {
         val map = arguments as? Map<*, *> ?: throw IllegalArgumentException("arguments are required")
         return ModelDownloadRequest(
             relativePath = map.string("relativePath"),
-            url = map.string("url"),
+            urls = map.addresses("urls"),
             sha256 = map.string("sha256"),
             sizeBytes = map.long("sizeBytes"),
             title = map.string("title"),
@@ -40,6 +41,18 @@ object ModelFilesChannelCodec {
 
     fun encodeDeviceInfo(totalRamBytes: Long, freeStorageBytes: Long): Map<String, Any> =
         mapOf("totalRamMb" to (totalRamBytes / BYTES_PER_MB).toInt(), "freeStorageBytes" to freeStorageBytes)
+
+    /** The addresses of one file: a non-empty list of `https://` strings, none blank. */
+    private fun Map<*, *>.addresses(key: String): List<String> {
+        val list = this[key] as? List<*> ?: throw IllegalArgumentException("$key is required")
+        require(list.isNotEmpty()) { "$key must not be empty" }
+        return list.map { entry ->
+            val address = entry as? String ?: throw IllegalArgumentException("each of $key must be a string")
+            require(address.isNotBlank()) { "$key must not hold a blank address" }
+            require(address.startsWith(HTTPS_PREFIX)) { "each of $key must be an https address" }
+            address
+        }
+    }
 
     private fun Map<*, *>.string(key: String): String =
         this[key] as? String ?: throw IllegalArgumentException("$key is required")

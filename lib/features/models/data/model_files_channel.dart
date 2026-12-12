@@ -146,10 +146,12 @@ class ModelFilesChannel {
     }
   }
 
-  /// `false` when native refused to start (not enough free space) or cannot download.
+  /// `false` when native refused to start (not enough free space) or cannot download. [urls] are
+  /// the addresses of the file in the order native tries them, the next one only when the
+  /// previous fails because of the source.
   Future<bool> download({
     required String relativePath,
-    required String url,
+    required List<String> urls,
     required String sha256,
     required int sizeBytes,
     required String title,
@@ -158,7 +160,7 @@ class ModelFilesChannel {
     try {
       return await _channel.invokeMethod<bool>('download', {
             'relativePath': relativePath,
-            'url': url,
+            'urls': urls,
             'sha256': sha256,
             'sizeBytes': sizeBytes,
             'title': title,
