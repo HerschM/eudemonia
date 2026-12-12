@@ -34,10 +34,28 @@ class BackupPolicyTest {
     }
 
     @Test
-    fun aCloudBackupRunsOnlyWhenTheSwitchIsOn() {
-        for (sdk in listOf(28, 30, 31, 35)) {
+    fun aCloudBackupNeverRunsWhileTheSwitchIsOff() {
+        for (sdk in listOf(28, 29, 30, 31, 35)) {
             for (flags in listOf(0, encrypted)) {
                 assertFalse("sdk $sdk flags $flags", BackupPolicy.shouldBackUp(false, flags, sdk))
+            }
+        }
+    }
+
+    // TASK-130 (Round 8, decision 17; PRODUCT_SPEC FR17.4): until then the switch alone decided on
+    // Android 9 to 11, so a phone without a screen lock backed up without that encryption.
+    @Test
+    fun fromAndroid9ToAndroid11ACloudBackupRunsOnlyWhenItIsEncryptedOnThePhone() {
+        for (sdk in listOf(28, 29, 30)) {
+            assertFalse("sdk $sdk, not encrypted", BackupPolicy.shouldBackUp(true, 0, sdk))
+            assertTrue("sdk $sdk, encrypted", BackupPolicy.shouldBackUp(true, encrypted, sdk))
+        }
+    }
+
+    @Test
+    fun fromAndroid12TheSwitchDecidesAndTheRulesFileRefusesAnUnencryptedBackup() {
+        for (sdk in listOf(31, 33, 35, 36)) {
+            for (flags in listOf(0, encrypted)) {
                 assertTrue("sdk $sdk flags $flags", BackupPolicy.shouldBackUp(true, flags, sdk))
             }
         }

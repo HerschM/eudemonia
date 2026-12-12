@@ -3,7 +3,8 @@
      the database and the settings; a device-to-device transfer also carries the rest of the documents
      directory (recordings, inboxes, audio queue), less what makes no sense on another phone. Model
      files and download records are never included. Android 12+ uses data_extraction_rules.xml.
-     Pinned by BackupRulesTest. -->
+     Whether a cloud backup runs at all on these versions is decided by BackupPolicy: the user's
+     switch, and only a backup that is encrypted on the phone (TASK-130). Pinned by BackupRulesTest. -->
 <full-backup-content>
     <include domain="root" path="app_flutter/default.isar" />
     <include domain="sharedpref" path="FlutterSharedPreferences.xml" />

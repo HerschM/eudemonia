@@ -8,6 +8,12 @@ package org.hashilabs.eudaemonia
  * A device-to-device transfer (Android 9+) is always allowed: the data goes straight to the user's
  * own new phone. Anything else, a cloud backup or a transport that cannot be told apart below
  * Android 9, runs only when the user switched Google backup on in Settings.
+ *
+ * A cloud backup also runs only when Android encrypts it with the phone's screen lock, as the
+ * switch's text promises (PRODUCT_SPEC FR17.4). Android 12+ refuses an unencrypted one itself
+ * (`disableIfNoEncryptionCapabilities` in `data_extraction_rules.xml`). On Android 9 to 11 nothing
+ * else does, so it is decided here from the transport's flags (TASK-130; Round 8, decision 17).
+ * Below Android 9 the transport gives no flags and cannot be asked.
  */
 object BackupPolicy {
     /** `BackupAgent.FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED` (API 28). */
@@ -27,9 +33,17 @@ object BackupPolicy {
 
     private const val FIRST_SDK_WITH_TRANSPORT_FLAGS = 28
 
+    /** Android 12: from here the data extraction rules refuse an unencrypted cloud backup. */
+    private const val FIRST_SDK_WITH_DATA_EXTRACTION_RULES = 31
+
     fun shouldBackUp(enabled: Boolean, transportFlags: Int, sdkInt: Int): Boolean {
-        if (enabled) return true
-        return sdkInt >= FIRST_SDK_WITH_TRANSPORT_FLAGS &&
-            transportFlags and FLAG_DEVICE_TO_DEVICE_TRANSFER != 0
+        val flagsKnown = sdkInt >= FIRST_SDK_WITH_TRANSPORT_FLAGS
+        if (flagsKnown && transportFlags and FLAG_DEVICE_TO_DEVICE_TRANSFER != 0) return true
+        if (!enabled) return false
+        // Android 9 to 11: a cloud backup only when it is encrypted on the phone.
+        if (flagsKnown && sdkInt < FIRST_SDK_WITH_DATA_EXTRACTION_RULES) {
+            return transportFlags and FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED != 0
+        }
+        return true
     }
 }
