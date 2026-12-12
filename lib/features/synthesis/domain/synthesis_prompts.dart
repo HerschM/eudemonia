@@ -5,6 +5,7 @@ library;
 import 'dart:convert';
 import 'dart:math' show max;
 
+import 'back_pointer.dart';
 import 'folder_definition.dart';
 import 'folder_hierarchy.dart';
 import 'note_style.dart';
@@ -141,7 +142,17 @@ String buildStyleWritePrompt(List<String> thoughts, NoteStyleSpec style,
         format,
         style.systemPromptFor(longThought: longThoughtText),
         'Thoughts:\n${numberedThoughts(thoughts)}\n\n'
-        '${slipStrict ? style.slipStrictRequest ?? style.request : strict ? style.strictRequest ?? style.request : style.request}');
+        '${_styleRequest(thoughts, style, strict: strict, slipStrict: slipStrict)}');
+
+String _styleRequest(List<String> thoughts, NoteStyleSpec style, {required bool strict, required bool slipStrict}) {
+  final request = slipStrict
+      ? style.slipStrictRequest ?? style.request
+      : strict
+          ? style.strictRequest ?? style.request
+          : style.request;
+  // "the latter" / "the former": only for a style that takes the request, only when a thought has one.
+  return style.keepsBackPointers ? withBackPointerRequest(request, thoughts) : request;
+}
 
 /// Writes the thoughts as a titled note of bullets under topic headings ([NoteStyle.structured]),
 /// the organised style. Needs a model larger than Qwen2.5-1.5B to keep the facts (TASK-070). The

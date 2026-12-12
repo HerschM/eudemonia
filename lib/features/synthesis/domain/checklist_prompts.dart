@@ -8,6 +8,7 @@
 /// profiles since 2026-12-10.
 library;
 
+import 'back_pointer.dart';
 import 'synthesis_model_profile.dart';
 import 'synthesis_prompts.dart';
 
@@ -67,25 +68,6 @@ const String checklistWriteSystem =
 /// The last line of the user turn of a checklist write turn, after the numbered thoughts.
 const String checklistWriteRequest = 'Write the note.';
 
-/// "the latter" or "the former" in a thought: the words a note reversed (Round 8, decision 6;
-/// TASK-146). The model tends to drop the "or not" of the alternatives before such a phrase and
-/// then to replace the phrase by its own reading of it: in the lab, 33 of 98 invented sessions
-/// with one of the two phrases came out with the meaning lost or turned round.
-final RegExp backPointerPhrase = RegExp(r'\bthe (?:latter|former)\b', caseSensitive: false);
-
-/// True when a thought points back with "the latter" or "the former" (see [backPointerPhrase]).
-bool hasBackPointer(List<String> thoughts) => thoughts.any(backPointerPhrase.hasMatch);
-
-/// Added to the request of a checklist write turn (plain, long-thought and strict alike) when a
-/// thought [hasBackPointer], and only then, so every other session's prompt is unchanged to the
-/// byte. Measured in the lab on 116 invented sessions and the six settings of the reported case:
-/// no meaning lost or turned round with it, against 34 and 3 without. Its cost, for those sessions
-/// only: the note stays closer to the spoken words (less mended, a task less often set apart).
-const String checklistBackPointerRequest =
-    'Some thoughts point back to something said before ("the latter", "the former", "the first one", '
-    '"respectively", "the other way round", "either way"). Keep the sentence with the pointer and the '
-    'sentence it points back to word for word.';
-
 /// The system text of a checklist write turn for a long thought (a part of a split thought, or a
 /// thought of at least `longThoughtWords` words): the note as paragraphs, ending with its worked
 /// example.
@@ -126,12 +108,11 @@ const String checklistSlipStrictRequest =
 /// thoughts and the request. [longThoughtText] asks for [checklistLongWriteSystem]; the engine asks
 /// for it from the first try for a part of a split thought and for a turn with a long thought.
 /// [slipStrict] ends the user turn with [checklistSlipStrictRequest] instead of the request. A
-/// thought that points back with "the latter" or "the former" adds [checklistBackPointerRequest].
+/// thought that points back with "the latter" or "the former" adds [backPointerRequest].
 String buildChecklistWritePrompt(List<String> thoughts,
         {ChatFormat format = ChatFormat.chatml, bool longThoughtText = false, bool slipStrict = false}) =>
     wrapChat(
         format,
         longThoughtText ? checklistLongWriteSystem : checklistWriteSystem,
         'Thoughts:\n${numberedThoughts(thoughts)}\n\n'
-        '${slipStrict ? checklistSlipStrictRequest : longThoughtText ? checklistLongWriteRequest : checklistWriteRequest}'
-        '${hasBackPointer(thoughts) ? ' $checklistBackPointerRequest' : ''}');
+        '${withBackPointerRequest(slipStrict ? checklistSlipStrictRequest : longThoughtText ? checklistLongWriteRequest : checklistWriteRequest, thoughts)}');

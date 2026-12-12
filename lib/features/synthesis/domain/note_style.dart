@@ -154,6 +154,12 @@ class NoteStyleSpec {
   /// without it.
   final String? slipStrictRequest;
 
+  /// True for a style whose write turns add `backPointerRequest` when a thought says "the latter" or
+  /// "the former" (see `back_pointer.dart`). Set where it was measured: the Journal style, whose
+  /// strict second try dropped both "or not" before "the latter" in the real pipeline (the organised
+  /// form adds it in `buildChecklistWritePrompt`). Not set for styles nothing was measured for.
+  final bool keepsBackPointers;
+
   const NoteStyleSpec({
     required this.id,
     required this.label,
@@ -172,6 +178,7 @@ class NoteStyleSpec {
     this.tooLongRatio,
     this.tooLongSlackWords = 0,
     this.slipStrictRequest,
+    this.keepsBackPointers = false,
   });
 
   /// The system text of a write turn: the long-thought text when it is asked for and this style
@@ -301,6 +308,7 @@ const List<NoteStyleSpec> noteStyles = [
     // A second, strict try for an entry that still holds a spoken correction (`write_journal.json`).
     slipStrictRequest:
         'Write the diary entry. The speaker corrected themselves while talking ("..., no, ..." or "sorry, ..."): write only the corrected version, and leave out the slip and the words "no", "sorry" and "I mean" that went with it.',
+    keepsBackPointers: true,
   ),
   NoteStyleSpec(
     id: 'actionable',

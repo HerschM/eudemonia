@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:eudaemonia/features/synthesis/domain/back_pointer.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_prompts.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
@@ -103,16 +104,16 @@ void main() {
 
       test('adds the request to keep both sentences word for word, after the usual request', () {
         final prompt = buildChecklistWritePrompt(pointing);
-        expect(prompt, contains('\n\nWrite the note. $checklistBackPointerRequest<|im_end|>'));
+        expect(prompt, contains('\n\nWrite the note. $backPointerRequest<|im_end|>'));
         expect(prompt, startsWith(chatPromptStart(ChatFormat.chatml, checklistWriteSystem)));
       });
 
       test('adds it to the strict request and to the long-thought request too, with the system text unchanged', () {
         final strict = buildChecklistWritePrompt(pointing, slipStrict: true);
-        expect(strict, contains('$checklistSlipStrictRequest $checklistBackPointerRequest<|im_end|>'));
+        expect(strict, contains('$checklistSlipStrictRequest $backPointerRequest<|im_end|>'));
         expect(strict, startsWith(chatPromptStart(ChatFormat.chatml, checklistWriteSystem)));
         final long = buildChecklistWritePrompt(pointing, longThoughtText: true);
-        expect(long, contains('$checklistLongWriteRequest $checklistBackPointerRequest<|im_end|>'));
+        expect(long, contains('$checklistLongWriteRequest $backPointerRequest<|im_end|>'));
         expect(long, startsWith(chatPromptStart(ChatFormat.chatml, checklistLongWriteSystem)));
       });
 
