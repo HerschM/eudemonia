@@ -2,6 +2,7 @@ import 'package:eudaemonia/features/models/domain/model_availability.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_view.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/app_theme.dart';
 import 'package:eudaemonia/features/theme/widgets/pulse_dots_loader.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,7 @@ void main() {
     bool loading = false,
     bool wifiOnly = true,
     ThemeData? theme,
+    double textScale = 1.0,
   }) async {
     tester.view.physicalSize = const Size(360 * 2, 1800 * 2);
     tester.view.devicePixelRatio = 2.0;
@@ -51,6 +53,10 @@ void main() {
     );
     await tester.pumpWidget(MaterialApp(
       theme: theme,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: Scaffold(
         body: ModelSetupView(
           data: data,
@@ -228,6 +234,63 @@ void main() {
     expect(find.byKey(Key('model_download_${_big.id}')), findsNothing);
     expect(find.byKey(Key('model_download_${_small.id}')), findsOneWidget, reason: 'the smaller one fits');
     expect(find.byKey(const Key('model_no_fit_message')), findsNothing);
+  });
+
+  // Round 8, decision 18: "(Recommended)" next to Qwen3 4B for phones with 8 GB of memory or more.
+  group('(Recommended) beside Qwen3 4B', () {
+    final recommended = find.text('(Recommended)');
+    Finder inCard(ModelSpec m, Finder f) => find.descendant(of: find.byKey(Key('model_card_${m.id}')), matching: f);
+
+    testWidgets('is on the same line, right after the name, in the secondary text style', (tester) async {
+      await pump(tester);
+
+      expect(recommended, findsOneWidget);
+      expect(inCard(_big, recommended), findsOneWidget);
+      expect(find.text('Qwen3 4B'), findsOneWidget, reason: 'the name keeps its own text');
+      final name = tester.getRect(inCard(_big, find.text('Qwen3 4B')));
+      final words = tester.getRect(recommended);
+      expect(words.left, greaterThanOrEqualTo(name.right));
+      expect(words.left - name.right, lessThan(12), reason: 'right after the name');
+      expect((words.center.dy - name.center.dy).abs(), lessThan(3), reason: 'one line');
+      final style = tester.widget<Text>(recommended).style!;
+      expect(style.color, AppColors.textSecondary);
+      expect(style.fontSize, lessThan(15), reason: 'quieter than the name');
+      expect(style.fontWeight, isNot(FontWeight.w700));
+    });
+
+    testWidgets('is not on Qwen3 1.7B, and not on the speech model', (tester) async {
+      await pump(tester);
+      expect(inCard(_small, recommended), findsNothing);
+      expect(inCard(_speech, recommended), findsNothing);
+    });
+
+    for (final ram in [5600, 6999, 3600]) {
+      testWidgets('is nowhere on a phone with $ram MB of memory', (tester) async {
+        await pump(tester, ram: ram);
+        expect(recommended, findsNothing);
+      });
+    }
+
+    testWidgets('is also there when the 4B is downloaded and in use', (tester) async {
+      await pump(tester, availability: {_big.id: _ready(_big)}, selected: _big.id);
+      expect(inCard(_big, recommended), findsOneWidget);
+      expect(find.text('In use'), findsOneWidget);
+      expect(find.byKey(Key('model_menu_${_big.id}')), findsOneWidget);
+    });
+
+    // The test font is wider than the phone's, so this is the harder case.
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('wraps without overflow at 360 dp and text scale $scale', (tester) async {
+        await pump(tester, textScale: scale);
+        expect(inCard(_big, recommended), findsOneWidget);
+        await pump(tester, textScale: scale, availability: {_big.id: _ready(_big)}, selected: _big.id);
+        expect(inCard(_big, recommended), findsOneWidget);
+        final card = tester.getRect(find.byKey(Key('model_card_${_big.id}')));
+        final words = tester.getRect(recommended);
+        expect(words.right, lessThanOrEqualTo(card.right));
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   testWidgets('no model fits: the honest message replaces the list', (tester) async {

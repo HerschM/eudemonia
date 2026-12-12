@@ -167,6 +167,24 @@ void main() {
     });
   }
 
+  // Round 8, decision 9: the question about what the person does is not asked in the introduction.
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('no step shows a text field, the last one included, and none overflows at 360x640, text scale $scale',
+        (tester) async {
+      await pump(tester, textScale: scale);
+      expect(find.byType(TextField), findsNothing, reason: 'splash');
+      await begin(tester);
+      for (var i = 0; i < IntroductionContent.steps.length; i++) {
+        expect(find.byType(TextField), findsNothing, reason: 'step ${i + 1}');
+        expect(find.byType(EditableText), findsNothing, reason: 'step ${i + 1}');
+        expect(find.textContaining('What do you do'), findsNothing, reason: 'step ${i + 1}');
+        expect(tester.takeException(), isNull, reason: 'step ${i + 1}');
+        if (i < IntroductionContent.steps.length - 1) await next(tester);
+      }
+      expect(find.byKey(const Key('introduction_finish')), findsOneWidget, reason: 'the last step');
+    });
+  }
+
   testWidgets('with animations disabled the splash is fully visible after one pump', (tester) async {
     finished = 0;
     tester.view.physicalSize = const Size(360, 640);

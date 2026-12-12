@@ -5,7 +5,7 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/app_icons.dart';
 
 /// The content of the Capture view panel, opened from the bar: two groups of choices, `Show`
-/// (All thoughts / Unread / Read) and `Status` (Any status / Processing / Processed / Synthesized
+/// (All thoughts / Unread / Read) and `Status` (Any status / Capturing / Captured / Synthesized
 /// / Failed / Empty), each row with how many thoughts it lists. It is laid over the list by
 /// `FolderPanelOverlay`, the sliding panel Synthesis uses for its folders. Pure presentational
 /// widget. Keys: `capture_view_panel`, `capture_view_show_<name>`, `capture_view_status_<name>`

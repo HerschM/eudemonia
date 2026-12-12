@@ -90,6 +90,22 @@ void main() {
           reason: 'a stored choice naming the removed model flags nothing');
     });
 
+    // Round 8, decision 18.
+    test('only the 4B is recommended, and only on a phone that fits it', () {
+      expect(build().languageModels.map((c) => c.recommended), [true, false]);
+      expect(build(ram: 7000).languageModels.map((c) => c.recommended), [true, false]);
+      expect(build(ram: 6999).languageModels.map((c) => c.recommended), [false, false]);
+      expect(build(ram: 5600).languageModels.map((c) => c.recommended), [false, false]);
+      expect(build(ram: 3600).languageModels.map((c) => c.recommended), [false, false]);
+      expect(build(ram: null).languageModels.map((c) => c.recommended), [false, false]);
+      expect(build().speechModels.map((c) => c.recommended), [false]);
+    });
+
+    test('the recommendation does not depend on which model is in use', () {
+      expect(build(selected: 'qwen3-1.7b').languageModels.map((c) => c.recommended), [true, false]);
+      expect(build(selected: 'qwen3-4b').languageModels.map((c) => c.recommended), [true, false]);
+    });
+
     test('the selected model is flagged', () {
       expect(build(selected: 'qwen3-4b').languageModels.map((c) => c.selected), [true, false]);
       expect(build(selected: 'qwen3-1.7b').languageModels.map((c) => c.selected), [false, true]);

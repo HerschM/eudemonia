@@ -4,7 +4,6 @@ import 'package:eudaemonia/features/home/application/first_run_step.dart';
 import 'package:eudaemonia/features/home/presentation/main_navigation_shell.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
 import 'package:eudaemonia/features/introduction/presentation/introduction_view.dart';
-import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// The app's first screen: the introduction on a fresh install, otherwise the navigation shell. The
@@ -21,9 +20,6 @@ class FirstRunGate extends ConsumerWidget {
       FirstRunStep.introduction => IntroductionView(
         firstRun: true,
         onFinished: () => ref.read(introductionSettingsProvider.notifier).markSeen(),
-        // FR11.41, user decision 2026-12-09: the optional line about what the person does goes into
-        // the Work folder's description. The replay from Settings passes nothing and has no field.
-        onAboutWork: (line) => ref.read(foldersProvider.notifier).describeWork(line),
       ),
       FirstRunStep.app => const MainNavigationShell(),
     };

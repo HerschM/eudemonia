@@ -24,13 +24,6 @@ abstract final class IntroductionContent {
   static const finishReplayLabel = 'Done';
   static const androidNote = 'Android will ask for the microphone and notifications next.';
 
-  /// The optional line about what the person does, on the Synthesis step of a first run (user
-  /// decision 2026-12-09, `fold-start`, FR11.41): it goes into the description of the Work folder.
-  static const workFieldCaption = 'What do you do? (optional)';
-  static const workFieldHint = 'e.g. I run a small catering business';
-  static const workFieldNote =
-      'One line helps Eudae tell your work from the rest. You can change it later in Settings.';
-
   static const steps = <IntroductionStep>[
     IntroductionStep(
       title: "Good ideas don't wait",

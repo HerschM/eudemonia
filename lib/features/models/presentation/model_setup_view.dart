@@ -172,11 +172,27 @@ class ModelCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            // The name takes the free width so the menu sits at the card's right edge.
+            // The name takes the free width so the menu sits at the card's right edge. `(Recommended)`
+            // follows it on the same line (Round 8, decision 18); when the line is full the name wraps
+            // first, so the words are never cut.
             Expanded(
-              child: Text(
-                _spec.displayName,
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      _spec.displayName,
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                    ),
+                  ),
+                  if (data.recommended)
+                    const Padding(
+                      padding: EdgeInsets.only(left: 6),
+                      child: Text(
+                        modelRecommendedText,
+                        style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
+                      ),
+                    ),
+                ],
               ),
             ),
             if (ready)

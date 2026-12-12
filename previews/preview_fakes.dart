@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/core/platform/external_link_opener.dart';
+import 'package:eudaemonia/core/platform/mail_composer.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
@@ -481,6 +482,14 @@ class PreviewExternalLinkOpener implements ExternalLinkOpener {
 
   @override
   Future<bool> open(Uri address) async => true;
+}
+
+/// Opens no mail app: the Send feedback row just reports that a draft was handed over.
+class PreviewMailComposer implements MailComposer {
+  const PreviewMailComposer();
+
+  @override
+  Future<bool> compose({required String to, required String subject}) async => true;
 }
 
 /// A logger that keeps nothing, so a preview writes no log file.

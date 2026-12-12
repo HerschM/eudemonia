@@ -60,6 +60,7 @@ void main() {
         top(find.text('PHONE MEMORY AND TEMPERATURE')),
         top(find.text('PERMISSIONS')),
         top(find.byKey(const Key('settings_introduction_link'))),
+        top(find.byKey(const Key('settings_send_feedback_link'))), // Round 8, decision 15
         top(find.byKey(const Key('settings_privacy_policy_link'))),
         top(find.byKey(const Key('settings_licences_link'))),
       ];
@@ -83,6 +84,20 @@ void main() {
       expect(find.text('CALENDAR SYNCHRONIZATION'), findsNothing);
       expect(find.text('AUDIO CAPTURE STORAGE'), findsNothing);
       expect(find.textContaining('DIAGNOSTIC LOGGING'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    testWidgets('Send feedback hands the draft to a stand-in: no mail app, no failure text, nothing real touched',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await pumpPreview(tester, size: const Size(360, 4200));
+      await openSettings(tester);
+
+      await tester.tap(find.byKey(const Key('settings_send_feedback_link')));
+      await settle(tester, const Duration(milliseconds: 500));
+      expect(find.text('No mail app found. Write to hello@hashilabs.org'), findsNothing);
+      expect((await SharedPreferences.getInstance()).getKeys(), isEmpty);
       expect(tester.takeException(), isNull);
       await leavePreview(tester);
     });
@@ -257,56 +272,48 @@ void main() {
     });
   });
 
-  // FR11.41, user decision 2026-12-09 (`fold-start`): the first launch runs the production introduction,
-  // so it asks the optional line about what the person does too, and answers into the preview's own folders.
-  group('First launch: the optional line about what the person does', () {
-    Future<void> goToSynthesisStep(WidgetTester tester) async {
+  // Round 8, decision 9: the first launch runs the production introduction, which no longer asks the
+  // optional line about what the person does (a later task asks it in a hint). The two tests that
+  // typed the line there are replaced by these.
+  group('First launch: the introduction no longer asks what the person does', () {
+    Future<void> goToLastStep(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('introduction_begin')));
+      await settle(tester, const Duration(milliseconds: 900));
+      for (var i = 1; i < 5; i++) {
+        await tester.tap(find.byKey(const Key('introduction_next')));
+        await settle(tester, const Duration(milliseconds: 900));
+      }
+    }
+
+    testWidgets('the Synthesis step and the last step show no text field', (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.firstLaunchId, size: const Size(360, 640));
       await tester.tap(find.byKey(const Key('introduction_begin')));
       await settle(tester, const Duration(milliseconds: 900));
       for (var i = 1; i < 4; i++) {
         await tester.tap(find.byKey(const Key('introduction_next')));
         await settle(tester, const Duration(milliseconds: 900));
       }
-    }
-
-    testWidgets('the Synthesis step shows the field, with its caption, hint and note', (tester) async {
-      await pumpPreview(tester, entry: PreviewEntries.firstLaunchId, size: const Size(360, 640));
-      await goToSynthesisStep(tester);
-
-      await tester.ensureVisible(find.byKey(const Key('introduction_work_field')));
-      expect(find.byKey(const Key('introduction_work_field')), findsOneWidget);
-      expect(find.text('What do you do? (optional)'), findsOneWidget);
-      expect(find.text('e.g. I run a small catering business'), findsOneWidget);
-      expect(
-        find.text('One line helps Eudae tell your work from the rest. You can change it later in Settings.'),
-        findsOneWidget,
-      );
+      expect(find.byType(TextField), findsNothing, reason: 'the Synthesis step');
+      expect(find.text('What do you do? (optional)'), findsNothing);
+      await tester.tap(find.byKey(const Key('introduction_next')));
+      await settle(tester, const Duration(milliseconds: 900));
+      expect(find.byKey(const Key('introduction_finish')), findsOneWidget);
+      expect(find.byType(TextField), findsNothing, reason: 'the last step');
       expect(tester.takeException(), isNull);
       await leavePreview(tester);
     });
 
-    testWidgets('a line typed there describes the preview\'s own Work folder, in memory, and touches nothing real', (tester) async {
+    testWidgets('finishing leaves the preview\'s own folders as they are and touches nothing real', (tester) async {
       SharedPreferences.setMockInitialValues({});
       await pumpPreview(tester, entry: PreviewEntries.firstLaunchId, size: const Size(360, 640));
-      await goToSynthesisStep(tester);
-      await tester.ensureVisible(find.byKey(const Key('introduction_work_field')));
-      await tester.enterText(find.byKey(const Key('introduction_work_field')), 'I run a small catering business.');
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('introduction_next')));
-      await settle(tester, const Duration(milliseconds: 900));
+      await goToLastStep(tester);
       await tester.tap(find.byKey(const Key('introduction_finish')));
       await settle(tester, const Duration(milliseconds: 1500));
 
       final container = ProviderScope.containerOf(tester.element(find.byType(ModelSetupScreen)));
-      final store = container.read(folderStoreProvider);
-      expect(store, isA<PreviewFolderStore>(), reason: 'the in-memory stand-in, not shared preferences');
-      const composed = "the speaker's job and everything done for it. About the job: I run a small catering business. "
-          'Its customers and clients, the jobs, orders and events done for them, suppliers, staff and colleagues, '
-          'deadlines, money earned or owed for work.';
-      expect(container.read(foldersProvider).firstWhere((f) => f.name == 'Work').description, composed);
-      expect((await store.load())!.firstWhere((f) => f.name == 'Work').description, composed);
-      // The other folders are as they were.
-      for (final name in ['Personal', 'Journal']) {
+      expect(container.read(folderStoreProvider), isA<PreviewFolderStore>(),
+          reason: 'the in-memory stand-in, not shared preferences');
+      for (final name in ['Work', 'Personal', 'Journal']) {
         expect(container.read(foldersProvider).firstWhere((f) => f.name == name).description,
             defaultFolders.firstWhere((f) => f.name == name).description, reason: name);
       }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:permission_handler/permission_handler.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/core/platform/external_link_opener.dart';
+import 'package:eudaemonia/core/platform/mail_composer.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/ai_processing/llm_config.dart';
 import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
@@ -246,6 +247,7 @@ class PreviewWorld {
       // Settings and the pipeline sheet.
       systemTelemetryServiceProvider.overrideWithValue(const PreviewSystemTelemetryService()),
       externalLinkOpenerProvider.overrideWithValue(const PreviewExternalLinkOpener()),
+      mailComposerProvider.overrideWithValue(const PreviewMailComposer()),
     ];
   }
 }

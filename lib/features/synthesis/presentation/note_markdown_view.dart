@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
@@ -98,7 +100,7 @@ class NoteMarkdownView extends StatelessWidget {
             ),
           ));
         case NoteBlockKind.task:
-          children.add(_taskRow(block, spans, body));
+          children.add(_taskRow(context, block, spans, body));
         case NoteBlockKind.paragraph:
           children.add(Padding(
             padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
@@ -114,7 +116,7 @@ class NoteMarkdownView extends StatelessWidget {
     );
   }
 
-  Widget _taskRow(NoteBlock block, List<InlineSpan> spans, TextStyle body) {
+  Widget _taskRow(BuildContext context, NoteBlock block, List<InlineSpan> spans, TextStyle body) {
     final index = block.taskIndex ?? 0;
     final checked = block.checked;
     final textStyle = checked
@@ -124,10 +126,12 @@ class NoteMarkdownView extends StatelessWidget {
             decorationColor: AppColors.textTertiary,
           )
         : body;
-    final lineHeight = (body.fontSize ?? 14.0) * (body.height ?? 1.2);
+    // Height of one text line as drawn (with the person's text size), so the box sits on the first line.
+    final lineHeight = MediaQuery.textScalerOf(context).scale(body.fontSize ?? 14.0) * (body.height ?? 1.2);
     final toggle = onTaskToggled;
     Widget row = Row(
-      crossAxisAlignment: toggle == null ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      // The box stays on the first line of a point of several lines (Round 8, decision 3).
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Hanging indent like a bullet: wrapped lines start under the text, not under the box.
         SizedBox(
@@ -142,10 +146,13 @@ class NoteMarkdownView extends StatelessWidget {
       ],
     );
     if (toggle != null) {
+      // Equal space above and below: a one-line point is [taskTapHeight] tall with its box centred,
+      // a longer one keeps the box level with its first line and the whole area stays tappable.
+      final pad = math.max(0.0, (taskTapHeight - lineHeight) / 2);
       row = GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => toggle(index, !checked),
-        child: ConstrainedBox(constraints: const BoxConstraints(minHeight: taskTapHeight), child: row),
+        child: Padding(padding: EdgeInsets.symmetric(vertical: pad), child: row),
       );
     }
     return Semantics(

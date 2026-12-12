@@ -175,6 +175,12 @@ class ModelCatalogue {
     return totalRamMb != null && totalRamMb >= spec.minDeviceRamMb;
   }
 
+  /// The writing model the screen marks `(Recommended)` on a phone with [totalRamMb] of memory
+  /// (Round 8, decision 18): the 4B, when the phone fits it by [fitsDevice] (the phones sold as 8 GB
+  /// or more). `null` otherwise: no smaller model is recommended on smaller phones (not decided).
+  static ModelSpec? recommendedLanguageModel(int? totalRamMb) =>
+      fitsDevice(qwen3_4b, totalRamMb) ? qwen3_4b : null;
+
   /// Memory as printed on the box: the OS reports about 7.6 GB for an 8 GB phone, so the
   /// figure is rounded up to a whole number of GB.
   static int nominalGb(int ramMb) => (ramMb + 1023) ~/ 1024;

@@ -48,7 +48,8 @@ const String uncategorizedFolderName = 'Uncategorized';
 const String journalFolderName = 'Journal';
 
 /// The name of the default folder for the speaker's job (see [defaultFolders]); the line about what
-/// the person does, asked in the introduction, goes into its description (see [workDescriptionWith]).
+/// the person does, asked by a hint (Round 8, decision 9), goes into its description (see
+/// [workDescriptionWith]).
 const String workFolderName = 'Work';
 
 /// The folders offered to the model when organising thoughts until the user changes them.
@@ -82,7 +83,8 @@ const List<FolderDefinition> defaultFolders = [
   ),
 ];
 
-/// The longest line about what the person does that the introduction takes (see [cleanWorkLine]).
+/// The longest line about what the person does that a hint takes (Round 8, decision 9; see
+/// [cleanWorkLine]).
 const int maxWorkLineLength = 80;
 
 /// [line], typed by the person about what they do, as the one clean line [workDescriptionWith]

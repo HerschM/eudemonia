@@ -147,7 +147,8 @@ void main() {
       expect(find.byKey(const Key('capture_view_panel')), findsOneWidget);
       expect(find.text('SHOW'), findsOneWidget);
       expect(find.text('STATUS'), findsOneWidget);
-      for (final label in ['All thoughts', 'Unread', 'Read', 'Any status', 'Processing', 'Processed', 'Synthesized', 'Failed']) {
+      // Round 8, decision 4: the words are Capturing and Captured (they were Processing and Processed).
+      for (final label in ['All thoughts', 'Unread', 'Read', 'Any status', 'Capturing', 'Captured', 'Synthesized', 'Failed']) {
         expect(find.descendant(of: find.byKey(const Key('capture_view_panel')), matching: find.text(label)), findsOneWidget,
             reason: label);
       }
@@ -204,7 +205,7 @@ void main() {
       expect(find.text('Clubbed one.'), findsNothing);
 
       await pickCaptureView(tester, status: 'processed', show: 'read');
-      expect(title(tester), 'Read · Processed');
+      expect(title(tester), 'Read · Captured'); // Round 8, decision 4
       expect(find.text('Read one.'), findsOneWidget);
       expect(find.text('Unread one.'), findsNothing);
       expect(find.text('Clubbed one.'), findsNothing);
@@ -258,14 +259,14 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('a transcribing recording is listed under Processing', (tester) async {
+    testWidgets('a transcribing recording is listed under Capturing', (tester) async {
       final item = AudioQueueItem(id: '1', audioFilePath: '/q.wav', recordedAt: DateTime.now());
       await pumpCapture(tester, [Note(correctedText: 'Stored one.')], queue: [item], settle: false, width: 600);
 
       await openPanel(tester);
       expect(count(tester, 'capture_view_status_processing'), '1');
       await tapRow(tester, 'capture_view_status_processing');
-      expect(title(tester), 'Processing');
+      expect(title(tester), 'Capturing'); // Round 8, decision 4
       expect(find.text('Stored one.'), findsNothing);
       expect(find.text('Transcribing & organizing speech...'), findsOneWidget);
       await unmount(tester);

@@ -5,8 +5,6 @@ import 'package:eudaemonia/features/introduction/domain/introduction_content.dar
 import 'package:eudaemonia/features/introduction/presentation/introduction_backdrop.dart';
 import 'package:eudaemonia/features/introduction/presentation/introduction_illustrations.dart';
 import 'package:eudaemonia/features/introduction/presentation/introduction_motion.dart';
-import 'package:eudaemonia/features/introduction/presentation/introduction_work_field.dart';
-import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/app_icons.dart';
 
@@ -15,16 +13,12 @@ import 'package:eudaemonia/features/theme/app_icons.dart';
 /// [firstRun] only changes the last button ("Set up Eudae" and a note about Android's permission
 /// dialogs, against "Done" when it is replayed from Settings).
 ///
-/// [onAboutWork], when given, adds one optional line to the Synthesis step: what the person does
-/// (user decision 2026-12-09, `fold-start`, FR11.41). Every way out of the introduction (finish,
-/// skip, back from the splash) calls it once with the cleaned line, before [onFinished], when there is
-/// one; the text typed survives paging back and forth. Without it (the replay) there is no field.
+/// It takes no text: the question about what the person does is not asked here (Round 8, decision 9).
 class IntroductionView extends StatefulWidget {
   final bool firstRun;
   final VoidCallback onFinished;
-  final ValueChanged<String>? onAboutWork;
 
-  const IntroductionView({super.key, required this.firstRun, required this.onFinished, this.onAboutWork});
+  const IntroductionView({super.key, required this.firstRun, required this.onFinished});
 
   @override
   State<IntroductionView> createState() => _IntroductionViewState();
@@ -38,36 +32,17 @@ class _IntroductionViewState extends State<IntroductionView> {
   final PageController _controller = PageController();
   int _current = 0;
 
-  /// The line about what the person does, kept here so that it survives its page being left.
-  final TextEditingController _work = TextEditingController();
-  bool _aboutWorkDelivered = false;
-
   bool get _onLast => _current == _pageCount - 1;
 
   @override
   void dispose() {
     _controller.dispose();
-    _work.dispose();
     super.dispose();
   }
 
   void _goTo(int page, {Duration duration = const Duration(milliseconds: 380)}) {
     if (!_controller.hasClients) return;
-    // The keyboard of the line about work goes down as the page leaves.
-    FocusManager.instance.primaryFocus?.unfocus();
     _controller.animateToPage(page, duration: duration, curve: Curves.easeOutCubic);
-  }
-
-  /// Every way out: hands the cleaned line about work over, once and only when there is one, then
-  /// finishes.
-  void _finish() {
-    final deliver = widget.onAboutWork;
-    final line = cleanWorkLine(_work.text);
-    if (deliver != null && line.isNotEmpty && !_aboutWorkDelivered) {
-      _aboutWorkDelivered = true;
-      deliver(line);
-    }
-    widget.onFinished();
   }
 
   void _onBack(bool didPop, Object? result) {
@@ -75,7 +50,7 @@ class _IntroductionViewState extends State<IntroductionView> {
     if (_current > 0) {
       _goTo(_current - 1);
     } else {
-      _finish();
+      widget.onFinished();
     }
   }
 
@@ -109,7 +84,6 @@ class _IntroductionViewState extends State<IntroductionView> {
                             index: i + 1,
                             active: _current == i + 1,
                             controller: _controller,
-                            workController: widget.onAboutWork == null ? null : _work,
                           ),
                       ],
                     ),
@@ -145,7 +119,7 @@ class _IntroductionViewState extends State<IntroductionView> {
                 child: TextButton(
                   key: const Key('introduction_skip'),
                   style: TextButton.styleFrom(foregroundColor: AppColors.textSecondary),
-                  onPressed: _finish,
+                  onPressed: widget.onFinished,
                   child: const Text(IntroductionContent.skipLabel, style: TextStyle(fontSize: 14)),
                 ),
               ),
@@ -171,7 +145,7 @@ class _IntroductionViewState extends State<IntroductionView> {
                     label: widget.firstRun
                         ? IntroductionContent.finishFirstRunLabel
                         : IntroductionContent.finishReplayLabel,
-                    onPressed: _finish,
+                    onPressed: widget.onFinished,
                   ),
                   if (widget.firstRun) ...[
                     const SizedBox(height: 12),
@@ -429,21 +403,18 @@ class _SplashPage extends StatelessWidget {
 }
 
 /// One step: the drawing above, the text below. The drawing moves at a different speed from the text
-/// while swiping. The Synthesis step also carries the line about what the person does when
-/// [workController] is given.
+/// while swiping.
 class _StepPage extends StatelessWidget {
   final IntroductionStep step;
   final int index;
   final bool active;
   final PageController controller;
-  final TextEditingController? workController;
 
   const _StepPage({
     required this.step,
     required this.index,
     required this.active,
     required this.controller,
-    this.workController,
   });
 
   @override
@@ -508,15 +479,6 @@ class _StepPage extends StatelessWidget {
                       style: const TextStyle(fontSize: 16, height: 1.45, color: AppColors.textSecondary),
                     ),
                   ),
-                  if (workController != null && step.kind == IntroductionStepKind.synthesis) ...[
-                    const SizedBox(height: 20),
-                    IntroductionFadeUp(
-                      entrance: entrance,
-                      begin: 0.3,
-                      end: 0.55,
-                      child: IntroductionWorkField(controller: workController!),
-                    ),
-                  ],
                   const SizedBox(height: 16),
                 ],
               ),

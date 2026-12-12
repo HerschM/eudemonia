@@ -40,8 +40,8 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
   });
 
-  // FR11.41, user decision 2026-12-09: the line about what the person does is asked on a first run
-  // only; the replay passes nothing for it and has no field.
+  // Round 8, decision 9: the line about what the person does is no longer asked in the introduction at
+  // all (a later task asks it in a hint); the replay has no field, as before.
   testWidgets('the replay has no field for the line about the work on any step', (tester) async {
     await pumpSettingsScreen(tester, height: tall);
     await tester.tap(find.byKey(const Key('settings_introduction_link')));
@@ -52,6 +52,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       expect(find.byKey(const Key('introduction_work_field')), findsNothing, reason: 'step ${i + 1}');
       expect(find.text('What do you do? (optional)'), findsNothing, reason: 'step ${i + 1}');
+      expect(find.byType(TextField), findsNothing, reason: 'step ${i + 1}');
       if (i < 4) {
         await tester.tap(find.byKey(const Key('introduction_next')));
         await tester.pumpAndSettle();

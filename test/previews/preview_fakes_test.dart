@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:eudaemonia/core/platform/mail_composer.dart';
 import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
 import 'package:eudaemonia/features/models/domain/model_availability.dart';
@@ -144,6 +145,13 @@ void main() {
       final now = PreviewClock().now();
       expect(now.isBefore(before), isFalse);
       expect(now.difference(before).inSeconds, lessThan(5));
+    });
+  });
+
+  group('PreviewMailComposer', () {
+    test('is a MailComposer that reports a draft handed over and opens nothing', () async {
+      const MailComposer composer = PreviewMailComposer();
+      expect(await composer.compose(to: 'hello@hashilabs.org', subject: 'Eudae feedback'), isTrue);
     });
   });
 }

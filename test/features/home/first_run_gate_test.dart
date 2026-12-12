@@ -1,6 +1,7 @@
 import 'package:eudaemonia/features/home/presentation/first_run_gate.dart';
 import 'package:eudaemonia/features/home/presentation/main_navigation_shell.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
+import 'package:eudaemonia/features/introduction/domain/introduction_content.dart';
 import 'package:eudaemonia/features/introduction/presentation/introduction_view.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
@@ -62,20 +63,14 @@ void main() {
     return store;
   }
 
-  /// Walks the introduction to its Synthesis step, where the line about the work is asked.
-  Future<void> goToSynthesisStep(WidgetTester tester) async {
+  /// Walks the first-run introduction to its last step with Next.
+  Future<void> goToLastStep(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('introduction_begin')));
     await tester.pumpAndSettle();
-    for (var i = 1; i < 4; i++) {
+    for (var i = 1; i < IntroductionContent.steps.length; i++) {
       await tester.tap(find.byKey(const Key('introduction_next')));
       await tester.pumpAndSettle();
     }
-  }
-
-  Future<void> typeWorkLine(WidgetTester tester, String text) async {
-    await tester.ensureVisible(find.byKey(const Key('introduction_work_field')));
-    await tester.enterText(find.byKey(const Key('introduction_work_field')), text);
-    await tester.pump();
   }
 
   String workDescription() => shell.container.read(foldersProvider).firstWhere((f) => f.name == 'Work').description;
@@ -99,61 +94,36 @@ void main() {
     expect(find.byType(MainNavigationShell), findsOneWidget);
   });
 
-  // FR11.41, user decision 2026-12-09 (`fold-start`): the introduction asks one optional line about
-  // what the person does, and it goes into the Work folder's description.
-  testWidgets('a line about the work typed in the introduction leaves the Work folder described with it', (tester) async {
-    final store = await pumpGate(tester);
-    await goToSynthesisStep(tester);
-    await typeWorkLine(tester, 'I run a small catering business.');
-    await tester.tap(find.byKey(const Key('introduction_next')));
+  // Round 8, decision 9: the question about what the person does is no longer asked in the
+  // introduction (a later task asks it in a hint). The four tests that typed the line there are
+  // removed; what `describeWork` does with a line stays covered by folder_settings_test.dart.
+  testWidgets('the first-run introduction has no text field on any step, the last included (Round 8, decision 9)',
+      (tester) async {
+    await pumpGate(tester);
+    expect(find.byType(TextField), findsNothing, reason: 'splash');
+    await tester.tap(find.byKey(const Key('introduction_begin')));
     await tester.pumpAndSettle();
+    for (var i = 0; i < IntroductionContent.steps.length; i++) {
+      expect(find.byType(TextField), findsNothing, reason: 'step ${i + 1}');
+      expect(find.byType(EditableText), findsNothing, reason: 'step ${i + 1}');
+      expect(find.textContaining('What do you do'), findsNothing, reason: 'step ${i + 1}');
+      if (i < IntroductionContent.steps.length - 1) {
+        await tester.tap(find.byKey(const Key('introduction_next')));
+        await tester.pumpAndSettle();
+      }
+    }
+    expect(find.byKey(const Key('introduction_finish')), findsOneWidget, reason: 'this is the last step');
+  });
+
+  testWidgets('finishing or skipping the introduction leaves the folders as they are and saves nothing',
+      (tester) async {
+    await pumpGate(tester);
+    await goToLastStep(tester);
     await tester.tap(find.byKey(const Key('introduction_finish')));
-    await tester.pumpAndSettle();
-
-    expect(store.stored.seen, isTrue);
-    expect(find.byType(MainNavigationShell), findsOneWidget);
-    expect(workDescription(), workDescriptionWith('I run a small catering business'));
-    expect(folderStore.stored!.firstWhere((f) => f.name == 'Work').description,
-        workDescriptionWith('I run a small catering business'));
-    expect(folderStore.stored!.firstWhere((f) => f.name == 'Personal').description,
-        defaultFolders.firstWhere((f) => f.name == 'Personal').description);
-  });
-
-  testWidgets('skipping after typing the line describes the Work folder too', (tester) async {
-    await pumpGate(tester);
-    await goToSynthesisStep(tester);
-    await typeWorkLine(tester, 'I teach piano');
-    await tester.tap(find.byKey(const Key('introduction_skip')));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(MainNavigationShell), findsOneWidget);
-    expect(workDescription(), workDescriptionWith('I teach piano'));
-  });
-
-  testWidgets('with nothing typed the folders are left as they are and nothing is saved', (tester) async {
-    await pumpGate(tester);
-    await goToSynthesisStep(tester);
-    await typeWorkLine(tester, '   ');
-    await tester.tap(find.byKey(const Key('introduction_skip')));
     await tester.pumpAndSettle();
 
     expect(find.byType(MainNavigationShell), findsOneWidget);
     expect(workDescription(), defaultFolders.first.description);
-    expect(folderStore.saves, 0);
-  });
-
-  testWidgets('a Work description the user already wrote is kept', (tester) async {
-    folderStore.stored = const [
-      FolderDefinition(name: 'Work', description: 'the day job and clients.'),
-      FolderDefinition(name: 'Uncategorized', description: 'u'),
-    ];
-    await pumpGate(tester);
-    await goToSynthesisStep(tester);
-    await typeWorkLine(tester, 'I run a small catering business');
-    await tester.tap(find.byKey(const Key('introduction_skip')));
-    await tester.pumpAndSettle();
-
-    expect(workDescription(), 'the day job and clients.');
     expect(folderStore.saves, 0);
   });
 

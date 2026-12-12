@@ -314,10 +314,19 @@ void main() {
     });
 
     group('view', () {
-      Future<void> pump(WidgetTester tester, String text, {void Function(int, bool)? onTaskToggled}) =>
+      Future<void> pump(
+        WidgetTester tester,
+        String text, {
+        void Function(int, bool)? onTaskToggled,
+        double width = 360,
+        double textScale = 1.0,
+      }) =>
           tester.pumpWidget(MaterialApp(
             home: Scaffold(
-              body: SizedBox(width: 360, child: NoteMarkdownView(text: text, onTaskToggled: onTaskToggled)),
+              body: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+                child: SizedBox(width: width, child: NoteMarkdownView(text: text, onTaskToggled: onTaskToggled)),
+              ),
             ),
           ));
 
@@ -345,6 +354,85 @@ void main() {
 
         expect(taps, ['3 true', '1 false', '0 true']);
         expect(tester.getSize(find.byKey(const Key('note_task_3'))).height, greaterThanOrEqualTo(44));
+      });
+
+      // Round 8, decision 3: the box sits on the first line of a point, not midway beside its text.
+      group('box on the first line', () {
+        const longTask =
+            '- [ ] Call the bank about the transfer of the deposit and send them the signed documents before the end of the month.';
+        const oneLine = '- [ ] Pay rent.';
+        final lineHeight = NoteMarkdownView.defaultStyle.fontSize! * NoteMarkdownView.defaultStyle.height!;
+
+        for (final scale in [1.0, 1.3]) {
+          for (final tappable in [true, false]) {
+            testWidgets('a point of several lines: box level with the first line (text scale $scale, '
+                '${tappable ? 'tappable' : 'plain'})', (tester) async {
+              await pump(tester, longTask,
+                  width: 200, textScale: scale, onTaskToggled: tappable ? (_, _) {} : null);
+              expect(tester.takeException(), isNull);
+              final text = find.descendant(of: find.byKey(const Key('note_task_0')), matching: find.byType(RichText));
+              final textRect = tester.getRect(text.first);
+              expect(textRect.height, greaterThan(lineHeight * scale * 2.5), reason: 'wraps to three lines or more');
+              final box = tester.getRect(find.byKey(const Key('note_task_box_0')));
+              final firstLineCentre = textRect.top + lineHeight * scale / 2;
+              expect(box.center.dy, closeTo(firstLineCentre, 2));
+              final rowCentre = tester.getRect(find.byKey(const Key('note_task_0'))).center.dy;
+              expect(box.center.dy, lessThan(rowCentre - lineHeight * scale), reason: 'not midway beside the text');
+              expect(box.top, greaterThanOrEqualTo(tester.getRect(find.byKey(const Key('note_task_0'))).top));
+            });
+          }
+        }
+
+        testWidgets('a point of one line keeps a tap area of at least 44 dp with the box centred on its line',
+            (tester) async {
+          await pump(tester, oneLine, onTaskToggled: (_, _) {});
+          final area = find.descendant(of: find.byKey(const Key('note_task_0')), matching: find.byType(GestureDetector));
+          final areaRect = tester.getRect(area);
+          expect(areaRect.height, greaterThanOrEqualTo(NoteMarkdownView.taskTapHeight));
+          // As before, a line is 44 dp (the engine rounds a drawn line of 19.575 up to 20, so 44.4 at most).
+          expect(areaRect.height, closeTo(NoteMarkdownView.taskTapHeight, 0.5));
+          final box = tester.getRect(find.byKey(const Key('note_task_box_0')));
+          expect(box.center.dy, closeTo(areaRect.center.dy, 1));
+          final textRect = tester.getRect(find.text('Pay rent.'));
+          expect(box.center.dy, closeTo(textRect.center.dy, 1));
+        });
+
+        testWidgets('a point of one line stays at least 44 dp at text scale 1.3 with the box on its line',
+            (tester) async {
+          await pump(tester, oneLine, textScale: 1.3, onTaskToggled: (_, _) {});
+          final areaRect = tester.getRect(
+              find.descendant(of: find.byKey(const Key('note_task_0')), matching: find.byType(GestureDetector)));
+          expect(areaRect.height, greaterThanOrEqualTo(NoteMarkdownView.taskTapHeight));
+          final box = tester.getRect(find.byKey(const Key('note_task_box_0')));
+          expect(box.center.dy, closeTo(tester.getRect(find.text('Pay rent.')).center.dy, 1));
+        });
+
+        testWidgets('tapping anywhere in the row of several lines still toggles it', (tester) async {
+          final taps = <String>[];
+          await pump(tester, longTask, width: 200, onTaskToggled: (i, checked) => taps.add('$i $checked'));
+          final row = tester.getRect(find.byKey(const Key('note_task_0')));
+          final points = [
+            row.topLeft + const Offset(1, 1),
+            row.topRight + const Offset(-1, 1),
+            row.center,
+            row.bottomLeft + const Offset(1, -1),
+            row.bottomRight + const Offset(-1, -1),
+            tester.getCenter(find.byKey(const Key('note_task_box_0'))),
+          ];
+          for (final p in points) {
+            await tester.tapAt(p);
+          }
+          expect(taps, List.filled(points.length, '0 true'));
+        });
+
+        testWidgets('tapping the top or bottom edge of a one-line row still toggles it', (tester) async {
+          final taps = <String>[];
+          await pump(tester, oneLine, onTaskToggled: (i, checked) => taps.add('$i $checked'));
+          final row = tester.getRect(find.byKey(const Key('note_task_0')));
+          await tester.tapAt(row.topCenter + const Offset(0, 1));
+          await tester.tapAt(row.bottomCenter + const Offset(0, -1));
+          expect(taps, ['0 true', '0 true']);
+        });
       });
 
       testWidgets('without a callback the boxes are shown but cannot be tapped', (tester) async {

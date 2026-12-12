@@ -35,8 +35,9 @@ String captureTriageLabel(CaptureTriageFilter filter) => switch (filter) {
 
 String captureStatusLabel(CaptureStatusFilter filter) => switch (filter) {
       CaptureStatusFilter.all => 'Any status',
-      CaptureStatusFilter.processing => 'Processing',
-      CaptureStatusFilter.processed => 'Processed',
+      // Round 8, decision 4: the words shown are Capturing and Captured; the names stay.
+      CaptureStatusFilter.processing => 'Capturing',
+      CaptureStatusFilter.processed => 'Captured',
       CaptureStatusFilter.synthesized => 'Synthesized',
       CaptureStatusFilter.failed => 'Failed',
       CaptureStatusFilter.empty => 'Empty',

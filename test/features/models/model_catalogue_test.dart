@@ -145,6 +145,25 @@ void main() {
       expect(ModelCatalogue.fitsDevice(ModelCatalogue.parakeetV2, null), isTrue);
     });
 
+    // Round 8, decision 18: "(Recommended)" next to Qwen3 4B for phones with 8 GB of memory or more.
+    test('the 4B is the recommended writing model on a phone that fits it, and nothing else is recommended', () {
+      expect(ModelCatalogue.recommendedLanguageModel(7000), ModelCatalogue.qwen3_4b);
+      expect(ModelCatalogue.recommendedLanguageModel(7600), ModelCatalogue.qwen3_4b);
+      expect(ModelCatalogue.recommendedLanguageModel(12000), ModelCatalogue.qwen3_4b);
+      expect(ModelCatalogue.recommendedLanguageModel(6999), isNull);
+      expect(ModelCatalogue.recommendedLanguageModel(5600), isNull, reason: 'not decided for smaller phones');
+      expect(ModelCatalogue.recommendedLanguageModel(0), isNull);
+      expect(ModelCatalogue.recommendedLanguageModel(null), isNull);
+    });
+
+    test('the recommendation follows the fit rule of the catalogue itself', () {
+      for (final ram in [null, 0, 3600, 5200, 5600, 6999, 7000, 7600, 8192, 16000]) {
+        expect(ModelCatalogue.recommendedLanguageModel(ram) != null,
+            ModelCatalogue.fitsDevice(ModelCatalogue.qwen3_4b, ram),
+            reason: 'ram $ram');
+      }
+    });
+
     test('nominalGb rounds the reported megabytes up to whole gigabytes', () {
       expect(ModelCatalogue.nominalGb(7600), 8);
       expect(ModelCatalogue.nominalGb(8192), 8);

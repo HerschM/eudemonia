@@ -18,12 +18,17 @@ class ModelCardData {
   /// The model in use: the one that transcribes recordings, or the one Synthesis writes with.
   final bool selected;
 
+  /// Marked `(Recommended)` next to its name (Round 8, decision 18); see
+  /// [ModelCatalogue.recommendedLanguageModel].
+  final bool recommended;
+
   const ModelCardData({
     required this.spec,
     required this.availability,
     this.fits = true,
     this.doesNotFitMessage,
     this.selected = false,
+    this.recommended = false,
   });
 }
 
@@ -76,6 +81,7 @@ class ModelSetupData {
           doesNotFitMessage:
               ModelCatalogue.fitsDevice(spec, totalRamMb) ? null : describeModelDoesNotFit(spec, totalRamMb),
           selected: spec.id == selectedLanguageModelId,
+          recommended: spec.id == ModelCatalogue.recommendedLanguageModel(totalRamMb)?.id,
         ),
     ];
     final anyFits = cards.any((c) => c.fits);

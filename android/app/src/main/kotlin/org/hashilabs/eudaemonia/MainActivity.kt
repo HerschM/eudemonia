@@ -148,6 +148,21 @@ class MainActivity: FlutterActivity() {
                 }
             }
 
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, MailComposer.CHANNEL)
+            .setMethodCallHandler { call, result ->
+                if (call.method == MailComposer.METHOD_COMPOSE) {
+                    result.success(
+                        MailComposer.compose(
+                            this,
+                            call.argument<String>(MailComposer.ARGUMENT_TO),
+                            call.argument<String>(MailComposer.ARGUMENT_SUBJECT),
+                        ),
+                    )
+                } else {
+                    result.notImplemented()
+                }
+            }
+
         configureCaptureChannel(flutterEngine)
 
         modelFilesChannel?.dispose()
