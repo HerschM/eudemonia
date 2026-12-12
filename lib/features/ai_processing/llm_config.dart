@@ -42,7 +42,9 @@ class LLMConfig {
   final int promptReadingMinTokens;
 
   /// The most bytes the kept readings may take together (about 144 KB per token with Qwen3 4B);
-  /// the ones used longest ago are deleted first. Default is 400 MB.
+  /// the ones used longest ago are deleted first. Default is 600 MiB (about 629 MB; user decision
+  /// 2026-12-12, raised from 400 MiB: the four readings of an ordinary run took 402 MB of its 419 MB, so
+  /// a longer folder list or one more folder style put one of them out at every run).
   final int promptReadingsMaxBytes;
 
   /// Names the build of the app in the key of the kept readings, so that every update starts
@@ -58,7 +60,7 @@ class LLMConfig {
     this.reusePromptPrefix = true,
     this.promptReadingsDirectory,
     this.promptReadingMinTokens = 200,
-    this.promptReadingsMaxBytes = 400 * 1024 * 1024,
+    this.promptReadingsMaxBytes = 600 * 1024 * 1024,
     this.promptReadingsBuildTag = '',
   })  : assert(kvCacheMaxSize > 0, 'kvCacheMaxSize must be positive'),
         assert(promptChunkTokens > 0, 'promptChunkTokens must be positive'),

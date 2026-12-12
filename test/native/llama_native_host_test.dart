@@ -215,7 +215,7 @@ void main() {
       expect(declared.length, greaterThan(reading.length));
       expect(declared.containsAll(reading), isTrue);
 
-      // The store's own defaults: 400 MB for the readings of every start together.
+      // The store's own defaults: 600 MiB for the readings of every start together (400 MiB until 2026-12-12).
       const minTokens = 200;
       final config = LLMConfig(kvCacheMaxSize: 4096, promptReadingsDirectory: dir.path, promptReadingsBuildTag: 'host-test');
       expect(config.promptReadingMinTokens, minTokens);

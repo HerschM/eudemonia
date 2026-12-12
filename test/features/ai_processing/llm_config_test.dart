@@ -94,11 +94,12 @@ void main() {
       expect(longer, isNot(equals(base)));
     });
 
-    test('kept prompt readings are off by default, from 200 tokens and within 400 MB when on', () {
+    // The limit was 400 MiB until 2026-12-12; the user raised it that evening ("yes you can raise to 600").
+    test('kept prompt readings are off by default, from 200 tokens and within 600 MiB when on', () {
       const base = LLMConfig();
       expect(base.promptReadingsDirectory, isNull);
       expect(base.promptReadingMinTokens, 200);
-      expect(base.promptReadingsMaxBytes, 400 * 1024 * 1024);
+      expect(base.promptReadingsMaxBytes, 600 * 1024 * 1024);
       expect(base.promptReadingsBuildTag, '');
     });
 

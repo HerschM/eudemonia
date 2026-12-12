@@ -8,7 +8,7 @@ import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // TASK-151, measured with the real library: reading every fixed start of the profile (13 for the shipped 4B)
-// saves 13 files of about 145 KB per token, the store's 400 MB limit removes the least recently used as it
+// saves 13 files of about 145 KB per token, the store's limit (400 MiB at the time, 600 MiB since 2026-12-12) removes the least recently used as it
 // goes, and the readings a run needs first were gone at the end. The preparation reads only the starts the
 // first runs of a new user meet, the least important first and the organised note's text last.
 
