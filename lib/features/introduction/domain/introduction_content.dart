@@ -65,3 +65,44 @@ abstract final class IntroductionContent {
     ),
   ];
 }
+
+/// One thought of the Synthesis step's example: said aloud or typed, and its words.
+class IntroductionExampleThought {
+  final bool written;
+  final String text;
+
+  const IntroductionExampleThought({required this.written, required this.text});
+}
+
+/// The example the Synthesis step shows (user request 2026-12-12, TASK-156): three thoughts, then the
+/// note Eudae wrote from them. It is a real output: the app's own writing pipeline, with the shipped
+/// Qwen3 4B profile, wrote this note from these three thoughts on 2026-12-12. Not a word of it is
+/// changed, and none of it is a person's data.
+abstract final class IntroductionExample {
+  static const thoughts = <IntroductionExampleThought>[
+    IntroductionExampleThought(written: false, text: "Mom's birthday is on the fourteenth."),
+    IntroductionExampleThought(written: true, text: 'Book a table at that Italian place she likes'),
+    IntroductionExampleThought(written: false, text: 'And order a cake. Chocolate, no nuts.'),
+  ];
+
+  static const folder = 'Personal';
+  static const noteTitle = "Mom's birthday";
+  static const noteText = "Mom's birthday is on the 14th.";
+  static const noteHeading = 'To do';
+  static const noteTasks = <String>['Book a table at the Italian place she likes.', 'Order a chocolate cake, no nuts.'];
+
+  /// What a note card of the app says for three thoughts (`describeNoteOrigin(3)`; a test keeps the two
+  /// equal, since this feature does not import another feature's screens).
+  static const noteOrigin = 'From 3 thoughts';
+
+  /// The one label a screen reader reads for the drawing, built from the words above.
+  static String get semanticsLabel {
+    assert(thoughts.length == 3, 'The label says "Three thoughts".');
+    return 'Example. Three thoughts: ${thoughts.map((t) => _sentence(t.text)).join(' ')} '
+        "Eudae's note, in the folder $folder: ${_sentence(noteTitle)} ${_sentence(noteText)} "
+        '$noteHeading: ${noteTasks.map(_sentence).join(' ')}';
+  }
+
+  /// [text] as a sentence of its own: it ends with a full stop unless it already ends a sentence.
+  static String _sentence(String text) => RegExp(r'[.!?]$').hasMatch(text) ? text : '$text.';
+}

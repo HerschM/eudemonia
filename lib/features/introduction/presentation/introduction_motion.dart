@@ -1,5 +1,9 @@
 import 'package:flutter/widgets.dart';
 
+/// How long the eyebrow, title and body of a step take to come in; a drawing may take longer
+/// (`introductionDrawingDuration`).
+const introductionStepEntrance = Duration(milliseconds: 1200);
+
 /// Progress of one part of an entrance: 0 until [begin], then eased up to 1 at [end]. [value] and the
 /// bounds are fractions of the whole entrance.
 double introductionSlice(double value, double begin, double end, [Curve curve = Curves.easeOutCubic]) {

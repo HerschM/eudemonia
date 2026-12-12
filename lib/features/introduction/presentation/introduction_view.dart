@@ -422,10 +422,10 @@ class _StepPage extends StatelessWidget {
     return ClipRect(
       child: IntroductionEntrance(
         active: active,
-        duration: const Duration(milliseconds: 1200),
+        duration: introductionStepEntrance,
         builder: (context, entrance) => _ScrollingPage(
           builder: (height) {
-            final upper = math.min(260.0, 0.36 * height);
+            final upper = introductionDrawingMaxHeight(step.kind, height);
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: _IntroductionViewState._sidePadding),
               child: Column(
@@ -433,7 +433,7 @@ class _StepPage extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: math.max(0.45 * height, upper),
-                    child: Center(child: _illustration(context, entrance, upper)),
+                    child: Center(child: _illustration(context, upper)),
                   ),
                   if (step.eyebrow case final eyebrow?) ...[
                     IntroductionFadeUp(
@@ -489,7 +489,7 @@ class _StepPage extends StatelessWidget {
     );
   }
 
-  Widget _illustration(BuildContext context, Animation<double> entrance, double maxHeight) {
+  Widget _illustration(BuildContext context, double maxHeight) {
     final width = MediaQuery.sizeOf(context).width;
     return AnimatedBuilder(
       animation: controller,
@@ -506,7 +506,12 @@ class _StepPage extends StatelessWidget {
         height: maxHeight,
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          child: IntroductionIllustration(kind: step.kind, entrance: entrance),
+          // Its own entrance, started with the page: a drawing may take longer than the step's text.
+          child: IntroductionEntrance(
+            active: active,
+            duration: introductionDrawingDuration(step.kind),
+            builder: (context, entrance) => IntroductionIllustration(kind: step.kind, entrance: entrance),
+          ),
         ),
       ),
     );

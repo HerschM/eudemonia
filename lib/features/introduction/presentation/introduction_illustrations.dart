@@ -1,39 +1,60 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:eudaemonia/features/introduction/domain/introduction_content.dart';
 import 'package:eudaemonia/features/introduction/presentation/introduction_motion.dart';
+import 'package:eudaemonia/features/introduction/presentation/introduction_synthesis_example.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/app_icons.dart';
 
+/// The largest height the page gives the drawing of a step, [pageHeight] being the height of the step's
+/// page. The Synthesis step's example is a real note in readable words and takes the whole upper area
+/// (user request 2026-12-12); every other drawing keeps its room.
+double introductionDrawingMaxHeight(IntroductionStepKind kind, double pageHeight) => switch (kind) {
+  IntroductionStepKind.synthesis => math.min(330.0, 0.45 * pageHeight),
+  _ => math.min(260.0, 0.36 * pageHeight),
+};
+
+/// How long the drawing of a step plays. The Synthesis example has three thoughts, a note and its lines to
+/// show one after another and takes about 3.2 seconds; the others come in with the step's text.
+Duration introductionDrawingDuration(IntroductionStepKind kind) => switch (kind) {
+  IntroductionStepKind.synthesis => const Duration(milliseconds: 3200),
+  _ => introductionStepEntrance,
+};
+
 /// The drawing above a step's text. Built from containers and icons, 300 px wide at its natural size
-/// (the page scales it down on small screens). Decorative, so hidden from screen readers.
+/// (the page scales it down on small screens). Decorative, so hidden from screen readers; except the
+/// Synthesis step's example, which is real words and carries one label that reads all of them.
 class IntroductionIllustration extends StatelessWidget {
   final IntroductionStepKind kind;
 
-  /// 0 to 1, plays once when the page becomes current.
+  /// 0 to 1, plays once when the page becomes current, over `introductionDrawingDuration(kind)`.
   final Animation<double> entrance;
 
   const IntroductionIllustration({super.key, required this.kind, required this.entrance});
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox(
-        width: 300,
-        child: AnimatedBuilder(
-          animation: entrance,
-          builder: (context, _) {
-            final v = entrance.value;
-            return switch (kind) {
-              IntroductionStepKind.brief => _BriefDrawing(v),
-              IntroductionStepKind.speak => _SpeakDrawing(v),
-              IntroductionStepKind.write => _WriteDrawing(v),
-              IntroductionStepKind.synthesis => _SynthesisDrawing(v),
-              IntroductionStepKind.private => _PrivateDrawing(v),
-            };
-          },
-        ),
+    final drawing = SizedBox(
+      width: 300,
+      child: AnimatedBuilder(
+        animation: entrance,
+        builder: (context, _) {
+          final v = entrance.value;
+          return switch (kind) {
+            IntroductionStepKind.brief => _BriefDrawing(v),
+            IntroductionStepKind.speak => _SpeakDrawing(v),
+            IntroductionStepKind.write => _WriteDrawing(v),
+            IntroductionStepKind.synthesis => IntroductionSynthesisExample(v),
+            IntroductionStepKind.private => _PrivateDrawing(v),
+          };
+        },
       ),
     );
+    if (kind == IntroductionStepKind.synthesis) {
+      return Semantics(label: IntroductionExample.semanticsLabel, excludeSemantics: true, child: drawing);
+    }
+    return ExcludeSemantics(child: drawing);
   }
 }
 
@@ -84,13 +105,6 @@ Widget _chips(double v, List<String> labels, double begin) => Wrap(
     for (var i = 0; i < labels.length; i++)
       _appear(v, begin + i * 0.12, begin + i * 0.12 + 0.25, _Chip(labels[i]), from: 0.9, dy: 8),
   ],
-);
-
-/// A grey bar standing in for a line of text.
-Widget _bar(double width, {double height = 6, Color color = AppColors.borderFocus}) => Container(
-  width: width,
-  height: height,
-  decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(height / 2)),
 );
 
 class _BriefDrawing extends StatelessWidget {
@@ -268,86 +282,6 @@ class _WriteDrawing extends StatelessWidget {
         from: 0.96,
         dy: 10,
       ),
-    );
-  }
-}
-
-class _SynthesisDrawing extends StatelessWidget {
-  final double v;
-  const _SynthesisDrawing(this.v);
-
-  Widget _thought(int i, double gather) {
-    // Spread out at first, then sliding together into a slim, offset stack.
-    final spreadX = (i - 1) * 34.0 * (1 - gather);
-    final spreadY = (i - 1) * 40.0 * (1 - gather);
-    final stackY = (i - 1) * 6.0 * gather;
-    final appear = introductionSlice(v, i * 0.06, i * 0.06 + 0.2);
-    final fadeOut = 1 - introductionSlice(v, 0.55, 0.75);
-    return Opacity(
-      opacity: appear * fadeOut,
-      child: Transform.translate(
-        offset: Offset(spreadX, spreadY + stackY),
-        child: Container(
-          width: 200,
-          height: 46,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: AppColors.cardDecoration(bgColor: AppColors.surfaceElevated),
-          child: Align(alignment: Alignment.centerLeft, child: _bar(110.0 + (i * 23 % 50))),
-        ),
-      ),
-    );
-  }
-
-  Widget _note() {
-    Widget bullet(double width) => Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Row(
-        children: [
-          Container(
-            width: 5,
-            height: 5,
-            decoration: const BoxDecoration(color: AppColors.accentCapture, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 10),
-          _bar(width),
-        ],
-      ),
-    );
-    return _appear(
-      v,
-      0.6,
-      0.95,
-      Container(
-        width: 230,
-        padding: const EdgeInsets.all(16),
-        decoration: AppColors.cardDecoration(),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Icon(AppIcons.mark, size: 16, color: AppColors.accentCapture),
-                const SizedBox(width: 8),
-                _bar(100, height: 8, color: AppColors.textTertiary),
-              ],
-            ),
-            bullet(130),
-            bullet(150),
-            bullet(100),
-          ],
-        ),
-      ),
-      from: 0.94,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final gather = introductionSlice(v, 0.15, 0.55, Curves.easeInOutCubic);
-    return SizedBox(
-      height: 220,
-      child: Stack(alignment: Alignment.center, children: [for (var i = 0; i < 3; i++) _thought(i, gather), _note()]),
     );
   }
 }
