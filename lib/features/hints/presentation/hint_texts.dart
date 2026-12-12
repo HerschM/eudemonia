@@ -1,0 +1,97 @@
+import 'package:eudaemonia/features/hints/domain/hint.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart' show describeNoteOrigin;
+
+/// A piece of a hint's words: plain, or the name of a control of the app ([label]), which the bubble
+/// draws stronger.
+class HintSpan {
+  final String text;
+  final bool label;
+
+  const HintSpan(this.text, {this.label = false});
+}
+
+/// The words of one hint: plain text with the app's own labels marked out.
+class HintText {
+  final List<HintSpan> spans;
+
+  const HintText(this.spans);
+
+  /// [marked] is the text with every label between backticks: `Say `Edit`, then `Merge`.`.
+  factory HintText.parse(String marked) {
+    final parts = marked.split('`');
+    return HintText([
+      for (var i = 0; i < parts.length; i++)
+        if (parts[i].isNotEmpty) HintSpan(parts[i], label: i.isOdd),
+    ]);
+  }
+
+  /// The text as it reads, without the marks.
+  String get plain => spans.map((s) => s.text).join();
+
+  /// The labels in it, in order.
+  List<String> get labels => [for (final s in spans) if (s.label) s.text];
+}
+
+/// The label of the button of the hint about folder descriptions: opens the editor of the folder the
+/// note was moved to.
+const String editDescriptionLabel = 'Edit description';
+
+/// The small button at the lower right of every bubble but the one with a field: dismisses it.
+const String gotItLabel = 'Got it';
+
+/// The hint text of the field that asks what the user does, and its two buttons.
+const String workLineFieldHint = 'e.g. I run a small catering business';
+const String workLineSaveLabel = 'Save';
+const String workLineNotNowLabel = 'Not now';
+
+String _count(int n, String one, String many) => '$n ${n == 1 ? one : many}';
+
+/// The words of [hint] (Round 8, answer r8-06: the list was approved, and the first thought, the first
+/// note and the line about work are the user's own words). A hint tells only what is there: [thoughtsInNote]
+/// is how many thoughts the first note was written from (its `From N thoughts` label is the note's own,
+/// see `describeNoteOrigin`; a note of one thought has no `Move Out`, so its hint does not speak of it),
+/// [mergeChipShown] whether the `Merge` chip is on the row of actions (two or more notes),
+/// [noteThreshold] and [inactivityMinutes] the settings of automatic synthesis now. The Tips screen
+/// shows the longest variants.
+HintText hintText(
+  Hint hint, {
+  int thoughtsInNote = 2,
+  bool mergeChipShown = true,
+  int noteThreshold = 3,
+  int inactivityMinutes = 15,
+}) {
+  return HintText.parse(switch (hint) {
+    Hint.firstThought =>
+      'This is what you said, word for word. Tap the text to correct it. Long press to copy it to clipboard',
+    Hint.automaticSynthesis => 'Eudae turns thoughts into notes on its own: after '
+        '${_count(noteThreshold, 'thought', 'thoughts')}, or ${_count(inactivityMinutes, 'minute', 'minutes')} '
+        'after the last one. Change this in Settings.',
+    Hint.firstNote => 'Your first note. Tap the text to change it. `${describeNoteOrigin(thoughtsInNote)}` '
+        'shows what you said.'
+        '${thoughtsInNote >= 2 ? ' If you want to shift a thought to a separate note, press `Move Out`.' : ''}',
+    Hint.editHasMore => '`Edit` has more: move a note to another folder, change its style, merge two notes, delete.',
+    Hint.editOptions => "`Folder` (the chip with the folder's name): Move this note to another folder.\n"
+        '`Style`: Have it written again, for example as a journal entry.\n'
+        '`Edit text`: Change the words yourself.'
+        '${mergeChipShown ? '\n`Merge`: Join it with another note.' : ''}',
+    Hint.folderDescription =>
+      "Wrong folder? Say in the folder's description what belongs there, and Eudae files the next ones better.",
+    Hint.mergeNotes => 'Two notes about the same thing? `Edit`, then `Merge`.',
+    Hint.unreadDot => 'A dot marks a note you have not read yet.',
+    Hint.workLine => 'What do you do? One line helps Eudae tell your work from the rest. Adding folder '
+        'description helps segregate notes into correct folders better. It stays on this phone.',
+  });
+}
+
+/// The short heading of [hint] on the Tips screen in Settings.
+String hintHeading(Hint hint) => switch (hint) {
+      Hint.firstThought => 'Capture',
+      Hint.automaticSynthesis => 'Synthesis',
+      Hint.firstNote => 'Your first note',
+      Hint.editHasMore => 'Edit',
+      Hint.editOptions => 'In Edit',
+      Hint.folderDescription => 'Wrong folder',
+      Hint.mergeNotes => 'Merging notes',
+      Hint.unreadDot => 'Unread notes',
+      Hint.workLine => 'About your work',
+    };

@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
+
+/// A button of a [HintBubble].
+class HintButton {
+  final Key? key;
+  final String label;
+
+  /// What the button does, given what was typed in the bubble's field (empty without a field). The
+  /// bubble is dismissed after it; null does nothing but dismiss.
+  final void Function(String fieldText)? onPressed;
+
+  const HintButton({this.key, required this.label, this.onPressed});
+}
+
+/// The one-line text field of a [HintBubble].
+class HintField {
+  final Key? key;
+  final String hintText;
+
+  /// The most that can be typed.
+  final int maxLength;
+
+  const HintField({this.key, required this.hintText, required this.maxLength});
+}
+
+/// A one-time hint: a small highlighted bubble (an accent border, the colour of the cards, text in the
+/// secondary size, the app's own labels drawn stronger). A tap on it, or on one of its buttons (after
+/// what that button does), calls [onDismiss]; a tap in its [field] does not. Without [onDismiss] (the
+/// Tips screen) it is only shown. Pure presentational widget: the owner dismisses, stores and acts.
+class HintBubble extends StatefulWidget {
+  final HintText text;
+  final VoidCallback? onDismiss;
+  final List<HintButton> buttons;
+  final HintField? field;
+
+  const HintBubble({super.key, required this.text, this.onDismiss, this.buttons = const [], this.field});
+
+  @override
+  State<HintBubble> createState() => _HintBubbleState();
+}
+
+class _HintBubbleState extends State<HintBubble> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _press(HintButton button) {
+    button.onPressed?.call(widget.field == null ? '' : _controller.text);
+    widget.onDismiss?.call();
+  }
+
+  static const TextStyle _style = TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.textPrimary);
+
+  InputDecoration _fieldDecoration(HintField field) => InputDecoration(
+        hintText: field.hintText,
+        hintStyle: const TextStyle(color: AppColors.textTertiary),
+        counterText: '',
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.surfaceElevated,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+          borderSide: const BorderSide(color: AppColors.borderSubtle),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+          borderSide: const BorderSide(color: AppColors.borderSubtle),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppColors.buttonRadius),
+          borderSide: const BorderSide(color: AppColors.accentAction),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final field = widget.field;
+    return Material(
+      color: AppColors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppColors.cardRadius),
+        side: BorderSide(color: AppColors.accentAction.withValues(alpha: 0.7)),
+      ),
+      child: InkWell(
+        onTap: widget.onDismiss,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 1),
+                child: Icon(Icons.lightbulb_outline, size: 16, color: AppColors.accentAction),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        style: _style,
+                        children: [
+                          for (final span in widget.text.spans)
+                            TextSpan(
+                              text: span.text,
+                              style: span.label
+                                  ? const TextStyle(fontWeight: FontWeight.w700, color: AppColors.accentAction)
+                                  : null,
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (field != null) ...[
+                      const SizedBox(height: 10),
+                      TextField(
+                        key: field.key,
+                        controller: _controller,
+                        maxLines: 1,
+                        inputFormatters: [LengthLimitingTextInputFormatter(field.maxLength)],
+                        textCapitalization: TextCapitalization.sentences,
+                        textInputAction: TextInputAction.done,
+                        style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
+                        decoration: _fieldDecoration(field),
+                      ),
+                    ],
+                    if (widget.buttons.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Wrap(
+                          alignment: WrapAlignment.end,
+                          spacing: 4,
+                          children: [
+                            for (final button in widget.buttons)
+                              TextButton(
+                                key: button.key,
+                                onPressed: () => _press(button),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.accentAction,
+                                  minimumSize: const Size(48, 40),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                  // The theme's own font, which a style of a button given whole would drop.
+                                  textStyle: (Theme.of(context).textTheme.labelLarge ?? const TextStyle())
+                                      .copyWith(fontSize: 12.5, fontWeight: FontWeight.w700),
+                                ),
+                                child: Text(button.label),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

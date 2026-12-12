@@ -25,6 +25,7 @@ class PreviewEntries {
   static const String appId = 'app';
   static const String synthesisRunId = 'synthesis_run';
   static const String firstLaunchId = 'first_launch';
+  static const String hintsId = 'hints';
   static const String designMocksId = 'design_mocks';
 
   static String modelSetupId(int scenario) => 'model_setup_$scenario';
@@ -60,6 +61,14 @@ class PreviewEntries {
           id: synthesisRunId,
           label: 'The app during a Synthesis run (frozen at Writing note 2 of 3)',
           world: PreviewWorldSpec.synthesisRun(),
+          app: (_) => const EudaemoniaApp(),
+        ),
+        // The one-time hints (Round 8, decision 10) of a user who has just begun: each shows at its moment
+        // and the next after it was dismissed; every other entry is the app of a user who has seen them.
+        PreviewEntry(
+          id: hintsId,
+          label: 'Hints (a new user: each shows once, the next after it was dismissed)',
+          world: PreviewWorldSpec.hints(),
           app: (_) => const EudaemoniaApp(),
         ),
         PreviewEntry(

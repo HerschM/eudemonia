@@ -14,10 +14,11 @@ import 'presentation/phone_memory_section.dart';
 import 'presentation/privacy_policy_link.dart';
 import 'presentation/send_feedback_link.dart';
 import 'presentation/synthesis_section.dart';
+import 'presentation/tips_link.dart';
 
 /// Settings, most-used first: folders, automatic synthesis, the notes view, models and capture, then the
 /// collapsed phone-memory and permissions sections, the Google backup switch, and the introduction,
-/// send-feedback, privacy policy and licences links at the very end.
+/// tips, send-feedback, privacy policy and licences links at the very end.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -83,6 +84,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           AndroidBackupSection(),
           SizedBox(height: 12),
           IntroductionLink(),
+          TipsLink(),
           SendFeedbackLink(),
           PrivacyPolicyLink(),
           LicencesLink(),

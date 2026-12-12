@@ -11,6 +11,9 @@ import 'package:eudaemonia/features/capture/presentation/capture_view_panel.dart
 import 'package:eudaemonia/features/capture/presentation/thought_delete_wording.dart';
 import 'package:eudaemonia/features/capture/thought_actions.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
+import 'package:eudaemonia/features/hints/application/due_hints.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
@@ -40,7 +43,10 @@ import 'package:eudaemonia/features/theme/widgets/read_on_dwell.dart';
 /// pipeline status lives in the navigation shell's Pipeline HUD, not on this screen. The record
 /// capsule belongs to the shell, so it is on every tab.
 /// What a tap on the text of a synthesized thought says (Round 6, decision 14).
-const String synthesizedThoughtEditNotice = 'This thought is part of a note. Edit the note in Synthesis.';
+/// Round 8, answer r8-04 (2026-12-12): the message says that changes go into the note, and its `Open note`
+/// opens the note with its text editor open. It was `This thought is part of a note. Edit the note in
+/// Synthesis.`
+const String synthesizedThoughtEditNotice = 'This thought is part of a note. Changes go into the note.';
 
 class CaptureScreen extends ConsumerStatefulWidget {
   const CaptureScreen({super.key});
@@ -267,6 +273,14 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
 
     _cardKeys.removeWhere((id, _) => !allThoughts.any((n) => n.id == id));
 
+    // The hint about a thought (Round 8, decision 10) sits under the newest listed thought that has
+    // its text, and is due once Capture holds one.
+    final hint = dueCaptureHint(
+      dismissed: ref.watch(dismissedHintsProvider),
+      thoughtsWithText: allThoughts.where(_hasText).length,
+    );
+    final hintNoteId = hint == null ? null : displayed.where(_hasText).firstOrNull?.id;
+
     final list = ListView.builder(
       controller: _scrollController,
       // While a thought is scrolled to, all cards exist so it can be found wherever it is.
@@ -280,7 +294,8 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           return displayed.isEmpty ? _buildEmptyState(allThoughts.isEmpty) : const SizedBox.shrink();
         }
         final row = rows[index - 1];
-        return row is Note ? _buildCard(row) : DayHeader(label: row as String);
+        if (row is! Note) return DayHeader(label: row as String);
+        return _buildCard(row, hint: row.id == hintNoteId ? ConnectedHintBubble(hint: hint!) : null);
       },
     );
 
@@ -478,7 +493,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     );
   }
 
-  Widget _buildCard(Note note) {
+  /// A thought whose text is stored: transcribed (or written) and not a recording still being worked on.
+  bool _hasText(Note n) =>
+      n.id > 0 && (n.state == ThoughtState.processed || n.state == ThoughtState.synthesized);
+
+  /// The card of [note], with [hint] (the bubble of the first-thought hint) directly under it.
+  Widget _buildCard(Note note, {Widget? hint}) {
     final playbackState = ref.watch(audioPlaybackControllerProvider);
     final audioPath = note.originalAudioPath;
     final hasAudio = audioPath != null && audioPath.isNotEmpty;
@@ -539,12 +559,18 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     // A thought is also read once it has stayed on screen for a while (while this tab is in front).
     return KeyedSubtree(
       key: _cardKeys.putIfAbsent(note.id, () => GlobalKey(debugLabel: 'thought_${note.id}')),
-      child: ReadOnDwell(
-        key: ValueKey('dwell_${note.id}'),
-        enabled: isPersisted && !note.isRead,
-        active: ref.watch(shellTabActiveProvider(ShellTab.capture)),
-        onRead: markRead,
-        child: card,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ReadOnDwell(
+            key: ValueKey('dwell_${note.id}'),
+            enabled: isPersisted && !note.isRead,
+            active: ref.watch(shellTabActiveProvider(ShellTab.capture)),
+            onRead: markRead,
+            child: card,
+          ),
+          if (hint != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: hint),
+        ],
       ),
     );
   }
@@ -573,14 +599,15 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           key: const Key('synthesized_edit_open_note'),
           label: 'Open note',
           textColor: AppColors.accentAction,
-          onPressed: () => _openSession(note),
+          onPressed: () => _openSession(note, editText: true),
         ),
       ),
     );
   }
 
-  /// The session number on a synthesized thought opens that note in the Synthesis tab.
-  void _openSession(Note note) {
+  /// The session number on a synthesized thought opens that note in the Synthesis tab; with [editText]
+  /// (`Open note` of the message about a thought that is part of a note) its text editor opens too.
+  void _openSession(Note note, {bool editText = false}) {
     final session = ref.read(synthesisRepositoryProvider.notifier).sessionOfThought(note.id);
     if (session == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -592,6 +619,6 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
       );
       return;
     }
-    ref.read(synthesisFocusRequestProvider.notifier).request(session.clusterId);
+    ref.read(synthesisFocusRequestProvider.notifier).request(session.clusterId, editText: editText);
   }
 }

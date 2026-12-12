@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:eudaemonia/features/hints/application/due_hints.dart';
+import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
@@ -18,7 +20,9 @@ import 'package:eudaemonia/features/theme/widgets/read_on_dwell.dart';
 /// The whole Synthesis tab as plain values and callbacks: the bar, the list of notes grouped by
 /// day (each a [NoteRow] that opens in place to a [NoteBody]), the notices above it and the
 /// folder panel over it. `SynthesisScreen` feeds it from the providers and the preview feeds it
-/// from mock data. Pure presentational widget.
+/// from mock data. The bubble of the one hint due ([hint], built by the owner as [hintBubble]) sits
+/// where that hint belongs: above the notes, under the banner, under a note or under a note's actions
+/// (Round 8, decision 10). Pure presentational widget.
 class SynthesisView extends StatelessWidget {
   /// Every note; this widget filters and orders them by [folder] and [triage].
   final List<SynthesisCluster> notes;
@@ -98,6 +102,11 @@ class SynthesisView extends StatelessWidget {
   /// run works.
   final Widget? runLine;
 
+  /// The one hint due and its bubble (see `dueSynthesisHint`); null shows none. Nothing is shown when
+  /// the note a hint sits under is not listed.
+  final DueHint? hint;
+  final Widget? hintBubble;
+
   const SynthesisView({
     super.key,
     required this.notes,
@@ -141,6 +150,8 @@ class SynthesisView extends StatelessWidget {
     this.onStopRewrite,
     this.onWriteAgain,
     this.runLine,
+    this.hint,
+    this.hintBubble,
     this.keptIds = const {},
     this.highlightedId,
     this.buildAll = false,
@@ -156,7 +167,10 @@ class SynthesisView extends StatelessWidget {
     final allOpen = visible.isNotEmpty && visible.every((n) => isOpen(n.clusterId));
 
     // Everything above the notes, then one entry per day header and per note.
+    final place = hintBubble == null || hint == null ? null : _hintPlace(hint!.hint);
+    Widget aboveList(Widget bubble) => Padding(padding: const EdgeInsets.only(bottom: 10), child: bubble);
     final leading = <Widget>[
+      if (place == _HintPlace.top) aboveList(hintBubble!),
       if (!hasWritingModel) ChooseWritingModelCard(onChoose: onChooseModel),
       if (pendingThoughts > 0)
         PendingThoughtsBanner(
@@ -165,6 +179,7 @@ class SynthesisView extends StatelessWidget {
           onSynthesizeNow: onSynthesizeNow,
           runLine: runLine,
         ),
+      if (place == _HintPlace.underBanner) aboveList(hintBubble!),
       if (visible.isEmpty)
         EmptySynthesisState(pendingThoughts: pendingThoughts, busy: synthesisBusy, onSynthesizeNow: onSynthesizeNow),
     ];
@@ -243,60 +258,91 @@ class SynthesisView extends StatelessWidget {
     final tone = note.isReprocessing
         ? NoteRowTone.rewriting
         : (note.isActionExtracted ? NoteRowTone.synthesized : NoteRowTone.processed);
+    final place = hintBubble == null || hint == null || hint!.noteId != id ? null : _hintPlace(hint!.hint);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      // Only an opened note can be read by staying on it: a title alone has not been read.
-      child: ReadOnDwell(
-        key: rowKeyFor?.call(id),
-        enabled: note.isUnread && open,
-        active: tabActive,
-        onRead: () => onNoteRead(id),
-        child: NoteRow(
-          clusterId: id,
-          number: note.sequenceNumber,
-          title: noteListTitle(note.synthesizedContent),
-          timeLabel: formatNoteTime(note.sessionStart),
-          unread: note.isUnread,
-          folderLabel: _listMixesFolders ? folderPathLabel(note.folder, folderParents) : null,
-          rewriting: note.isReprocessing,
-          animateRewriting: synthesisBusy,
-          onStopRewrite: note.isReprocessing && onStopRewrite != null ? () => onStopRewrite!(note) : null,
-          tone: tone,
-          open: open,
-          highlighted: highlightedId == id,
-          onTap: () => onToggleNote(note),
-          onLongPress: () => copyNote(context, note),
-          // A tap anywhere on an opened note that is still unread reads it (a control takes its own tap).
-          body: open
-              ? GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: note.isUnread ? () => onNoteRead(id) : null,
-                  child: NoteBody(
-                    note: note,
-                    editMode: !readMode,
-                    folderNames: folderNames,
-                    folderParents: folderParents,
-                    canMerge: notes.length > 1,
-                    onTaskToggled: (index, checked) => onTaskToggled(id, index, checked),
-                    onToggleThoughts: () => onToggleThoughts(id),
-                    onFolderChanged: (name) => onFolderChanged(id, name),
-                    onStyle: () => onStyle(note),
-                    onEditText: () => onEditText(note),
-                    onMerge: () => onMerge(note),
-                    onDelete: () => onDelete(note),
-                    onMoveOut: (thought) => onMoveOut(note, thought),
-                    editing: editing,
-                    draftText: draftText,
-                    onSaveText: editing ? (text) => onSaveText!(note, text) : null,
-                    onCancelEdit: onCancelEdit,
-                    onDraftChanged: onDraftChanged,
-                    onOpenThought: onOpenThought,
-                    onWriteAgain: onWriteAgain == null ? null : () => onWriteAgain!(note),
-                  ),
-                )
-              : null,
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Only an opened note can be read by staying on it: a title alone has not been read.
+          ReadOnDwell(
+            key: rowKeyFor?.call(id),
+            enabled: note.isUnread && open,
+            active: tabActive,
+            onRead: () => onNoteRead(id),
+            child: NoteRow(
+              clusterId: id,
+              number: note.sequenceNumber,
+              title: noteListTitle(note.synthesizedContent),
+              timeLabel: formatNoteTime(note.sessionStart),
+              unread: note.isUnread,
+              folderLabel: _listMixesFolders ? folderPathLabel(note.folder, folderParents) : null,
+              rewriting: note.isReprocessing,
+              animateRewriting: synthesisBusy,
+              onStopRewrite: note.isReprocessing && onStopRewrite != null ? () => onStopRewrite!(note) : null,
+              tone: tone,
+              open: open,
+              highlighted: highlightedId == id,
+              onTap: () => onToggleNote(note),
+              onLongPress: () => copyNote(context, note),
+              // A tap anywhere on an opened note that is still unread reads it (a control takes its own tap).
+              body: open
+                  ? GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: note.isUnread ? () => onNoteRead(id) : null,
+                      child: NoteBody(
+                        note: note,
+                        editMode: !readMode,
+                        folderNames: folderNames,
+                        folderParents: folderParents,
+                        canMerge: notes.length > 1,
+                        onTaskToggled: (index, checked) => onTaskToggled(id, index, checked),
+                        onToggleThoughts: () => onToggleThoughts(id),
+                        onFolderChanged: (name) => onFolderChanged(id, name),
+                        onStyle: () => onStyle(note),
+                        onEditText: () => onEditText(note),
+                        onMerge: () => onMerge(note),
+                        onDelete: () => onDelete(note),
+                        onMoveOut: (thought) => onMoveOut(note, thought),
+                        editing: editing,
+                        draftText: draftText,
+                        onSaveText: editing ? (text) => onSaveText!(note, text) : null,
+                        onCancelEdit: onCancelEdit,
+                        onDraftChanged: onDraftChanged,
+                        onOpenThought: onOpenThought,
+                        onWriteAgain: onWriteAgain == null ? null : () => onWriteAgain!(note),
+                        actionsHint: place == _HintPlace.underActions ? hintBubble : null,
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+          if (place == _HintPlace.underNote) Padding(padding: const EdgeInsets.only(top: 6), child: hintBubble),
+        ],
       ),
     );
   }
 }
+
+/// Where the bubble of a hint of Synthesis sits.
+enum _HintPlace {
+  /// First of the list, directly under the bar with the `Read | Edit` control.
+  top,
+
+  /// Directly under the banner of the thoughts that wait.
+  underBanner,
+
+  /// Directly under the card of the note it names.
+  underNote,
+
+  /// Directly under the actions of the open note it names.
+  underActions,
+}
+
+_HintPlace? _hintPlace(Hint hint) => switch (hint) {
+      Hint.editHasMore || Hint.mergeNotes || Hint.workLine => _HintPlace.top,
+      Hint.automaticSynthesis => _HintPlace.underBanner,
+      Hint.firstNote || Hint.folderDescription || Hint.unreadDot => _HintPlace.underNote,
+      Hint.editOptions => _HintPlace.underActions,
+      Hint.firstThought => null,
+    };

@@ -226,6 +226,29 @@ class SynthesisPreviewData {
     );
   }
 
+  /// What a user who has just begun holds (the `hints` entry, Round 8, decision 10): two thoughts
+  /// captured today and waiting for Synthesis, one spoken and one typed, and no note, no recording in the
+  /// queue, no thought that failed. Invented, like the rest.
+  static PreviewDataSet freshUser() {
+    final waiting = [
+      Note(
+        rawText: 'Call the venue about the Saturday booking and ask whether the projector is included.',
+        correctedText: 'Call the venue about the Saturday booking and ask whether the projector is included.',
+        createdAt: _at(0, 9, 10),
+        dailySequenceNumber: 1,
+        originalAudioPath: '/preview/recordings/rec_$_firstThoughtId.wav',
+      )..id = _firstThoughtId,
+      Note(
+        rawText: 'Send the updated programme to Priya before noon.',
+        correctedText: 'Send the updated programme to Priya before noon.',
+        createdAt: _at(0, 9, 32),
+        dailySequenceNumber: 2,
+        isWritten: true,
+      )..id = _firstThoughtId + 1,
+    ];
+    return PreviewDataSet(thoughts: waiting, notes: const [], queue: const []);
+  }
+
   /// A dozen invented earlier runs of the preview's writing model (`SynthesisModelProfile.qwen3_4b`),
   /// over the last twelve days, as the phone would have measured them (`SynthesisRunRecord`): from
   /// 70 to 175 words, taking about 0.8 seconds a word. Twelve are enough for the app to give a range

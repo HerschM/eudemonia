@@ -57,6 +57,9 @@ class NoteBody extends StatefulWidget {
   /// button is not shown without it.
   final VoidCallback? onWriteAgain;
 
+  /// A hint about the note's actions (Round 8, decision 10), shown directly under them in Edit mode.
+  final Widget? actionsHint;
+
   const NoteBody({
     super.key,
     required this.note,
@@ -78,6 +81,7 @@ class NoteBody extends StatefulWidget {
     this.onDraftChanged,
     this.onOpenThought,
     this.onWriteAgain,
+    this.actionsHint,
     this.folderParents = const {},
   }) : assert(!editing || (onSaveText != null && onCancelEdit != null), 'an editing note needs onSaveText and onCancelEdit');
 
@@ -186,6 +190,7 @@ class _NoteBodyState extends State<NoteBody> {
             // The one Copy control of Edit mode sits with the other actions.
             onCopy: () => copyNote(context, note),
           ),
+          if (widget.actionsHint != null) Padding(padding: const EdgeInsets.only(top: 8), child: widget.actionsHint),
           if (note.isHandEdited)
             Padding(
               padding: const EdgeInsets.only(top: 8),

@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/hints/application/due_hints.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/domain/hint.dart';
+import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
@@ -36,8 +40,9 @@ export 'package:eudaemonia/features/synthesis/presentation/note_row.dart' show s
 
 /// The Synthesis tab: connects the providers (notes, folders, view preferences, runs) to
 /// [SynthesisView] and runs what its controls ask for. Holds only what the user chose in this
-/// visit: the folder and triage selection, which notes are open, the open folder panel and the
-/// note whose text is being edited in place.
+/// visit: the folder and triage selection, which notes are open, the open folder panel, the
+/// note whose text is being edited in place and the note last moved to another folder (what the
+/// hint about folder descriptions is about, Round 8, decision 10).
 class SynthesisScreen extends ConsumerStatefulWidget {
   const SynthesisScreen({super.key});
 
@@ -66,6 +71,16 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   /// Notes opened or closed by the user; a note not in here is open when the preference says so.
   final Map<String, bool> _open = {};
 
+  /// The note the user moved to another folder last, and the folder it went to: what the hint about
+  /// folder descriptions is about, until it was dismissed. It belongs to its moment: it is dropped when
+  /// the user leaves the screen, scrolls the note away or does something else to a note.
+  MovedNote? _moved;
+
+  /// A hint was dismissed on this screen since it was shown (the tab selected, the app opened): no other
+  /// follows until the screen is shown again (the hint about a move aside).
+  bool _hintDismissedThisVisit = false;
+  bool _movedScrollCheckScheduled = false;
+
   final ScrollController _scrollController = ScrollController();
 
   /// One per note, for scrolling it into view.
@@ -83,6 +98,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_dropMovedNoteWhenScrolledAway);
     // A request or notice made before this screen existed (first visit through a Capture card's
     // session number, a restyle that failed while another tab was in front).
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -98,6 +114,35 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     _highlightTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Forgets the note that was just moved: the hint about a folder's description was for its moment.
+  void _dropMovedNote() {
+    if (_moved != null) setState(() => _moved = null);
+  }
+
+  /// Whether the card of note [id] is at least partly in the list's viewport.
+  bool _noteInView(String id) {
+    final context = _rowKeys[id]?.currentContext;
+    if (context == null || !context.mounted) return false;
+    final box = context.findRenderObject();
+    final viewport = Scrollable.maybeOf(context)?.context.findRenderObject();
+    if (box is! RenderBox || viewport is! RenderBox || !box.attached || !viewport.attached || !box.hasSize) {
+      return true;
+    }
+    return (box.localToGlobal(Offset.zero) & box.size).overlaps(viewport.localToGlobal(Offset.zero) & viewport.size);
+  }
+
+  /// The note moved last is scrolled out of view: its hint is dropped. Looked at after the frame, when the
+  /// rows are laid out where the scrolling put them.
+  void _dropMovedNoteWhenScrolledAway() {
+    if (_moved == null || _movedScrollCheckScheduled) return;
+    _movedScrollCheckScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _movedScrollCheckScheduled = false;
+      final moved = _moved;
+      if (mounted && moved != null && !_noteInView(moved.noteId)) setState(() => _moved = null);
+    });
   }
 
   bool _isOpen(String clusterId) => _open[clusterId] ?? ref.read(notesViewPrefsProvider).notesOpenByDefault;
@@ -148,15 +193,20 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       _panelOpen = false;
       _kept.clear();
       _triage = triage;
+      _moved = null;
     });
   }
 
   /// Brings the session [clusterId] into view: it is looked for among all notes, the triage
   /// filter is cleared when it would hide the note, its row opens, is scrolled to and glows for
-  /// a moment. The request is consumed either way.
+  /// a moment; when the request also asks for it (`Open note` of the message about a thought that is
+  /// part of a note, Round 8, answer r8-04), the note's text editor opens too. The request is consumed
+  /// either way.
   void _handleFocusRequest(String? clusterId) {
     if (clusterId == null) return;
-    ref.read(synthesisFocusRequestProvider.notifier).clear();
+    final focus = ref.read(synthesisFocusRequestProvider.notifier);
+    final editText = focus.editTextRequested;
+    focus.clear();
     final target = ref.read(synthesisRepositoryProvider).where((c) => c.clusterId == clusterId).firstOrNull;
     if (target == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -175,7 +225,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       _kept.clear();
       _open[clusterId] = true;
       _buildAllRows = true;
+      _moved = null;
     });
+    if (editText) _editText(target, ref.read(synthesisRepositoryProvider));
     WidgetsBinding.instance.addPostFrameCallback((_) => _revealRow(clusterId));
   }
 
@@ -202,6 +254,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   }
 
   void _toggleNote(SynthesisCluster note) {
+    _dropMovedNote();
     final wasOpen = _isOpen(note.clusterId);
     setState(() => _open[note.clusterId] = !wasOpen);
     // Opening a note reads it; closing one changes nothing.
@@ -214,6 +267,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   }
 
   Future<void> _delete(SynthesisCluster note) async {
+    _dropMovedNote();
     final confirmed = await confirmDelete(
       context,
       question: deleteNoteQuestion(note.sequenceNumber, noteListTitle(note.synthesizedContent)),
@@ -233,6 +287,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   /// In your own words) has no model style to repeat, so it gets no such row: the one of a note in its
   /// own words is the line under its text ([_writeOwnWordsAgain]).
   Future<void> _chooseStyle(SynthesisCluster note) async {
+    _dropMovedNote();
     if (note.isHandEdited && !await confirmRewriteOfHandEditedNote(context)) return;
     if (!mounted) return;
     StyleRewriterModal.show(
@@ -259,6 +314,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   /// In your own words back and leaves a message in the list. A model is needed unless that style
   /// is Original words.
   void _writeOwnWordsAgain(SynthesisCluster note) {
+    _dropMovedNote();
     final styleId = folderDefaultStyle(ref.read(foldersProvider), note.folder);
     if (!_canWriteIn(styleId)) return;
     unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, styleId));
@@ -271,6 +327,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   /// makes it hand-edited and clears its rewrite, FR11.19); a second note while one is being edited
   /// is refused (its typing would be lost).
   void _editText(SynthesisCluster note, List<SynthesisCluster> notes) {
+    _dropMovedNote();
     final editing = _liveEditingId(notes);
     if (editing == note.clusterId) return;
     if (editing != null) {
@@ -305,6 +362,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
 
   /// Merges [note] into the chosen one at once (Round 6, decision 10): no run is started.
   void _merge(SynthesisCluster note, List<SynthesisCluster> notes, Map<String, String> folderParents) {
+    _dropMovedNote();
     NoteMergeModal.show(
       context,
       sourceCluster: note,
@@ -324,6 +382,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     List<SynthesisCluster> notes,
     Map<String, String> folderParents,
   ) {
+    _dropMovedNote();
     final repo = ref.read(synthesisRepositoryProvider.notifier);
     NoteEjectionModal.show(
       context,
@@ -349,6 +408,16 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     ref.listen(synthesisFocusRequestProvider, (_, clusterId) => _handleFocusRequest(clusterId));
     ref.listen(synthesisTriageRequestProvider, (_, triage) => _handleTriageRequest(triage));
     ref.listen(restyleNoticeProvider, (_, notice) => _showRestyleNotice(notice));
+    // Shown again, the screen offers a hint again; left, the note just moved is forgotten (Round 8, decision 10).
+    ref.listen(shellTabActiveProvider(ShellTab.synthesis), (_, active) {
+      setState(() {
+        if (active) {
+          _hintDismissedThisVisit = false;
+        } else {
+          _moved = null;
+        }
+      });
+    });
     final notes = ref.watch(synthesisRepositoryProvider);
     final folders = ref.watch(foldersProvider);
     final folderNames = [for (final f in folders) f.name];
@@ -376,6 +445,34 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         for (final n in visibleNotes(notes, folder: folder, triage: _triage, parents: folderParents)) n.clusterId,
       ]);
     }
+    // The one hint due, from what this screen shows now (Round 8, decision 10).
+    final dismissedHints = ref.watch(dismissedHintsProvider);
+    // A user in Edit mode has found what Edit has: that hint is dismissed for good, without counting as the
+    // hint of this visit.
+    if (tabActive && !prefs.readMode && dismissedHints.loaded && !dismissedHints.contains(Hint.editHasMore)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(dismissedHintsProvider.notifier).dismiss(Hint.editHasMore);
+      });
+    }
+    DueHint? hint;
+    if (synthesisHintsLeft(dismissedHints)) {
+      final listed = visibleNotes(notes, folder: folder, triage: _triage, keep: _kept, parents: folderParents);
+      hint = dueSynthesisHint(
+        SynthesisHintFacts(
+          pendingThoughts: pendingThoughts,
+          noteCount: notes.length,
+          hasWritingModel: hasWritingModel,
+          hintDismissedThisVisit: _hintDismissedThisVisit,
+          firstListedId: listed.firstOrNull?.clusterId,
+          firstUnreadListedId: listed.where((n) => n.isUnread).firstOrNull?.clusterId,
+          editMode: !prefs.readMode,
+          firstOpenListedId: listed.where((n) => _isOpen(n.clusterId)).firstOrNull?.clusterId,
+          // A note that is not listed (another folder is shown) has nowhere to carry the hint.
+          moved: listed.any((n) => n.clusterId == _moved?.noteId) ? _moved : null,
+        ),
+        dismissedHints,
+      );
+    }
     // Without a chosen writing model a run cannot start, so the buttons lead to the choice (FR16.5).
     void synthesizeNow() => hasWritingModel ? startManualSynthesis(context) : openModelSetup(Navigator.of(context));
 
@@ -402,11 +499,26 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         pendingThoughts: pendingThoughts,
         synthesisBusy: synthesisBusy,
         runLine: runWorks ? const SynthesisRunLine() : null,
+        hint: hint,
+        hintBubble: hint == null
+            ? null
+            : ConnectedHintBubble(
+                key: ValueKey(hint.hint),
+                hint: hint.hint,
+                thoughtsInNote: notes.where((n) => n.clusterId == hint!.noteId).firstOrNull?.originNotes.length ?? 2,
+                canMerge: notes.length > 1,
+                movedToFolder: _moved?.folder,
+                onDismissed: () => setState(() {
+                  _hintDismissedThisVisit = true;
+                  _moved = null;
+                }),
+              ),
         scrollController: _scrollController,
         rowKeyFor: (id) => _rowKeys.putIfAbsent(id, () => GlobalKey(debugLabel: id)),
         onFolderButton: () => setState(() => _panelOpen = !_panelOpen),
         onDismissPanel: () => setState(() => _panelOpen = false),
         onToggleAll: (ids, open) => setState(() {
+          _moved = null;
           for (final id in ids) {
             _open[id] = open;
           }
@@ -416,15 +528,18 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
           _kept.clear();
           _folder = null;
           _panelOpen = false;
+          _moved = null;
         }),
         onSelectFolder: (name) => setState(() {
           _kept.clear();
           _folder = name;
           _panelOpen = false;
+          _moved = null;
         }),
         onTriageChanged: (triage) => setState(() {
           _kept.clear();
           _triage = triage;
+          _moved = null;
         }),
         onManageFolders: _manageFolders,
         onAddFolder: () => unawaited(FolderEditorSheet.show(context)),
@@ -432,9 +547,18 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         onSynthesizeNow: synthesizeNow,
         onToggleNote: _toggleNote,
         onNoteRead: _markRead,
-        onTaskToggled: repo.setTaskChecked,
-        onToggleThoughts: repo.toggleExpand,
-        onFolderChanged: (id, name) => unawaited(ref.read(sessionActionsProvider).moveToFolder(id, name)),
+        onTaskToggled: (id, index, checked) {
+          _dropMovedNote();
+          repo.setTaskChecked(id, index, checked);
+        },
+        onToggleThoughts: (id) {
+          _dropMovedNote();
+          repo.toggleExpand(id);
+        },
+        onFolderChanged: (id, name) {
+          unawaited(ref.read(sessionActionsProvider).moveToFolder(id, name));
+          setState(() => _moved = MovedNote(noteId: id, folder: name));
+        },
         onStyle: _chooseStyle,
         onEditText: (note) => _editText(note, notes),
         editingId: _liveEditingId(notes),
@@ -442,11 +566,17 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         onSaveText: _saveText,
         onCancelEdit: _stopEditing,
         onDraftChanged: (text) => _draft = text,
-        onOpenThought: (id) => ref.read(captureFocusRequestProvider.notifier).request(id),
+        onOpenThought: (id) {
+          _dropMovedNote();
+          ref.read(captureFocusRequestProvider.notifier).request(id);
+        },
         onMerge: (note) => _merge(note, notes, folderParents),
         onDelete: (note) => unawaited(_delete(note)),
         onMoveOut: (note, thought) => _moveOut(note, thought, notes, folderParents),
-        onStopRewrite: (note) => unawaited(ref.read(sessionActionsProvider).stopRewrite(note.clusterId)),
+        onStopRewrite: (note) {
+          _dropMovedNote();
+          unawaited(ref.read(sessionActionsProvider).stopRewrite(note.clusterId));
+        },
         onWriteAgain: _writeOwnWordsAgain,
       ),
     );

@@ -10,6 +10,9 @@ import '../home/shell_test_harness.dart';
 
 // Round 6, decision 14: tap-to-edit stays with thoughts not yet in a note; a tap on the text of a
 // synthesized thought says, from the bottom, that it is edited in Synthesis, and offers its note.
+// Round 8, answer r8-04 of the user (2026-12-12, "let's keep it and make the message and 'open note'
+// clearer"): the message says that changes go into the note, and `Open note` opens the note with its
+// text editor open.
 void main() {
   setUp(mockShellChannels);
   tearDown(unmockShellChannels);
@@ -46,7 +49,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text(synthesizedThoughtEditNotice), findsOneWidget);
-    expect(synthesizedThoughtEditNotice, 'This thought is part of a note. Edit the note in Synthesis.');
+    // Round 8, answer r8-04: was 'This thought is part of a note. Edit the note in Synthesis.'
+    expect(synthesizedThoughtEditNotice, 'This thought is part of a note. Changes go into the note.');
     expect(find.text('Open note'), findsOneWidget);
     expect(find.byKey(const Key('inline_edit_textfield')), findsNothing);
     expect(tester.widget<SnackBar>(find.byType(SnackBar)).behavior, SnackBarBehavior.floating);
@@ -75,6 +79,43 @@ void main() {
     expect(tabs().index, 1, reason: 'the Synthesis tab is shown');
     expect(shell.container.read(synthesisFocusRequestProvider), isNull, reason: 'Synthesis took the request');
     expect(find.byKey(const Key('note_row_cluster_41')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  // Round 8, answer r8-04: the message and `Open note` say the same thing, that the thought is edited in its note.
+  testWidgets('Open note opens the note with its text editor open, holding the note text', (tester) async {
+    await pump(tester);
+    TabController tabs() => tester.widget<TabBar>(find.byType(TabBar)).controller!;
+
+    await tester.tap(find.text('Part of a note.'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.text('Open note'));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+
+    expect(tabs().index, 1, reason: 'the Synthesis tab is shown');
+    expect(shell.container.read(synthesisFocusRequestProvider), isNull, reason: 'Synthesis took the request');
+    final field = find.byKey(const Key('note_edit_field'));
+    expect(field, findsOneWidget, reason: 'the in-place editor of the note is open');
+    expect(find.descendant(of: field, matching: find.textContaining('Part of a note.')), findsOneWidget);
+    expect(find.byKey(const Key('note_text_tap_cluster_41')), findsNothing, reason: 'the text is in the editor now');
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('the number of the note on a card only shows the note, it does not open the editor', (tester) async {
+    await pump(tester);
+    TabController tabs() => tester.widget<TabBar>(find.byType(TabBar)).controller!;
+
+    await tester.tap(find.byKey(const Key('synthesized_badge')));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+
+    expect(tabs().index, 1);
+    expect(find.byKey(const Key('note_row_cluster_41')), findsOneWidget);
+    expect(find.byKey(const Key('note_edit_field')), findsNothing);
     await tester.pump(const Duration(seconds: 5));
   });
 }

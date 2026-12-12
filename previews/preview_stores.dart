@@ -1,4 +1,6 @@
 import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/notices/application/notice_log.dart';
@@ -85,6 +87,21 @@ class PreviewNoticeLogStore implements NoticeLogStore {
 
   @override
   Future<void> save(String json) async => _stored = json;
+}
+
+/// The hints the user has dismissed (Round 8, decision 10), in memory: every hint dismissed, so that
+/// the app of the previews is the app of a user who has seen them all, or none, for the entry that
+/// shows them one after the other.
+class PreviewDismissedHintsStore implements DismissedHintsStore {
+  Set<Hint> _stored;
+
+  PreviewDismissedHintsStore({required bool dismissedAll}) : _stored = dismissedAll ? {...Hint.values} : {};
+
+  @override
+  Future<Set<Hint>> load() async => {..._stored};
+
+  @override
+  Future<void> save(Set<Hint> hints) async => _stored = {...hints};
 }
 
 class PreviewAndroidBackupStore implements AndroidBackupStore {

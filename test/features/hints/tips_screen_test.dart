@@ -1,0 +1,155 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/domain/hint.dart';
+import 'package:eudaemonia/features/hints/presentation/hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
+import 'package:eudaemonia/features/hints/presentation/tips_screen.dart';
+import 'package:eudaemonia/features/settings/settings_screen.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/theme/app_theme.dart';
+import '../../previews/preview_test_harness.dart' show loadPhoneFonts;
+import '../settings/settings_test_harness.dart';
+import 'hint_test_support.dart';
+
+/// Tips, a link in Settings under `Show introduction` that lists every hint again (Round 8, decision 10):
+/// static, nothing to dismiss, and it does not bring a dismissed hint back.
+void main() {
+  setUpAll(loadPhoneFonts);
+
+  group('the link in Settings', () {
+    setUp(mockHardwareChannel);
+
+    testWidgets('sits directly under Show introduction, above Send feedback, in the same look', (tester) async {
+      await pumpSettingsScreen(tester, height: 4000);
+
+      expect(find.byKey(const Key('settings_tips_link')), findsOneWidget);
+      expect(find.text('Tips'), findsOneWidget);
+      final intro = tester.getRect(find.byKey(const Key('settings_introduction_link')));
+      final tips = tester.getRect(find.byKey(const Key('settings_tips_link')));
+      final feedback = tester.getRect(find.byKey(const Key('settings_send_feedback_link')));
+      expect(tips.top, greaterThanOrEqualTo(intro.bottom));
+      expect(feedback.top, greaterThanOrEqualTo(tips.bottom));
+      expect(tips.top - intro.bottom, lessThan(8), reason: 'directly under it');
+      final style = (tester.widget<Text>(find.text('Tips')).style)!;
+      final introStyle = tester.widget<Text>(find.text('Show introduction')).style!;
+      expect(style.fontSize, introStyle.fontSize);
+      await unmountScreen(tester);
+    });
+
+    testWidgets('opens the Tips screen, and back returns to Settings', (tester) async {
+      await pumpSettingsScreen(tester, height: 4000);
+      await tester.tap(find.byKey(const Key('settings_tips_link')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TipsScreen), findsOneWidget);
+      await tester.tap(find.byKey(const Key('tips_back_button')));
+      await tester.pumpAndSettle();
+      expect(find.byType(TipsScreen), findsNothing);
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      await unmountScreen(tester);
+    });
+  });
+
+  group('the Tips screen', () {
+    late MemoryDismissedHintsStore store;
+
+    Future<void> pump(
+      WidgetTester tester, {
+      Set<Hint> dismissed = const {},
+      SynthesisSettings? settings,
+      Size size = const Size(360, 640),
+      double textScale = 1.0,
+    }) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      store = MemoryDismissedHintsStore(dismissed);
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          dismissedHintsStoreProvider.overrideWithValue(store),
+          synthesisSettingsStoreProvider.overrideWithValue(MemorySynthesisSettingsStore(settings)),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
+          home: const TipsScreen(),
+        ),
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('lists the words of every hint, each under its own short heading, in the order they are offered',
+        (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+
+      expect(find.text('Tips'), findsOneWidget, reason: 'the title');
+      double? previous;
+      for (final hint in Hint.values) {
+        final heading = find.text(hintHeading(hint));
+        expect(heading, findsOneWidget, reason: hint.id);
+        final words = find.text(hintText(hint).plain);
+        expect(words, findsOneWidget, reason: hint.id);
+        final top = tester.getTopLeft(heading).dy;
+        expect(tester.getTopLeft(words).dy, greaterThan(top), reason: 'the words are under their heading');
+        if (previous != null) expect(top, greaterThan(previous), reason: 'in the order of the hints');
+        previous = top;
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('shows the longest variants of the hints that have two: two thoughts and the Merge chip', (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+      expect(find.textContaining('From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out.'),
+          findsOneWidget);
+      expect(find.textContaining('Merge: Join it with another note.'), findsOneWidget);
+    });
+
+    testWidgets('tells the numbers of the settings in the hint about automatic synthesis', (tester) async {
+      await pump(tester, size: const Size(360, 5000), settings: const SynthesisSettings(noteThreshold: 6, inactivityMinutes: 30));
+      expect(find.textContaining('after 6 thoughts, or 30 minutes after the last one'), findsOneWidget);
+    });
+
+    testWidgets('is static: a tap on a hint dismisses nothing, there is no button or field to act with', (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+      await tester.tap(find.text(hintText(Hint.unreadDot).plain));
+      await tester.tap(find.text(hintText(Hint.workLine).plain));
+      await tester.pump();
+      expect(store.stored, isEmpty);
+      expect(store.saves, 0);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(editDescriptionLabel), findsNothing);
+      expect(find.text(workLineSaveLabel), findsNothing);
+      expect(find.text(workLineNotNowLabel), findsNothing);
+      expect(find.text('Got it'), findsNothing, reason: 'nothing to dismiss here');
+      expect(find.byType(HintBubble), findsNWidgets(Hint.values.length));
+    });
+
+    testWidgets('does not reset what was dismissed, and lists a dismissed hint all the same', (tester) async {
+      await pump(tester, size: const Size(360, 5000), dismissed: {Hint.firstThought, Hint.workLine});
+      expect(find.text(hintText(Hint.firstThought).plain), findsOneWidget);
+      expect(find.text(hintText(Hint.workLine).plain), findsOneWidget);
+      expect(store.stored, {Hint.firstThought, Hint.workLine});
+      expect(store.saves, 0);
+    });
+
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('fits the width of a 360 phone at $scale times the text size, every hint down to the last', (tester) async {
+        await pump(tester, size: const Size(360, 6000), textScale: scale);
+        expect(tester.takeException(), isNull);
+        final bubbles = tester.widgetList<HintBubble>(find.byType(HintBubble)).toList();
+        expect(bubbles, hasLength(Hint.values.length));
+        for (final w in bubbles) {
+          final r = tester.getRect(find.byWidget(w));
+          expect(r.left, greaterThanOrEqualTo(0));
+          expect(r.right, lessThanOrEqualTo(360));
+        }
+      });
+    }
+  });
+}

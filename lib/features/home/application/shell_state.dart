@@ -24,14 +24,27 @@ final shellTabActiveProvider = Provider.family<bool, ShellTab>((ref, tab) {
 
 /// A request to bring one synthesis session into view, by `clusterId`: set when the user taps the
 /// session number on a Capture card, consumed (and cleared) by the Synthesis screen. The shell
-/// switches to the Synthesis tab while a request is pending.
+/// switches to the Synthesis tab while a request is pending. A request may also ask for the text editor
+/// of that note to open (the `Open note` of the message about a thought that is part of a note, Round 8,
+/// answer r8-04): [editTextRequested], read by the Synthesis screen before it clears the request.
 class SynthesisFocusRequestNotifier extends Notifier<String?> {
+  bool _editText = false;
+
   @override
   String? build() => null;
 
-  void request(String clusterId) => state = clusterId;
+  /// Whether the pending request also asks for the note's text editor to open.
+  bool get editTextRequested => state != null && _editText;
 
-  void clear() => state = null;
+  void request(String clusterId, {bool editText = false}) {
+    _editText = editText;
+    state = clusterId;
+  }
+
+  void clear() {
+    _editText = false;
+    state = null;
+  }
 }
 
 final synthesisFocusRequestProvider =

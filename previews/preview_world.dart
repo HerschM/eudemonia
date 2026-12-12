@@ -15,6 +15,7 @@ import 'package:eudaemonia/features/capture/recording_retention.dart';
 import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
 import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
@@ -116,6 +117,10 @@ class PreviewWorldSpec {
   /// user), frozen at the third of four texts with the time so far at 0:45 (`PreviewFrozenRun.reading`):
   /// to look at what the model setup screen says meanwhile without waiting two minutes.
   final bool frozenReading;
+  /// A user who has just begun (`SynthesisPreviewData.freshUser`: two thoughts waiting, no note) and has
+  /// dismissed no hint, so that each hint of Round 8, decision 10 shows at its moment. Otherwise
+  /// every hint is dismissed: the app is the app of a user who has seen them all.
+  final bool freshUser;
 
   const PreviewWorldSpec({
     this.withData = true,
@@ -129,6 +134,7 @@ class PreviewWorldSpec {
     this.notifications = PermissionStatus.granted,
     this.frozenRun = false,
     this.frozenReading = false,
+    this.freshUser = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -142,6 +148,21 @@ class PreviewWorldSpec {
       selectedSpeechModelId: speech.id,
       selectedLanguageModelId: writing.id,
       frozenRun: frozenRun,
+    );
+  }
+
+  /// The app of a user who has just begun, with the writing model ready and no hint dismissed (the
+  /// `hints` entry): two thoughts wait and no note exists, `Synthesize Now` writes the first.
+  static PreviewWorldSpec hints() {
+    final speech = ModelCatalogue.parakeetV2;
+    final writing = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return PreviewWorldSpec(
+      models: {speech.id: ready(speech), writing.id: ready(writing)},
+      selectedSpeechModelId: speech.id,
+      selectedLanguageModelId: writing.id,
+      freshUser: true,
     );
   }
 
@@ -191,7 +212,11 @@ class PreviewWorld {
   PreviewWorld._();
 
   static Future<ProviderContainer> create(PreviewWorldSpec spec) async {
-    final data = spec.withData ? SynthesisPreviewData.build() : null;
+    final data = !spec.withData
+        ? null
+        : spec.freshUser
+            ? SynthesisPreviewData.freshUser()
+            : SynthesisPreviewData.build();
     final frozenRun = spec.frozenRun || spec.frozenReading ? PreviewFrozenRun() : null;
     final container = ProviderContainer(overrides: overrides(spec, data, frozenRun));
     if (data != null) {
@@ -229,11 +254,14 @@ class PreviewWorld {
       introductionSettingsStoreProvider.overrideWithValue(PreviewIntroductionSettingsStore(seen: spec.introductionSeen)),
       synthesisSettingsStoreProvider.overrideWithValue(PreviewSynthesisSettingsStore()),
       notesViewPrefsStoreProvider.overrideWithValue(PreviewNotesViewPrefsStore()),
+      // The hints dismissed: all of them, but for the entry that shows them one after the other.
+      dismissedHintsStoreProvider.overrideWithValue(PreviewDismissedHintsStore(dismissedAll: !spec.freshUser)),
       androidBackupStoreProvider.overrideWithValue(PreviewAndroidBackupStore()),
       recordingRetentionStoreProvider.overrideWithValue(PreviewRecordingRetentionStore()),
-      // The list of messages: a rewrite and a run that failed, in memory (never shared preferences).
+      // The list of messages: a rewrite and a run that failed, in memory (never shared preferences); none
+      // for a user who has just begun.
       noticeLogStoreProvider.overrideWithValue(
-        PreviewNoticeLogStore(data == null ? const [] : SynthesisPreviewData.messages(data)),
+        PreviewNoticeLogStore(data == null || spec.freshUser ? const [] : SynthesisPreviewData.messages(data)),
       ),
       // The one-time switch of the Journal folder to its default style has nothing to do on the
       // mock folders and must not read shared preferences: the flag is in memory and already set.
@@ -252,7 +280,7 @@ class PreviewWorld {
       // runs in memory, none on a fresh install (never shared preferences). A frozen run's clock
       // stands still, so the time so far of the picture is the same whenever it is looked at.
       synthesisRunHistoryStoreProvider.overrideWithValue(
-        InMemorySynthesisRunHistoryStore(data == null ? const [] : SynthesisPreviewData.runHistory()),
+        InMemorySynthesisRunHistoryStore(data == null || spec.freshUser ? const [] : SynthesisPreviewData.runHistory()),
       ),
       if (frozenRun != null) synthesisRunClockProvider.overrideWithValue(() => frozenRun.now),
 
