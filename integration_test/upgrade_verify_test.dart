@@ -371,7 +371,7 @@ Future<Json> _verify(UpgradeReport report, Json manifest, ProviderContainer c, D
     const reasons = {
       'synthesis.journalDefaultSwitched': 'FolderSettingsNotifier._withJournalSwitched marks the one-time Journal switch',
       'synthesis.failuresClearedForBuild':
-          'SynthesisFailureReset.start stores the build number; the first start only stores it (nothing is cleared)',
+          'SynthesisFailureReset.start stores the build number; the first start clears no failure (waiting thoughts get a fresh count of attempts)',
       readFollowsViewingFlag: 'migrateReadFollowsViewing sets its one-time flag',
     };
     for (final entry in mSettings.entries) {
