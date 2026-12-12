@@ -53,8 +53,9 @@ class SynthesisFailureReset {
     this._logger,
   });
 
-  /// Clears the failures once when the app's build number differs from the one stored; the very
-  /// first run only stores it. Never throws; when the failures cannot be cleared the build is not
+  /// Clears the failures once when the app's build number differs from the one stored. The very
+  /// first run stores it and gives the waiting thoughts of an earlier build a fresh count of
+  /// attempts (see [SynthesisRetry.forgetAttemptsOfWaiting]); a failed thought is not cleared then. Never throws; when the failures cannot be cleared the build is not
   /// stored, so the next start tries again.
   Future<void> start() async {
     _lastModelFile ??= _activeProfile()?.modelFileName;
@@ -65,6 +66,14 @@ class SynthesisFailureReset {
       if (stored != null) {
         final cleared = await _retry.retryAllFailed();
         _logger?.info('[Synthesis] New build $build (was $stored): $cleared failed thought(s) wait again.');
+      } else {
+        // No build stored: a new install, or one from a build before failures were stored (Google
+        // Play's build 3 and earlier). Thoughts its runs gave up on get a fresh count, so this build's
+        // first run writes them instead of marking them stopped.
+        final fresh = await _retry.forgetAttemptsOfWaiting();
+        if (fresh > 0) {
+          _logger?.info('[Synthesis] First start of build $build: $fresh waiting thought(s) of an earlier build get a new try.');
+        }
       }
       await _store.save(build);
     } catch (e) {

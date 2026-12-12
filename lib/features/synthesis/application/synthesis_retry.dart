@@ -31,6 +31,22 @@ class SynthesisRetry {
     return cleared;
   }
 
+  /// Gives every thought that still waits a fresh count of attempts; the number of thoughts changed.
+  /// For an install that comes from a build before a failed thought was a stored state: its runs
+  /// counted attempts on thoughts they could not write and never marked them, so this build would
+  /// mark them stopped at its first run although it can write them now (a second try, or the
+  /// thought's own words). A failed thought is not touched.
+  Future<int> forgetAttemptsOfWaiting() async {
+    var changed = 0;
+    for (final note in await _notes.getAllNotes()) {
+      if (!isWaitingForSynthesis(note) || note.synthesisAttempts <= 0) continue;
+      note.synthesisAttempts = 0;
+      await _notes.saveNote(note);
+      changed++;
+    }
+    return changed;
+  }
+
   Future<void> _clear(Note note) async {
     note.failureReason = null;
     note.synthesisAttempts = 0;

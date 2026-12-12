@@ -89,6 +89,38 @@ void main() {
       expect(await isFailed(a), isTrue);
     });
 
+    test('the very first start gives the waiting thoughts an earlier build gave up on a fresh count of attempts',
+        () async {
+      // Google Play's build 3 counted attempts and never marked a thought failed.
+      final stuck = Note(rawText: 'stuck', correctedText: 'stuck')..synthesisAttempts = 3;
+      final tried = Note(rawText: 'tried', correctedText: 'tried')..synthesisAttempts = 1;
+      final fresh = Note(rawText: 'fresh', correctedText: 'fresh');
+      final written = Note(rawText: 'done', correctedText: 'done', state: ThoughtState.synthesized)..synthesisAttempts = 2;
+      for (final n in [stuck, tried, fresh, written]) {
+        await repo.saveNote(n);
+      }
+      final failed = await failedThought('failed');
+
+      await reset().start();
+
+      expect((await repo.getNoteById(stuck.id))!.synthesisAttempts, 0);
+      expect((await repo.getNoteById(tried.id))!.synthesisAttempts, 0);
+      expect((await repo.getNoteById(fresh.id))!.synthesisAttempts, 0);
+      // Not a waiting thought: left as it is.
+      expect((await repo.getNoteById(written.id))!.synthesisAttempts, 2);
+      expect(await isFailed(failed), isTrue);
+      expect((await repo.getNoteById(failed.id))!.synthesisAttempts, 1);
+      expect(logger.infos.single, contains('2 waiting thought(s) of an earlier build get a new try'));
+      expect(store.stored, 'build-2');
+
+      // Only the first start: later ones leave the counts alone.
+      final later = Note(rawText: 'later', correctedText: 'later')..synthesisAttempts = 2;
+      await repo.saveNote(later);
+      await reset().start();
+      await reset(build: 'build-3').start();
+      expect((await repo.getNoteById(later.id))!.synthesisAttempts, 2);
+    });
+
     test('the same build again clears nothing, however many starts', () async {
       store.stored = 'build-2';
       final a = await failedThought('a');
