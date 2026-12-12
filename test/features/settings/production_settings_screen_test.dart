@@ -138,9 +138,11 @@ void main() {
       // user report 2026-12-04: the row now opens a chooser of the three widgets, so its title changed.
       expect(find.text('Add a widget to the home screen'), findsOneWidget);
       expect(find.text('Keep capture ready in the background'), findsOneWidget);
+      // Round 8, answer r8-03 (user, 2026-12-12: Settings says only what happens): the notes are finished
+      // while the app stays in the recent apps; swiped away, they wait until it is opened.
       expect(
         find.text(
-            'Instant capture from your notifications and lock screen, and your notes are finished in the background. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
+            'Instant capture from your notifications and lock screen. Your notes are finished in the background while Eudae stays in your recent apps. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
         findsOneWidget,
       );
       expect(find.text('Keep App Alive in Background'), findsNothing);

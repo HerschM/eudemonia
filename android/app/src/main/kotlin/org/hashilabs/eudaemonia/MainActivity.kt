@@ -43,6 +43,16 @@ class MainActivity: FlutterActivity() {
     private var synthesisWakeChannel: MethodChannel? = null
     private var synthesisWakeListener: (() -> Unit)? = null
 
+    /** This activity's mark in [AppEnginePresence]; a token, so the registry never holds the activity. */
+    private val enginePresenceToken = Any()
+
+    /**
+     * How many thoughts had waited for the app when this engine attached: what the notification's line would
+     * have said just before (Round 8, answer r8-03). Taken once, before [AppEnginePresence] says an engine
+     * is here, and told to Dart as `waitedWithoutApp`.
+     */
+    private var waitedWithoutApp = 0
+
     /** A Quick Settings tile request is waiting for Android's answer; see [requestAddRecordTile]. */
     private var tileRequestPending = false
     /** The window lost focus since that request started, so Android showed its dialog. */
@@ -170,6 +180,12 @@ class MainActivity: FlutterActivity() {
 
         modelFilesChannel?.dispose()
         modelFilesChannel = ModelFilesChannel(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+
+        // With an engine attached the notification stops saying that thoughts wait for the app. It is posted
+        // again by onResume, which follows. An engine already attached (an overlapping activity) is not a
+        // new start of the app, and this one keeps the number it took.
+        if (!AppEnginePresence.isAttached) waitedWithoutApp = WaitingForApp.waitingCount(applicationContext)
+        AppEnginePresence.attach(enginePresenceToken)
     }
 
     private fun isGranted(permission: String): Boolean =
@@ -310,7 +326,10 @@ class MainActivity: FlutterActivity() {
      * `org.hashilabs.eudaemonia/capture`: Dart starts and stops captures and lists the inbox; native
      * pushes every state change and saved file, whatever triggered it, and every note saved in
      * [WriteNoteActivity], while this engine is attached. With no engine nothing is sent and
-     * finished files wait in their inboxes.
+     * finished files wait in their inboxes. Two calls are about those thoughts that wait for the app
+     * (Round 8, answer r8-03): Dart tells how many it will still process itself (`setWaitingForAppCount`,
+     * what remains when it is gone) and asks how many had waited when this engine attached
+     * (`waitedWithoutApp`, for the hint about the app having been closed).
      */
     private fun configureCaptureChannel(flutterEngine: FlutterEngine) {
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CAPTURE_CHANNEL)
@@ -407,6 +426,11 @@ class MainActivity: FlutterActivity() {
             "listPendingCaptures" -> captureCore.listCommitted { committed ->
                 result.success(committed.map(CaptureChannelCodec::encodeCommitted))
             }
+            CaptureChannelCodec.METHOD_SET_WAITING_FOR_APP_COUNT -> {
+                WaitingForAppCount.set(applicationContext, CaptureChannelCodec.decodeWaitingCount(call.arguments))
+                result.success(null)
+            }
+            CaptureChannelCodec.METHOD_WAITED_WITHOUT_APP -> result.success(waitedWithoutApp)
             "requestPinWidget" -> result.success(
                 requestPinCaptureWidget(CaptureWidgetRenderState.Kind.fromWire(call.argument<String>("kind")))
             )
@@ -645,5 +669,9 @@ class MainActivity: FlutterActivity() {
         synthesisWakeChannel = null
         modelFilesChannel?.dispose()
         modelFilesChannel = null
+        // The engine is gone: thoughts that wait for the app are named in the notification again (Round 8,
+        // answer r8-03). Last, so the flag is down when the notification is built.
+        AppEnginePresence.detach(enginePresenceToken)
+        CaptureNotificationReposter.repostIfShown(applicationContext)
     }
 }

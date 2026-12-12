@@ -141,7 +141,7 @@ class _KeepReadySwitch extends StatelessWidget {
       icon = Icons.cloud_done;
       color = AppColors.accentCapture;
       subtitle =
-          'Instant capture from your notifications and lock screen, and your notes are finished in the background. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.';
+          'Instant capture from your notifications and lock screen. Your notes are finished in the background while Eudae stays in your recent apps. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.';
     } else if (!status.keepCaptureReady) {
       icon = Icons.cloud_off;
       color = AppColors.textSecondary;

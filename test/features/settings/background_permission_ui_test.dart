@@ -279,9 +279,11 @@ void main() {
       expect(keepReadySwitch(tester).value, isTrue);
       expect(keepReadyIcon(tester).icon, Icons.cloud_done);
       expect(keepReadyIcon(tester).color, AppColors.accentCapture);
+      // Round 8, answer r8-03 (user, 2026-12-12: Settings says only what happens): the notes are finished
+      // while the app stays in the recent apps; swiped away, they wait until it is opened.
       expect(
         keepReadyText(
-            'Instant capture from your notifications and lock screen, and your notes are finished in the background. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
+            'Instant capture from your notifications and lock screen. Your notes are finished in the background while Eudae stays in your recent apps. Uses very little battery while idle, under 1% a day. Android lists Eudae as an active app while this is on.'),
         findsOneWidget,
       );
       // User 2026-12-04: the switch's sentences are justified, not left-aligned.

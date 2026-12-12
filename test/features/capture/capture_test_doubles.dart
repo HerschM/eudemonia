@@ -134,6 +134,20 @@ class FakeNativeCaptureChannel implements NativeCaptureChannel {
     tileRequests++;
     return tileAnswer;
   }
+
+  /// Every number of thoughts the app told native code it will still process by itself (Round 8, answer
+  /// r8-03). Unlike the recorder these two calls do not depend on the listeners: the real ones work before
+  /// the capture controller has set any.
+  final List<int> waitingCountsReported = [];
+
+  @override
+  Future<void> setWaitingForAppCount(int count) async => waitingCountsReported.add(count);
+
+  /// What native code answers to `waitedWithoutApp`: the thoughts that had waited when this engine attached.
+  int waited = 0;
+
+  @override
+  Future<int> waitedWithoutApp() async => waited;
 }
 
 /// Records what the controller hands to the ingestor.

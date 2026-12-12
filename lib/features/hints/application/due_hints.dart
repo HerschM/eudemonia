@@ -72,12 +72,22 @@ class DueHint {
   String toString() => 'DueHint(${hint.id}, $noteId)';
 }
 
-/// The hint due on Capture, or null: the first thought, once Capture holds one with its text
-/// ([thoughtsWithText], not counting a recording still being transcribed). Nothing is due until the
-/// dismissed hints have been read.
-Hint? dueCaptureHint({required DismissedHints dismissed, required int thoughtsWithText}) {
-  if (!dismissed.loaded) return null;
-  if (thoughtsWithText > 0 && !dismissed.contains(Hint.firstThought)) return Hint.firstThought;
+/// The hint due on Capture, or null. Both sit under the newest thought that has its text, so none is due
+/// before Capture holds one ([thoughtsWithText], not counting a recording still being transcribed). The
+/// first thought comes first; the hint about the app having been closed ([Hint.appWasClosed], Round 8,
+/// answers r8-06 and r8-03) is due when this start of the app found thoughts that had waited for it
+/// ([waitedWithoutApp] above 0), and comes after it was dismissed. One hint per visit: once one was
+/// dismissed ([hintDismissedThisVisit]) the next waits for the screen to be shown again. Nothing is due
+/// until the dismissed hints have been read.
+Hint? dueCaptureHint({
+  required DismissedHints dismissed,
+  required int thoughtsWithText,
+  int waitedWithoutApp = 0,
+  bool hintDismissedThisVisit = false,
+}) {
+  if (!dismissed.loaded || hintDismissedThisVisit || thoughtsWithText <= 0) return null;
+  if (!dismissed.contains(Hint.firstThought)) return Hint.firstThought;
+  if (waitedWithoutApp > 0 && !dismissed.contains(Hint.appWasClosed)) return Hint.appWasClosed;
   return null;
 }
 
@@ -123,6 +133,7 @@ DueHint? _synthesisHint(Hint hint, SynthesisHintFacts f) {
     Hint.folderDescription => null,
     Hint.mergeNotes => f.noteCount >= 2 ? DueHint(hint) : null,
     Hint.unreadDot => f.firstUnreadListedId != null ? DueHint(hint, f.firstUnreadListedId) : null,
-    Hint.firstThought => null,
+    // Hints of Capture.
+    Hint.firstThought || Hint.appWasClosed => null,
   };
 }

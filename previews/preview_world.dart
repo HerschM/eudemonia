@@ -122,6 +122,10 @@ class PreviewWorldSpec {
   /// every hint is dismissed: the app is the app of a user who has seen them all.
   final bool freshUser;
 
+  /// How many thoughts had waited for the app when it started (what native code tells as `waitedWithoutApp`):
+  /// above 0 shows the hint about the app having been closed (Round 8, answers r8-06 and r8-03).
+  final int waitedWithoutApp;
+
   const PreviewWorldSpec({
     this.withData = true,
     this.introductionSeen = true,
@@ -135,6 +139,7 @@ class PreviewWorldSpec {
     this.frozenRun = false,
     this.frozenReading = false,
     this.freshUser = false,
+    this.waitedWithoutApp = 0,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -163,6 +168,8 @@ class PreviewWorldSpec {
       selectedSpeechModelId: speech.id,
       selectedLanguageModelId: writing.id,
       freshUser: true,
+      // The app was swiped away with two thoughts waiting: the hint about it comes after the first thought's.
+      waitedWithoutApp: 2,
     );
   }
 
@@ -285,7 +292,7 @@ class PreviewWorld {
       if (frozenRun != null) synthesisRunClockProvider.overrideWithValue(() => frozenRun.now),
 
       // Capture: the recorder, what becomes of a recording, the permissions it needs.
-      nativeCaptureChannelProvider.overrideWithValue(PreviewNativeCaptureChannel()),
+      nativeCaptureChannelProvider.overrideWithValue(PreviewNativeCaptureChannel(waited: spec.waitedWithoutApp)),
       captureInboxIngestorProvider.overrideWith((ref) => PreviewCaptureInboxIngestor(ref, clock)),
       audioQueueServiceProvider.overrideWith((ref) => PreviewAudioQueueService(ref)),
       modelLifecycleManagerProvider.overrideWithValue(PreviewModelLifecycleManager()),

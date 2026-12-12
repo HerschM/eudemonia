@@ -177,6 +177,33 @@ class NativeCaptureChannel {
     }
   }
 
+  /// Tells native code how many thoughts the open app will still process by itself (recordings to transcribe
+  /// and thoughts waiting for Synthesis, each with its model ready, never a failed one). While the app's
+  /// engine is gone, the capture notification adds this to what sits in the native inboxes and says that
+  /// thoughts wait for the app (Round 8, answer r8-03). Never throws: no native side is nothing to tell.
+  Future<void> setWaitingForAppCount(int count) async {
+    try {
+      await _channel.invokeMethod<void>('setWaitingForAppCount', count);
+    } on MissingPluginException {
+      return;
+    } on PlatformException {
+      return;
+    }
+  }
+
+  /// How many thoughts had waited for the app when this engine attached: what the capture notification's
+  /// line said just before. The same number for the whole life of the engine; 0 when native cannot say.
+  Future<int> waitedWithoutApp() async {
+    try {
+      final waited = await _channel.invokeMethod<int>('waitedWithoutApp');
+      return waited != null && waited > 0 ? waited : 0;
+    } on MissingPluginException {
+      return 0;
+    } on PlatformException {
+      return 0;
+    }
+  }
+
   Future<NativeCaptureState> _stateCall(String method) async {
     try {
       return NativeCaptureState.fromMap(await _channel.invokeMethod<Object?>(method));

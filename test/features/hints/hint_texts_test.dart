@@ -121,6 +121,17 @@ void main() {
     expect(text.labels, ['Edit', 'Merge']);
   });
 
+  // Round 8, answer r8-06 (user, 2026-12-12: the item "The app is opened after it was swiped away") and answer r8-03
+  // (the app writes notes only while its screen stays in the recent apps; the user decided to say so).
+  test('the hint about the app having been closed', () {
+    expect(
+      hintText(Hint.appWasClosed).plain,
+      'Eudae writes notes while it stays in your recent apps. If you swipe it away, or Android closes it, that pauses until you open it again.',
+    );
+    expect(hintText(Hint.appWasClosed).labels, isEmpty);
+    expect(hintHeading(Hint.appWasClosed), 'When the app was closed');
+  });
+
   test('the unread dot', () {
     expect(hintText(Hint.unreadDot).plain, 'A dot marks a note you have not read yet.');
   });

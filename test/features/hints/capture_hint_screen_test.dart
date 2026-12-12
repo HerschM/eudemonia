@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
@@ -48,6 +49,9 @@ void main() {
     bool reuseStore = false,
     // A recording being transcribed animates forever, so a screen that holds one cannot settle.
     bool settle = true,
+    // What native code says had waited for the app when this start of it began (`waitedWithoutApp`).
+    int waited = 0,
+    double textScale = 1.0,
   }) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -63,12 +67,18 @@ void main() {
         dismissedHintsStoreProvider.overrideWithValue(hints),
         notesRepositoryProvider.overrideWithValue(repo),
         runtimePermissionGatewayProvider.overrideWithValue(FakePermissionGateway()),
-        nativeCaptureChannelProvider.overrideWithValue(FakeNativeCaptureChannel()),
+        nativeCaptureChannelProvider.overrideWithValue(FakeNativeCaptureChannel()..waited = waited),
         captureInboxIngestorProvider.overrideWithValue(FakeCaptureInboxIngestor()),
         modelLifecycleManagerProvider.overrideWithValue(RecordingModelLifecycleManager()),
         queueItemsProvider.overrideWith(() => FakeQueueItemsNotifier(queue)),
       ],
-      child: const MaterialApp(home: CaptureScreen()),
+      child: MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+        home: const CaptureScreen(),
+      ),
     ));
     if (settle) {
       await tester.pumpAndSettle();
@@ -214,5 +224,122 @@ void main() {
     await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {Hint.firstThought});
     expect(bubble(), findsNothing);
     await unmount(tester);
+  });
+
+  // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the hint about the app having been closed, offered
+  // after the first thought, when this start of the app found thoughts that had waited for it.
+  group('the hint about the app having been closed', () {
+    Finder closedBubble() => find.byKey(ConnectedHintBubble.keyOf(Hint.appWasClosed));
+    const words =
+        'Eudae writes notes while it stays in your recent apps. If you swipe it away, or Android closes it, that pauses until you open it again.';
+
+    testWidgets('is shown under the newest thought with its text, in the words of the user, with a Got it', (tester) async {
+      await pump(
+        tester,
+        thoughts: [thought('An older thought.', 1), thought('The newest thought.', 20)],
+        dismissed: {Hint.firstThought},
+        waited: 2,
+      );
+
+      expect(closedBubble(), findsOneWidget);
+      expect(find.text(words), findsOneWidget);
+      expect(tester.getTopLeft(closedBubble()).dy, greaterThan(tester.getBottomLeft(find.text('The newest thought.')).dy));
+      expect(find.descendant(of: closedBubble(), matching: find.text('Got it')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('is due only when thoughts had waited for the app', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {Hint.firstThought}, waited: 0);
+      expect(closedBubble(), findsNothing);
+      await unmount(tester);
+
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {Hint.firstThought}, waited: 1);
+      expect(closedBubble(), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('Got it dismisses it for good, and it is stored', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {Hint.firstThought}, waited: 2);
+      await tester.tap(find.byKey(ConnectedHintBubble.gotItKeyOf(Hint.appWasClosed)));
+      await tester.pumpAndSettle();
+      expect(closedBubble(), findsNothing);
+      expect(hints.stored, {Hint.firstThought, Hint.appWasClosed});
+      await unmount(tester);
+
+      await pump(tester, thoughts: [thought('A thought.', 1)], reuseStore: true, waited: 2);
+      expect(closedBubble(), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('is not shown once dismissed, whatever had waited', (tester) async {
+      await pump(
+        tester,
+        thoughts: [thought('A thought.', 1)],
+        dismissed: {Hint.firstThought, Hint.appWasClosed},
+        waited: 5,
+      );
+      expect(closedBubble(), findsNothing);
+      expect(bubble(), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('the first thought goes first, the next after it, on the next visit of the screen', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], waited: 2);
+      expect(bubble(), findsOneWidget);
+      expect(closedBubble(), findsNothing, reason: 'one hint at a time');
+
+      await tester.tap(bubble());
+      await tester.pumpAndSettle();
+      expect(bubble(), findsNothing);
+      expect(closedBubble(), findsNothing, reason: 'one hint per visit: the next waits for the screen to be shown again');
+
+      // The user goes to Synthesis and comes back.
+      final container = ProviderScope.containerOf(tester.element(find.byType(CaptureScreen)));
+      container.read(selectedShellTabProvider.notifier).select(ShellTab.synthesis);
+      await tester.pumpAndSettle();
+      container.read(selectedShellTabProvider.notifier).select(ShellTab.capture);
+      await tester.pumpAndSettle();
+      expect(closedBubble(), findsOneWidget);
+      expect(hints.stored, {Hint.firstThought});
+      await unmount(tester);
+    });
+
+    testWidgets('the next start of the app, with the first thought dismissed, offers it at once', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], waited: 2);
+      await tester.tap(bubble());
+      await tester.pumpAndSettle();
+      await unmount(tester);
+
+      await pump(tester, thoughts: [thought('A thought.', 1)], reuseStore: true, waited: 2);
+      expect(closedBubble(), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('is not shown while Capture holds no thought with its text to put it under', (tester) async {
+      await pump(tester, dismissed: {Hint.firstThought}, waited: 3);
+      expect(closedBubble(), findsNothing);
+      await unmount(tester);
+    });
+
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('fits a 360 dp wide screen at $scale times the text size, Got it inside the bubble', (tester) async {
+        await pump(
+          tester,
+          thoughts: [thought('A thought.', 1)],
+          dismissed: {Hint.firstThought},
+          waited: 2,
+          textScale: scale,
+        );
+        final box = tester.getRect(closedBubble());
+        expect(box.left, greaterThanOrEqualTo(0));
+        expect(box.right, lessThanOrEqualTo(360));
+        final gotIt = tester.getRect(find.byKey(ConnectedHintBubble.gotItKeyOf(Hint.appWasClosed)));
+        expect(gotIt.right, lessThanOrEqualTo(box.right));
+        expect(gotIt.bottom, lessThanOrEqualTo(box.bottom));
+        expect(tester.takeException(), isNull);
+        await unmount(tester);
+      });
+    }
   });
 }

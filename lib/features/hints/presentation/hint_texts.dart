@@ -47,7 +47,8 @@ const String workLineNotNowLabel = 'Not now';
 String _count(int n, String one, String many) => '$n ${n == 1 ? one : many}';
 
 /// The words of [hint] (Round 8, answer r8-06: the list was approved, and the first thought, the first
-/// note and the line about work are the user's own words). A hint tells only what is there: [thoughtsInNote]
+/// note and the line about work are the user's own words; the one about the app having been closed is the
+/// last item of that list, its words follow answer r8-03). A hint tells only what is there: [thoughtsInNote]
 /// is how many thoughts the first note was written from (its `From N thoughts` label is the note's own,
 /// see `describeNoteOrigin`; a note of one thought has no `Move Out`, so its hint does not speak of it),
 /// [mergeChipShown] whether the `Merge` chip is on the row of actions (two or more notes),
@@ -63,6 +64,8 @@ HintText hintText(
   return HintText.parse(switch (hint) {
     Hint.firstThought =>
       'This is what you said, word for word. Tap the text to correct it. Long press to copy it to clipboard',
+    Hint.appWasClosed => 'Eudae writes notes while it stays in your recent apps. If you swipe it away, or Android '
+        'closes it, that pauses until you open it again.',
     Hint.automaticSynthesis => 'Eudae turns thoughts into notes on its own: after '
         '${_count(noteThreshold, 'thought', 'thoughts')}, or ${_count(inactivityMinutes, 'minute', 'minutes')} '
         'after the last one. Change this in Settings.',
@@ -86,6 +89,7 @@ HintText hintText(
 /// The short heading of [hint] on the Tips screen in Settings.
 String hintHeading(Hint hint) => switch (hint) {
       Hint.firstThought => 'Capture',
+      Hint.appWasClosed => 'When the app was closed',
       Hint.automaticSynthesis => 'Synthesis',
       Hint.firstNote => 'Your first note',
       Hint.editHasMore => 'Edit',

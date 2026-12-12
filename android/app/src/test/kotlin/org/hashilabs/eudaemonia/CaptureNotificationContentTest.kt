@@ -122,6 +122,56 @@ class CaptureNotificationContentTest {
         assertEquals("Recording 1:30 / 5:00", String.format(content.chronometerFormat!!, "1:30"))
     }
 
+    // Round 8, answer r8-03 (user, 2026-12-12): while thoughts wait for the app, the idle notification says
+    // so in its header. The body stays symbols only (Round 6, decision 13).
+
+    private val waiting = "2 thoughts wait: open the app"
+
+    @Test
+    fun idleCarriesTheWaitingLineInItsHeader() {
+        val content = CaptureNotificationContent.from(CaptureState.IDLE, waitingLine = waiting)
+
+        assertEquals(waiting, content.headerText)
+        // Not in the body: no sentence there.
+        assertNull(content.text)
+    }
+
+    @Test
+    fun idleCarriesItLockedAndUnlocked() {
+        for (locked in listOf(false, true)) {
+            val content = CaptureNotificationContent.from(CaptureState.IDLE, phoneLocked = locked, waitingLine = waiting)
+
+            assertEquals("locked $locked", waiting, content.headerText)
+        }
+    }
+
+    @Test
+    fun theLineChangesNothingElseOfTheIdleNotification() {
+        for (locked in listOf(false, true)) {
+            val without = CaptureNotificationContent.from(CaptureState.IDLE, phoneLocked = locked)
+            val with = CaptureNotificationContent.from(CaptureState.IDLE, phoneLocked = locked, waitingLine = waiting)
+
+            assertEquals("locked $locked", without, with.copy(headerText = null))
+        }
+    }
+
+    @Test
+    fun idleWithoutALineHasNoHeaderText() {
+        assertNull(CaptureNotificationContent.from(CaptureState.IDLE).headerText)
+        assertNull(CaptureNotificationContent.from(CaptureState.IDLE, phoneLocked = true).headerText)
+    }
+
+    @Test
+    fun recordingNeverCarriesItLockedOrUnlocked() {
+        val recording = CaptureState(isRecording = true, startedAtMs = 1234L)
+        for (locked in listOf(false, true)) {
+            val content = CaptureNotificationContent.from(recording, phoneLocked = locked, waitingLine = waiting)
+
+            assertNull("locked $locked", content.headerText)
+            assertEquals("locked $locked", CaptureNotificationContent.from(recording, phoneLocked = locked), content)
+        }
+    }
+
     @Test
     fun noTextMentionsVolumeButtonsOrBackgroundListener() {
         val all = listOf(

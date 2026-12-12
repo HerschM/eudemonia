@@ -17,7 +17,8 @@ import android.util.Log
  * `Keep capture ready in the background` in Settings, which removes it for good.
  *
  * Reached only through the notification's delete intent (not exported), and through [repost] when
- * the app's screen comes to the front. It only posts a notification: it starts no service and no
+ * the app's screen comes to the front and [repostIfShown] when what the notification says about thoughts
+ * waiting for the app changes ([WaitingForApp]). It only posts a notification: it starts no service and no
  * activity (AGENTS.md 4.B).
  */
 class CaptureNotificationReposter : BroadcastReceiver() {
@@ -42,6 +43,21 @@ class CaptureNotificationReposter : BroadcastReceiver() {
                     ?.notify(EudaemoniaForegroundService.NOTIFICATION_ID, CaptureNotificationFactory(context).build(state))
             } catch (e: Exception) {
                 Log.w(TAG, "Unable to put the capture notification back: ${e.message}")
+            }
+        }
+
+        /**
+         * Posts the notification again only when it is on show: what it says about thoughts waiting for the
+         * app changed ([WaitingForApp]; the app's engine went away, or a note was saved with none to take it),
+         * and a phone that keeps no Record notification, or where it was swiped away, must not get one from this.
+         */
+        fun repostIfShown(context: Context) {
+            try {
+                val manager = context.getSystemService(NotificationManager::class.java) ?: return
+                if (manager.activeNotifications.none { it.id == EudaemoniaForegroundService.NOTIFICATION_ID }) return
+                repost(context)
+            } catch (e: Exception) {
+                Log.w(TAG, "Unable to refresh the capture notification: ${e.message}")
             }
         }
     }

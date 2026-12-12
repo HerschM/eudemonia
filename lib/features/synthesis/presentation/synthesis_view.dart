@@ -344,5 +344,5 @@ _HintPlace? _hintPlace(Hint hint) => switch (hint) {
       Hint.automaticSynthesis => _HintPlace.underBanner,
       Hint.firstNote || Hint.folderDescription || Hint.unreadDot => _HintPlace.underNote,
       Hint.editOptions => _HintPlace.underActions,
-      Hint.firstThought => null,
+      Hint.firstThought || Hint.appWasClosed => null,
     };

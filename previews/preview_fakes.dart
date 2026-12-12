@@ -87,6 +87,12 @@ class PreviewNativeCaptureChannel implements NativeCaptureChannel {
   NativeCaptureSavedListener? _onCaptureSaved;
   NativeCaptureState _state = NativeCaptureState.idle;
 
+  /// How many thoughts had waited for the app when it started (`waitedWithoutApp`): above 0 shows the hint
+  /// about the app having been closed. None in every entry but the one of the hints.
+  final int waited;
+
+  PreviewNativeCaptureChannel({this.waited = 0});
+
   void _requireListeners() {
     if (_onStateChanged == null) throw StateError('NativeCaptureChannel used before listeners were set');
   }
@@ -140,6 +146,13 @@ class PreviewNativeCaptureChannel implements NativeCaptureChannel {
 
   @override
   Future<bool> requestPinWidget(CaptureWidgetKind kind) async => true;
+
+  // No notification here: nothing to tell.
+  @override
+  Future<void> setWaitingForAppCount(int count) async {}
+
+  @override
+  Future<int> waitedWithoutApp() async => waited;
 
   @override
   Future<TileAddResult> requestAddTile() async => TileAddResult.added;

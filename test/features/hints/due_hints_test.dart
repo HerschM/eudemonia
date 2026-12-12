@@ -10,9 +10,12 @@ void main() {
       DismissedHints(loaded: true, dismissed: {...hints});
 
   group('the order and what each hint needs', () {
+    // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the tenth hint, `appWasClosed`, is offered on Capture
+    // after the first thought.
     test('the hints are in the order they are offered, each on its screen', () {
       expect(Hint.values, [
         Hint.firstThought,
+        Hint.appWasClosed,
         Hint.automaticSynthesis,
         Hint.firstNote,
         Hint.editHasMore,
@@ -23,7 +26,8 @@ void main() {
         Hint.workLine,
       ]);
       expect(Hint.firstThought.screen, HintScreen.capture);
-      expect({for (final h in Hint.values.skip(1)) h.screen}, {HintScreen.synthesis});
+      expect(Hint.appWasClosed.screen, HintScreen.capture);
+      expect({for (final h in Hint.values.skip(2)) h.screen}, {HintScreen.synthesis});
     });
 
     test('only editHasMore and workLine wait for another hint, the first note', () {
@@ -35,6 +39,7 @@ void main() {
     test('ids are the stored names and an unknown id is no hint', () {
       expect([for (final h in Hint.values) h.id], [
         'firstThought',
+        'appWasClosed',
         'automaticSynthesis',
         'firstNote',
         'editHasMore',
@@ -72,6 +77,73 @@ void main() {
 
     test('nothing is due before the dismissed hints have been read', () {
       expect(dueCaptureHint(dismissed: const DismissedHints(), thoughtsWithText: 3), isNull);
+      expect(dueCaptureHint(dismissed: const DismissedHints(), thoughtsWithText: 3, waitedWithoutApp: 2), isNull);
+    });
+
+    // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): after the app was swiped away or closed by Android,
+    // thoughts waited for it; the next start says that notes are written only while the app stays in the
+    // recent apps.
+    group('the app was closed', () {
+      test('is due only when this start of the app found thoughts that had waited for it', () {
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought]), thoughtsWithText: 1, waitedWithoutApp: 1),
+            Hint.appWasClosed);
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought]), thoughtsWithText: 4, waitedWithoutApp: 12),
+            Hint.appWasClosed);
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought]), thoughtsWithText: 4, waitedWithoutApp: 0),
+            isNull);
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought]), thoughtsWithText: 4), isNull,
+            reason: 'by default nothing waited');
+      });
+
+      test('is not due once it was dismissed', () {
+        expect(
+          dueCaptureHint(
+              dismissed: dismissed([Hint.firstThought, Hint.appWasClosed]), thoughtsWithText: 4, waitedWithoutApp: 3),
+          isNull,
+        );
+      });
+
+      test('comes after the first thought, which is offered first', () {
+        expect(dueCaptureHint(dismissed: dismissed(), thoughtsWithText: 2, waitedWithoutApp: 3), Hint.firstThought);
+        expect(dueCaptureHint(dismissed: dismissed([Hint.appWasClosed]), thoughtsWithText: 2, waitedWithoutApp: 3),
+            Hint.firstThought);
+      });
+
+      test('has a thought with its text to sit under: with none it is not due', () {
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought]), thoughtsWithText: 0, waitedWithoutApp: 3),
+            isNull);
+      });
+
+      test('one hint per visit: nothing more once one was dismissed, the next waits for the screen to be shown again', () {
+        expect(
+          dueCaptureHint(
+              dismissed: dismissed([Hint.firstThought]),
+              thoughtsWithText: 2,
+              waitedWithoutApp: 3,
+              hintDismissedThisVisit: true),
+          isNull,
+        );
+        expect(
+          dueCaptureHint(
+              dismissed: dismissed([Hint.firstThought]),
+              thoughtsWithText: 2,
+              waitedWithoutApp: 3,
+              hintDismissedThisVisit: false),
+          Hint.appWasClosed,
+        );
+      });
+
+      test('hints of Synthesis dismissed or not make no difference', () {
+        expect(dueCaptureHint(dismissed: dismissed([Hint.firstThought, Hint.workLine]), thoughtsWithText: 1, waitedWithoutApp: 1),
+            Hint.appWasClosed);
+      });
+
+      test('is never due on Synthesis, and does not count as a hint of Synthesis left', () {
+        expect(dueSynthesisHint(const SynthesisHintFacts(noteCount: 3, firstListedId: 'a'), dismissed([Hint.firstNote]))?.hint,
+            isNot(Hint.appWasClosed));
+        final allButTheClosedApp = Hint.values.where((h) => h.screen == HintScreen.synthesis).toList();
+        expect(synthesisHintsLeft(dismissed(allButTheClosedApp)), isFalse);
+      });
     });
   });
 

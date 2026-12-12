@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'features/ai_processing/audio_queue_service.dart';
 import 'features/ai_processing/llm_config.dart';
 import 'features/ai_processing/prompt_readings_setup.dart';
+import 'features/capture/application/waiting_for_app_reporter.dart';
 import 'features/capture/capture_controller.dart';
 import 'features/capture/capture_inbox_ingestor.dart';
 import 'features/capture/capture_resume_scanner.dart';
@@ -99,6 +100,10 @@ void main() async {
   // The list of messages (Round 8, decision 5) notes what goes wrong with no screen showing: an automatic
   // run that fails while the app is in the background, a note that goes. Before any run can start.
   container.read(noticeSourcesProvider);
+
+  // The capture notification says when thoughts wait for the app (Round 8, answer r8-03): native code is told
+  // how many thoughts this app will still process by itself, whenever that number changes.
+  container.read(waitingForAppReporterProvider);
 
   // Automatic synthesis (FR11.8): thoughts left from the previous session may already meet a trigger.
   // It starts after the one-time read-state migration, so a thought it synthesizes is never taken

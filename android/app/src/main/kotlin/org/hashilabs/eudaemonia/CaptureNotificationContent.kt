@@ -19,6 +19,10 @@ package org.hashilabs.eudaemonia
  * Android lets only a notification's own tap open a window there, never a button inside it, so
  * the tap on the notification opens the compose window ([tapOpensWriting]) and the pen is drawn
  * without a tap of its own.
+ *
+ * While thoughts wait for the app (it was swiped away or Android closed it; Round 8, answer r8-03) the
+ * idle notification also carries [headerText], a short line in its header ([WaitingForApp]). The body is
+ * not touched, and a recording never carries it.
  */
 data class CaptureNotificationContent(
     val title: String,
@@ -43,14 +47,23 @@ data class CaptureNotificationContent(
     val whenMs: Long?,
     /** Format of the running timer (`%s` is the elapsed time); null when idle. */
     val chronometerFormat: String?,
+    /** The line in the notification's header while thoughts wait for the app; null while recording and otherwise. */
+    val headerText: String? = null,
 ) {
     companion object {
         const val RECORD_DESCRIPTION = "Record a thought"
         const val WRITE_DESCRIPTION = "Write a thought"
         const val STOP_DESCRIPTION = "Stop and save the recording"
 
-        /** [phoneLocked]: a lock screen is in front (see [PhoneLockWatcher]). */
-        fun from(state: CaptureState, phoneLocked: Boolean = false): CaptureNotificationContent =
+        /**
+         * [phoneLocked]: a lock screen is in front (see [PhoneLockWatcher]). [waitingLine]: what [WaitingForApp]
+         * says for an idle notification, null when nothing waits; a recording never carries it.
+         */
+        fun from(
+            state: CaptureState,
+            phoneLocked: Boolean = false,
+            waitingLine: String? = null,
+        ): CaptureNotificationContent =
             if (state.isRecording) {
                 CaptureNotificationContent(
                     title = "Recording thought",
@@ -83,6 +96,7 @@ data class CaptureNotificationContent(
                     usesChronometer = false,
                     whenMs = null,
                     chronometerFormat = null,
+                    headerText = waitingLine,
                 )
             }
     }

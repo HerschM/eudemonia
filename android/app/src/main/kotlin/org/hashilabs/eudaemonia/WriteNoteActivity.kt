@@ -202,6 +202,9 @@ class WriteNoteActivity : Activity() {
             Toast.makeText(this, R.string.write_note_save_failed, Toast.LENGTH_LONG).show()
             return
         }
+        // With no engine to take the note, the notification's count of thoughts waiting for the app grew
+        // (Round 8, answer r8-03). The inline field posts it again itself ([WrittenNoteReplyReceiver]).
+        if (!AppEnginePresence.isAttached) CaptureNotificationReposter.repostIfShown(applicationContext)
         close()
     }
 

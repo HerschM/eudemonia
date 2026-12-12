@@ -103,6 +103,21 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the tenth hint is listed like every other one.
+    testWidgets('lists the hint about the app having been closed, after the first thought, with no button', (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+
+      final heading = find.text('When the app was closed');
+      final words = find.text(
+          'Eudae writes notes while it stays in your recent apps. If you swipe it away, or Android closes it, that pauses until you open it again.');
+      expect(heading, findsOneWidget);
+      expect(words, findsOneWidget);
+      expect(tester.getTopLeft(heading).dy, greaterThan(tester.getTopLeft(find.text(hintHeading(Hint.firstThought))).dy));
+      expect(tester.getTopLeft(heading).dy, lessThan(tester.getTopLeft(find.text(hintHeading(Hint.automaticSynthesis))).dy));
+      expect(find.byKey(const Key('tip_appWasClosed')), findsOneWidget);
+      expect(find.text('Got it'), findsNothing);
+    });
+
     testWidgets('shows the longest variants of the hints that have two: two thoughts and the Merge chip', (tester) async {
       await pump(tester, size: const Size(360, 5000));
       expect(find.textContaining('From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out.'),

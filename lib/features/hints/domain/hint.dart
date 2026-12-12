@@ -9,6 +9,11 @@ enum Hint {
   /// Capture holds its first thought (one with its text, not a recording still being transcribed).
   firstThought(HintScreen.capture),
 
+  /// This start of the app found thoughts that had waited for it: the app was swiped away or closed by Android
+  /// while it had thoughts to process (Round 8, answers r8-06 and r8-03). It is not a hint of a first moment:
+  /// a user who already holds thoughts or notes has it due all the same (`hintsAlreadyMet` leaves it out).
+  appWasClosed(HintScreen.capture),
+
   /// Thoughts wait for Synthesis for the first time: no note exists yet, and a writing model is chosen.
   automaticSynthesis(HintScreen.synthesis),
 

@@ -65,6 +65,30 @@ void main() {
       await leavePreview(tester);
     });
 
+    // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the entry reports two thoughts that waited for the app,
+    // so the hint about the app having been closed comes after the first thought's, on the next visit of Capture.
+    testWidgets('then, when Capture is shown again, the hint about the app having been closed', (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
+      expectOnly(Hint.firstThought);
+      await dismiss(tester, Hint.firstThought);
+      expectOnly(null);
+
+      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Capture');
+      expectOnly(Hint.appWasClosed);
+      expect(
+        find.text(
+            'Eudae writes notes while it stays in your recent apps. If you swipe it away, or Android closes it, that pauses until you open it again.'),
+        findsOneWidget,
+      );
+      final card = tester.getRect(find.textContaining('Send the updated programme').first);
+      expect(tester.getTopLeft(bubble(Hint.appWasClosed)).dy, greaterThan(card.bottom));
+      await dismiss(tester, Hint.appWasClosed);
+      expectOnly(null);
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
     testWidgets('then Synthesis: the automatic one under the banner, nothing more until a note exists', (tester) async {
       await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
       await dismiss(tester, Hint.firstThought);

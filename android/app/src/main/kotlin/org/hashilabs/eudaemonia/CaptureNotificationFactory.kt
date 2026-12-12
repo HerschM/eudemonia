@@ -24,7 +24,8 @@ import androidx.core.content.ContextCompat
  * on it, or anywhere else on the notification, opens [WriteNoteActivity] over the lock screen. The
  * pen has no tap of its own there, because Android opens a window over the lock screen only from
  * the notification's own tap and asks for unlock before any button's (seen on Android 16,
- * 2026-12-04). While recording, the tap opens the app.
+ * 2026-12-04). While recording, the tap opens the app. While thoughts wait for the app (no Flutter
+ * engine attached, [WaitingForApp]) the idle notification also says so in its header, never in its body.
  */
 class CaptureNotificationFactory(private val context: Context) {
 
@@ -123,12 +124,19 @@ class CaptureNotificationFactory(private val context: Context) {
             .build()
     }
 
-    /** [phoneLocked]: a lock screen is in front; asked from Android when the caller does not follow it. */
+    /**
+     * [phoneLocked]: a lock screen is in front; asked from Android when the caller does not follow it.
+     * [readWaitingLine]: false when a recording is about to start and replaces this notification at once, so
+     * nothing is read ahead of the recorder (AGENTS.md 4.A).
+     */
     fun build(
         state: CaptureState,
         phoneLocked: Boolean = PhoneLock.isLocked(context, whenUnknown = false),
+        readWaitingLine: Boolean = true,
     ): Notification {
-        val content = CaptureNotificationContent.from(state, phoneLocked)
+        // Read only for an idle notification with no engine attached: a recording's path gains no work.
+        val waitingLine = if (readWaitingLine) WaitingForApp.currentLine(context, state.isRecording) else null
+        val content = CaptureNotificationContent.from(state, phoneLocked, waitingLine)
 
         val openApp = PendingIntent.getActivity(
             context,
@@ -165,6 +173,8 @@ class CaptureNotificationFactory(private val context: Context) {
         if (content.carriesWriteAction) builder.addAction(writeAction())
 
         content.text?.let { builder.setContentText(it) }
+        // Thoughts wait for the app (Round 8, answer r8-03): a header text, never the body, which is symbols only.
+        content.headerText?.let { builder.setSubText(it) }
         val whenMs = content.whenMs
         // The running timer is in the body ("Recording 0:06 / 5:00"); the header stays free of a second one.
         if (whenMs != null) builder.setWhen(whenMs)

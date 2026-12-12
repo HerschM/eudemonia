@@ -40,6 +40,13 @@ class EudaemoniaForegroundService : Service() {
 
     private val notificationFactory by lazy { CaptureNotificationFactory(this) }
 
+    /**
+     * A tap on Record is starting a recording. The notification that enters the foreground first is idle,
+     * and the recording replaces it at once, so it does not read how many thoughts wait for the app: nothing
+     * runs ahead of the recorder (AGENTS.md 4.A, Round 8, answer r8-03).
+     */
+    private var startingCapture = false
+
     /** The notification has a lock-screen form; it is posted again each time the lock state flips. */
     private var lockWatcher: PhoneLockWatcher? = null
 
@@ -77,6 +84,7 @@ class EudaemoniaForegroundService : Service() {
         // startForegroundService(), which must reach the foreground within 5 s or the app
         // crashes. So every path enters the foreground first, and records only if it did.
         val currentState = capture?.state ?: CaptureState.IDLE
+        startingCapture = action == ForegroundServiceCoordinator.ACTION_START_CAPTURE
         if (!foregroundStarter(currentState)) {
             // Typically a restart by the system while the app is in the background, where a
             // microphone service may not enter the foreground. Leave the Record button as a
@@ -128,7 +136,7 @@ class EudaemoniaForegroundService : Service() {
     private fun enterForeground(state: CaptureState): Boolean =
         try {
             notificationFactory.createChannel()
-            val notification = notificationFactory.build(state, phoneLocked())
+            val notification = notificationFactory.build(state, phoneLocked(), readWaitingLine = !startingCapture)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
             } else {

@@ -32,4 +32,16 @@ void main() {
       }
     }
   });
+
+  // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the hint about the app having been closed is not one of
+  // a first moment. It depends on how this start of the app began, so an existing install is not stored as
+  // having met it.
+  test('the hint about the app having been closed is never met in advance', () {
+    for (final thoughts in [false, true]) {
+      for (final notes in [false, true]) {
+        expect(hintsAlreadyMet(hasThoughts: thoughts, hasNotes: notes), isNot(contains(Hint.appWasClosed)),
+            reason: 'thoughts $thoughts, notes $notes');
+      }
+    }
+  });
 }

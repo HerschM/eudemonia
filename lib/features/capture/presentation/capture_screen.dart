@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
+import 'package:eudaemonia/features/capture/application/waited_without_app.dart';
 import 'package:eudaemonia/features/capture/capture_status_request.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_bar.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_filter.dart';
@@ -67,6 +68,10 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
 
   /// The view panel (Show and Status) is laid over the list.
   bool _panelOpen = false;
+
+  /// A hint was dismissed on this screen since it was shown (the tab selected, the app opened): no other
+  /// follows until the screen is shown again.
+  bool _hintDismissedThisVisit = false;
 
   /// One per card, for scrolling a thought into view.
   final Map<int, GlobalKey> _cardKeys = {};
@@ -230,6 +235,10 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     super.build(context);
     ref.listen(captureFocusRequestProvider, (_, noteId) => unawaited(_handleFocusRequest(noteId)));
     ref.listen(captureStatusRequestProvider, (_, status) => _handleStatusRequest(status));
+    // Shown again, the screen offers a hint again (one hint per visit, Round 8, decision 10).
+    ref.listen(shellTabActiveProvider(ShellTab.capture), (_, active) {
+      if (active) setState(() => _hintDismissedThisVisit = false);
+    });
     final notesAsync = ref.watch(recentNotesProvider);
     final queueItems = ref.watch(queueItemsProvider);
 
@@ -274,10 +283,13 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     _cardKeys.removeWhere((id, _) => !allThoughts.any((n) => n.id == id));
 
     // The hint about a thought (Round 8, decision 10) sits under the newest listed thought that has
-    // its text, and is due once Capture holds one.
+    // its text, and is due once Capture holds one. After it, the hint about the app having been closed
+    // (answers r8-06 and r8-03), when this start of the app found thoughts that had waited for it.
     final hint = dueCaptureHint(
       dismissed: ref.watch(dismissedHintsProvider),
       thoughtsWithText: allThoughts.where(_hasText).length,
+      waitedWithoutApp: ref.watch(waitedWithoutAppProvider).value ?? 0,
+      hintDismissedThisVisit: _hintDismissedThisVisit,
     );
     final hintNoteId = hint == null ? null : displayed.where(_hasText).firstOrNull?.id;
 
@@ -295,7 +307,16 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
         }
         final row = rows[index - 1];
         if (row is! Note) return DayHeader(label: row as String);
-        return _buildCard(row, hint: row.id == hintNoteId ? ConnectedHintBubble(hint: hint!) : null);
+        return _buildCard(
+          row,
+          hint: row.id == hintNoteId
+              ? ConnectedHintBubble(
+                  key: ValueKey(hint),
+                  hint: hint!,
+                  onDismissed: () => setState(() => _hintDismissedThisVisit = true),
+                )
+              : null,
+        );
       },
     );
 
@@ -497,7 +518,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
   bool _hasText(Note n) =>
       n.id > 0 && (n.state == ThoughtState.processed || n.state == ThoughtState.synthesized);
 
-  /// The card of [note], with [hint] (the bubble of the first-thought hint) directly under it.
+  /// The card of [note], with [hint] (the bubble of the hint due on Capture) directly under it.
   Widget _buildCard(Note note, {Widget? hint}) {
     final playbackState = ref.watch(audioPlaybackControllerProvider);
     final audioPath = note.originalAudioPath;
