@@ -32,19 +32,36 @@ const String originalWordsLabel = 'Original words';
 const String originalWordsDescription =
     'Your thoughts exactly as you said or wrote them, in order. Nothing is rewritten.';
 
-/// The label shown for the style [id], including [manualStyleId] and [originalWordsStyleId].
+/// The style id of a note the model could not write (Round 8, answer r8-01, 2026-12-12: "Keep it as a
+/// note in your own words"): its thoughts exactly as captured under the model's own title, so that no
+/// thought is left without a note. It is made like an Original words note ([originalWordsNote]) and
+/// rebuilt from its thoughts at once whenever they change, so it never needs the model either. It
+/// differs from Original words in what the user did and what comes next: the user did not choose it,
+/// so it is never in a picker or a folder's list of styles, and it offers `Write again`; a thought
+/// that joins it is written by the model, and a note so written takes the folder's default style.
+const String ownWordsStyleId = 'own_words';
+
+const String ownWordsLabel = 'In your own words';
+
+/// The label shown for the style [id], including [manualStyleId], [originalWordsStyleId] and
+/// [ownWordsStyleId].
 String noteStyleLabel(String id) => switch (id) {
       manualStyleId => manualStyleLabel,
       originalWordsStyleId => originalWordsLabel,
+      ownWordsStyleId => ownWordsLabel,
       _ => noteStyleById(id).label,
     };
+
+/// Whether a note in style [id] is made from its thoughts without the language model
+/// ([originalWordsStyleId] and [ownWordsStyleId]).
+bool styleNeedsNoModel(String id) => id == originalWordsStyleId || id == ownWordsStyleId;
 
 /// The one rule for a note whose style needs no language model: its text, made from
 /// [currentNote] and its thoughts' [thoughtTexts] (in time order), or null when the style [id]
 /// is written by the model. Every path that would otherwise flag a note for a rewrite, and the
 /// write turn of a run, asks this first (TASK-113).
 String? noteWithoutModel(String id, {required String currentNote, required List<String> thoughtTexts}) =>
-    id == originalWordsStyleId ? originalWordsNote(currentNote, thoughtTexts) : null;
+    styleNeedsNoModel(id) ? originalWordsNote(currentNote, thoughtTexts) : null;
 
 /// A note in [originalWordsStyleId]: the title line of [currentNote] (its first line, when that is
 /// a heading), then every text of [thoughtTexts] as it was captured, separated by blank lines.
@@ -221,12 +238,12 @@ class NoteStyleSpec {
 /// The style [id] names; an unknown id (an old or damaged value) reads as organised.
 NoteStyleSpec noteStyleById(String id) => noteStyles.firstWhere((s) => s.id == id, orElse: () => noteStyles.first);
 
-/// Whether [id] is a style with a prompt (one of [noteStyles]; not [manualStyleId] or
-/// [originalWordsStyleId]).
+/// Whether [id] is a style with a prompt (one of [noteStyles]; not [manualStyleId],
+/// [originalWordsStyleId] or [ownWordsStyleId]).
 bool isKnownNoteStyle(String id) => noteStyles.any((s) => s.id == id);
 
 /// Whether [id] can be a folder's default style: one of [noteStyles] or [originalWordsStyleId],
-/// never [manualStyleId].
+/// never [manualStyleId] or [ownWordsStyleId].
 bool isFolderDefaultStyle(String id) => id == originalWordsStyleId || isKnownNoteStyle(id);
 
 /// The ids of the styles the pickers offer, in picker order (user decision 2026-12-07, `styles`:
@@ -241,8 +258,8 @@ final List<NoteStyleSpec> offeredNoteStyles = [for (final id in offeredNoteStyle
 
 /// The styles a picker lists for a note or folder whose style is [currentId]: [offeredNoteStyles],
 /// then [currentId]'s own style as an extra when it is a style with a prompt that is not offered, so
-/// the user sees what is set and can keep it. [originalWordsStyleId] is the picker's own last row
-/// and [manualStyleId] is not a choice; neither is added.
+/// the user sees what is set and can keep it. [originalWordsStyleId] is the picker's own last row;
+/// [manualStyleId] and [ownWordsStyleId] are not choices; none of them is added.
 List<NoteStyleSpec> pickerNoteStyles(String currentId) => [
       ...offeredNoteStyles,
       if (isKnownNoteStyle(currentId) && !offeredNoteStyleIds.contains(currentId)) noteStyleById(currentId),

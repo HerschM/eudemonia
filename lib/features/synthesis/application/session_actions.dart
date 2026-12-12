@@ -44,9 +44,11 @@ enum NoteTextEdit {
 
 /// What the user does to a whole session in Synthesis that decides how its note is written:
 /// choosing its style (also writing it again in the same one, or Original words, which needs no
-/// model), moving it to a folder (which writes it in the folder's default style), moving one of
-/// its thoughts out into a note of its own (written in the folder's default style), editing it
-/// by hand (after which it is never rewritten automatically) and stopping its rewrite.
+/// model; `Write again` of a note in its own words asks for its folder's default style the same way,
+/// and a failure puts In your own words back), moving it to a folder (which writes it in the
+/// folder's default style), moving one of its thoughts out into a note of its own (written in the
+/// folder's default style), editing it by hand (after which it is never rewritten automatically) and
+/// stopping its rewrite.
 ///
 /// The previous style is remembered only in memory, so nothing new is persisted: after a restart
 /// a pending restyle that fails falls back to organised.
@@ -111,18 +113,20 @@ class SessionActions {
     _restyle(session.clusterId, session.appliedStyleId, styleId);
   }
 
-  /// Files the session under [folderName]. Unless its note was edited by hand or is in Original
-  /// words, a note whose style differs from the folder's default style is then rewritten in it, as
-  /// [applyStyle] does; a default of Original words is applied at once, without the model. A
-  /// folder that is not in the list restyles nothing.
+  /// Files the session under [folderName]. Unless its note was edited by hand or is made without the
+  /// model (Original words, In your own words), a note whose style differs from the folder's default
+  /// style is then rewritten in it, as [applyStyle] does; a default of Original words is applied at
+  /// once, without the model. A folder that is not in the list restyles nothing. A move never asks the
+  /// model to write again a note it could not write (`Write again` does, when the user asks).
   Future<void> moveToFolder(String clusterId, String folderName) async {
     await _sessions.hydrated;
     final folders = await _folders();
     final session = _sessions.sessionById(clusterId);
     if (session == null) return;
     _sessions.reassignFolder(clusterId, folderName);
-    // A note edited by hand or in Original words keeps the form the user chose for it.
-    if (session.isHandEdited || session.isOriginalWords || !folders.any((f) => f.name == folderName)) return;
+    // A note edited by hand or in Original words keeps the form the user chose for it; one in its own
+    // words keeps the words that were all the model left (Round 8, answer r8-01).
+    if (session.isHandEdited || session.needsNoModel || !folders.any((f) => f.name == folderName)) return;
     final styleId = folderDefaultStyle(folders, folderName);
     if (styleId != session.appliedStyleId) _restyle(clusterId, session.appliedStyleId, styleId);
   }

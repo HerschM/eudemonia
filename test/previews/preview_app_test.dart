@@ -179,6 +179,75 @@ void main() {
     });
   });
 
+  // Round 8, answer r8-01 (2026-12-12): a thought the model cannot write is a note in its own words; the
+  // preview holds one so that the marker and `Write again` can be seen on the production screen.
+  group('a note in the user\'s own words', () {
+    const notice = 'In your own words. The model\'s version did not keep to what you said.';
+
+    testWidgets('says so under its text in Read mode, with Write again, and the other notes do not', (tester) async {
+      await pumpPreview(tester);
+
+      await openNote(tester, 'n25');
+      await reveal(tester, find.byKey(const Key('own_words_notice_n25')));
+      expect(find.text(notice), findsOneWidget);
+      expect(find.byKey(const Key('own_words_write_again_n25')), findsOneWidget);
+      expect(find.text('The plumber said Thursday again for the leaking tap and I have to be home from nine, so I will move my call with Anna to the afternoon.'),
+          findsOneWidget);
+      expect(find.byKey(const Key('own_words_notice_n24')), findsNothing);
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    testWidgets('shows the style In your own words in Edit mode, and its sheet does not list it', (tester) async {
+      await pumpPreview(tester);
+      await switchToEditMode(tester);
+
+      await openNote(tester, 'n25');
+      await reveal(tester, find.byKey(const Key('style_button_n25')));
+      expect(find.descendant(of: find.byKey(const Key('style_button_n25')), matching: find.text('In your own words')),
+          findsOneWidget);
+      expect(find.byKey(const Key('own_words_notice_n25')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('style_button_n25')));
+      await settle(tester, const Duration(milliseconds: 600));
+      final sheet = find.byType(StyleRewriterModal);
+      expect(sheet, findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text('In your own words')), findsNothing);
+      expect(find.descendant(of: sheet, matching: find.text('Organised')), findsOneWidget);
+      await leavePreview(tester);
+    });
+
+    testWidgets('Write again asks for the folder\'s style: the note shows Rewriting…, then no longer says it is in the user\'s words',
+        (tester) async {
+      await pumpPreview(tester);
+
+      await openNote(tester, 'n25');
+      await reveal(tester, find.byKey(const Key('own_words_write_again_n25')));
+      await tester.tap(find.byKey(const Key('own_words_write_again_n25')));
+      await settle(tester, const Duration(milliseconds: 600));
+      expect(find.text('Writing #S-05 again as "Organised"...'), findsOneWidget);
+      await hideSnackBar(tester);
+      await settle(tester, const Duration(milliseconds: 2800));
+
+      expect(find.byKey(const Key('own_words_notice_n25')), findsNothing);
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    testWidgets('fits a 360 dp phone at text scale 1.3 with no overflow', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpPreview(tester, size: const Size(360, 640));
+
+      await openNote(tester, 'n25');
+      await reveal(tester, find.byKey(const Key('own_words_write_again_n25')));
+      expect(tester.takeException(), isNull);
+      final button = tester.getRect(find.byKey(const Key('own_words_write_again_n25')));
+      expect(button.left, greaterThanOrEqualTo(0));
+      expect(button.right, lessThanOrEqualTo(360));
+      await leavePreview(tester);
+    });
+  });
+
   group('Edit mode, reached with the switch', () {
     testWidgets('the action row, the style sheet, a hand-edited note and its confirmation', (tester) async {
       await pumpPreview(tester);

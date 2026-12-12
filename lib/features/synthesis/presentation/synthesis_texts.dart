@@ -23,6 +23,13 @@ String synthesisViewTitle(String? folder, SynthesisTriage triage) {
 const String handEditedNotice =
     'Edited by hand. It is not rewritten automatically; new thoughts are added underneath.';
 
+/// The quiet line under a note in its own words (Round 8, answer r8-01 of the user, 2026-12-12): the
+/// model could not write the note, so it is the user's sentence exactly as said, under the model's title.
+const String ownWordsNotice = 'In your own words. The model\'s version did not keep to what you said.';
+
+/// The text button beside [ownWordsNotice]: asks the model again, in the folder's default style.
+const String ownWordsWriteAgain = 'Write again';
+
 /// Asked before a style rewrite of a hand-edited note.
 const String rewriteReplacesEditsWarning = 'Rewriting in a style replaces your own edits to this note.';
 

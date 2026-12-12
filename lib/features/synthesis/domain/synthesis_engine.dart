@@ -62,7 +62,8 @@ class SessionPlan {
   /// The style the note is written in (see [noteStyles]): the session's, its folder's default for a
   /// new one. [manualStyleId] for a note edited by hand: only the new thoughts are written.
   /// [originalWordsStyleId] (also a folder's default): the note is made from the thoughts without
-  /// the model.
+  /// the model. A note in [ownWordsStyleId] is offered to the engine with its folder's default style
+  /// instead (see `SynthesisRunner`), so a plan never has it.
   final String styleId;
 
   const SessionPlan({
@@ -165,6 +166,16 @@ class SynthesisEngine {
   final Duration idleWindow;
   final Duration maxSpan;
   final SynthesisRejection? _onRejected;
+
+  String? _rejectedTitle;
+
+  /// The title line (`**…**`) of the most recent write reply the engine rejected in the current
+  /// [write] call, or null: when that reply's first non-empty line is not a bold line of at most
+  /// ten words, when no reply was rejected, and always after a [write] that returned a note. Reset at
+  /// the start of every [write]. The run reads it right after a null [write], to give the thought's
+  /// own-words note the model's title (Round 8, answer r8-01). Only the title: the rest of a
+  /// rejected reply is never kept.
+  String? get rejectedTitle => _rejectedTitle;
 
   SynthesisEngine({
     required SynthesisGenerate generate,
@@ -337,7 +348,7 @@ class SynthesisEngine {
   /// rule of [write], which `synthesis_write_words_test.dart` checks against what `write` sends.
   int wordsReadByWrite(SessionPlan plan) {
     int wordsOf(List<SynthesisThought> thoughts) => thoughts.fold<int>(0, (n, t) => n + _words(t.text));
-    if (plan.styleId == originalWordsStyleId) return 0;
+    if (styleNeedsNoModel(plan.styleId)) return 0;
     if (plan.styleId == manualStyleId) return wordsOf(plan.newThoughts);
     if (unwritableReason(plan) != null) return 0;
     final total = wordsOf(plan.thoughts);
@@ -348,9 +359,9 @@ class SynthesisEngine {
 
   /// Why [plan] cannot be written in its style at all, before any model call; null when it can.
   /// A short summary is never written in pieces, so a session over one write turn cannot have one.
-  /// A style that needs no model (Original words) has no write limit.
+  /// A style that needs no model (Original words, In your own words) has no write limit.
   String? unwritableReason(SessionPlan plan) {
-    if (plan.styleId == originalWordsStyleId) return null;
+    if (styleNeedsNoModel(plan.styleId)) return null;
     final style = noteStyleById(plan.styleId);
     if (style.splittable) return null;
     final total = plan.thoughts.fold<int>(0, (n, t) => n + _words(t.text));
@@ -370,8 +381,16 @@ class SynthesisEngine {
   /// [NoteStyleSpec.join]); with an existing note only the new thoughts are written and appended.
   /// A note edited by hand is never rewritten: its new thoughts alone are written organised and
   /// appended to it (see [appendAddedLater]). A style that needs no model (Original words, see
-  /// [noteWithoutModel]) is made from the thoughts at once, with no model call.
+  /// [noteWithoutModel]) is made from the thoughts at once, with no model call. When the result is
+  /// null, [rejectedTitle] holds the title of the last reply the model gave.
   Future<String?> write(SessionPlan plan) async {
+    _rejectedTitle = null;
+    final note = await _write(plan);
+    if (note != null) _rejectedTitle = null;
+    return note;
+  }
+
+  Future<String?> _write(SessionPlan plan) async {
     final direct = noteWithoutModel(plan.styleId,
         currentNote: plan.currentNote ?? '', thoughtTexts: [for (final t in plan.thoughts) t.text]);
     if (direct != null) return direct;
@@ -542,6 +561,23 @@ class SynthesisEngine {
     final budget = noteForm == NoteStyle.cleanUp ? writeOutputBudget(inputWords) : structuredOutputBudget(inputWords);
     final reply = await _call(prompt, budget);
     if (reply == null) return (note: null, reason: 'timed out', leftSomethingOut: false, slipped: false, tooLong: false);
+    final turn = _judge(reply, texts, style, noteForm: noteForm, longThoughtText: longThoughtText, inputWords: inputWords);
+    if (turn.note == null) _rejectedTitle = _boldTitle(reply.text);
+    return turn;
+  }
+
+  /// The title of [reply]'s text for [rejectedTitle]: its first non-empty line when that is a bold
+  /// line (`**…**`) of one to ten words, as `**title**`; otherwise null.
+  static String? _boldTitle(String reply) {
+    final first = reply.split(RegExp(r'\r\n|\r|\n')).map((l) => l.trim()).where((l) => l.isNotEmpty).firstOrNull;
+    final inner = first == null ? null : RegExp(r'^\*\*([^*]+)\*\*$').firstMatch(first)?.group(1)?.trim();
+    if (inner == null || inner.isEmpty || _words(inner) > 10) return null;
+    return '**$inner**';
+  }
+
+  /// Whether [reply] is the note of [texts] in [style] (see [_askAndJudge]); pure, it asks nothing.
+  _WriteTurn _judge(SynthesisReply reply, List<String> texts, NoteStyleSpec style,
+      {required NoteStyle noteForm, required bool longThoughtText, required int inputWords}) {
     if (reply.hitOutputCap) {
       return (note: null, reason: 'reached the output limit', leftSomethingOut: false, slipped: false, tooLong: true);
     }

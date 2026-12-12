@@ -70,6 +70,15 @@ bool isSynthesisCandidate(Note note, {required bool manual, int maxAttempts = ma
 /// taken by no later run and is no longer counted as waiting, until `SynthesisRetry` clears it or
 /// its text changes.
 ///
+/// A thought whose note the model cannot write is not left without one (Round 8, answer r8-01 of the
+/// user, 2026-12-12; it changes the rule of 21 November that nothing stands in for the model's text, in
+/// this one case): when the write turn of a plan of new thoughts gives no valid note, they become a
+/// note in their own words ([ownWordsStyleId]): the model's own title, when its last rejected reply
+/// had one (see `SynthesisEngine.rejectedTitle`), and the thoughts exactly as they were captured. They
+/// are added to the plan's session when that is a note in its own words; any other note stays as it
+/// was and they become a note of their own in the plan's folder. A thought with no valid folder
+/// reply still has no folder to put a note in, and is marked failed.
+///
 /// The user may stop the rewrite of a flagged session ([stopRewrite]); only that interrupts a
 /// write turn. The note stays as it was and the run goes on with its other work.
 class SynthesisRunner {
@@ -394,15 +403,18 @@ class SynthesisRunner {
         for (final n in candidates) SynthesisThought(id: n.id, text: synthesisThoughtText(n), time: n.createdAt ?? now),
       ];
       final organisedFrom = {for (final s in _readSessions()) s.clusterId: _thoughtKey(s)};
+      final organisedStyle = {for (final s in _readSessions()) s.clusterId: s.appliedStyleId};
       steps.report(SynthesisStep.sorting, thoughts: candidates.length);
       final outcome = await engine.organise(thoughts, [
         for (final s in _readSessions())
           ExistingSession(
             id: s.clusterId,
             folder: s.folder,
-            note: s.synthesizedContent,
+            // A note in its own words is offered as the model will write it: whole, from all its
+            // thoughts (so with no text to join to), in its folder's default style.
+            note: s.isOwnWords ? '' : s.synthesizedContent,
             thoughts: _thoughtsOf(s),
-            styleId: s.appliedStyleId,
+            styleId: s.isOwnWords ? folderDefaultStyle(folders, s.folder) : s.appliedStyleId,
           ),
       ]);
       failedIds.addAll(outcome.failedThoughtIds);
@@ -418,21 +430,20 @@ class SynthesisRunner {
         steps.report(SynthesisStep.writing, index: position + 1, total: outcome.plans.length);
         steps.wordsRead += engine.wordsReadByWrite(plan);
         // Committed below even when a recording asked for the speech model meanwhile.
-        final note = await _writeTurn(engine, plan);
-        if (note == null) {
-          failedIds.addAll(plan.newThoughts.map((t) => t.id));
-          _logger?.warning('[Synthesis] No valid note for the ${plan.folder} session with thought ids '
-              '${plan.newThoughts.map((t) => t.id).toList()}.');
-          continue;
-        }
+        final written = await _writeTurn(engine, plan);
+        final title = written == null ? engine.rejectedTitle : null;
         final existingId = plan.existingSessionId;
         final existing = existingId == null ? null : _sessionById(existingId);
         // The user may have deleted the session during the run; its thoughts then stay in Capture.
         if (existingId != null && existing == null) continue;
+        // The session the new thoughts are added to: the note the model wrote them into, or, when it
+        // wrote nothing valid, a note already in its own words. Any other note stays as it is, and
+        // they become a note of their own (Round 8, answer r8-01).
+        final joined = written != null || (existing?.isOwnWords ?? false) ? existing : null;
         // Read again: a thought deleted meanwhile must not be saved back, an edit must not be undone,
         // and a style chosen meanwhile must still be applied.
-        var stale = existing != null &&
-            (_thoughtKey(existing) != organisedFrom[existingId] || existing.appliedStyleId != plan.styleId);
+        var stale = joined != null &&
+            (_thoughtKey(joined) != organisedFrom[existingId] || joined.appliedStyleId != organisedStyle[existingId]);
         final added = <Note>[];
         var newThoughtsChanged = false;
         for (final t in plan.newThoughts) {
@@ -445,35 +456,56 @@ class SynthesisRunner {
         // A note edited by hand is never overwritten and cannot be rewritten: when it was edited
         // while this note was written, or a thought appended to it changed meanwhile, nothing is
         // committed and its new thoughts stay in Capture for the next run.
-        if (existing != null &&
-            existing.isHandEdited &&
-            (plan.styleId != manualStyleId || existing.synthesizedContent != plan.currentNote || newThoughtsChanged)) {
-          _logger?.info('[Synthesis] Session ${existing.sequenceNumber} was edited by hand while its note was '
+        if (joined != null &&
+            joined.isHandEdited &&
+            (plan.styleId != manualStyleId || joined.synthesizedContent != plan.currentNote || newThoughtsChanged)) {
+          _logger?.info('[Synthesis] Session ${joined.sequenceNumber} was edited by hand while its note was '
               'written; its new thoughts are filed next run.');
           continue;
         }
         final origins = [for (final n in added) SynthesisOriginNote.fromNote(n)];
         final String sessionId;
-        if (existingId == null) {
+        if (joined == null) {
+          // A new note: written by the model, or the thoughts in their own words under its title.
           sessionId = _sessions
-              .createSession(folder: plan.folder, note: note, origins: origins, styleId: plan.styleId)
+              .createSession(
+                folder: plan.folder,
+                note: written ?? _ownWordsText(title ?? '', origins),
+                origins: origins,
+                styleId: written == null ? ownWordsStyleId : plan.styleId,
+              )
               .clusterId;
+        } else if (written == null) {
+          // The new thoughts added to a note in its own words, whose title stays.
+          sessionId = joined.clusterId;
+          _sessions.updateSession(sessionId,
+              note: _ownWordsText(joined.synthesizedContent, [...joined.originNotes, ...origins]), addedOrigins: origins);
         } else {
           // New thoughts joined and nothing was taken away: a ticked task the model no longer
-          // lists is kept at the end of the list (see [TickCarry]).
-          _sessions.updateSession(existingId,
-              note: note, addedOrigins: origins, ticks: _tickCarry(plan.styleId, newThoughtsJoined: true));
-          sessionId = existingId;
+          // lists is kept at the end of the list (see [TickCarry]). A note that was in its own words
+          // is now the model's, in the folder's default style it was offered in.
+          sessionId = joined.clusterId;
+          _sessions.updateSession(sessionId,
+              note: written,
+              addedOrigins: origins,
+              ticks: _tickCarry(plan.styleId, newThoughtsJoined: true),
+              styleId: joined.isOwnWords ? plan.styleId : null);
         }
         // Written from thoughts that changed meanwhile: rewritten from the current ones below. A note
         // still edited by hand is not rewritten; only its earlier thoughts can have changed.
-        if (stale && !_sessionById(sessionId)!.isHandEdited) {
+        final committed = _sessionById(sessionId)!;
+        if (stale && !committed.isHandEdited) {
           _sessions.markForRewrite(sessionId);
         } else {
-          writtenFrom[sessionId] = _writtenKey(plan.styleId, _sessionById(sessionId)!);
+          writtenFrom[sessionId] = _writtenKey(committed.appliedStyleId, committed);
         }
-        notesWritten++;
-        _onRewriteFinished?.call(sessionId, plan.styleId, null);
+        if (written == null) {
+          _logger?.info('[Synthesis] Thought ids ${[for (final n in added) n.id]} kept in their own words: '
+              'no valid note for the ${plan.folder} session.');
+        } else {
+          notesWritten++;
+          _onRewriteFinished?.call(sessionId, plan.styleId, null);
+        }
         for (final n in added) {
           n.state = ThoughtState.synthesized;
           n.synthesisAttempts = 0;
@@ -591,15 +623,21 @@ class SynthesisRunner {
 
   /// Flags that never need the model are settled before any work. A note edited by hand is never
   /// rewritten automatically: a flag on it (an ejected thought) is cleared and its note kept. A
-  /// note in Original words is rebuilt from its thoughts at once (see
-  /// `SynthesisRepository.markForRewrite`). One without thoughts is still flagged, to be removed.
+  /// note that needs no model (Original words, In your own words) is rebuilt from its thoughts at
+  /// once (see `SynthesisRepository.markForRewrite`). One without thoughts is still flagged, to be
+  /// removed.
   void _clearHandEditedFlags() {
     for (final s in _readSessions()) {
       if (!s.isReprocessing || s.originNotes.isEmpty) continue;
       if (s.isHandEdited) _sessions.clearReprocessing(s.clusterId);
-      if (s.isOriginalWords) _sessions.markForRewrite(s.clusterId);
+      if (s.needsNoModel) _sessions.markForRewrite(s.clusterId);
     }
   }
+
+  /// The text of a note in its own words: the title line of [titleSource] when it has one, then the
+  /// texts of [origins] exactly as captured, in time order (see [originalWordsNote]).
+  static String _ownWordsText(String titleSource, List<SynthesisOriginNote> origins) => originalWordsNote(
+      titleSource, [for (final o in [...origins]..sort((a, b) => a.timestamp.compareTo(b.timestamp))) o.cleanedText]);
 
   /// The thoughts of a session (ids and texts in order), to see whether they changed.
   static String _thoughtKey(SynthesisCluster s) =>
@@ -609,12 +647,12 @@ class SynthesisRunner {
   static String _writtenKey(String styleId, SynthesisCluster s) => '$styleId\u0002${_thoughtKey(s)}';
 
   /// How the ticks of the note a model-written note of [styleId] replaces carry over (FR11.17: ticks
-  /// are stored in the note's text). A note edited by hand and a note in Original words are not the
-  /// model's text: their paths do not carry ticks. Otherwise a ticked task is kept when
-  /// [newThoughtsJoined] (nothing was taken away) and dropped when it is not found in any other
-  /// rewrite.
+  /// are stored in the note's text). A note edited by hand and a note that needs no model (Original
+  /// words, In your own words) are not the model's text: their paths do not carry ticks. Otherwise a
+  /// ticked task is kept when [newThoughtsJoined] (nothing was taken away) and dropped when it is not
+  /// found in any other rewrite.
   static TickCarry _tickCarry(String styleId, {required bool newThoughtsJoined}) {
-    if (styleId == manualStyleId || styleId == originalWordsStyleId) return TickCarry.none;
+    if (styleId == manualStyleId || styleNeedsNoModel(styleId)) return TickCarry.none;
     return newThoughtsJoined ? TickCarry.keepUnmatched : TickCarry.dropUnmatched;
   }
 

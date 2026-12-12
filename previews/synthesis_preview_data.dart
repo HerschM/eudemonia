@@ -79,9 +79,10 @@ class SynthesisPreviewData {
   static const String _prose =
       'Walked home thinking about the move. The new flat is quiet and the rent is fair, but I still worry about the main road.';
 
-  /// Seventeen notes over four days: every folder (Work holds Atlas and Billing), a checklist, a
-  /// note waiting for its rewrite, one edited by hand, unread and read ones. [thoughts] are what was
-  /// said, oldest first; the note is the text written from them.
+  /// Eighteen notes over four days: every folder (Work holds Atlas and Billing), a checklist, a
+  /// note waiting for its rewrite, one edited by hand, one in the user's own words (the model could not
+  /// write it, Round 8, answer r8-01), unread and read ones. [thoughts] are what was said, oldest
+  /// first; the note is the text written from them.
   static const List<_NoteSpec> _specs = [
     _NoteSpec('n24', 6, 0, 17, 'Work', '**Roadmap review**\n\n- Decide the order of the next three releases.\n- Ask design for the new empty states.',
         ['We need to decide the order of the next three releases before Friday.', 'Ask design for the new empty states, they said a draft is ready.', 'I think the order matters more than the dates.'],
@@ -107,6 +108,11 @@ class SynthesisPreviewData {
     _NoteSpec('n16', 2, 1, 12, 'Personal', '**Groceries**\n\n- Oats.\n- Eggs.\n- Lemons.', ['Oats, eggs and lemons.']),
     _NoteSpec('n15', 1, 1, 9, 'Atlas', '**Standup notes**\n\n- Blocked on the staging build.\n- Pairing with Sam after lunch.',
         ['I am blocked on the staging build.', 'Pairing with Sam after lunch.']),
+    // The model's title over the thought exactly as said, marked `In your own words`, with `Write again`.
+    // Last of its day, so the daily numbers of every other thought stay as they were.
+    _NoteSpec('n25', 5, 3, 20, 'Personal', '**Plumber visit**\n\nThe plumber said Thursday again for the leaking tap and I have to be home from nine, so I will move my call with Anna to the afternoon.',
+        ['The plumber said Thursday again for the leaking tap and I have to be home from nine, so I will move my call with Anna to the afternoon.'],
+        style: ownWordsStyleId),
     _NoteSpec('n14', 4, 3, 19, 'Personal', '**Trip planning**\n\n- Book the train before Friday.\n- Check the hotel cancellation terms.',
         ['Book the train before Friday.', 'Check the hotel cancellation terms first.']),
     _NoteSpec('n13', 3, 3, 14, 'Billing', '**Hiring**\n\n- Two interviews on Monday.\n- Send the take-home task.',

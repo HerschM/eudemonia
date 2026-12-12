@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
@@ -228,8 +229,9 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
   }
 
   /// Opens the style sheet. `Write again` writes the note from its thoughts in its current style
-  /// (as choosing that style does); a note edited by hand or in Original words has no model style
-  /// to repeat, so it gets no such row.
+  /// (as choosing that style does); a note edited by hand or made without the model (Original words,
+  /// In your own words) has no model style to repeat, so it gets no such row: the one of a note in its
+  /// own words is the line under its text ([_writeOwnWordsAgain]).
   Future<void> _chooseStyle(SynthesisCluster note) async {
     if (note.isHandEdited && !await confirmRewriteOfHandEditedNote(context)) return;
     if (!mounted) return;
@@ -237,7 +239,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       context,
       sequenceLabel: note.sequenceNumber,
       selectedPresetId: note.appliedStyleId,
-      onWriteAgain: note.isHandEdited || note.isOriginalWords
+      onWriteAgain: note.isHandEdited || note.needsNoModel
           ? null
           : () {
               if (!_canWriteIn(note.appliedStyleId)) return;
@@ -250,6 +252,19 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         _showMessage('Applying style "${preset.name}" to ${note.sequenceNumber}...');
       },
     );
+  }
+
+  /// `Write again` of a note in its own words (Round 8, answer r8-01): asks for the note in its
+  /// folder's default style through the style change that choosing that style makes, so a failure puts
+  /// In your own words back and leaves a message in the list. A model is needed unless that style
+  /// is Original words.
+  void _writeOwnWordsAgain(SynthesisCluster note) {
+    final styleId = folderDefaultStyle(ref.read(foldersProvider), note.folder);
+    if (!_canWriteIn(styleId)) return;
+    unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, styleId));
+    _showMessage(styleId == originalWordsStyleId
+        ? 'Applying style "$originalWordsLabel" to ${note.sequenceNumber}...'
+        : 'Writing ${note.sequenceNumber} again as "${noteStyleLabel(styleId)}"...');
   }
 
   /// Turns the note's text into the in-place editor. A note being rewritten may be edited too (Save
@@ -432,6 +447,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         onDelete: (note) => unawaited(_delete(note)),
         onMoveOut: (note, thought) => _moveOut(note, thought, notes, folderParents),
         onStopRewrite: (note) => unawaited(ref.read(sessionActionsProvider).stopRewrite(note.clusterId)),
+        onWriteAgain: _writeOwnWordsAgain,
       ),
     );
   }

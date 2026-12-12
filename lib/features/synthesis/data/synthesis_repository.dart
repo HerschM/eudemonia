@@ -210,9 +210,9 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
   }
 
   /// The one place a session is flagged so that a run rewrites its note from its thoughts. A note
-  /// whose style needs no model (Original words, see [noteWithoutModel]) is rebuilt from them at
-  /// once instead and not flagged. A session left without thoughts is still flagged, so the run
-  /// removes it.
+  /// whose style needs no model (Original words and In your own words, see [noteWithoutModel]) is
+  /// rebuilt from them at once instead and not flagged. A session left without thoughts is still
+  /// flagged, so the run removes it.
   static SynthesisCluster _rewrittenFromThoughts(SynthesisCluster c) {
     final text = c.originNotes.isEmpty ? null : _withoutModel(c, c.originNotes);
     return text == null ? c.copyWith(isReprocessing: true) : c.copyWith(synthesizedContent: text, isReprocessing: false);
@@ -474,7 +474,8 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
   }
 
   /// Replaces a session's note with a newly written one, adding [addedOrigins], and clears
-  /// the reprocessing flag.
+  /// the reprocessing flag. [styleId], when given, is the style the note is now written in (a note
+  /// in [ownWordsStyleId] that the model has written takes its folder's default style).
   ///
   /// The boxes the user ticked are stored in the note's text (FR11.17), so a note the model wrote
   /// anew would lose them. With [ticks] other than [TickCarry.none] they are carried from the text
@@ -485,19 +486,21 @@ class SynthesisRepository extends Notifier<List<SynthesisCluster>> {
     required String note,
     List<SynthesisOriginNote> addedOrigins = const [],
     TickCarry ticks = TickCarry.none,
+    String? styleId,
   }) {
     state = [
       for (final cluster in state)
-        if (cluster.clusterId == clusterId) _rewritten(cluster, note, addedOrigins, ticks) else cluster,
+        if (cluster.clusterId == clusterId) _rewritten(cluster, note, addedOrigins, ticks, styleId) else cluster,
     ];
   }
 
-  SynthesisCluster _rewritten(SynthesisCluster cluster, String note, List<SynthesisOriginNote> added, TickCarry ticks) {
+  SynthesisCluster _rewritten(
+      SynthesisCluster cluster, String note, List<SynthesisOriginNote> added, TickCarry ticks, String? styleId) {
     final origins = [...cluster.originNotes, ...added];
     final text = ticks == TickCarry.none
         ? note
         : carryTicksOnRewrite(cluster.synthesizedContent, note, keepUnmatched: ticks == TickCarry.keepUnmatched);
-    final updated = cluster.copyWith(synthesizedContent: text, isUnread: true, isReprocessing: false);
+    final updated = cluster.copyWith(synthesizedContent: text, isUnread: true, isReprocessing: false, appliedStyleId: styleId);
     return origins.isEmpty ? updated : _spanning(updated, origins);
   }
 

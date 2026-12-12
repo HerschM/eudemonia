@@ -43,7 +43,7 @@ class SynthesisCluster {
   final List<SynthesisOriginNote> originNotes;
   final bool isExpanded;
   final bool isReprocessing; // True when marked yellow for re-synthesis
-  final String appliedStyleId; // An id of [noteStyles], [manualStyleId] or [originalWordsStyleId].
+  final String appliedStyleId; // An id of [noteStyles], [manualStyleId], [originalWordsStyleId] or [ownWordsStyleId].
   final bool isUnread; // Toggles electric blue unread indicator dot
   final bool isActionExtracted; // True when action extraction pass completed (Green)
 
@@ -72,6 +72,15 @@ class SynthesisCluster {
 
   /// The note is its thoughts exactly as captured ([originalWordsStyleId]): it never needs the model.
   bool get isOriginalWords => appliedStyleId == originalWordsStyleId;
+
+  /// The model could not write the note, so it is its thoughts exactly as captured under the
+  /// model's own title ([ownWordsStyleId], Round 8, answer r8-01). The user did not choose it: it
+  /// offers `Write again`, and a thought that joins it is written by the model.
+  bool get isOwnWords => appliedStyleId == ownWordsStyleId;
+
+  /// The note is made from its thoughts without the language model, and rebuilt at once whenever
+  /// they change ([isOriginalWords] or [isOwnWords], see [noteWithoutModel]).
+  bool get needsNoModel => isOriginalWords || isOwnWords;
 
   SynthesisCluster copyWith({
     String? clusterId,

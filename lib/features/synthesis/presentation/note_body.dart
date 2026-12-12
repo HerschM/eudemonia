@@ -20,7 +20,9 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 /// A tap on the note's text (a tick box takes its own tap) asks to edit it ([onEditText], as the
 /// `Edit text` action does); while [editing] the text is a [NoteTextEditor] in its place (and a
 /// long press no longer copies), with the caret about where the text was tapped (at the end after
-/// `Edit text`). With [onOpenThought] a thought in the list opens in Capture.
+/// `Edit text`). With [onOpenThought] a thought in the list opens in Capture. A note in its own words
+/// (Round 8, answer r8-01) has one small line under its text, in both modes, that says the model could
+/// not write it, and with [onWriteAgain] a `Write again` button beside it.
 /// Pure presentational widget.
 class NoteBody extends StatefulWidget {
   final SynthesisCluster note;
@@ -51,6 +53,10 @@ class NoteBody extends StatefulWidget {
   final ValueChanged<String>? onDraftChanged;
   final ValueChanged<int>? onOpenThought;
 
+  /// Asks the model to write a note in its own words again (see [SynthesisCluster.isOwnWords]); the
+  /// button is not shown without it.
+  final VoidCallback? onWriteAgain;
+
   const NoteBody({
     super.key,
     required this.note,
@@ -71,6 +77,7 @@ class NoteBody extends StatefulWidget {
     this.onCancelEdit,
     this.onDraftChanged,
     this.onOpenThought,
+    this.onWriteAgain,
     this.folderParents = const {},
   }) : assert(!editing || (onSaveText != null && onCancelEdit != null), 'an editing note needs onSaveText and onCancelEdit');
 
@@ -121,6 +128,37 @@ class _NoteBodyState extends State<NoteBody> {
       behavior: HitTestBehavior.translucent,
       onLongPress: widget.editing ? null : () => copyNote(context, widget.note),
       child: _content(context),
+    );
+  }
+
+  /// The line of a note in its own words, with `Write again` under it.
+  Widget _ownWordsMarker(SynthesisCluster note) {
+    final writeAgain = widget.onWriteAgain;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            ownWordsNotice,
+            key: Key('own_words_notice_${note.clusterId}'),
+            style: TextStyle(fontSize: 11, height: 1.35, color: AppColors.textSecondary.withValues(alpha: 0.85)),
+          ),
+          if (writeAgain != null)
+            TextButton(
+              key: Key('own_words_write_again_${note.clusterId}'),
+              onPressed: writeAgain,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.accentAction,
+                minimumSize: const Size(48, 40),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                alignment: Alignment.centerLeft,
+                textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+              child: const Text(ownWordsWriteAgain),
+            ),
+        ],
+      ),
     );
   }
 
@@ -181,6 +219,7 @@ class _NoteBodyState extends State<NoteBody> {
               child: NoteMarkdownView(text: note.synthesizedContent, hideTitle: true, onTaskToggled: widget.onTaskToggled),
             ),
           ),
+        if (note.isOwnWords && !editing) _ownWordsMarker(note),
         const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,

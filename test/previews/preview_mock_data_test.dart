@@ -103,10 +103,12 @@ void main() {
       expect({for (final t in data.thoughts) t.id}, hasLength(data.thoughts.length));
     });
 
-    test('the notes are every kind of card: unread, being rewritten, edited by hand, a checklist, in a folder inside Work', () {
+    // Round 8, answer r8-01 (2026-12-12): one mock note in the user's own words was added (the model could
+    // not write it), so 17 notes became 18, and a note is organised or edited by hand or in its own words.
+    test('the notes are every kind of card: unread, being rewritten, edited by hand, in their own words, a checklist, in a folder inside Work', () {
       final notes = data.notes;
-      expect(notes, hasLength(17));
-      expect({for (final n in notes) n.clusterId}, hasLength(17));
+      expect(notes, hasLength(18));
+      expect({for (final n in notes) n.clusterId}, hasLength(18));
       expect(notes.where((n) => n.isUnread).map((n) => n.clusterId), ['n24', 'n23', 'n18']);
       expect(notes.where((n) => n.isReprocessing).map((n) => n.clusterId), ['n21']);
       expect(notes.where((n) => n.isHandEdited).map((n) => n.clusterId), ['n20']);
@@ -114,7 +116,14 @@ void main() {
       expect(notes.where((n) => n.folder == 'Atlas').map((n) => n.clusterId), ['n18', 'n15']);
       expect(notes.where((n) => n.folder == 'Billing').map((n) => n.clusterId), ['n13']);
       expect(notes.every((n) => SynthesisPreviewData.folderNames.contains(n.folder)), isTrue);
-      expect(notes.every((n) => n.appliedStyleId == defaultNoteStyleId || n.isHandEdited), isTrue);
+      expect(notes.every((n) => n.appliedStyleId == defaultNoteStyleId || n.isHandEdited || n.isOwnWords), isTrue);
+      // The note in its own words is the model's title over the thought exactly as said, as a rebuild makes it.
+      final own = notes.singleWhere((n) => n.isOwnWords);
+      expect(own.clusterId, 'n25');
+      expect(own.isUnread, isFalse);
+      expect(own.originNotes, hasLength(1));
+      expect(own.synthesizedContent,
+          originalWordsNote('**Plumber visit**', [for (final o in own.originNotes) o.cleanedText]));
       for (final n in notes) {
         expect(n.sequenceNumber, matches(r'^#S-\d{2}$'));
       }

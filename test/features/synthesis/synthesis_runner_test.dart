@@ -9,6 +9,7 @@ import 'package:eudaemonia/features/ai_processing/stt_service.dart';
 import 'package:eudaemonia/features/capture/thought_actions.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/notices/domain/app_notice.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
@@ -490,7 +491,12 @@ void main() {
       expect(r.synthesisAttempts, 1);
     });
 
-    test('a write failure leaves the existing session untouched and counts an attempt', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'a write failure leaves the existing session untouched and
+    // counts an attempt' and expected the new thought to stay in Capture, processed, with 1 attempt, and
+    // no other session. The existing session is still untouched; the thought is now a note of its own
+    // in its own words (the user's decision: no thought is left without a note for this reason).
+    test('a write failure leaves the existing session untouched; the thought becomes a note in its own words',
+        () async {
       final old = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
       await storeSession(session('s1', 'Work', 'Old note.', [old]));
       final a = await thought('Move it to Monday.', 10);
@@ -498,12 +504,16 @@ void main() {
 
       expect(await runner().run(manual: false), SynthesisRunResult.completed);
 
-      final s = sessions().single;
+      final s = sessions().singleWhere((c) => c.clusterId == 's1');
       expect(s.synthesizedContent, 'Old note.');
       expect(s.originNotes.map((o) => o.id), [old.id]);
+      final own = sessions().singleWhere((c) => c.clusterId != 's1');
+      expect(own.appliedStyleId, ownWordsStyleId);
+      expect(own.synthesizedContent, 'Move it to Monday.');
+      expect(own.originNotes.map((o) => o.id), [a.id]);
       final r = await reload(a);
-      expect(r.state, ThoughtState.processed);
-      expect(r.synthesisAttempts, 1);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.synthesisAttempts, 0);
     });
 
     test('a thought joining an existing session is written into it', () async {
@@ -1102,6 +1112,29 @@ void main() {
       expect({for (final s in sessions()) s.synthesizedContent.contains('Refactor the queue.')}, {true, false});
     });
 
+    // Round 8, answer r8-01 (2026-12-12): the note of a subject the model cannot write is the thought in
+    // its own words, whichever way the thoughts were filed.
+    test('the Qwen3 4B keeps in its own words the subject whose note it cannot write, and writes the other', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Fix the build script.', 5);
+      engine.responder = (p) => !p.contains(sameMatterSystem) && !isOrganise(p) && p.contains('Refactor') ? '' : reply(p);
+      activeProfile = SynthesisModelProfile.qwen3_4b;
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions(), hasLength(2));
+      final own = sessions().singleWhere((s) => s.isOwnWords);
+      expect(own.synthesizedContent, 'Refactor the queue.');
+      expect(own.folder, 'Work');
+      final written = sessions().singleWhere((s) => !s.isOwnWords);
+      expect(written.synthesizedContent, contains('Fix the build script.'));
+      for (final n in [a, b]) {
+        final r = await reload(n);
+        expect(r.state, ThoughtState.synthesized);
+        expect(r.failureReason, isNull);
+      }
+    });
+
     test('the Qwen3 1.7B keeps the grouping by folder and time: one note for both thoughts, written in the checklist form',
         () async {
       await thought('Refactor the queue.', 0);
@@ -1181,7 +1214,11 @@ void main() {
       expect((await store.loadAll()).single.appliedStyleId, 'journal');
     });
 
-    test('a new session whose reply breaks its folder\'s style is not created; the thought stays in Capture', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'a new session whose reply breaks its folder's style is not
+    // created; the thought stays in Capture' (no session, the thought processed). The model's reply
+    // still breaks the style, so no note is written in it; the thought is now a note in its own words.
+    test('a new session whose reply breaks its folder\'s style is not written in it; the thought becomes a note in its own words',
+        () async {
       final a = await thought('Refactor the queue.', 0);
       engine.responder = bulletReply;
 
@@ -1192,8 +1229,11 @@ void main() {
               ]).run(manual: false),
           SynthesisRunResult.completed);
 
-      expect(sessions(), isEmpty);
-      expect((await reload(a)).state, ThoughtState.processed);
+      final s = sessions().single;
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.synthesizedContent, '**Note**\n\nRefactor the queue.',
+          reason: 'the title of the reply, then the thought as said, not the bullets that broke the Journal form');
+      expect((await reload(a)).state, ThoughtState.synthesized);
     });
 
     test('a style picked by hand stays when later thoughts join, whatever the folder\'s default', () async {
@@ -1715,7 +1755,11 @@ void main() {
       expect(s.isReprocessing, isFalse);
     });
 
-    test('an invalid reply for new thoughts appends nothing and leaves them in Capture', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'an invalid reply for new thoughts appends nothing and leaves
+    // them in Capture' (the note edited by hand alone, the thought processed with 1 attempt). The note
+    // is still untouched and nothing is appended to it; the thought is now a note of its own in its own words.
+    test('an invalid reply for new thoughts appends nothing; they become a note of their own in their own words',
+        () async {
       final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
       await storeSession(session('s1', 'Work', mine, [x], style: manualStyleId));
       final a = await thought('Move it to Monday.', 10);
@@ -1723,13 +1767,16 @@ void main() {
 
       expect(await runner().run(manual: false), SynthesisRunResult.completed);
 
-      final s = sessions().single;
+      final s = sessions().singleWhere((c) => c.clusterId == 's1');
       expect(s.synthesizedContent, mine);
       expect(s.originNotes.map((o) => o.id), [x.id]);
       expect(s.appliedStyleId, manualStyleId);
+      final own = sessions().singleWhere((c) => c.clusterId != 's1');
+      expect(own.appliedStyleId, ownWordsStyleId);
+      expect(own.synthesizedContent, 'Move it to Monday.');
       final r = await reload(a);
-      expect(r.state, ThoughtState.processed);
-      expect(r.synthesisAttempts, 1);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.synthesisAttempts, 0);
     });
 
     test('a note edited by hand while its new thoughts are written keeps the edit; they are filed next run',
@@ -2020,19 +2067,42 @@ void main() {
       expect(isWaitingForSynthesis(n), isFalse);
     }
 
-    test('a rejected write marks the thought from its first run; no run takes it until it is retried', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'a rejected write marks the thought from its first run; no
+    // run takes it until it is retried' (failed with synthesisFailureReply, attempts 1, no session). A
+    // rejected write no longer fails the thought: it is a note in its own words, which no run takes
+    // again and there is nothing to retry. The failed state, its retry and the later write are kept
+    // in the next test, for the reply that cannot file a thought.
+    test('a rejected write makes the thought a note in its own words from its first run; no run takes it again',
+        () async {
       final a = await thought('Refactor the queue.', 0);
       engine.responder = writeRejected;
 
       expect(await runner().run(manual: false), SynthesisRunResult.completed);
-      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
-      expect(sessions(), isEmpty);
+      final r = await reload(a);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.failureReason, isNull);
+      expect(r.synthesisAttempts, 0);
+      expect(isSynthesisFailed(r), isFalse);
+      final s = sessions().single;
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.synthesizedContent, 'Refactor the queue.');
       final prompts = engine.prompts.length;
 
       expect(await runner().run(manual: false), SynthesisRunResult.nothingToDo);
       expect(await runner().run(manual: true), SynthesisRunResult.nothingToDo);
       expect(engine.prompts, hasLength(prompts), reason: 'no run asks the model about it again');
+      expect(await retry().retryThought(a.id), 0, reason: 'it did not fail: there is nothing to retry');
+      expect(sessions().single.synthesizedContent, 'Refactor the queue.');
+    });
+
+    test('a failed thought that is retried waits again, with no failure and no attempts, and is then written',
+        () async {
+      final a = await thought('Refactor the queue.', 0);
+      engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
+
+      expect(await runner().run(manual: false), SynthesisRunResult.completed);
       expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      expect(sessions(), isEmpty);
 
       expect(await retry().retryThought(a.id), 1);
       final r = await reload(a);
@@ -2063,11 +2133,37 @@ void main() {
       expect((await reload(a)).state, ThoughtState.synthesized);
     });
 
-    test('only the thoughts whose reply failed are marked; the others of the run are written', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'only the thoughts whose reply failed are marked; the others
+    // of the run are written' with the Work session's write rejected: that thought was marked failed
+    // ('Marked thought ids [..] as failed') and the other written. It is now a note in its own words, not
+    // failed and not logged as marked; the other is written as before. The marking of only the failed
+    // thoughts is kept in the next test, for a reply that cannot file one of them.
+    test('only the session whose write was rejected is kept in its own words; the others of the run are written',
+        () async {
       final a = await thought('Refactor the queue.', 0);
       final b = await thought('Clean the home office.', 5);
       // The Work session is the one whose write is rejected.
       engine.responder = (p) => !isOrganise(p) && p.contains('Refactor') ? '' : defaultReply(p);
+      final logger = RecordingLogger();
+
+      expect(await runner(logger: logger).run(manual: false), SynthesisRunResult.completed);
+
+      final ra = await reload(a);
+      expect(ra.state, ThoughtState.synthesized);
+      expect(ra.failureReason, isNull);
+      expect(sessions().singleWhere((s) => s.folder == 'Work').appliedStyleId, ownWordsStyleId);
+      final rb = await reload(b);
+      expect(rb.state, ThoughtState.synthesized);
+      expect(rb.failureReason, isNull);
+      expect(sessions().singleWhere((s) => s.folder == 'Personal').appliedStyleId, defaultNoteStyleId);
+      expect(logger.infos.where((l) => l.contains('Marked thought ids')), isEmpty);
+    });
+
+    test('only the thoughts whose reply cannot file them are marked; the others of the run are written', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5);
+      // The one thought that mentions the queue is the one no folder reply is given for.
+      engine.responder = (p) => isOrganise(p) && p.contains('Refactor') ? 'no idea' : defaultReply(p);
       final logger = RecordingLogger();
 
       expect(await runner(logger: logger).run(manual: false), SynthesisRunResult.completed);
@@ -2079,7 +2175,12 @@ void main() {
       expect(logger.infos, contains('[Synthesis] Marked thought ids [${a.id}] as failed ($synthesisFailureReply).'));
     });
 
-    test('an edit while the run works keeps the thought waiting: it was judged on its old text', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'an edit while the run works keeps the thought waiting: it
+    // was judged on its old text' with the write rejected (the thought stayed waiting, with no failure
+    // and no attempts). A rejected write no longer judges the thought: its note in its own words is
+    // built from the text it has when the note is made, so it holds the edit. The thought judged on its
+    // old text is kept in the next test, for the reply that cannot file it.
+    test('an edit while the run works is in the note in its own words that a rejected write leaves', () async {
       final a = await thought('Refactor the queue.', 0);
       final gate = Completer<void>();
       final writeSent = Completer<void>();
@@ -2094,6 +2195,34 @@ void main() {
 
       final run = runner().run(manual: false);
       await writeSent.future;
+      await notes.updateNoteText(a.id, 'Refactor the queue, then the cache.');
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      final r = await reload(a);
+      expect(r.failureReason, isNull);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.synthesisAttempts, 0);
+      final s = sessions().single;
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.synthesizedContent, 'Refactor the queue, then the cache.');
+    });
+
+    test('an edit while the run files the thoughts keeps the thought waiting: it was judged on its old text', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final gate = Completer<void>();
+      final organiseSent = Completer<void>();
+      engine.responder = (p) async {
+        if (isOrganise(p) && !organiseSent.isCompleted) {
+          organiseSent.complete();
+          await gate.future;
+          return 'no idea';
+        }
+        return defaultReply(p);
+      };
+
+      final run = runner().run(manual: false);
+      await organiseSent.future;
       await notes.updateNoteText(a.id, 'Refactor the queue, then the cache.');
       gate.complete();
 
@@ -2205,7 +2334,14 @@ void main() {
       expect(isWaitingForSynthesis(ra), isTrue);
     });
 
-    test('a preempted run marks the thought whose reply failed and gives the others their attempt back', () async {
+    // Round 8, answer r8-01 (2026-12-12): was 'a preempted run marks the thought whose reply failed and
+    // gives the others their attempt back' (the thought of the rejected turn was marked failed with 1
+    // attempt). The turn that finished is committed as ever: its thought is a note in its own words,
+    // with no failure and no attempts; the others still get their attempt back. The marking of a
+    // thought whose reply failed in a preempted run is kept in the next test, for a reply that
+    // cannot file it.
+    test('a preempted run keeps the thought of the rejected turn in its own words and gives the others their attempt back',
+        () async {
       final a = await thought('Refactor the queue.', 0);
       final b = await thought('Clean the home office.', 5, attempts: 1);
       var writes = 0;
@@ -2225,12 +2361,49 @@ void main() {
       await speech;
 
       expect(await run, SynthesisRunResult.preempted);
-      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      final ra = await reload(a);
+      expect(ra.state, ThoughtState.synthesized);
+      expect(ra.failureReason, isNull);
+      expect(ra.synthesisAttempts, 0);
+      expect(sessions().single.appliedStyleId, ownWordsStyleId);
       final rb = await reload(b);
       expect(rb.state, ThoughtState.processed);
       expect(rb.failureReason, isNull);
       expect(rb.synthesisAttempts, 1, reason: 'its attempt was given back');
       expect(isWaitingForSynthesis(rb), isTrue);
+    });
+
+    test('a preempted run marks the thought whose reply could not file it and gives the others their attempt back',
+        () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5);
+      final c = await thought('Ship the capsule.', 300, attempts: 1);
+      var writes = 0;
+      final held = Completer<void>();
+      final release = Completer<void>();
+      // No folder reply for the thought about the queue; the first note written (the home office) is
+      // held while a recording asks for the speech model, so the run stops before the last thought.
+      engine.responder = (p) {
+        if (isOrganise(p)) return p.contains('Refactor') ? 'no idea' : defaultReply(p);
+        if (++writes > 1) return defaultReply(p);
+        held.complete();
+        return release.future.then((_) => defaultReply(p));
+      };
+
+      final run = runner().run(manual: false);
+      await held.future;
+      final speech = lifecycle.ensureModelsLoaded(reason: 'recording');
+      release.complete();
+      await speech;
+
+      expect(await run, SynthesisRunResult.preempted);
+      expectFailed(await reload(a), synthesisFailureReply, attempts: 1);
+      expect((await reload(b)).state, ThoughtState.synthesized, reason: 'the turn that finished is committed');
+      final rc = await reload(c);
+      expect(rc.state, ThoughtState.processed);
+      expect(rc.failureReason, isNull);
+      expect(rc.synthesisAttempts, 1, reason: 'its attempt was given back');
+      expect(isWaitingForSynthesis(rc), isTrue);
     });
 
     test('a written thought has no failure and no attempts', () async {
@@ -3817,6 +3990,602 @@ void main() {
 
         expect(modelFreed, isTrue);
         expect(screensTold, isTrue);
+      });
+    });
+  });
+
+  // Round 8, answer r8-01 of the user (2026-12-12), TASK-153: "Keep it as a note in your own words
+  // - the note gets the model's title and your sentence exactly as you said it, marked `In your own
+  // words`, with `Write again`. No thought is left without a note for this reason. This changes your
+  // rule of 21 November (nothing stands in for the model's text) in this one case." The other option,
+  // which the user did not choose, was the failed state under `Failed` in Capture.
+  group('a thought the model cannot write becomes a note in its own words (Round 8, answer r8-01)', () {
+    const journalFolders = [
+      FolderDefinition(name: 'Work', description: 'w', defaultStyleId: 'journal'),
+      FolderDefinition(name: 'Personal', description: 'p'),
+      FolderDefinition(name: 'Uncategorized', description: 'u'),
+    ];
+    final filler = List.filled(100, 'filler').join(' ');
+    late List<Future<SynthesisRunResult>> runs;
+    late List<RestyleNotice> notices;
+    late List<AppNotice> failures;
+    late List<String> finished;
+
+    setUp(() {
+      runs = [];
+      notices = [];
+      failures = [];
+      finished = [];
+    });
+
+    /// The model files every thought and writes a padded note under [title] (or none).
+    String padded(String p, {String? title = '**Plumber visit**'}) =>
+        isOrganise(p) ? defaultReply(p) : '${title == null ? '' : '$title\n\n'}$filler';
+
+    /// The model files every thought and gives no usable note.
+    String writeRejected(String p) => isOrganise(p) ? defaultReply(p) : '';
+
+    SynthesisRunner runnerFor({List<FolderDefinition> folders = defaultFolders, RecordingLogger? logger}) => runner(
+          folders: () async => folders,
+          logger: logger,
+          onRewriteFinished: (id, style, failure) => finished.add('$id $style $failure'),
+        );
+
+    /// The actions wired to a runner as in the app (see `sessionActionsProvider`).
+    SessionActions actions({List<FolderDefinition> folders = defaultFolders}) {
+      late SessionActions a;
+      final r = runner(folders: () async => folders, onRewriteFinished: (id, style, f) => a.rewriteFinished(id, style, f));
+      return a = SessionActions(
+        sessions: app().read(synthesisRepositoryProvider.notifier),
+        startRun: () {
+          final run = r.run(manual: true);
+          runs.add(run);
+          return run;
+        },
+        notify: notices.add,
+        rewriteFailed: failures.add,
+        folders: () async => folders,
+      );
+    }
+
+    ThoughtActions thoughtActions() => ThoughtActions(
+          notes: notes,
+          sessions: app().read(synthesisRepositoryProvider.notifier),
+          startRewrite: () {
+            final run = runner().run(manual: true);
+            runs.add(run);
+            return run;
+          },
+        );
+
+    Future<void> expectSynthesized(Note n) async {
+      final r = await reload(n);
+      expect(r.state, ThoughtState.synthesized);
+      expect(r.failureReason, isNull);
+      expect(r.synthesisAttempts, 0);
+      expect(isSynthesisFailed(r), isFalse);
+      expect(isWaitingForSynthesis(r), isFalse);
+    }
+
+    test('a lone thought rejected twice becomes a note with the model\'s title and its exact words', () async {
+      final a = await thought('Call the plumber about the tap.', 0);
+      engine.responder = padded;
+      final logger = RecordingLogger();
+
+      expect(await runnerFor(folders: journalFolders, logger: logger).run(manual: false), SynthesisRunResult.completed);
+
+      expect(engine.prompts.where((p) => !isOrganise(p)), hasLength(2), reason: 'the journal asks again, strictly');
+      final s = sessions().single;
+      expect(s.folder, 'Work');
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber about the tap.');
+      expect(s.originNotes.map((o) => o.id), [a.id]);
+      expect(s.isUnread, isTrue);
+      expect(s.isReprocessing, isFalse);
+      expect(s.isOwnWords, isTrue);
+      await expectSynthesized(a);
+      expect(logger.infos,
+          contains('[Synthesis] Thought ids [${a.id}] kept in their own words: no valid note for the Work session.'));
+      expect(logger.infos.where((l) => l.contains('Marked thought ids')), isEmpty);
+      expect(finished, isEmpty, reason: 'no note was written in a style, so no rewrite finished');
+      expectModelReleased();
+      await app().read(synthesisRepositoryProvider.notifier).pendingWrites;
+      expect((await store.loadAll()).single.appliedStyleId, ownWordsStyleId, reason: 'stored, so it survives a restart');
+    });
+
+    test('a thought written by a style that asks once is kept the same way', () async {
+      final a = await thought('Call the plumber about the tap.', 0);
+      engine.responder = padded;
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      expect(engine.prompts.where((p) => !isOrganise(p)), hasLength(1));
+      expect(sessions().single.synthesizedContent, '**Plumber visit**\n\nCall the plumber about the tap.');
+      await expectSynthesized(a);
+    });
+
+    for (final (name, reply) in [
+      ('an empty reply', ''),
+      ('a reply with no title line', List.filled(100, 'filler').join(' ')),
+      ('a reply whose first line is not bold', 'Plumber visit\n\n${List.filled(100, 'filler').join(' ')}'),
+    ]) {
+      test('without a usable title ($name) the note has no title line, only the thoughts exactly as said', () async {
+        final a = await thought('Call the plumber about the tap.', 0);
+        final b = await thought('Ask about Thursday.', 5);
+        engine.responder = (p) => isOrganise(p) ? defaultReply(p) : reply;
+
+        expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+        final s = sessions().single;
+        expect(s.synthesizedContent, 'Call the plumber about the tap.\n\nAsk about Thursday.');
+        expect(s.appliedStyleId, ownWordsStyleId);
+        expect(s.originNotes.map((o) => o.id), [a.id, b.id]);
+        await expectSynthesized(a);
+        await expectSynthesized(b);
+      });
+    }
+
+    test('a title of more than ten words is not used', () async {
+      await thought('Call the plumber about the tap.', 0);
+      final long = List.generate(11, (i) => 'w$i').join(' ');
+      engine.responder = (p) => padded(p, title: '**$long**');
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, 'Call the plumber about the tap.');
+    });
+
+    test('the thoughts of a session keep their time order and their own text, a title is never repeated', () async {
+      final second = await thought('Second, then.', 20);
+      final first = await thought('First, **bold** and all.', 0);
+      engine.responder = (p) => padded(p, title: '**Plumber visit**');
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions().single.synthesizedContent, '**Plumber visit**\n\nFirst, **bold** and all.\n\nSecond, then.');
+      await expectSynthesized(first);
+      await expectSynthesized(second);
+    });
+
+    test('only the session that cannot be written is kept in its own words: the others are written', () async {
+      final a = await thought('Refactor the queue.', 0);
+      final b = await thought('Clean the home office.', 5);
+      engine.responder = (p) => !isOrganise(p) && p.contains('Refactor') ? '**Queue work**\n\n$filler' : defaultReply(p);
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      final own = sessions().singleWhere((s) => s.isOwnWords);
+      expect(own.folder, 'Work');
+      expect(own.synthesizedContent, '**Queue work**\n\nRefactor the queue.');
+      final written = sessions().singleWhere((s) => !s.isOwnWords);
+      expect(written.folder, 'Personal');
+      expect(written.synthesizedContent, 'Clean the home office.');
+      expect(written.appliedStyleId, defaultNoteStyleId);
+      await expectSynthesized(a);
+      await expectSynthesized(b);
+    });
+
+    test('a join into a note the model wrote that fails leaves that note as it was and makes a separate note', () async {
+      final old = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', '**Release**\n\nOld note.', [old]));
+      final a = await thought('Move it to Monday.', 10);
+      engine.responder = (p) => padded(p, title: '**Monday move**');
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions(), hasLength(2));
+      final kept = sessions().singleWhere((s) => s.clusterId == 's1');
+      expect(kept.synthesizedContent, '**Release**\n\nOld note.');
+      expect(kept.appliedStyleId, defaultNoteStyleId);
+      expect(kept.originNotes.map((o) => o.id), [old.id]);
+      expect(kept.isUnread, isFalse);
+      expect(kept.isReprocessing, isFalse);
+      final own = sessions().singleWhere((s) => s.clusterId != 's1');
+      expect(own.folder, 'Work');
+      expect(own.appliedStyleId, ownWordsStyleId);
+      expect(own.synthesizedContent, '**Monday move**\n\nMove it to Monday.');
+      expect(own.originNotes.map((o) => o.id), [a.id]);
+      expect(own.isUnread, isTrue);
+      await expectSynthesized(a);
+    });
+
+    test('a join into a note edited by hand that fails leaves it as it was and makes a separate note', () async {
+      final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+      const mine = '**My plan**\n\nI wrote this myself.';
+      await storeSession(session('s1', 'Work', mine, [x], style: manualStyleId));
+      final a = await thought('Move it to Monday.', 10);
+      engine.responder = writeRejected;
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      final kept = sessions().singleWhere((s) => s.clusterId == 's1');
+      expect(kept.synthesizedContent, mine);
+      expect(kept.appliedStyleId, manualStyleId);
+      expect(kept.originNotes.map((o) => o.id), [x.id]);
+      final own = sessions().singleWhere((s) => s.clusterId != 's1');
+      expect(own.appliedStyleId, ownWordsStyleId);
+      expect(own.synthesizedContent, 'Move it to Monday.');
+      await expectSynthesized(a);
+    });
+
+    group('a thought that joins a note in its own words', () {
+      const ownNote = '**Plumber visit**\n\nCall the plumber.';
+
+      Future<(Note, Note)> setUpOwnWordsNote() async {
+        final old = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', ownNote, [old], style: ownWordsStyleId));
+        final a = await thought('Ask about Thursday.', 10);
+        return (old, a);
+      }
+
+      test('is written by the model with the whole note\'s thoughts, in the folder\'s default style', () async {
+        await setUpOwnWordsNote();
+        engine.responder = writeRejected;
+
+        expect(await runnerFor(folders: journalFolders).run(manual: false), SynthesisRunResult.completed);
+
+        final write = engine.prompts.where((p) => !isOrganise(p)).first;
+        expect(write, contains(noteStyleById('journal').systemPrompt));
+        expect(promptThoughts(write), ['Call the plumber.', 'Ask about Thursday.'],
+            reason: 'the note is written whole from its thoughts, not joined to the text of the user\'s own words');
+      });
+
+      test('over one write turn is written whole from all its thoughts, never joined to the text it had', () async {
+        final long = List.generate(activeProfile!.writeWordLimit - 5, (i) => 'word$i').join(' ');
+        final old = await thought(long, 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Plumber visit**\n\n$long', [old], style: ownWordsStyleId));
+        await thought('Ask about Thursday and the price of the new tap.', 10);
+        engine.responder = defaultReply;
+
+        expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+        final writes = engine.prompts.where((p) => !isOrganise(p)).toList();
+        expect(writes, hasLength(2), reason: 'the old thought is written again, in the first turn');
+        expect(promptThoughts(writes.first), [long]);
+        final s = sessions().single;
+        expect(s.synthesizedContent, '$long\n\nAsk about Thursday and the price of the new tap.');
+        expect(s.synthesizedContent, isNot(contains('Plumber visit')), reason: 'the title of the user\'s own words is not kept');
+        expect(s.appliedStyleId, defaultNoteStyleId);
+      });
+
+      test('that fails is added to it, in the same words, and the note stays in its own words', () async {
+        final (old, a) = await setUpOwnWordsNote();
+        engine.responder = writeRejected;
+
+        expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+        final s = sessions().single;
+        expect(s.clusterId, 's1');
+        expect(s.appliedStyleId, ownWordsStyleId);
+        expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber.\n\nAsk about Thursday.');
+        expect(s.originNotes.map((o) => o.id), [old.id, a.id]);
+        expect(s.isUnread, isTrue);
+        expect(s.isReprocessing, isFalse);
+        await expectSynthesized(a);
+        expect(finished, isEmpty);
+      });
+
+      test('that succeeds replaces it with the model\'s note, and the note takes the folder\'s default style', () async {
+        final (old, a) = await setUpOwnWordsNote();
+        engine.responder = defaultReply;
+
+        expect(await runnerFor(folders: journalFolders).run(manual: false), SynthesisRunResult.completed);
+
+        final s = sessions().single;
+        expect(s.clusterId, 's1');
+        expect(s.appliedStyleId, 'journal');
+        expect(s.synthesizedContent, 'Call the plumber. Ask about Thursday.');
+        expect(s.originNotes.map((o) => o.id), [old.id, a.id]);
+        expect(s.isUnread, isTrue);
+        expect(s.isReprocessing, isFalse);
+        expect(finished, ['s1 journal null']);
+        await expectSynthesized(a);
+        await app().read(synthesisRepositoryProvider.notifier).pendingWrites;
+        expect((await store.loadAll()).single.appliedStyleId, 'journal');
+      });
+
+      test('that succeeds in a folder whose default is organised makes it organised', () async {
+        await setUpOwnWordsNote();
+        engine.responder = defaultReply;
+
+        expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+        expect(sessions().single.appliedStyleId, defaultNoteStyleId);
+        expect(sessions().single.isOwnWords, isFalse);
+      });
+
+      test('after the user chose another style while it was written is not given the folder\'s style', () async {
+        await setUpOwnWordsNote();
+        final gate = Completer<void>();
+        final writeSent = Completer<void>();
+        engine.responder = (p) async {
+          if (!isOrganise(p) && !writeSent.isCompleted) {
+            writeSent.complete();
+            await gate.future;
+          }
+          return defaultReply(p);
+        };
+
+        final run = runnerFor(folders: journalFolders).run(manual: false);
+        await writeSent.future;
+        app().read(synthesisRepositoryProvider.notifier).applyStyle('s1', 'bullets');
+        gate.complete();
+
+        expect(await run, SynthesisRunResult.completed);
+        expect(sessions().single.appliedStyleId, 'bullets', reason: 'the style the user chose stays');
+      });
+    });
+
+    test('a session deleted while its note was written leaves the thought in Capture, as for any note', () async {
+      final old = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', '**Plumber visit**\n\nCall the plumber.', [old], style: ownWordsStyleId));
+      final a = await thought('Ask about Thursday.', 10);
+      final gate = Completer<void>();
+      final writeSent = Completer<void>();
+      engine.responder = (p) async {
+        if (!isOrganise(p) && !writeSent.isCompleted) {
+          writeSent.complete();
+          await gate.future;
+          return '';
+        }
+        return defaultReply(p);
+      };
+
+      final run = runnerFor().run(manual: false);
+      await writeSent.future;
+      await app().read(synthesisRepositoryProvider.notifier).deleteCluster('s1');
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      expect(sessions(), isEmpty);
+      final ra = await reload(a);
+      expect(ra.state, ThoughtState.processed);
+      expect(ra.failureReason, isNull);
+      expect(isWaitingForSynthesis(ra), isTrue);
+    });
+
+    test('a thought edited while its note was written is in the note as it is now', () async {
+      final a = await thought('Call the plumber.', 0);
+      final gate = Completer<void>();
+      final writeSent = Completer<void>();
+      engine.responder = (p) async {
+        if (!isOrganise(p) && !writeSent.isCompleted) {
+          writeSent.complete();
+          await gate.future;
+          return '**Plumber visit**\n\n$filler';
+        }
+        return defaultReply(p);
+      };
+
+      final run = runnerFor().run(manual: false);
+      await writeSent.future;
+      await notes.updateNoteText(a.id, 'Call the plumber and the boiler man.');
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      final s = sessions().single;
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber and the boiler man.');
+      expect(s.isReprocessing, isFalse, reason: 'a note in its own words is rebuilt at once, never flagged');
+      expect(s.originNotes.single.cleanedText, 'Call the plumber and the boiler man.');
+      expect((await reload(a)).state, ThoughtState.synthesized);
+    });
+
+    test('a thought deleted while its note was written is not brought back, and no note is made for it', () async {
+      final a = await thought('Call the plumber.', 0);
+      final gate = Completer<void>();
+      final writeSent = Completer<void>();
+      engine.responder = (p) async {
+        if (!isOrganise(p) && !writeSent.isCompleted) {
+          writeSent.complete();
+          await gate.future;
+          return '';
+        }
+        return defaultReply(p);
+      };
+
+      final run = runnerFor().run(manual: false);
+      await writeSent.future;
+      await notes.deleteNote(a.id);
+      gate.complete();
+
+      expect(await run, SynthesisRunResult.completed);
+      expect(await notes.getNoteById(a.id), isNull);
+      expect(sessions(), isEmpty);
+    });
+
+    test('a thought edited in Capture changes its note in its own words at once: no flag, no run', () async {
+      final x = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+      final y = await thought('Ask about Thursday.', 10, state: ThoughtState.synthesized);
+      await storeSession(session(
+          's1', 'Work', '**Plumber visit**\n\nCall the plumber.\n\nAsk about Thursday.', [x, y],
+          style: ownWordsStyleId));
+      app().read(synthesisRepositoryProvider);
+
+      await thoughtActions().editText(x, 'Call the plumber today.');
+
+      var s = sessions().single;
+      expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber today.\n\nAsk about Thursday.');
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.isReprocessing, isFalse);
+
+      await thoughtActions().delete(y);
+
+      s = sessions().single;
+      expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber today.');
+      expect(s.appliedStyleId, ownWordsStyleId);
+      expect(s.isReprocessing, isFalse);
+      expect(runs, isEmpty);
+      expect(engine.prompts, isEmpty, reason: 'the model is not asked');
+    });
+
+    test('a thought with no valid folder reply is still marked failed: there is no folder for a note', () async {
+      final a = await thought('Call the plumber.', 0);
+      engine.responder = (p) => isOrganise(p) ? 'no idea' : defaultReply(p);
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.completed);
+
+      expect(sessions(), isEmpty);
+      final r = await reload(a);
+      expect(r.state, ThoughtState.processed);
+      expect(r.failureReason, synthesisFailureReply);
+      expect(isSynthesisFailed(r), isTrue);
+    });
+
+    test('a run that fails as a whole makes no note in its own words', () async {
+      final a = await thought('Call the plumber.', 0);
+      engine.responder = (p) => isOrganise(p) ? defaultReply(p) : throw Exception('native fault');
+
+      expect(await runnerFor().run(manual: false), SynthesisRunResult.failed);
+
+      expect(sessions(), isEmpty);
+      final r = await reload(a);
+      expect(r.state, ThoughtState.processed);
+      expect(r.synthesisAttempts, 1);
+    });
+
+    test('a failed rewrite of a flagged note is as before: the note is kept, nothing new is made', () async {
+      final x = await thought('Plan the release.', 0, state: ThoughtState.synthesized);
+      await storeSession(session('s1', 'Work', 'Old.', [x], reprocessing: true, style: 'bullets'));
+      engine.responder = defaultReply; // not a list: the Key points form is broken
+
+      expect(await runnerFor().run(manual: true), SynthesisRunResult.completed);
+
+      final s = sessions().single;
+      expect(s.synthesizedContent, 'Old.');
+      expect(s.appliedStyleId, 'bullets');
+      expect(s.isReprocessing, isFalse);
+      expect(finished, ['s1 bullets no valid reply']);
+    });
+
+    group('Write again', () {
+      const ownNote = '**Plumber visit**\n\nCall the plumber.';
+
+      Future<Note> ownWordsNote({String folder = 'Work'}) async {
+        final x = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', folder, ownNote, [x], style: ownWordsStyleId));
+        app().read(synthesisRepositoryProvider);
+        return x;
+      }
+
+      test('asks for the folder\'s default style; a note written replaces it and takes that style', () async {
+        await ownWordsNote();
+        engine.responder = defaultReply;
+        final a = actions(folders: journalFolders);
+
+        await a.applyStyle('s1', folderDefaultStyle(journalFolders, 'Work'));
+        expect(sessions().single.isReprocessing, isTrue);
+        expect(sessions().single.synthesizedContent, ownNote, reason: 'the note is as it was until the model has written');
+        expect(await runs.single, SynthesisRunResult.completed);
+
+        final s = sessions().single;
+        expect(s.appliedStyleId, 'journal');
+        expect(s.synthesizedContent, 'Call the plumber.');
+        expect(s.isReprocessing, isFalse);
+        expect(failures, isEmpty);
+      });
+
+      test('that fails restores In your own words, keeps the note exactly and leaves a message in the list', () async {
+        await ownWordsNote();
+        engine.responder = writeRejected;
+        final a = actions();
+
+        await a.applyStyle('s1', defaultNoteStyleId);
+        expect(sessions().single.appliedStyleId, defaultNoteStyleId, reason: 'flagged in the style asked for');
+        expect(await runs.single, SynthesisRunResult.completed);
+
+        final s = sessions().single;
+        expect(s.appliedStyleId, ownWordsStyleId);
+        expect(s.synthesizedContent, ownNote);
+        expect(s.isReprocessing, isFalse);
+        expect(sessions(), hasLength(1), reason: 'a failed rewrite makes no second note');
+        expect(notices.single.message, 'Could not rewrite this note as "Organised". It is unchanged.');
+        expect(failures.single.clusterId, 's1');
+        expect(failures.single.styleLabel, 'Organised');
+        expect(failures.single.rewrite, RewriteFailureKind.styleChange);
+      });
+
+      test('moving the note to another folder does not rewrite it', () async {
+        await ownWordsNote();
+        final a = actions(folders: journalFolders);
+
+        await a.moveToFolder('s1', 'Personal');
+
+        final s = sessions().single;
+        expect(s.folder, 'Personal');
+        expect(s.appliedStyleId, ownWordsStyleId);
+        expect(s.synthesizedContent, ownNote);
+        expect(s.isReprocessing, isFalse);
+        expect(runs, isEmpty);
+      });
+    });
+
+    group('a note in its own words is rebuilt from its thoughts wherever they change', () {
+      Future<List<Note>> twoNotes() async {
+        final x = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+        final y = await thought('Ask about Thursday.', 10, state: ThoughtState.synthesized);
+        final z = await thought('Something else.', 30, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Plumber visit**\n\nCall the plumber.\n\nAsk about Thursday.', [x, y],
+            style: ownWordsStyleId));
+        await storeSession(session('s2', 'Work', '**Other**\n\nOld note.', [z]));
+        await app().read(synthesisRepositoryProvider.notifier).hydrated;
+        return [x, y, z];
+      }
+
+      test('a thought moved out into a note of its own leaves the first rebuilt without it', () async {
+        final t = await twoNotes();
+        final a = actions();
+
+        await a.moveThoughtOut('s1', t[1].id);
+        for (final run in runs) {
+          expect(await run, SynthesisRunResult.completed);
+        }
+
+        final s = sessions().firstWhere((c) => c.clusterId == 's1');
+        expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber.');
+        expect(s.isReprocessing, isFalse);
+        expect(s.isOwnWords, isTrue);
+      });
+
+      test('a note merged into it is rebuilt from all the thoughts', () async {
+        await twoNotes();
+
+        app().read(synthesisRepositoryProvider.notifier).mergeClusters('s2', 's1');
+
+        final s = sessions().single;
+        expect(s.isOwnWords, isTrue);
+        expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber.\n\nAsk about Thursday.\n\nSomething else.');
+      });
+
+      test('a thought moved into it from another note is in it at once; one moved out of it is gone at once', () async {
+        final t = await twoNotes();
+        final repo = app().read(synthesisRepositoryProvider.notifier);
+
+        repo.ejectRawNoteToTarget('s2', 's1', t[2].id);
+        var own = sessions().firstWhere((c) => c.clusterId == 's1');
+        expect(own.synthesizedContent, '**Plumber visit**\n\nCall the plumber.\n\nAsk about Thursday.\n\nSomething else.');
+        expect(own.isReprocessing, isFalse);
+
+        repo.ejectRawNoteToTarget('s1', 's2', t[1].id);
+        own = sessions().firstWhere((c) => c.clusterId == 's1');
+        expect(own.synthesizedContent, '**Plumber visit**\n\nCall the plumber.\n\nSomething else.');
+        expect(own.isReprocessing, isFalse);
+        expect(own.isOwnWords, isTrue);
+      });
+
+      test('a flag left on it is settled before any work, without the model: it is rebuilt and the run has nothing to do',
+          () async {
+        final x = await thought('Call the plumber.', 0, state: ThoughtState.synthesized);
+        await storeSession(session('s1', 'Work', '**Plumber visit**\n\nstale', [x], reprocessing: true, style: ownWordsStyleId));
+
+        expect(await runnerFor().run(manual: true), SynthesisRunResult.nothingToDo);
+
+        final s = sessions().single;
+        expect(s.synthesizedContent, '**Plumber visit**\n\nCall the plumber.');
+        expect(s.isReprocessing, isFalse);
+        expect(s.isOwnWords, isTrue);
+        expect(engine.prompts, isEmpty);
+        expect(log, isEmpty, reason: 'no model was loaded');
       });
     });
   });
