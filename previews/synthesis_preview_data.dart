@@ -1,11 +1,14 @@
 import 'package:eudaemonia/features/ai_processing/audio_queue_item.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notices/domain/app_notice.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_run_history.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 
 /// What the preview app holds: the thoughts of Capture, the notes of Synthesis written from them,
 /// and the recordings still in the queue. All of it are production models, dated relative to
@@ -217,6 +220,28 @@ class SynthesisPreviewData {
     );
   }
 
+  /// A dozen invented earlier runs of the preview's writing model (`SynthesisModelProfile.qwen3_4b`),
+  /// over the last twelve days, as the phone would have measured them (`SynthesisRunRecord`): from
+  /// 70 to 175 words, taking about 0.8 seconds a word. Twelve are enough for the app to give a range
+  /// (ten back it), so the `usually` line of a run shows one. Nothing here is stored anywhere: the
+  /// preview's history is in memory.
+  static List<SynthesisRunRecord> runHistory() {
+    const words = [70, 95, 120, 150, 85, 110, 175, 130, 100, 160, 90, 140];
+    const seconds = [58, 77, 96, 132, 70, 88, 160, 104, 79, 138, 75, 118];
+    return [
+      for (var i = 0; i < words.length; i++)
+        SynthesisRunRecord(
+          modelFile: SynthesisModelProfile.qwen3_4b.modelFileName,
+          words: words[i],
+          thoughts: 2 + i % 4,
+          notes: 1 + i % 2,
+          seconds: seconds[i],
+          foreground: true,
+          at: _at(words.length - i, 9 + i % 8, 10 + 3 * i),
+        ),
+    ];
+  }
+
   /// The daily numbers (`#01`, `#02`, ...) of every thought of a day, oldest first, the recordings
   /// in the queue included: one counter for them all, as in the app.
   static void _numberByDay(List<Note> thoughts, List<AudioQueueItem> queue) {
@@ -235,6 +260,29 @@ class SynthesisPreviewData {
       }
     }
   }
+}
+
+/// A Synthesis run held at one moment, for the entry that shows a run without waiting for one: it
+/// has been going 1:10 and is writing the second of three notes. [now] is the moment of the picture;
+/// the world's run clock stays there, so the time so far reads the same whenever it is looked at.
+class PreviewFrozenRun {
+  static const Duration elapsed = Duration(minutes: 1, seconds: 10);
+
+  /// The words the run reads: what the estimate of the invented history is scaled to.
+  static const int words = 100;
+
+  final DateTime now;
+
+  PreviewFrozenRun() : now = DateTime.now();
+
+  SynthesisProgress get progress => SynthesisProgress(
+        step: SynthesisStep.writing,
+        words: words,
+        modelFile: SynthesisModelProfile.qwen3_4b.modelFileName,
+        startedAt: now.subtract(elapsed),
+        index: 2,
+        total: 3,
+      );
 }
 
 /// One note of the preview and what was said to make it.

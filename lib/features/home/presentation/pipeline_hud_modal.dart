@@ -6,6 +6,8 @@ import 'package:eudaemonia/features/ai_processing/resident_model.dart';
 import 'package:eudaemonia/features/home/application/pipeline_status.dart';
 import 'package:eudaemonia/features/notices/presentation/notice_section.dart';
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_run_line.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/widgets/busy_action_button.dart';
@@ -53,6 +55,11 @@ class PipelineHudModal extends StatelessWidget {
   /// below. Null, or one that draws nothing, while there is nothing to say.
   final Widget? messages;
 
+  /// The step and time of the run that holds the model (`SynthesisRunLine`, Round 8, decision 12):
+  /// told in Stage 2 in place of `Writing your notes` / `Rewriting N notes`, or under the count of
+  /// the thoughts waiting. Null while no run holds the model, and the stage says what it said before.
+  final Widget? runLine;
+
   const PipelineHudModal({
     super.key,
     required this.captureTranscribingCount,
@@ -62,6 +69,7 @@ class PipelineHudModal extends StatelessWidget {
     this.rewritingCount = 0,
     this.synthesizing = false,
     this.messages,
+    this.runLine,
   });
 
   /// Opens the sheet. It reads the live status itself ([pipelineStatusProvider]) for as long as
@@ -83,6 +91,8 @@ class PipelineHudModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A run line is only told while a run works; thoughts that wait keep their count above it.
+    final tellRun = runLine != null && synthesizing;
     return SafeArea(
       // The sheet scrolls: with several messages it is taller than a small screen.
       child: SingleChildScrollView(
@@ -160,11 +170,14 @@ class PipelineHudModal extends StatelessWidget {
             _buildStageTile(
               stageNumber: '2',
               stageName: 'Synthesis',
-              description: describeSynthesisStage(
-                readyThoughts: synthesisReadyCount,
-                rewriting: rewritingCount,
-                synthesizing: synthesizing,
-              ),
+              description: tellRun && synthesisReadyCount == 0
+                  ? null
+                  : describeSynthesisStage(
+                      readyThoughts: synthesisReadyCount,
+                      rewriting: rewritingCount,
+                      synthesizing: synthesizing,
+                    ),
+              runLine: tellRun ? runLine : null,
               statusColor: synthesisReadyCount > 0
                   ? AppColors.accentAction
                   : synthesizing || rewritingCount > 0
@@ -226,9 +239,10 @@ class PipelineHudModal extends StatelessWidget {
   Widget _buildStageTile({
     required String stageNumber,
     required String stageName,
-    required String description,
+    required String? description,
     required Color statusColor,
     required IconData icon,
+    Widget? runLine,
     Widget? trailing,
   }) {
     return Container(
@@ -266,13 +280,15 @@ class PipelineHudModal extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      description,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: AppColors.textSecondary.withValues(alpha: 0.9),
+                    if (description != null)
+                      Text(
+                        description,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color: AppColors.textSecondary.withValues(alpha: 0.9),
+                        ),
                       ),
-                    ),
+                    ?runLine,
                   ],
                 ),
               ),
@@ -333,6 +349,7 @@ class _LivePipelineHudState extends ConsumerState<LivePipelineHud> {
   @override
   Widget build(BuildContext context) {
     final status = ref.watch(pipelineStatusProvider);
+    final runWorks = ref.watch(synthesisProgressProvider.select((p) => p != null));
     return PipelineHudModal(
       captureTranscribingCount: status.transcribing,
       synthesisReadyCount: status.readyThoughts,
@@ -340,6 +357,7 @@ class _LivePipelineHudState extends ConsumerState<LivePipelineHud> {
       synthesizing: status.synthesizing,
       onSynthesizeNow: widget.onSynthesizeNow,
       messages: NoticeSection(onTryRunAgain: widget.onSynthesizeNow),
+      runLine: runWorks ? const SynthesisRunLine() : null,
       memoryLine: _hasReading
           ? describePipelineMemoryLine(status.residentModel, _telemetry)
           : '${describeResidentModel(status.residentModel)} • Reading device memory…',

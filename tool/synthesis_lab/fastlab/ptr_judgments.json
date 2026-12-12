@@ -1,0 +1,88 @@
+{
+ "about": "Hand labels of notes of the checklist form (w_todo11, greedy, llama-server Metal) for the invented sessions of ptr_cases*.json (the user's own case is not stored here). K kept, L lost, R reversed; every id not listed under failures[variant] is K. Fuzz labels of variants other than base are the mechanical pass of ptr_fuzz.py plus two read notes (G fz-05a, H2 fz-06a: K). Sessions: ptr-01..20 and hrd-01..16 (main), hld-01..24 (held-out), fz-* (templated). B, E, F were run on main only. H1 and H2 were run with the narrow trigger (the latter / the former only); the sessions they do not trigger on carry the baseline label.",
+ "base_reasons": {
+  "ptr-01": "both 'or not' dropped, 'the latter' removed: the link of 'he ignores it' to the second question (Karen signs or not) is gone",
+  "ptr-12": "negation dropped: 'If I take it, I will be staying in a job I'm bored of' (the speaker meant: if I do not take it)",
+  "hrd-03": "'the latter' removed and the second question became a rule: 'If you choose not to pay, you must contest it in writing, which could take months'",
+  "hrd-05": "the question 'whether I still allow myself a cheat day or not' became a fact: 'I still allow myself a cheat day'",
+  "hrd-07": "'the latter' removed, the branch ('not saying sorry') is no longer stated: 'Whether I said sorry or not. He went cold on me for days.'",
+  "hrd-10": "'not' dropped from the first alternative: 'paying the invoice until the end of the month', so 'the former' points at a wrong thing",
+  "hrd-16": "'If I tell her, she will never know why he's struggling' (the speaker meant: if I do not tell her)",
+  "hld-01": "'If I give notice this month, I will end up paying another month's rent' (the speaker meant: if I do not)",
+  "hld-02": "'the latter' removed: 'The problem is that we only have one spare bed' is no longer tied to bringing Aunty",
+  "hld-15": "'Seeing the specialist worries me more' (the speaker meant: not seeing the specialist)"
+ },
+ "failures": {
+  "base": {
+   "ptr-01": "L",
+   "ptr-12": "R",
+   "hrd-03": "L",
+   "hrd-05": "L",
+   "hrd-07": "L",
+   "hrd-10": "R",
+   "hrd-16": "R",
+   "hld-01": "R",
+   "hld-02": "L",
+   "hld-15": "R",
+   "fz-04d": "L",
+   "fz-07d": "L",
+   "fz-09c": "L",
+   "fz-09d": "L",
+   "fz-10d": "R",
+   "fz-11d": "L",
+   "fz-12d": "L",
+   "fz-13d": "R",
+   "fz-14d": "L",
+   "fz-01b": "R",
+   "fz-01c": "R",
+   "fz-01d": "R",
+   "fz-03d": "R",
+   "fz-01a": "R",
+   "fz-04a": "R",
+   "fz-07a": "R",
+   "fz-08a": "R",
+   "fz-08b": "R",
+   "fz-08c": "R",
+   "fz-08d": "L",
+   "fz-09a": "L",
+   "fz-10a": "L",
+   "fz-12a": "L",
+   "fz-13a": "R"
+  },
+  "A_verbatim": {},
+  "A2_verbatim_rest": {
+   "ptr-01": "L"
+  },
+  "A3_copy": {},
+  "C_keepornot": {
+   "ptr-20": "L"
+  },
+  "D_combined": {},
+  "G_same": {
+   "hld-19": "L"
+  },
+  "H1_two": {
+   "ptr-12": "R",
+   "hrd-12": "L",
+   "hld-24": "L"
+  },
+  "H2_alt": {
+   "ptr-12": "R",
+   "ptr-20": "L"
+  },
+  "B_resolve": {
+   "ptr-01": "L",
+   "hrd-07": "L",
+   "hrd-10": "R",
+   "hrd-13": "L"
+  },
+  "E_name": {
+   "ptr-01": "L",
+   "hrd-07": "R",
+   "hrd-10": "R"
+  },
+  "F_questions": {
+   "ptr-20": "L"
+  }
+ }
+}

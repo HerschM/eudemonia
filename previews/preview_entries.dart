@@ -23,6 +23,7 @@ class PreviewEntries {
   PreviewEntries._();
 
   static const String appId = 'app';
+  static const String synthesisRunId = 'synthesis_run';
   static const String firstLaunchId = 'first_launch';
   static const String designMocksId = 'design_mocks';
 
@@ -47,6 +48,15 @@ class PreviewEntries {
           id: appId,
           label: 'The app (Capture, Synthesis, Settings)',
           world: PreviewWorldSpec.populated(),
+          app: (_) => const EudaemoniaApp(),
+        ),
+        // A Synthesis run held at one moment, so that its step, its time and what runs usually take can
+        // be looked at without waiting for a run (a run started with `Synthesize Now` in the entry
+        // above goes through the steps in a few seconds).
+        PreviewEntry(
+          id: synthesisRunId,
+          label: 'The app during a Synthesis run (frozen at Writing note 2 of 3)',
+          world: PreviewWorldSpec.synthesisRun(),
           app: (_) => const EudaemoniaApp(),
         ),
         PreviewEntry(

@@ -1,0 +1,150 @@
+[
+ {
+  "id": "hrd-01",
+  "kind": "hard shape (neg branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "In my experience there are two things to weigh, whether you tell the neighbours you're having a party or not and whether you invite them or not. With the latter they get offended."
+  ],
+  "truth": "latter = the second question, inviting the neighbours or not; they get offended when NOT invited."
+ },
+ {
+  "id": "hrd-02",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "At work it comes down to two choices, whether I speak up in the meeting or not and whether I email the director afterwards or not. With the latter it just looks like I'm going behind everyone's back."
+  ],
+  "truth": "latter = emailing the director or not; it looks like going behind backs when I DO email him."
+ },
+ {
+  "id": "hrd-03",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "There are just two choices here, whether you pay the fine straight away or not and whether you contest it in writing or not. With the latter you're stuck in letters for months."
+  ],
+  "truth": "latter = contesting in writing or not; stuck in letters when you DO contest."
+ },
+ {
+  "id": "hrd-04",
+  "kind": "hard shape (neg branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Only two ways to go with the house, whether we sell it now or not and whether we rent it out or not. With the latter we just sit on an empty house."
+  ],
+  "truth": "latter = renting it out or not; an empty house when we do NOT rent it out."
+ },
+ {
+  "id": "hrd-05",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "My thinking on the diet is whether I cut out sugar completely or not and whether I still allow myself a cheat day or not. With the latter I always end up eating the whole cake."
+  ],
+  "truth": "latter = allowing a cheat day or not; eat the whole cake when I DO allow it."
+ },
+ {
+  "id": "hrd-06",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Two things to figure out for Mum's birthday, whether we do a big dinner or not and whether we tell Auntie Rose or not. With the latter it will be a disaster because she can't keep a secret."
+  ],
+  "truth": "latter = telling Auntie Rose or not; a disaster when we DO tell her."
+ },
+ {
+  "id": "hrd-07",
+  "kind": "hard shape (neg branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "In the argument with Joe it came down to whether I admit I was late or not and whether I say sorry or not. With the latter he just goes cold on me for days."
+  ],
+  "truth": "latter = saying sorry or not; he goes cold when I do NOT say sorry."
+ },
+ {
+  "id": "hrd-08",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Handling him gently comes down to two things, whether you raise it with him or not and whether you wait for him to bring it up or not. With the latter nothing ever gets said."
+  ],
+  "truth": "latter = waiting for him to bring it up or not; nothing gets said when you DO wait."
+ },
+ {
+  "id": "hrd-09",
+  "kind": "hard shape (negalt branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "I either don't answer the email at all or I don't answer it today. The former looks rude and the latter looks lazy."
+  ],
+  "truth": "former = not answering at all (rude); latter = not answering today (lazy)."
+ },
+ {
+  "id": "hrd-10",
+  "kind": "hard shape (negalt branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "The choices are not paying the invoice until the end of the month or not paying it until they fix the leak. The latter is more honest, the former just looks like I'm broke."
+  ],
+  "truth": "latter = not paying until they fix the leak (more honest); former = not paying until month end (looks broke)."
+ },
+ {
+  "id": "hrd-11",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Had a long chat with Mel about the cottage.",
+   "We have two real choices, whether we book it for the full week or not and whether we bring the dog or not. With the latter we have to pay the extra cleaning fee, so nobody is keen.",
+   "Need to message Mel tonight."
+  ],
+  "truth": "latter = bringing the dog or not; the extra cleaning fee applies if we DO bring the dog (positive branch)."
+ },
+ {
+  "id": "hrd-12",
+  "kind": "hard shape (neg branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Dinner with Tom's parents is on Friday.",
+   "The thing I keep turning over is whether I mention the money they lent us or not and whether I thank them for it or not. With the latter it feels like I'm ignoring a favour.",
+   "Buy flowers on the way."
+  ],
+  "truth": "latter = thanking them or not; it feels like ignoring a favour when I do NOT thank them."
+ },
+ {
+  "id": "hrd-13",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "It all boils down to whether you wait for the results or not and whether you book the flight anyway or not. The former just means more sleepless nights."
+  ],
+  "truth": "former = waiting for the results or not; sleepless nights when you DO wait."
+ },
+ {
+  "id": "hrd-14",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "It's a pointless fight really, whether I leave the window open or not and whether he turns the heating up or not. With the latter I wake up sweating."
+  ],
+  "truth": "latter = him turning the heating up or not; I wake up sweating when he DOES turn it up."
+ },
+ {
+  "id": "hrd-15",
+  "kind": "hard shape (pos branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Two options with the deposit, whether we ask for it back now or not and whether we wait until the lease is over or not. With the latter we might never see it."
+  ],
+  "truth": "latter = waiting until the lease is over or not; might never see the deposit if we DO wait."
+ },
+ {
+  "id": "hrd-16",
+  "kind": "hard shape (neg branch)",
+  "pointer": "the latter / the former",
+  "texts": [
+   "For the parents' evening it's whether I go or not and whether I tell the teacher about Sam's problem or not. With the latter she will never know why he's struggling."
+  ],
+  "truth": "latter = telling the teacher about Sam's problem or not; she never knows why he struggles if I do NOT tell her."
+ }
+]

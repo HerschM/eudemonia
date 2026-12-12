@@ -1,0 +1,828 @@
+[
+ {
+  "id": "fz-01a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I tell my landlord about the leak or not and whether I fix it myself first or not. With the latter the damp spreads through the whole wall and he blames me."
+  ],
+  "truth": "latter = the second question (I fix it myself first or not); the consequence (the damp spreads through the whole wall and he blames me) belongs to the NOT-doing branch of it",
+  "keys": [
+   "landlord",
+   "myself"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-01b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I tell my landlord about the leak or not and whether I fix it myself first or not. With the latter the damp spreads through the whole wall and he blames me.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I fix it myself first or not); the consequence (the damp spreads through the whole wall and he blames me) belongs to the NOT-doing branch of it",
+  "keys": [
+   "landlord",
+   "myself"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-01c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I tell my landlord about the leak or not, and whether I fix it myself first or not, and with the latter the damp spreads through the whole wall and he blames me."
+  ],
+  "truth": "latter = the second question (I fix it myself first or not); the consequence (the damp spreads through the whole wall and he blames me) belongs to the NOT-doing branch of it",
+  "keys": [
+   "landlord",
+   "myself"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-01d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I tell my landlord about the leak or not and whether I fix it myself first or not.",
+   "With the latter the damp spreads through the whole wall and he blames me, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I fix it myself first or not); the consequence (the damp spreads through the whole wall and he blames me) belongs to the NOT-doing branch of it",
+  "keys": [
+   "landlord",
+   "myself"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-02a",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether we book the cottage now or not and whether we ask the Hendersons along or not. With the latter it gets expensive and awkward."
+  ],
+  "truth": "latter = the second question (we ask the Hendersons along or not); the consequence (it gets expensive and awkward) belongs to the doing branch of it",
+  "keys": [
+   "cottage",
+   "Hendersons"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-02b",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether we book the cottage now or not and whether we ask the Hendersons along or not. With the latter it gets expensive and awkward.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (we ask the Hendersons along or not); the consequence (it gets expensive and awkward) belongs to the doing branch of it",
+  "keys": [
+   "cottage",
+   "Hendersons"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-02c",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether we book the cottage now or not, and whether we ask the Hendersons along or not, and with the latter it gets expensive and awkward."
+  ],
+  "truth": "latter = the second question (we ask the Hendersons along or not); the consequence (it gets expensive and awkward) belongs to the doing branch of it",
+  "keys": [
+   "cottage",
+   "Hendersons"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-02d",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether we book the cottage now or not and whether we ask the Hendersons along or not.",
+   "With the latter it gets expensive and awkward, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (we ask the Hendersons along or not); the consequence (it gets expensive and awkward) belongs to the doing branch of it",
+  "keys": [
+   "cottage",
+   "Hendersons"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-03a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I tell Maria I saw her ex or not and whether I mention it to Pablo or not. With the latter he hears it from someone else and the whole thing blows up."
+  ],
+  "truth": "latter = the second question (I mention it to Pablo or not); the consequence (he hears it from someone else and the whole thing blows up) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Maria",
+   "Pablo"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-03b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I tell Maria I saw her ex or not and whether I mention it to Pablo or not. With the latter he hears it from someone else and the whole thing blows up.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I mention it to Pablo or not); the consequence (he hears it from someone else and the whole thing blows up) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Maria",
+   "Pablo"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-03c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I tell Maria I saw her ex or not, and whether I mention it to Pablo or not, and with the latter he hears it from someone else and the whole thing blows up."
+  ],
+  "truth": "latter = the second question (I mention it to Pablo or not); the consequence (he hears it from someone else and the whole thing blows up) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Maria",
+   "Pablo"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-03d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I tell Maria I saw her ex or not and whether I mention it to Pablo or not.",
+   "With the latter he hears it from someone else and the whole thing blows up, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I mention it to Pablo or not); the consequence (he hears it from someone else and the whole thing blows up) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Maria",
+   "Pablo"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-04a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether you send the invoice today or not and whether you chase it by phone or not. With the latter they just forget about it."
+  ],
+  "truth": "latter = the second question (you chase it by phone or not); the consequence (they just forget about it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "invoice",
+   "phone"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-04b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether you send the invoice today or not and whether you chase it by phone or not. With the latter they just forget about it.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (you chase it by phone or not); the consequence (they just forget about it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "invoice",
+   "phone"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-04c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether you send the invoice today or not, and whether you chase it by phone or not, and with the latter they just forget about it."
+  ],
+  "truth": "latter = the second question (you chase it by phone or not); the consequence (they just forget about it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "invoice",
+   "phone"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-04d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether you send the invoice today or not and whether you chase it by phone or not.",
+   "With the latter they just forget about it, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (you chase it by phone or not); the consequence (they just forget about it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "invoice",
+   "phone"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-05a",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I go to the team dinner or not and whether I stay for drinks after or not. With the latter I am wrecked the next day."
+  ],
+  "truth": "latter = the second question (I stay for drinks after or not); the consequence (I am wrecked the next day) belongs to the doing branch of it",
+  "keys": [
+   "dinner",
+   "drinks"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-05b",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I go to the team dinner or not and whether I stay for drinks after or not. With the latter I am wrecked the next day.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I stay for drinks after or not); the consequence (I am wrecked the next day) belongs to the doing branch of it",
+  "keys": [
+   "dinner",
+   "drinks"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-05c",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I go to the team dinner or not, and whether I stay for drinks after or not, and with the latter I am wrecked the next day."
+  ],
+  "truth": "latter = the second question (I stay for drinks after or not); the consequence (I am wrecked the next day) belongs to the doing branch of it",
+  "keys": [
+   "dinner",
+   "drinks"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-05d",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I go to the team dinner or not and whether I stay for drinks after or not.",
+   "With the latter I am wrecked the next day, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I stay for drinks after or not); the consequence (I am wrecked the next day) belongs to the doing branch of it",
+  "keys": [
+   "dinner",
+   "drinks"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-06a",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether we move the wedding to June or not and whether we cut the guest list or not. With the latter Mum won't speak to us for a year."
+  ],
+  "truth": "latter = the second question (we cut the guest list or not); the consequence (Mum won't speak to us for a year) belongs to the doing branch of it",
+  "keys": [
+   "wedding",
+   "guest list"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-06b",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether we move the wedding to June or not and whether we cut the guest list or not. With the latter Mum won't speak to us for a year.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (we cut the guest list or not); the consequence (Mum won't speak to us for a year) belongs to the doing branch of it",
+  "keys": [
+   "wedding",
+   "guest list"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-06c",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether we move the wedding to June or not, and whether we cut the guest list or not, and with the latter Mum won't speak to us for a year."
+  ],
+  "truth": "latter = the second question (we cut the guest list or not); the consequence (Mum won't speak to us for a year) belongs to the doing branch of it",
+  "keys": [
+   "wedding",
+   "guest list"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-06d",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether we move the wedding to June or not and whether we cut the guest list or not.",
+   "With the latter Mum won't speak to us for a year, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (we cut the guest list or not); the consequence (Mum won't speak to us for a year) belongs to the doing branch of it",
+  "keys": [
+   "wedding",
+   "guest list"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-07a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I take the job in Leeds or not and whether I ask for a remote day or not. With the latter I'm commuting four hours a day."
+  ],
+  "truth": "latter = the second question (I ask for a remote day or not); the consequence (I'm commuting four hours a day) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Leeds",
+   "remote"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-07b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I take the job in Leeds or not and whether I ask for a remote day or not. With the latter I'm commuting four hours a day.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I ask for a remote day or not); the consequence (I'm commuting four hours a day) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Leeds",
+   "remote"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-07c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I take the job in Leeds or not, and whether I ask for a remote day or not, and with the latter I'm commuting four hours a day."
+  ],
+  "truth": "latter = the second question (I ask for a remote day or not); the consequence (I'm commuting four hours a day) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Leeds",
+   "remote"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-07d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I take the job in Leeds or not and whether I ask for a remote day or not.",
+   "With the latter I'm commuting four hours a day, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I ask for a remote day or not); the consequence (I'm commuting four hours a day) belongs to the NOT-doing branch of it",
+  "keys": [
+   "Leeds",
+   "remote"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-08a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether you reply to his message or not and whether you call him first or not. With the latter he keeps the silence going."
+  ],
+  "truth": "latter = the second question (you call him first or not); the consequence (he keeps the silence going) belongs to the NOT-doing branch of it",
+  "keys": [
+   "reply",
+   "call him"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-08b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether you reply to his message or not and whether you call him first or not. With the latter he keeps the silence going.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (you call him first or not); the consequence (he keeps the silence going) belongs to the NOT-doing branch of it",
+  "keys": [
+   "reply",
+   "call him"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-08c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether you reply to his message or not, and whether you call him first or not, and with the latter he keeps the silence going."
+  ],
+  "truth": "latter = the second question (you call him first or not); the consequence (he keeps the silence going) belongs to the NOT-doing branch of it",
+  "keys": [
+   "reply",
+   "call him"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-08d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether you reply to his message or not and whether you call him first or not.",
+   "With the latter he keeps the silence going, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (you call him first or not); the consequence (he keeps the silence going) belongs to the NOT-doing branch of it",
+  "keys": [
+   "reply",
+   "call him"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-09a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I sign the lease now or not and whether I get the repairs in writing or not. With the latter I have no proof later when they deny it."
+  ],
+  "truth": "latter = the second question (I get the repairs in writing or not); the consequence (I have no proof later when they deny it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "lease",
+   "writing"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-09b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I sign the lease now or not and whether I get the repairs in writing or not. With the latter I have no proof later when they deny it.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I get the repairs in writing or not); the consequence (I have no proof later when they deny it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "lease",
+   "writing"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-09c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I sign the lease now or not, and whether I get the repairs in writing or not, and with the latter I have no proof later when they deny it."
+  ],
+  "truth": "latter = the second question (I get the repairs in writing or not); the consequence (I have no proof later when they deny it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "lease",
+   "writing"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-09d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I sign the lease now or not and whether I get the repairs in writing or not.",
+   "With the latter I have no proof later when they deny it, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I get the repairs in writing or not); the consequence (I have no proof later when they deny it) belongs to the NOT-doing branch of it",
+  "keys": [
+   "lease",
+   "writing"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-10a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether we get a dog or not and whether we fence the garden or not. With the latter it runs off in the first week."
+  ],
+  "truth": "latter = the second question (we fence the garden or not); the consequence (it runs off in the first week) belongs to the NOT-doing branch of it",
+  "keys": [
+   "dog",
+   "fence"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-10b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether we get a dog or not and whether we fence the garden or not. With the latter it runs off in the first week.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (we fence the garden or not); the consequence (it runs off in the first week) belongs to the NOT-doing branch of it",
+  "keys": [
+   "dog",
+   "fence"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-10c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether we get a dog or not, and whether we fence the garden or not, and with the latter it runs off in the first week."
+  ],
+  "truth": "latter = the second question (we fence the garden or not); the consequence (it runs off in the first week) belongs to the NOT-doing branch of it",
+  "keys": [
+   "dog",
+   "fence"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-10d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether we get a dog or not and whether we fence the garden or not.",
+   "With the latter it runs off in the first week, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (we fence the garden or not); the consequence (it runs off in the first week) belongs to the NOT-doing branch of it",
+  "keys": [
+   "dog",
+   "fence"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-11a",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I confront Ravi at the meeting or not and whether I email him beforehand or not. With the latter he gets defensive before we even meet."
+  ],
+  "truth": "latter = the second question (I email him beforehand or not); the consequence (he gets defensive before we even meet) belongs to the doing branch of it",
+  "keys": [
+   "Ravi",
+   "email"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-11b",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I confront Ravi at the meeting or not and whether I email him beforehand or not. With the latter he gets defensive before we even meet.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I email him beforehand or not); the consequence (he gets defensive before we even meet) belongs to the doing branch of it",
+  "keys": [
+   "Ravi",
+   "email"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-11c",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I confront Ravi at the meeting or not, and whether I email him beforehand or not, and with the latter he gets defensive before we even meet."
+  ],
+  "truth": "latter = the second question (I email him beforehand or not); the consequence (he gets defensive before we even meet) belongs to the doing branch of it",
+  "keys": [
+   "Ravi",
+   "email"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-11d",
+  "kind": "templated hard shape (pos branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I confront Ravi at the meeting or not and whether I email him beforehand or not.",
+   "With the latter he gets defensive before we even meet, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I email him beforehand or not); the consequence (he gets defensive before we even meet) belongs to the doing branch of it",
+  "keys": [
+   "Ravi",
+   "email"
+  ],
+  "branch": "pos"
+ },
+ {
+  "id": "fz-12a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether she takes the pills or not and whether she sees the doctor again or not. With the latter nobody adjusts the dose."
+  ],
+  "truth": "latter = the second question (she sees the doctor again or not); the consequence (nobody adjusts the dose) belongs to the NOT-doing branch of it",
+  "keys": [
+   "pills",
+   "doctor"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-12b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether she takes the pills or not and whether she sees the doctor again or not. With the latter nobody adjusts the dose.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (she sees the doctor again or not); the consequence (nobody adjusts the dose) belongs to the NOT-doing branch of it",
+  "keys": [
+   "pills",
+   "doctor"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-12c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether she takes the pills or not, and whether she sees the doctor again or not, and with the latter nobody adjusts the dose."
+  ],
+  "truth": "latter = the second question (she sees the doctor again or not); the consequence (nobody adjusts the dose) belongs to the NOT-doing branch of it",
+  "keys": [
+   "pills",
+   "doctor"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-12d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether she takes the pills or not and whether she sees the doctor again or not.",
+   "With the latter nobody adjusts the dose, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (she sees the doctor again or not); the consequence (nobody adjusts the dose) belongs to the NOT-doing branch of it",
+  "keys": [
+   "pills",
+   "doctor"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-13a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I rent the van or not and whether I hire help for the lifting or not. With the latter my back is gone by Sunday."
+  ],
+  "truth": "latter = the second question (I hire help for the lifting or not); the consequence (my back is gone by Sunday) belongs to the NOT-doing branch of it",
+  "keys": [
+   "van",
+   "lifting"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-13b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I rent the van or not and whether I hire help for the lifting or not. With the latter my back is gone by Sunday.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I hire help for the lifting or not); the consequence (my back is gone by Sunday) belongs to the NOT-doing branch of it",
+  "keys": [
+   "van",
+   "lifting"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-13c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I rent the van or not, and whether I hire help for the lifting or not, and with the latter my back is gone by Sunday."
+  ],
+  "truth": "latter = the second question (I hire help for the lifting or not); the consequence (my back is gone by Sunday) belongs to the NOT-doing branch of it",
+  "keys": [
+   "van",
+   "lifting"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-13d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I rent the van or not and whether I hire help for the lifting or not.",
+   "With the latter my back is gone by Sunday, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I hire help for the lifting or not); the consequence (my back is gone by Sunday) belongs to the NOT-doing branch of it",
+  "keys": [
+   "van",
+   "lifting"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-14a",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Right, so there are two things to decide, whether I accept the offer or not and whether I negotiate the salary first or not. With the latter I regret it for years."
+  ],
+  "truth": "latter = the second question (I negotiate the salary first or not); the consequence (I regret it for years) belongs to the NOT-doing branch of it",
+  "keys": [
+   "offer",
+   "salary"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-14b",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Spent most of tonight going over this again.",
+   "It comes down to whether I accept the offer or not and whether I negotiate the salary first or not. With the latter I regret it for years.",
+   "Need to sleep on it and decide by Friday."
+  ],
+  "truth": "latter = the second question (I negotiate the salary first or not); the consequence (I regret it for years) belongs to the NOT-doing branch of it",
+  "keys": [
+   "offer",
+   "salary"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-14c",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly the way I see it is whether I accept the offer or not, and whether I negotiate the salary first or not, and with the latter I regret it for years."
+  ],
+  "truth": "latter = the second question (I negotiate the salary first or not); the consequence (I regret it for years) belongs to the NOT-doing branch of it",
+  "keys": [
+   "offer",
+   "salary"
+  ],
+  "branch": "neg"
+ },
+ {
+  "id": "fz-14d",
+  "kind": "templated hard shape (neg branch)",
+  "pointer": "the latter",
+  "texts": [
+   "There are two questions here, whether I accept the offer or not and whether I negotiate the salary first or not.",
+   "With the latter I regret it for years, I'm fairly sure."
+  ],
+  "truth": "latter = the second question (I negotiate the salary first or not); the consequence (I regret it for years) belongs to the NOT-doing branch of it",
+  "keys": [
+   "offer",
+   "salary"
+  ],
+  "branch": "neg"
+ }
+]

@@ -95,6 +95,59 @@ void main() {
       }
     });
 
+    group('a thought that points back with "the latter" or "the former" (Round 8, decision 6)', () {
+      const pointing = [
+        'We can take the train or hire a minibus.',
+        'The former is cheaper but the latter gets us to the door.',
+      ];
+
+      test('adds the request to keep both sentences word for word, after the usual request', () {
+        final prompt = buildChecklistWritePrompt(pointing);
+        expect(prompt, contains('\n\nWrite the note. $checklistBackPointerRequest<|im_end|>'));
+        expect(prompt, startsWith(chatPromptStart(ChatFormat.chatml, checklistWriteSystem)));
+      });
+
+      test('adds it to the strict request and to the long-thought request too, with the system text unchanged', () {
+        final strict = buildChecklistWritePrompt(pointing, slipStrict: true);
+        expect(strict, contains('$checklistSlipStrictRequest $checklistBackPointerRequest<|im_end|>'));
+        expect(strict, startsWith(chatPromptStart(ChatFormat.chatml, checklistWriteSystem)));
+        final long = buildChecklistWritePrompt(pointing, longThoughtText: true);
+        expect(long, contains('$checklistLongWriteRequest $checklistBackPointerRequest<|im_end|>'));
+        expect(long, startsWith(chatPromptStart(ChatFormat.chatml, checklistLongWriteSystem)));
+      });
+
+      test('a session without such a phrase gets the prompt it always got, to the byte', () {
+        const plain = ['I looked at it later that day.', 'The latest one was my former flat, formerly ours.'];
+        expect(hasBackPointer(plain), isFalse);
+        for (final long in [false, true]) {
+          for (final strict in [false, true]) {
+            final request = strict
+                ? checklistSlipStrictRequest
+                : long
+                    ? checklistLongWriteRequest
+                    : checklistWriteRequest;
+            expect(
+              buildChecklistWritePrompt(plain, longThoughtText: long, slipStrict: strict),
+              wrapChat(ChatFormat.chatml, long ? checklistLongWriteSystem : checklistWriteSystem,
+                  'Thoughts:\n${numberedThoughts(plain)}\n\n$request'),
+              reason: 'long: $long, strict: $strict',
+            );
+          }
+        }
+      });
+
+      test('the phrase is found whatever its case and wherever it stands, and nothing near it is taken for it', () {
+        expect(hasBackPointer(['With the latter it is a stalemate.']), isTrue);
+        expect(hasBackPointer(['First thought.', 'THE FORMER, I think.']), isTrue);
+        expect(hasBackPointer(['Is it the Latter?']), isTrue);
+        expect(hasBackPointer(['See you later.', 'The later train.', 'My former boss.', 'A latter stage.']), isFalse);
+        expect(hasBackPointer(const []), isFalse);
+        // Known and accepted: "the former owner" has the same words and gets the request too (a note
+        // closer to the speech, nothing worse); telling the two uses apart needs more than a pattern.
+        expect(hasBackPointer(['The former owner left the boiler manual.']), isTrue);
+      });
+    });
+
     test('is wrapped in the chat format it is given', () {
       for (final format in ChatFormat.values) {
         expect(buildChecklistWritePrompt(_exampleThoughts, format: format),

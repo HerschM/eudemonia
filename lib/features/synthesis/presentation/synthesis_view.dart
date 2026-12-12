@@ -91,6 +91,10 @@ class SynthesisView extends StatelessWidget {
   /// The Stop beside a note's `Rewriting…`: stop the rewrite it waits for or is in. Null shows no Stop.
   final ValueChanged<SynthesisCluster>? onStopRewrite;
 
+  /// The step and time of the run in progress (`SynthesisRunLine`), told in the banner; null while no
+  /// run works.
+  final Widget? runLine;
+
   const SynthesisView({
     super.key,
     required this.notes,
@@ -132,6 +136,7 @@ class SynthesisView extends StatelessWidget {
     this.onDraftChanged,
     this.onOpenThought,
     this.onStopRewrite,
+    this.runLine,
     this.keptIds = const {},
     this.highlightedId,
     this.buildAll = false,
@@ -154,6 +159,7 @@ class SynthesisView extends StatelessWidget {
           pendingThoughts: pendingThoughts,
           busy: synthesisBusy,
           onSynthesizeNow: onSynthesizeNow,
+          runLine: runLine,
         ),
       if (visible.isEmpty)
         EmptySynthesisState(pendingThoughts: pendingThoughts, busy: synthesisBusy, onSynthesizeNow: onSynthesizeNow),

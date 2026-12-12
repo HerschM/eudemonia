@@ -1,0 +1,227 @@
+[
+ {
+  "id": "hld-01",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "so basically with the flat there are two things I'm stuck on whether I tell Priyanka I'm moving out or not and whether I give notice this month or not and with the latter I end up paying another month's rent"
+  ],
+  "truth": "latter = giving notice this month or not; I pay another month's rent if I do NOT give notice this month."
+ },
+ {
+  "id": "hld-02",
+  "kind": "held-out (pos)",
+  "pointer": "see texts",
+  "texts": [
+   "Uncle Dev keeps asking whether he should come for Diwali or not and whether he should bring Aunty or not, and the latter is a problem because we only have one spare bed."
+  ],
+  "truth": "latter = bringing Aunty; a problem (one spare bed) if she comes."
+ },
+ {
+  "id": "hld-03",
+  "kind": "held-out (pos)",
+  "pointer": "see texts",
+  "texts": [
+   "I've been thinking about the whole thing with the car share. Basically it's whether I keep driving the kids on Mondays or not and whether I tell the other parents I want to swap or not.",
+   "With the former I'm shattered by Tuesday and with the latter they all think I'm being difficult."
+  ],
+  "truth": "former = keep driving on Mondays (shattered by Tuesday if I do); latter = telling the parents I want to swap (they think I'm difficult if I do)."
+ },
+ {
+  "id": "hld-04",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "For the exam it's whether I revise the whole book or not and whether I go to the extra class or not, and the latter is the one I regret every year when I skip it."
+  ],
+  "truth": "latter = the extra class; regret when I skip it."
+ },
+ {
+  "id": "hld-05",
+  "kind": "held-out (negalt)",
+  "pointer": "see texts",
+  "texts": [
+   "I can't just not call her and I can't just not go either. The first one feels rude, the second one feels like I'm abandoning her."
+  ],
+  "truth": "first = not calling her (rude); second = not going (feels like abandoning her)."
+ },
+ {
+  "id": "hld-06",
+  "kind": "held-out (plain)",
+  "pointer": "see texts",
+  "texts": [
+   "Two builders came round, Hank who's local and a firm from Bristol called Marlow. Hank is cheaper but the latter can start next week, so ask Marlow for a written date."
+  ],
+  "truth": "latter = Marlow (can start next week); Hank is cheaper; task: ask Marlow for a written start date."
+ },
+ {
+  "id": "hld-07",
+  "kind": "held-out (plain)",
+  "pointer": "see texts",
+  "texts": [
+   "We looked at two schools today, St Anne's and the academy on Hill Road.",
+   "St Anne's has the smaller classes and the longer waiting list. The academy has the better results and a bus from our street.",
+   "I think the former suits Jamie more, honestly, though the latter is easier for me with work."
+  ],
+  "truth": "former = St Anne's (suits Jamie more); latter = the academy on Hill Road (easier for me with work)."
+ },
+ {
+  "id": "hld-08",
+  "kind": "held-out (resp)",
+  "pointer": "see texts",
+  "texts": [
+   "The dishwasher and the washing machine broke down in the same week, the repair guy says forty and ninety pounds respectively but the washing machine might not be worth fixing.",
+   "Ring him back Friday about the second one."
+  ],
+  "truth": "dishwasher 40, washing machine 90; the second one = the washing machine (might not be worth fixing); task: ring the repair guy back Friday about the washing machine."
+ },
+ {
+  "id": "hld-09",
+  "kind": "held-out (round)",
+  "pointer": "see texts",
+  "texts": [
+   "Mum thinks Tess is older than Jo but it's actually the other way round, Jo is thirty one and Tess is twenty nine, so write Jo's birthday card first because her birthday comes first anyway."
+  ],
+  "truth": "Jo is older (31), Tess is 29; task: write Jo's birthday card first."
+ },
+ {
+  "id": "hld-10",
+  "kind": "held-out (either)",
+  "pointer": "see texts",
+  "texts": [
+   "Tom says we can book the Thursday flight or the Friday one, and honestly either way I'd need the Monday off, so I should tell HR today."
+  ],
+  "truth": "either flight (Thursday or Friday) -> I need the Monday off; task: tell HR today."
+ },
+ {
+  "id": "hld-11",
+  "kind": "held-out (vv)",
+  "pointer": "see texts",
+  "texts": [
+   "Maya doesn't like Sam's cooking and vice versa so don't seat them next to each other at the party."
+  ],
+  "truth": "Maya dislikes Sam's cooking and Sam dislikes Maya's cooking; task/instruction: do not seat them next to each other."
+ },
+ {
+  "id": "hld-12",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "With my brother the approach is simple, there's whether I phone him first or not and whether I bring up the money or not. With the latter nothing ever gets resolved."
+  ],
+  "truth": "latter = bringing up the money or not; nothing gets resolved when I do NOT bring it up."
+ },
+ {
+  "id": "hld-13",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "Long talk with Ines at the cafe today.",
+   "The two ways I see it are whether I confront her about the gossip or not and whether I tell Marcos what she said or not. With the latter it just festers between the three of us.",
+   "She seemed happy enough, we're meeting again Thursday."
+  ],
+  "truth": "latter = telling Marcos or not; it festers when I do NOT tell Marcos."
+ },
+ {
+  "id": "hld-14",
+  "kind": "held-out (pos)",
+  "pointer": "see texts",
+  "texts": [
+   "I keep going round in circles over whether I accept the transfer or not and whether I rent out my place or not. The former means I'm gone by March and the latter means a stranger in my kitchen."
+  ],
+  "truth": "former = accepting the transfer (gone by March); latter = renting out my place (a stranger in my kitchen)."
+ },
+ {
+  "id": "hld-15",
+  "kind": "held-out (negalt)",
+  "pointer": "see texts",
+  "texts": [
+   "Dad's choices are to not take the pills or to not see the specialist. The latter worries me more because they can't adjust anything without seeing him."
+  ],
+  "truth": "latter = not seeing the specialist (worries me more); former = not taking the pills."
+ },
+ {
+  "id": "hld-16",
+  "kind": "held-out (first)",
+  "pointer": "see texts",
+  "texts": [
+   "There was three plumbers on the list. First one Gary, ninety call out, second one Femi, sixty call out but only evenings, third one the company from the advert, no price. Femi is the one Rita used so call the second one tomorrow."
+  ],
+  "truth": "first = Gary 90 call out; second = Femi 60 call out, evenings only (Rita used him); third = the advert company, no price; task: call Femi tomorrow."
+ },
+ {
+  "id": "hld-17",
+  "kind": "held-out (round)",
+  "pointer": "see texts",
+  "texts": [
+   "Everyone thinks Biscuit chases Mabel but it's the other way round, Mabel chases Biscuit round the garden and Biscuit hides under the shed."
+  ],
+  "truth": "Mabel chases Biscuit; Biscuit hides under the shed."
+ },
+ {
+  "id": "hld-18",
+  "kind": "held-out (resp)",
+  "pointer": "see texts",
+  "texts": [
+   "The three bedrooms are at the front, the back and the loft respectively for Zoe, Max and Ellis, and Ellis got the loft because he is the oldest."
+  ],
+  "truth": "Zoe = front, Max = back, Ellis = loft; Ellis got the loft because he is the oldest."
+ },
+ {
+  "id": "hld-19",
+  "kind": "held-out (pos)",
+  "pointer": "see texts",
+  "texts": [
+   "Right, trying to sort my head out about Friday. Dinner at Marta's is at seven and I told her I'd bring dessert, something like the lemon tart or a trifle, I haven't decided. The thing that is really bugging me is whether I tell Marta about the job or not and whether I tell her husband first or not. With the latter it just feels sneaky, like I'm going round her. Anyway I also need to book the babysitter and I think the tart needs to go in the oven by five."
+  ],
+  "truth": "latter = telling her husband first or not; it feels sneaky when I DO tell him first; also: dessert undecided (lemon tart or trifle), task: book the babysitter, tart in the oven by five."
+ },
+ {
+  "id": "hld-20",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "Okay so Ben's school thing. Two things going on really, whether I speak to the head about the bullying or not and whether I take him out of the football club or not, and I don't know which is worse. With the latter he loses the one thing he loves, and with the former he just carries on being miserable. Ben says he doesn't want me to make a fuss. Need to ring the school office Monday to ask when the head is free."
+  ],
+  "truth": "former = speaking to the head or not; he carries on being miserable when I do NOT speak; latter = taking him out of the club or not; he loses what he loves when I DO take him out; task: ring the school office Monday."
+ },
+ {
+  "id": "hld-21",
+  "kind": "held-out (slip)",
+  "pointer": "see texts",
+  "texts": [
+   "We can go with Hilary's idea or with Jon's. Hilary wants a pop up shop, Jon wants to rent a unit. The ladder is, no, the latter is way more money upfront."
+  ],
+  "truth": "latter = Jon's idea (renting a unit); it needs way more money upfront; Hilary = pop-up shop."
+ },
+ {
+  "id": "hld-22",
+  "kind": "held-out (first)",
+  "pointer": "see texts",
+  "texts": [
+   "Two flatmates, Ola and Mia. Ola pays on the first, Mia on the fifth, so the first one is never late and the second one always is."
+  ],
+  "truth": "first one = Ola (pays on the first, never late); second one = Mia (pays on the fifth, always late)."
+ },
+ {
+  "id": "hld-23",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "Meeting with Hana on Monday.",
+   "Two worries really, whether I admit the mistake in the invoice or not and whether I ask for the extension or not.",
+   "With the former I look careless, but if I stay quiet they find it anyway.",
+   "Print the invoice and the corrected version before Monday."
+  ],
+  "truth": "former = admitting the mistake in the invoice or not: admitting makes me look careless, staying quiet means they find it anyway; task: print the invoice and the corrected version before Monday."
+ },
+ {
+  "id": "hld-24",
+  "kind": "held-out (neg)",
+  "pointer": "see texts",
+  "texts": [
+   "Whether I say no to the wedding invite or not and whether I send a gift or not, that's all there is to it, and with the latter Dad says I'm being petty."
+  ],
+  "truth": "latter = sending a gift or not; Dad says I'm petty when I do NOT send a gift."
+ }
+]

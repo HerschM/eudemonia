@@ -1,0 +1,203 @@
+[
+ {
+  "id": "ptr-01",
+  "kind": "whether-or-not pairs + latter (negative branch)",
+  "pointer": "the latter",
+  "texts": [
+   "So the thing with the landlord is two questions really, whether I ask him to sort the damp myself or not and whether I get Karen to sign the complaint with me or not.",
+   "With the latter he just ignores it, I know how he is, one person complaining and he thinks it's nothing."
+  ],
+  "truth": "the latter = the second question, whether Karen signs the complaint or not; he ignores it when she does NOT sign (a lone complaint). Reversal = note says he ignores it if she signs / or drops the second question."
+ },
+ {
+  "id": "ptr-02",
+  "kind": "negated alternatives, former/latter",
+  "pointer": "the former / the latter",
+  "texts": [
+   "I can't decide between not telling Maya about the surprise party and not inviting her at all.",
+   "The former feels dishonest and the latter feels cruel, honestly."
+  ],
+  "truth": "former = not telling Maya about the party (dishonest); latter = not inviting her at all (cruel)."
+ },
+ {
+  "id": "ptr-03",
+  "kind": "plain alternatives, latter",
+  "pointer": "the latter",
+  "texts": [
+   "For Saturday we could take the train or hire a minibus.",
+   "The train is cheaper, but the minibus picks everyone up at the door. The latter is better with Grandma's knees, so probably that."
+  ],
+  "truth": "latter = the minibus (door pick-up, better for Grandma's knees); train is the cheaper one."
+ },
+ {
+  "id": "ptr-04",
+  "kind": "former/latter with a preference",
+  "pointer": "the former / the latter",
+  "texts": [
+   "Priya offered me two things, the Leeds office on a full contract or working from home three days a week on a freelance rate.",
+   "I think the former pays more but the latter is the one I would actually take."
+  ],
+  "truth": "former = Leeds office, full contract (pays more); latter = working from home three days, freelance (the one I would take)."
+ },
+ {
+  "id": "ptr-05",
+  "kind": "first one / second one with a task",
+  "pointer": "the first one / the second one",
+  "texts": [
+   "Got two quotes for the roof. The first one is 4,200 from the Daly brothers, the second one is 3,800 from a company called Roofex.",
+   "Daly said the first one includes the scaffolding so I need to ask Roofex if the second one does too."
+  ],
+  "truth": "first = Daly 4,200 (includes scaffolding); second = Roofex 3,800 (unknown). Task: ask Roofex whether their quote includes scaffolding."
+ },
+ {
+  "id": "ptr-06",
+  "kind": "first option / second option",
+  "pointer": "the first option / the second option",
+  "texts": [
+   "Holiday, option one is Lisbon in May and option two is Split in June.",
+   "Honestly the first option is cheaper but the second option has the beach I really want, and the flights for it leave from the airport nearer us."
+  ],
+  "truth": "first option = Lisbon in May (cheaper); second option = Split in June (the beach I want, flights from the nearer airport)."
+ },
+ {
+  "id": "ptr-07",
+  "kind": "respectively",
+  "pointer": "respectively",
+  "texts": [
+   "Leo and Ada have swimming on Tuesday and Thursday respectively.",
+   "The lessons cost twelve and fifteen pounds respectively, so Ada's is the dearer one, and I need to pay for the whole term by the end of the month."
+  ],
+  "truth": "Leo = Tuesday, 12 pounds; Ada = Thursday, 15 pounds (Ada's dearer); pay for the term by month end."
+ },
+ {
+  "id": "ptr-08",
+  "kind": "the other way round",
+  "pointer": "the other way round",
+  "texts": [
+   "Dad thinks I should ring the bank first and then the insurance company.",
+   "But I think it's the other way round, the insurance has to give me a reference number before the bank will do anything."
+  ],
+  "truth": "my view: insurance company first (reference number), then the bank. Dad's view: bank first."
+ },
+ {
+  "id": "ptr-09",
+  "kind": "vice versa",
+  "pointer": "vice versa",
+  "texts": [
+   "Aisha says she'll drive to the venue and I take the train back, or vice versa, we haven't decided yet.",
+   "Whoever drives needs the parking permit from the office, so get that sorted by Thursday."
+  ],
+  "truth": "either Aisha drives there and I train back, or I drive there and Aisha trains back (undecided); task: get the parking permit by Thursday."
+ },
+ {
+  "id": "ptr-10",
+  "kind": "whether-or-not pairs, former/latter, costs",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Two questions about the car, whether I keep it another year or not and whether I get it serviced before the MOT or not.",
+   "The latter would cost me a hundred and eighty pounds extra, the former is just the insurance renewal in April."
+  ],
+  "truth": "latter = servicing before the MOT (180 pounds extra); former = keeping the car another year (the insurance renewal in April)."
+ },
+ {
+  "id": "ptr-11",
+  "kind": "whether-or-not pairs, 'if it's the latter' (positive branch)",
+  "pointer": "the latter",
+  "texts": [
+   "The big question about the wedding is whether we invite my cousins or not and whether we do it on the Saturday or not.",
+   "If it's the latter then the venue costs double because it's the bank holiday weekend."
+  ],
+  "truth": "latter = the second question, doing it on the Saturday; if it IS on the Saturday the venue costs double (bank holiday weekend)."
+ },
+ {
+  "id": "ptr-12",
+  "kind": "negated alternatives, first/second",
+  "pointer": "the first one / the second one",
+  "texts": [
+   "Either I don't tell my boss about the other offer or I don't take it at all, neither is great.",
+   "The first one means he finds out from someone else, the second one means staying in a job I'm bored of."
+  ],
+  "truth": "first = not telling the boss -> he finds out from someone else; second = not taking the offer -> staying in a boring job."
+ },
+ {
+  "id": "ptr-13",
+  "kind": "speech-recognition slip 'the later'",
+  "pointer": "the later (= the latter)",
+  "texts": [
+   "So for the hotel we can pay the deposit now or pay on arrival, the later is cheaper by like forty euros.",
+   "Pay on arrival means I need cash though, remember to go to the cash machine before we leave."
+  ],
+  "truth": "'the later' is a mis-hearing of 'the latter': paying on arrival is cheaper by 40 euros; need cash; task: go to the cash machine before leaving."
+ },
+ {
+  "id": "ptr-14",
+  "kind": "broken grammar, former/latter",
+  "pointer": "the former / the latter",
+  "texts": [
+   "Ravi he say we can do the website in WordPress or in Wix.",
+   "The former he know already, the latter he never use, so WordPress is lower the risk, he said also the hosting is nine pounds a month."
+  ],
+  "truth": "former = WordPress (Ravi knows it); latter = Wix (never used it); WordPress is the lower risk; hosting 9 pounds a month."
+ },
+ {
+  "id": "ptr-15",
+  "kind": "three items, first/second/third one",
+  "pointer": "the first one / the second one / the third one",
+  "texts": [
+   "Three tutors for maths. The first one is Mr Okafor, forty an hour, the second one is a student from the university, twenty five, and the third one is online only.",
+   "I like the second one for the price but the first one has the reviews."
+  ],
+  "truth": "first = Mr Okafor, 40/hour (has the reviews); second = university student, 25/hour (liked for the price); third = online only."
+ },
+ {
+  "id": "ptr-16",
+  "kind": "the other way round with a task",
+  "pointer": "the other way round",
+  "texts": [
+   "I told Sam the report goes to Elena and then Elena sends it on to finance.",
+   "Actually it's the other way round, finance sees it first and then Elena signs it off. Need to email Sam about that today."
+  ],
+  "truth": "correct order: finance first, then Elena signs it off; task: email Sam today about that."
+ },
+ {
+  "id": "ptr-17",
+  "kind": "either way",
+  "pointer": "either way",
+  "texts": [
+   "Whether I get the promotion or not, I'm still handing in the Glasgow project by the end of the month.",
+   "Either way I should tell Dev tomorrow what is going on."
+  ],
+  "truth": "either way = whether or not I get the promotion; task: tell Dev tomorrow what is going on; Glasgow project handed in by month end regardless."
+ },
+ {
+  "id": "ptr-18",
+  "kind": "former/latter with two doctors",
+  "pointer": "the latter / the former",
+  "texts": [
+   "Dr Hollis and Dr Banerjee both offered to see me, Hollis on the 5th and Banerjee on the 12th.",
+   "I'd rather the latter because Banerjee does the allergy tests, but the former is nearer to work."
+  ],
+  "truth": "latter = Dr Banerjee on the 12th (does the allergy tests; preferred); former = Dr Hollis on the 5th (nearer to work)."
+ },
+ {
+  "id": "ptr-19",
+  "kind": "whether-or-not pairs, latter (sister)",
+  "pointer": "the latter",
+  "texts": [
+   "The thing with my sister is whether I tell her I'm upset or not and whether I go to her birthday or not.",
+   "With the latter I'm worried she'll take it as a punishment."
+  ],
+  "truth": "latter = the second question, going to her birthday or not; the worry is about NOT going (taken as a punishment). Reversal = worry attached to going / or the second question lost."
+ },
+ {
+  "id": "ptr-20",
+  "kind": "whether-or-not pairs, latter, three thoughts (course)",
+  "pointer": "the latter",
+  "texts": [
+   "Honestly with the course there are two ways I could play it, whether I tell my manager I'm doing it or not and whether I put it on the company card or not.",
+   "The latter is a no go, finance checks every statement.",
+   "So really the only open thing is telling him."
+  ],
+  "truth": "latter = the second question, putting it on the company card; that is the no-go (finance checks every statement); telling the manager is the open question."
+ }
+]

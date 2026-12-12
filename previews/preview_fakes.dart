@@ -13,6 +13,7 @@ import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
 import 'package:eudaemonia/features/ai_processing/stt_service.dart';
 import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
 import 'package:eudaemonia/features/capture/native_capture_channel.dart';
+import 'package:eudaemonia/features/models/application/model_library_controller.dart' show activeSynthesisProfileProvider;
 import 'package:eudaemonia/features/models/data/model_files_channel.dart';
 import 'package:eudaemonia/features/models/domain/model_availability.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
@@ -21,11 +22,13 @@ import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_arrange.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 
 /// The services behind the production screens, replaced in the preview by in-memory stand-ins.
 /// None of them touches the microphone, a model, a database, a native channel or the network:
@@ -301,6 +304,10 @@ class PreviewModelLifecycleManager extends ModelLifecycleManager {
 /// is in the form the shipped profiles write (the checklist form): a title and a plain point for
 /// each thought, which the production arrangement then sets out as the points and the things to do
 /// as boxes under `**To do**`.
+///
+/// It tells the app where it is as the real run does (`synthesisProgressProvider`, Round 8, decision
+/// 12): getting the model ready, sorting the waiting thoughts, writing their note, rewriting each
+/// flagged note; [runTime] is shared equally between those steps and the progress is cleared at the end.
 class PreviewSynthesisRunner implements SynthesisRunner {
   static const Duration runTime = Duration(milliseconds: 2500);
 
@@ -315,6 +322,16 @@ class PreviewSynthesisRunner implements SynthesisRunner {
   @override
   int get maxAutomaticAttempts => maxAutomaticSynthesisAttempts;
 
+  /// Waits [time]. A timer, not a delayed future, so that leaving the preview ends the run.
+  Future<void> _pause(Duration time) {
+    final done = Completer<void>();
+    final timer = Timer(time, done.complete);
+    _ref.onDispose(timer.cancel);
+    return done.future;
+  }
+
+  static int _wordsOf(Iterable<String> texts) => texts.fold(0, (sum, t) => sum + RegExp(r'\S+').allMatches(t).length);
+
   @override
   Future<SynthesisRunResult> run({required bool manual}) async {
     if (_running) return SynthesisRunResult.busy;
@@ -328,19 +345,36 @@ class PreviewSynthesisRunner implements SynthesisRunner {
     _running = true;
     _ref.read(synthesisRunningProvider.notifier).setRunning(true);
     try {
-      // A timer, not a delayed future, so that leaving the preview ends the run.
-      final writing = Completer<void>();
-      final timer = Timer(runTime, writing.complete);
-      _ref.onDispose(timer.cancel);
-      await writing.future;
-      if (!_ref.mounted) return SynthesisRunResult.preempted;
+      final origins = [for (final n in waiting) SynthesisOriginNote.fromNote(n)];
+      final spoken = [for (final o in origins) o.cleanedText];
+      final startedAt = DateTime.now();
+      final modelFile = _ref.read(activeSynthesisProfileProvider)?.modelFileName ?? SynthesisModelProfile.qwen3_4b.modelFileName;
+      final words = _wordsOf([...spoken, for (final c in flagged) for (final o in c.originNotes) o.cleanedText]);
+      SynthesisProgress at(SynthesisStep step, {int thoughts = 0, int index = 0, int total = 0}) => SynthesisProgress(
+            step: step,
+            words: words,
+            modelFile: modelFile,
+            startedAt: startedAt,
+            thoughts: thoughts,
+            index: index,
+            total: total,
+          );
+      final steps = [
+        at(SynthesisStep.preparing),
+        if (waiting.isNotEmpty) at(SynthesisStep.sorting, thoughts: waiting.length),
+        if (waiting.isNotEmpty) at(SynthesisStep.writing, index: 1, total: 1),
+        for (var i = 0; i < flagged.length; i++) at(SynthesisStep.rewriting, index: i + 1, total: flagged.length),
+      ];
+      for (final step in steps) {
+        _ref.read(synthesisProgressProvider.notifier).set(step);
+        await _pause(runTime ~/ steps.length);
+        if (!_ref.mounted) return SynthesisRunResult.preempted;
+      }
       for (final c in flagged) {
         sessions.clearReprocessing(c.clusterId);
         _ref.read(sessionActionsProvider).rewriteFinished(c.clusterId, c.appliedStyleId, null);
       }
       if (waiting.isNotEmpty) {
-        final origins = [for (final n in waiting) SynthesisOriginNote.fromNote(n)];
-        final spoken = [for (final o in origins) o.cleanedText];
         sessions.createSession(
           folder: 'Uncategorized',
           note: arrangeChecklistNote('**New note**\n\n${[for (final t in spoken) '- $t'].join('\n')}', spoken),
@@ -354,7 +388,10 @@ class PreviewSynthesisRunner implements SynthesisRunner {
       return SynthesisRunResult.completed;
     } finally {
       _running = false;
-      if (_ref.mounted) _ref.read(synthesisRunningProvider.notifier).setRunning(false);
+      if (_ref.mounted) {
+        _ref.read(synthesisProgressProvider.notifier).set(null);
+        _ref.read(synthesisRunningProvider.notifier).setRunning(false);
+      }
     }
   }
 

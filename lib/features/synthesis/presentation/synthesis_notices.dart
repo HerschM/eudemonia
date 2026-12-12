@@ -51,6 +51,8 @@ class ChooseWritingModelCard extends StatelessWidget {
 }
 
 /// `N thoughts ready for Synthesis` with its `Synthesize Now` button, which shows the run while one is on.
+/// [runLine] is the step and the time of that run (`SynthesisRunLine`), told under the first line, in
+/// the width the banner has; null while no run works (Round 8, decision 12).
 /// Only the thoughts that wait are counted: one Synthesis could not write is listed in Capture under
 /// Failed, and the banner says nothing of it (Round 8, decision 2: "there should not be a persistent
 /// error message always which cannot be dismissed. It's just occupying the screen space").
@@ -58,12 +60,14 @@ class PendingThoughtsBanner extends StatelessWidget {
   final int pendingThoughts;
   final bool busy;
   final VoidCallback onSynthesizeNow;
+  final Widget? runLine;
 
   const PendingThoughtsBanner({
     super.key,
     required this.pendingThoughts,
     required this.busy,
     required this.onSynthesizeNow,
+    this.runLine,
   });
 
   @override
@@ -77,24 +81,31 @@ class PendingThoughtsBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppColors.cardRadius),
         border: Border.all(color: AppColors.accentAI.withValues(alpha: 0.3)),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.extension_outlined, size: 16, color: AppColors.accentAI),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              describeThoughtsReadyForSynthesis(pendingThoughts),
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-            ),
+          Row(
+            children: [
+              const Icon(Icons.extension_outlined, size: 16, color: AppColors.accentAI),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  describeThoughtsReadyForSynthesis(pendingThoughts),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                ),
+              ),
+              BusyActionButton(
+                key: const Key('synthesize_now_banner_button'),
+                label: 'Synthesize Now',
+                busyLabel: 'Synthesizing…',
+                icon: Icons.bolt,
+                busy: busy,
+                onPressed: onSynthesizeNow,
+              ),
+            ],
           ),
-          BusyActionButton(
-            key: const Key('synthesize_now_banner_button'),
-            label: 'Synthesize Now',
-            busyLabel: 'Synthesizing…',
-            icon: Icons.bolt,
-            busy: busy,
-            onPressed: onSynthesizeNow,
-          ),
+          // Under the first line, in line with its text (the icon and the gap are 24 wide).
+          if (runLine != null) Padding(padding: const EdgeInsets.only(left: 24, top: 2), child: runLine),
         ],
       ),
     );

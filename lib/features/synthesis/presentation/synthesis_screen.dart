@@ -9,6 +9,7 @@ import 'package:eudaemonia/features/settings/presentation/folder_editor_sheet.da
 import 'package:eudaemonia/features/settings/settings_screen.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_hierarchy.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
@@ -21,6 +22,7 @@ import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart
 import 'package:eudaemonia/features/synthesis/presentation/rewrite_confirmation.dart';
 import 'package:eudaemonia/features/synthesis/presentation/style_rewriter_sheet.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_run_line.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_view.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudaemonia/features/synthesis/synthesis_triage_request.dart';
@@ -340,6 +342,8 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     final repo = ref.read(synthesisRepositoryProvider.notifier);
     final pendingThoughts = ref.watch(rawNotesReadyToClusterCountProvider).value ?? 0;
     final synthesisBusy = ref.watch(synthesisBusyProvider);
+    // The banner tells the step and time of a run that holds the model (Round 8, decision 12).
+    final runWorks = ref.watch(synthesisProgressProvider.select((p) => p != null));
     final hasWritingModel = ref.watch(activeSynthesisProfileProvider) != null;
     final tabActive = ref.watch(shellTabActiveProvider(ShellTab.synthesis));
     _rowKeys.removeWhere((id, _) => !notes.any((c) => c.clusterId == id));
@@ -382,6 +386,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         hasWritingModel: hasWritingModel,
         pendingThoughts: pendingThoughts,
         synthesisBusy: synthesisBusy,
+        runLine: runWorks ? const SynthesisRunLine() : null,
         scrollController: _scrollController,
         rowKeyFor: (id) => _rowKeys.putIfAbsent(id, () => GlobalKey(debugLabel: id)),
         onFolderButton: () => setState(() => _panelOpen = !_panelOpen),

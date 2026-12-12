@@ -27,11 +27,14 @@ import 'package:eudaemonia/features/settings/android_backup_settings.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_run_history.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
 import 'package:eudaemonia/features/synthesis/data/journal_default_flag_store.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart';
+import 'package:eudaemonia/features/synthesis/presentation/synthesis_run_line.dart' show synthesisRunClockProvider;
 import 'preview_fakes.dart';
 import 'preview_stores.dart';
 import 'synthesis_preview_data.dart';
@@ -105,6 +108,10 @@ class PreviewWorldSpec {
   final PermissionStatus microphone;
   final PermissionStatus notifications;
 
+  /// A Synthesis run holds the model from the start, frozen at `Writing note 2 of 3` with the time
+  /// so far at 1:10 (`PreviewFrozenRun`): to look at a run without waiting for one.
+  final bool frozenRun;
+
   const PreviewWorldSpec({
     this.withData = true,
     this.introductionSeen = true,
@@ -115,10 +122,11 @@ class PreviewWorldSpec {
     this.selectedLanguageModelId,
     this.microphone = PermissionStatus.granted,
     this.notifications = PermissionStatus.granted,
+    this.frozenRun = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
-  static PreviewWorldSpec populated() {
+  static PreviewWorldSpec populated({bool frozenRun = false}) {
     final speech = ModelCatalogue.parakeetV2;
     final writing = ModelCatalogue.qwen3_4b;
     ModelAvailability ready(ModelSpec m) =>
@@ -127,8 +135,12 @@ class PreviewWorldSpec {
       models: {speech.id: ready(speech), writing.id: ready(writing)},
       selectedSpeechModelId: speech.id,
       selectedLanguageModelId: writing.id,
+      frozenRun: frozenRun,
     );
   }
+
+  /// The app as it is in use, with a Synthesis run held at `Writing note 2 of 3`.
+  static PreviewWorldSpec synthesisRun() => populated(frozenRun: true);
 
   /// A fresh install: the introduction first, then an empty app with no model and no permission.
   static const PreviewWorldSpec firstLaunch = PreviewWorldSpec(
@@ -158,7 +170,8 @@ class PreviewWorld {
 
   static Future<ProviderContainer> create(PreviewWorldSpec spec) async {
     final data = spec.withData ? SynthesisPreviewData.build() : null;
-    final container = ProviderContainer(overrides: overrides(spec, data));
+    final frozenRun = spec.frozenRun ? PreviewFrozenRun() : null;
+    final container = ProviderContainer(overrides: overrides(spec, data, frozenRun));
     if (data != null) {
       final notes = container.read(notesRepositoryProvider);
       for (final thought in data.thoughts) {
@@ -171,10 +184,14 @@ class PreviewWorld {
         failed: container.read(failedQueueCountProvider.notifier),
       );
     }
+    if (frozenRun != null) {
+      container.read(synthesisRunningProvider.notifier).setRunning(true);
+      container.read(synthesisProgressProvider.notifier).set(frozenRun.progress);
+    }
     return container;
   }
 
-  static List<Override> overrides(PreviewWorldSpec spec, PreviewDataSet? data) {
+  static List<Override> overrides(PreviewWorldSpec spec, PreviewDataSet? data, [PreviewFrozenRun? frozenRun]) {
     final permissions = PreviewPermissionGateway(microphone: spec.microphone, notification: spec.notifications);
     final clock = PreviewClock(newest: data?.newest);
     return [
@@ -209,6 +226,13 @@ class PreviewWorld {
       // The notes of Synthesis. The thoughts of Capture are stored in the in-memory repository by [create].
       synthesisRepositoryProvider.overrideWith(() => SynthesisRepository(data?.notes ?? const [])),
       synthesisRunnerProvider.overrideWith((ref) => PreviewSynthesisRunner(ref)),
+      // What the phone has learned of how long its runs take (Round 8, decision 12): a dozen invented
+      // runs in memory, none on a fresh install (never shared preferences). A frozen run's clock
+      // stands still, so the time so far of the picture is the same whenever it is looked at.
+      synthesisRunHistoryStoreProvider.overrideWithValue(
+        InMemorySynthesisRunHistoryStore(data == null ? const [] : SynthesisPreviewData.runHistory()),
+      ),
+      if (frozenRun != null) synthesisRunClockProvider.overrideWithValue(() => frozenRun.now),
 
       // Capture: the recorder, what becomes of a recording, the permissions it needs.
       nativeCaptureChannelProvider.overrideWithValue(PreviewNativeCaptureChannel()),
