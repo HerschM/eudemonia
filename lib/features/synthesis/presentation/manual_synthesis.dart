@@ -6,6 +6,7 @@ import 'package:eudaemonia/features/capture/capture_status_request.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_view_filter.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
 import 'package:eudaemonia/features/synthesis/application/failed_synthesis_thoughts.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_runner.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
@@ -40,7 +41,13 @@ Future<void> startManualSynthesis(BuildContext context) async {
   final messenger = ScaffoldMessenger.of(context);
   final navigator = Navigator.of(context);
   if (container.read(synthesisBusyProvider)) {
-    _show(messenger, 'Synthesis is already running.');
+    // What holds the model may be the reading of the app's instruction texts (Round 8, answer r8-07), not a run.
+    _show(
+      messenger,
+      container.read(readingInstructionsModelFileProvider) != null
+          ? synthesisGettingReadyMessage
+          : 'Synthesis is already running.',
+    );
     return;
   }
 

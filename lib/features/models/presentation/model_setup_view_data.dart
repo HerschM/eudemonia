@@ -22,6 +22,10 @@ class ModelCardData {
   /// [ModelCatalogue.recommendedLanguageModel].
   final bool recommended;
 
+  /// The app is reading its instruction texts into this writing model now (Round 8, answer r8-07 of the
+  /// user): the card says so under its state ([modelPreparingText]).
+  final bool preparing;
+
   const ModelCardData({
     required this.spec,
     required this.availability,
@@ -29,6 +33,7 @@ class ModelCardData {
     this.doesNotFitMessage,
     this.selected = false,
     this.recommended = false,
+    this.preparing = false,
   });
 }
 
@@ -50,6 +55,8 @@ class ModelSetupData {
     required this.wifiOnly,
   });
 
+  /// [preparingModelFile] is the file of the writing model whose instruction texts are being read now
+  /// (`SynthesisProgress.modelFile` of that step), or null.
   factory ModelSetupData.build({
     required bool loading,
     required int? totalRamMb,
@@ -57,6 +64,7 @@ class ModelSetupData {
     required String? selectedSpeechModelId,
     required String? selectedLanguageModelId,
     required bool wifiOnly,
+    String? preparingModelFile,
   }) {
     // A transfer the system has not started yet is, with Wi-Fi only, waiting for Wi-Fi.
     ModelAvailability shown(String modelId) {
@@ -82,6 +90,7 @@ class ModelSetupData {
               ModelCatalogue.fitsDevice(spec, totalRamMb) ? null : describeModelDoesNotFit(spec, totalRamMb),
           selected: spec.id == selectedLanguageModelId,
           recommended: spec.id == ModelCatalogue.recommendedLanguageModel(totalRamMb)?.id,
+          preparing: preparingModelFile != null && spec.profile?.modelFileName == preparingModelFile,
         ),
     ];
     final anyFits = cards.any((c) => c.fits);

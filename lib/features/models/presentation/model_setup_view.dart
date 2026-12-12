@@ -238,7 +238,19 @@ class ModelCard extends StatelessWidget {
         child: data.fits
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [header, const SizedBox(height: 10), _buildState()],
+                children: [
+                  header,
+                  const SizedBox(height: 10),
+                  _buildState(),
+                  if (data.preparing) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      modelPreparingText,
+                      key: Key('model_preparing_${_spec.id}'),
+                      style: const TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.textSecondary),
+                    ),
+                  ],
+                ],
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -14,6 +14,12 @@ enum SynthesisStep {
 
   /// A flagged note is being written again from its thoughts.
   rewriting,
+
+  /// Not a Synthesis run: the app reads its fixed instruction texts once, right after a writing model
+  /// is downloaded or chosen (Round 8, answer r8-07 of the user; `SynthesisRunner.prepareReadings`). It
+  /// is told from the moment the model slot is held, while the model loads (index and total 0), then
+  /// once for each text to read, [SynthesisProgress.index] of [SynthesisProgress.total].
+  readingInstructions,
 }
 
 /// What a running Synthesis run is doing now, published by `SynthesisRunner`. Immutable, with value
@@ -43,6 +49,8 @@ class SynthesisProgress {
 
   /// [SynthesisStep.writing] and [SynthesisStep.rewriting]: the note being written, counted from 1,
   /// of [total] (the notes written from new thoughts by this run; the flagged notes of this pass).
+  /// [SynthesisStep.readingInstructions]: the instruction text being read, of [total]; 0 of 0 while
+  /// the model loads.
   final int index;
   final int total;
 
@@ -86,3 +94,11 @@ class SynthesisProgressNotifier extends Notifier<SynthesisProgress?> {
 
 final synthesisProgressProvider =
     NotifierProvider<SynthesisProgressNotifier, SynthesisProgress?>(SynthesisProgressNotifier.new);
+
+/// The model file whose instruction texts the app is reading now (`SynthesisStep.readingInstructions`);
+/// null while no reading works, also while a Synthesis run holds the same model. The model setup screen
+/// says so on that model's card.
+final readingInstructionsModelFileProvider = Provider<String?>(
+  (ref) => ref.watch(synthesisProgressProvider
+      .select((p) => p != null && p.step == SynthesisStep.readingInstructions ? p.modelFile : null)),
+);

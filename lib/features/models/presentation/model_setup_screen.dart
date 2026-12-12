@@ -5,6 +5,7 @@ import 'package:eudaemonia/features/models/application/model_settings.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_view.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_view_data.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 
 /// Opens the model setup screen on top of the current route.
@@ -27,6 +28,7 @@ class ModelSetupScreen extends ConsumerWidget {
       selectedSpeechModelId: settings.selectedSpeechModelId,
       selectedLanguageModelId: settings.selectedLanguageModelId,
       wifiOnly: settings.wifiOnly,
+      preparingModelFile: ref.watch(readingInstructionsModelFileProvider),
     );
 
     return Scaffold(

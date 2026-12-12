@@ -852,6 +852,83 @@ void main() {
     });
   });
 
+  // Round 8, answer r8-07: a reading of the app's instruction texts holds the model like a run but tells no run
+  // end (that feeds the messages and the failure rules, which are about Synthesis). Its end makes the trigger look
+  // again at what a run's end would have started, and at nothing else.
+  group('the end of a reading of the instruction texts', () {
+    test('waiting thoughts whose deadline passed meanwhile start after the settle delay, not at once', () async {
+      eligible = 3;
+      await controller.onThoughtSaved();
+      // The reading holds the model, and the phone sleeps through the deadline: no timer fires.
+      clock.now = const Duration(minutes: 3);
+
+      controller.onPreparationEnded();
+      await pumpEventQueue();
+      expect(runner.runs, 0);
+      await clock.elapse(SynthesisTriggerController.settleDelay - const Duration(seconds: 1));
+      expect(runner.runs, 0);
+      await clock.elapse(const Duration(seconds: 1));
+      expect(runner.runs, 1);
+    });
+
+    test('a deadline still ahead is kept as it was', () async {
+      eligible = 1;
+      await controller.onThoughtSaved();
+      await clock.elapse(const Duration(minutes: 5));
+
+      controller.onPreparationEnded();
+      await clock.elapse(const Duration(minutes: 9));
+      expect(runner.runs, 0);
+      await clock.elapse(const Duration(minutes: 1));
+      expect(runner.runs, 1, reason: 'the quiet window, counted from the last thought');
+    });
+
+    test('nothing waiting starts nothing', () async {
+      controller.onPreparationEnded();
+      await clock.elapse(const Duration(minutes: 30));
+      expect(runner.runs, 0);
+    });
+
+    test('thoughts a failed run holds back stay held back', () async {
+      eligible = 3;
+      runner.results.add(SynthesisRunResult.failed);
+      runner.onEnded = controller.onRunEnded;
+      await controller.onThoughtSaved();
+      await clock.elapse(SynthesisTriggerController.settleDelay);
+      expect(runner.runs, 1);
+
+      controller.onPreparationEnded();
+      await clock.elapse(const Duration(minutes: 30));
+
+      expect(runner.runs, 1);
+    });
+
+    test('thoughts left waiting by the runs of a row are not started again either', () async {
+      eligible = 3;
+      runner.onEnded = controller.onRunEnded;
+      await controller.onThoughtSaved();
+      await clock.elapse(const Duration(minutes: 1));
+      expect(runner.runs, 2, reason: 'two runs in a row, then it waits for a change');
+
+      controller.onPreparationEnded();
+      await clock.elapse(const Duration(minutes: 30));
+
+      expect(runner.runs, 2);
+    });
+
+    test('after dispose it does nothing', () async {
+      eligible = 3;
+      await controller.onThoughtSaved();
+      clock.now = const Duration(minutes: 3);
+      controller.dispose();
+
+      controller.onPreparationEnded();
+      await clock.elapse(const Duration(minutes: 30));
+
+      expect(runner.runs, 0);
+    });
+  });
+
   group('a session flagged for rewrite never sits without a run', () {
     late List<SynthesisCluster> sessions;
     late bool captureActive;
@@ -948,6 +1025,47 @@ void main() {
       runner.running = false;
       controller.onRunEnded(SynthesisRunResult.completed);
       await pumpEventQueue();
+      expect(runner.runs, 1);
+    });
+
+    test('a note flagged while a reading of the instruction texts holds the model is rewritten when it ends', () async {
+      sessions = [session('a')];
+      runner.running = true;
+      controller.onSessionsChanged();
+      await pumpEventQueue();
+      expect(runner.runs, 0);
+
+      // No run end is told for a reading: its own end is.
+      runner.running = false;
+      controller.onPreparationEnded();
+      await pumpEventQueue();
+      expect(runner.runs, 1);
+      expect(sessions.single.isReprocessing, isFalse);
+    });
+
+    test('while capture is active when the reading ends (a recording stopped it) a retry is armed', () async {
+      sessions = [session('a')];
+      captureActive = true;
+      controller.onPreparationEnded();
+      await pumpEventQueue();
+      expect(runner.runs, 0);
+
+      captureActive = false;
+      await clock.elapse(SynthesisTriggerController.busyRetryDelay);
+      expect(runner.runs, 1);
+    });
+
+    test('flags a failed run left are not run again by the end of a reading', () async {
+      sessions = [session('a')];
+      runner.results.add(SynthesisRunResult.failed);
+      controller.onSessionsChanged();
+      await pumpEventQueue();
+      expect(runner.runs, 1);
+
+      controller.onPreparationEnded();
+      await pumpEventQueue();
+      await clock.elapse(const Duration(minutes: 5));
+
       expect(runner.runs, 1);
     });
 

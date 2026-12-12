@@ -225,21 +225,53 @@ class SynthesisEngine {
       // Filing: by subject (the question and the folder of a new note) or the organise turn.
       if (profile.subjectNotes) ...[sameMatterSystem, buildNoteFolderSystem(folders)] else buildOrganiseSystem(folders),
       // Writing: the organised style in the form of the profile, every other style in its own.
-      ...switch (profile.noteStyle) {
-        NoteStyle.cleanUp => [cleanUpWriteSystem],
-        NoteStyle.checklist => [checklistWriteSystem, checklistLongWriteSystem],
-        NoteStyle.structured => [
-            organised.systemPromptFor(longThought: false),
-            organised.systemPromptFor(longThought: true),
-          ],
-      },
+      _organisedWriteSystem(longThought: false),
+      _organisedWriteSystem(longThought: true),
       for (final style in noteStyles)
-        if (style.id != defaultNoteStyleId) ...[
+        if (style.id != organised.id) ...[
           style.systemPromptFor(longThought: false),
           style.systemPromptFor(longThought: true),
         ],
     };
     return {for (final system in systems) chatPromptStart(profile.chatFormat, system)};
+  }
+
+  /// The write text of the organised style in the form of the profile ([SynthesisModelProfile.noteStyle]),
+  /// for an ordinary thought or a long one (the clean-up form has one text for both).
+  String _organisedWriteSystem({required bool longThought}) => switch (profile.noteStyle) {
+        NoteStyle.cleanUp => cleanUpWriteSystem,
+        NoteStyle.checklist => longThought ? checklistLongWriteSystem : checklistWriteSystem,
+        NoteStyle.structured => noteStyleById(defaultNoteStyleId).systemPromptFor(longThought: longThought),
+      };
+
+  /// The fixed starts (a subset of [fixedPromptStarts]) that the first runs of a new user meet, in the order
+  /// the app reads them into the model once, right after a writing model is set up (Round 8, answer r8-07 of
+  /// the user; `SynthesisRunner.prepareReadings`). An ordered list without repeats:
+  ///
+  /// 1. the write text of the default style of each folder, other than the organised style and than a style
+  ///    that needs no model, in the order of the folders (with the starter folders: the Journal entry text);
+  /// 2. the folder text: the question that files a new note when the profile files by subject, otherwise the
+  ///    organise turn;
+  /// 3. the same-matter text, only when the profile files by subject;
+  /// 4. the write text of the organised style in the form of the profile, the ordinary one and not the
+  ///    long-thought variant.
+  ///
+  /// Not every fixed start: the long variants and the styles no folder defaults to wait for the run that
+  /// needs them, because the kept readings are limited (about 145 KB for each token the model read), and the
+  /// store deletes the reading used longest ago when the limit is reached. So the least important text is read
+  /// first and the organised text, which every run needs, last: if they do not all fit, the one made first
+  /// goes and the organised text stays. Pure: it depends on the profile and the folders alone.
+  List<String> promptStartsOfAnOrdinaryRun() {
+    final systems = <String>{
+      for (final folder in folders)
+        if (isFolderDefaultStyle(folder.defaultStyleId) &&
+            folder.defaultStyleId != defaultNoteStyleId &&
+            !styleNeedsNoModel(folder.defaultStyleId))
+          noteStyleById(folder.defaultStyleId).systemPromptFor(longThought: false),
+      if (profile.subjectNotes) ...[buildNoteFolderSystem(folders), sameMatterSystem] else buildOrganiseSystem(folders),
+      _organisedWriteSystem(longThought: false),
+    };
+    return [for (final system in systems) chatPromptStart(profile.chatFormat, system)];
   }
 
   bool _canJoin(_Session s, DateTime t) =>

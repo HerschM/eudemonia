@@ -94,6 +94,16 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
   /// model's lifecycle; a plain callback for the same reason as [onSpeechModelReady].
   void Function()? onSpeechSelectionChanged;
 
+  /// Called each time the chosen writing model has just become usable (Round 8, answer r8-07 of the
+  /// user, 2026-12-12), at exactly two moments: the download of the chosen writing model ended and was
+  /// verified (also when that made it the chosen one, the only usable model being chosen for the user),
+  /// and a writing model whose file is ready was chosen (see [select]). Never at the first reading of the
+  /// files (start-up, after an app update), on a resume, for a speech model, for a failed or cancelled
+  /// download, for a choice that is refused, or when a model is deleted. Set by whoever reads the app's
+  /// instruction texts into the writing model once; a plain callback for the same reason as
+  /// [onSpeechModelReady].
+  void Function()? onWritingModelReady;
+
   Timer? _timer;
   Future<void> _chain = Future.value();
   bool _statusPending = false;
@@ -147,16 +157,28 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
     final files = {for (final s in statuses) s.relativePath: s};
     final availability = {for (final m in models) m.id: aggregateAvailability(m, files)};
     final speechWasReady = _isSpeechReady();
+    // The first reading only learns what is on the phone: nothing in it has just become usable.
+    final firstReading = !state.loaded;
+    final writingBefore = _usableWritingModelId();
     state = state.copyWith(loaded: true, files: files, availability: availability);
     _syncTimer(availability.values.any((a) => a.isBusy));
     _reconcileSelection();
     if (!speechWasReady && _isSpeechReady()) onSpeechModelReady?.call();
+    final writingNow = _usableWritingModelId();
+    if (!firstReading && writingNow != null && writingNow != writingBefore) onWritingModelReady?.call();
   }
 
   /// The chosen speech model is downloaded and verified.
   bool _isSpeechReady() {
     final spec = ModelCatalogue.byId(ref.read(modelSettingsProvider).selectedSpeechModelId);
     return spec != null && spec.kind == ModelKind.speech && state.of(spec.id).isReady;
+  }
+
+  /// The id of the chosen writing model when it is downloaded, verified and fits the phone; `null`
+  /// otherwise.
+  String? _usableWritingModelId() {
+    final spec = ModelCatalogue.byId(ref.read(modelSettingsProvider).selectedLanguageModelId);
+    return spec != null && spec.kind == ModelKind.language && _isUsable(spec) ? spec.id : null;
   }
 
   void _syncTimer(bool active) {
@@ -268,12 +290,15 @@ class ModelLibraryController extends Notifier<ModelLibraryState> {
   }
 
   /// Makes [modelId] the language model Synthesis uses. Only a downloaded language
-  /// model that fits the phone can be chosen; returns whether it was.
+  /// model that fits the phone can be chosen; returns whether it was. A model other than the one
+  /// in use is a writing model that has just become usable: [onWritingModelReady] is told.
   bool select(String modelId) {
     final spec = ModelCatalogue.byId(modelId);
     if (spec == null || spec.kind != ModelKind.language) return false;
     if (!_isUsable(spec)) return false;
+    final inUse = _usableWritingModelId();
     ref.read(modelSettingsProvider.notifier).selectLanguageModel(modelId);
+    if (inUse != modelId) onWritingModelReady?.call();
     return true;
   }
 

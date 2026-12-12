@@ -18,7 +18,8 @@ const double shellTopTapSize = 48.0;
 /// ([shellTopCircleSize]) in every state: the spark standing still while everything is in sync
 /// (Round 7, decision 4), a bolt with the number of waiting thoughts as a badge in its top-right
 /// corner while thoughts wait, and the same spark turning while a synthesis run is on. The words (`In sync`, `N in pipeline`,
-/// `Synthesizing`) are its tooltip and its semantic label. Tapping it opens the status sheet.
+/// `Synthesizing`, and `Getting ready` while the app reads its instruction texts) are its tooltip and its
+/// semantic label. Tapping it opens the status sheet.
 /// Drawn from [pipelineStatusProvider], the same picture the sheet shows.
 ///
 /// It is also the app's notification icon (Round 8, decision 5): a small red dot in the circle's
@@ -36,12 +37,14 @@ class PipelineStatusChip extends ConsumerWidget {
     final hasActivePipeline = status.pending > 0;
     final active = synthesisBusy || hasActivePipeline;
     final description = synthesisBusy
-        ? 'Synthesizing'
+        // The two minutes in which the app reads its instruction texts hold the model like a run, but are no
+        // Synthesis (Round 8, answer r8-07); the symbol is the same turning spark.
+        ? (status.gettingReady ? 'Getting ready' : 'Synthesizing')
         : hasActivePipeline
             ? '${status.pending} in pipeline'
             : 'In sync';
     final Widget symbol = synthesisBusy
-        ? const ThinkingIndicator.iconOnly(semanticLabel: 'Synthesizing', iconSize: 22)
+        ? ThinkingIndicator.iconOnly(semanticLabel: description, iconSize: 22)
         : hasActivePipeline
             ? const Icon(Icons.bolt, size: 22.0, color: AppColors.accentAI)
             : const ThinkingIndicator.iconOnly(

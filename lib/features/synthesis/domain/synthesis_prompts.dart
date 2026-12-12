@@ -19,19 +19,18 @@ class OpenSessionContext {
   const OpenSessionContext({required this.folder, required this.note});
 }
 
-/// Wraps [system] and [user] as a Qwen ChatML conversation ending at the assistant turn.
-String _chatml(String system, String user) => '<|im_start|>system\n$system<|im_end|>\n'
-    '<|im_start|>user\n$user<|im_end|>\n'
-    '<|im_start|>assistant\n';
+/// Wraps [system] and [user] in the chat template of [format], ending at the assistant turn: the
+/// start of [system] ([chatPromptStart]) followed by the end of [user] ([chatPromptEnd]).
+String wrapChat(ChatFormat format, String system, String user) =>
+    chatPromptStart(format, system) + chatPromptEnd(format, user);
 
-/// Wraps [system] and [user] in the chat template of [format], ending at the assistant turn.
-String wrapChat(ChatFormat format, String system, String user) => switch (format) {
-      ChatFormat.chatml => _chatml(system, user),
-      ChatFormat.chatmlNoThink => '${_chatml(system, user)}<think>\n\n</think>\n\n',
-      // No <|begin_of_text|>: the tokenizer adds it (the engine tokenizes with add_special).
-      ChatFormat.llama3 => '<|start_header_id|>system<|end_header_id|>\n\n$system<|eot_id|>'
-          '<|start_header_id|>user<|end_header_id|>\n\n$user<|eot_id|>'
-          '<|start_header_id|>assistant<|end_header_id|>\n\n',
+/// What [wrapChat] puts from the user text on: [user], the end of the user turn and the opening of
+/// the assistant turn. With [chatPromptStart] it is a whole prompt, so a prompt can be made from a
+/// declared start and any user text (the reading of the instruction texts, `SynthesisRunner.prepareReadings`).
+String chatPromptEnd(ChatFormat format, String user) => switch (format) {
+      ChatFormat.chatml => '$user<|im_end|>\n<|im_start|>assistant\n',
+      ChatFormat.chatmlNoThink => '$user<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n',
+      ChatFormat.llama3 => '$user<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n',
     };
 
 /// The start of every prompt [wrapChat] builds from [system] in [format]: exactly what stands
@@ -40,6 +39,7 @@ String wrapChat(ChatFormat format, String system, String user) => switch (format
 /// `SynthesisEngine.fixedPromptStarts`); a thought, a note or a reply is never part of it.
 String chatPromptStart(ChatFormat format, String system) => switch (format) {
       ChatFormat.chatml || ChatFormat.chatmlNoThink => '<|im_start|>system\n$system<|im_end|>\n<|im_start|>user\n',
+      // No <|begin_of_text|>: the tokenizer adds it (the engine tokenizes with add_special).
       ChatFormat.llama3 => '<|start_header_id|>system<|end_header_id|>\n\n$system<|eot_id|>'
           '<|start_header_id|>user<|end_header_id|>\n\n',
     };

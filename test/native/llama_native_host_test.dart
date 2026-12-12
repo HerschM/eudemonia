@@ -2,6 +2,10 @@ import 'dart:io';
 
 import 'package:eudaemonia/features/ai_processing/llama_isolate_engine.dart';
 import 'package:eudaemonia/features/ai_processing/llm_service.dart';
+import 'package:eudaemonia/features/synthesis/domain/checklist_prompts.dart';
+import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/subject_prompts.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_engine.dart';
 import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
@@ -193,6 +197,88 @@ void main() {
 
     final promptA = chatml(_sharedSystem, 'How many benches are in the park on street number 9?');
     final promptB = chatml(_sharedSystem, 'When does the bakery on street number 7 open?');
+
+    // TASK-151 (Round 8, answer r8-07): what `SynthesisRunner.prepareReadings` asks for, with the real
+    // library: one token for each start of `SynthesisEngine.promptStartsOfAnOrdinaryRun` (not every fixed
+    // start: reading all 13 of the shipped profile filled the store's limit, which deleted the readings a
+    // run needs first), then a new backend's real prompts go on from the kept readings.
+    test('one token asked for each start of an ordinary run keeps the readings a later run restores', () async {
+      const profile = SynthesisModelProfile.qwen3_4b;
+      final synthesis = SynthesisEngine(
+        generate: (prompt, maxTokens, {grammar}) async => (text: '', hitOutputCap: false),
+        profile: profile,
+        folders: defaultFolders,
+      );
+      final reading = synthesis.promptStartsOfAnOrdinaryRun();
+      final declared = synthesis.fixedPromptStarts();
+      expect(reading, hasLength(4));
+      expect(declared.length, greaterThan(reading.length));
+      expect(declared.containsAll(reading), isTrue);
+
+      // The store's own defaults: 400 MB for the readings of every start together.
+      const minTokens = 200;
+      final config = LLMConfig(kvCacheMaxSize: 4096, promptReadingsDirectory: dir.path, promptReadingsBuildTag: 'host-test');
+      expect(config.promptReadingMinTokens, minTokens);
+      Future<LlamaIsolateEngine> loadWith(Set<String> fixed) async {
+        final e = LlamaIsolateEngine(config, null, _library!);
+        engines.add(e);
+        await e.load(_model!);
+        e.setFixedPromptStarts(fixed);
+        return e;
+      }
+
+      // The preparation: each start, in the order it is read, with the smallest user turn, one token.
+      final preparing = await loadWith(declared);
+      String turn(String start) => start + chatPromptEnd(profile.chatFormat, 'Thoughts:\n1. Ready.');
+      // What follows a start in these prompts, in tokens: an empty system text leaves only a few tokens of start.
+      final emptyStart = chatPromptStart(profile.chatFormat, '');
+      final tail = (await (await preparing.sendPrompt(turn(emptyStart), maxOutputTokens: 1)).completion.timeout(_turnTimeout))
+          .promptTokens;
+      final startTokens = <int>[];
+      final filesAfter = <int>[];
+      for (final start in reading) {
+        final session = await preparing.sendPrompt(turn(start), maxOutputTokens: 1);
+        final done = await session.completion.timeout(_turnTimeout);
+        expect(done.restoredPromptTokens, 0, reason: 'nothing was kept before');
+        startTokens.add(done.promptTokens - tail);
+        filesAfter.add(readingFiles().length);
+      }
+      await preparing.dispose();
+      final withReading = startTokens.where((t) => t >= minTokens).length;
+      // Not a count that depends on a few tokens either way.
+      expect(startTokens.every((t) => (t - minTokens).abs() > 20), isTrue, reason: '$startTokens');
+      final kept = readingFiles();
+      final keptBytes = kept.fold<int>(0, (sum, f) => sum + f.lengthSync());
+      expect(kept.length, withReading, reason: 'files after each start: $filesAfter, tokens of the starts: $startTokens');
+      expect(keptBytes, lessThanOrEqualTo(config.promptReadingsMaxBytes));
+
+      // A run afterwards, in a new backend: the real prompts of an ordinary run each restore their start.
+      final running = await loadWith(declared);
+      const thought = 'Buy milk tomorrow and call the plumber about the tap.';
+      final prompts = {
+        'journal': buildStyleWritePrompt(['I felt quite low today and I do not know why.'], noteStyleById('journal'),
+            format: profile.chatFormat),
+        'folder': buildNoteFolderPrompt([thought], folders: defaultFolders, format: profile.chatFormat),
+        'same matter': buildSameMatterPrompt(['Buy bread.'], thought, format: profile.chatFormat),
+        'organised': buildChecklistWritePrompt([thought], format: profile.chatFormat),
+      };
+      final restored = <String, int>{};
+      for (final entry in prompts.entries) {
+        expect(reading.any(entry.value.startsWith), isTrue, reason: '${entry.key} begins with a start that is read');
+        final session = await running.sendPrompt(entry.value, maxOutputTokens: 8);
+        final done = await session.completion.timeout(_turnTimeout);
+        restored[entry.key] = done.restoredPromptTokens;
+      }
+      expect(readingFiles().length, kept.length, reason: 'the run made no reading of its own');
+      // The two readings a run needs first are there, and are restored.
+      expect(restored['organised'], greaterThanOrEqualTo(minTokens), reason: '$restored');
+      expect(restored['journal'], greaterThanOrEqualTo(minTokens), reason: '$restored');
+      // ignore: avoid_print
+      print('preparation: ${reading.length} starts of ${declared.length} fixed starts read, tokens $startTokens, '
+          '$withReading readings kept (${(keptBytes / 1e6).toStringAsFixed(0)} MB of '
+          '${(config.promptReadingsMaxBytes / 1e6).toStringAsFixed(0)} MB), files after each start $filesAfter; '
+          'a later run restored $restored tokens');
+    }, timeout: const Timeout(Duration(minutes: 20)));
 
     test('a prompt read cold, then by a new backend from the kept reading: the same reply', () async {
       // What a backend without any store replies: the reference for both prompts.

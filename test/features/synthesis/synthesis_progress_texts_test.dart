@@ -44,6 +44,15 @@ void main() {
       expect(describeSynthesisStep(_progress(SynthesisStep.rewriting, index: 3, total: 3)), 'Rewriting note 3 of 3');
     });
 
+    // Round 8, answer r8-07 of the user (2026-12-12): the app reads its instruction texts once right
+    // after the writing model is set up. One text for every start; the time so far is the run line's.
+    test('reading the instructions says so, whichever of the texts it is on and while the model loads', () {
+      const text = 'Reading the instructions for the first time';
+      expect(describeSynthesisStep(_progress(SynthesisStep.readingInstructions)), text);
+      expect(describeSynthesisStep(_progress(SynthesisStep.readingInstructions, index: 1, total: 9)), text);
+      expect(describeSynthesisStep(_progress(SynthesisStep.readingInstructions, index: 9, total: 9)), text);
+    });
+
     test('a count that is not set never reads as "note 0 of 0"', () {
       expect(describeSynthesisStep(_progress(SynthesisStep.writing)), 'Writing your note');
       expect(describeSynthesisStep(_progress(SynthesisStep.rewriting)), 'Rewriting your note');

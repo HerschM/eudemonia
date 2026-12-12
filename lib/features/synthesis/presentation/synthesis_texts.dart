@@ -7,6 +7,11 @@ import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.d
 String describeThoughtsReadyForSynthesis(int count) =>
     '$count ${count == 1 ? 'thought' : 'thoughts'} ready for Synthesis';
 
+/// Said to a Synthesis asked for while the app reads its instruction texts into the writing model, once, right
+/// after it is set up (Round 8, answer r8-07 of the user, 2026-12-12), in place of `Synthesis is already running.`
+const String synthesisGettingReadyMessage =
+    'Eudae is getting ready for your first notes. Try again in a minute or two.';
+
 /// The text of the Synthesis view button: names what is listed, `All notes` or the folder, with
 /// the read filter in front while one is on (`Unread · All notes`, `Read · Work`), in the
 /// wording of Capture's title (Round 6, decision 2).

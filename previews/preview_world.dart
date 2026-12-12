@@ -112,6 +112,11 @@ class PreviewWorldSpec {
   /// so far at 1:10 (`PreviewFrozenRun`): to look at a run without waiting for one.
   final bool frozenRun;
 
+  /// The app is reading its instruction texts into the writing model (Round 8, answer r8-07 of the
+  /// user), frozen at the third of four texts with the time so far at 0:45 (`PreviewFrozenRun.reading`):
+  /// to look at what the model setup screen says meanwhile without waiting two minutes.
+  final bool frozenReading;
+
   const PreviewWorldSpec({
     this.withData = true,
     this.introductionSeen = true,
@@ -123,6 +128,7 @@ class PreviewWorldSpec {
     this.microphone = PermissionStatus.granted,
     this.notifications = PermissionStatus.granted,
     this.frozenRun = false,
+    this.frozenReading = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -151,6 +157,22 @@ class PreviewWorldSpec {
     notifications: PermissionStatus.denied,
   );
 
+  /// The model setup screen on a phone with the speech model and the 4B ready and in use, while the app
+  /// reads its instruction texts into the 4B.
+  static PreviewWorldSpec modelSetupReading() {
+    final speech = ModelCatalogue.parakeetV2;
+    final writing = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return PreviewWorldSpec(
+      withData: false,
+      models: {speech.id: ready(speech), writing.id: ready(writing)},
+      selectedSpeechModelId: speech.id,
+      selectedLanguageModelId: writing.id,
+      frozenReading: true,
+    );
+  }
+
   /// The model setup screen on a phone in [scenario].
   static PreviewWorldSpec modelSetup(PreviewModelScenario scenario) => PreviewWorldSpec(
         withData: false,
@@ -170,7 +192,7 @@ class PreviewWorld {
 
   static Future<ProviderContainer> create(PreviewWorldSpec spec) async {
     final data = spec.withData ? SynthesisPreviewData.build() : null;
-    final frozenRun = spec.frozenRun ? PreviewFrozenRun() : null;
+    final frozenRun = spec.frozenRun || spec.frozenReading ? PreviewFrozenRun() : null;
     final container = ProviderContainer(overrides: overrides(spec, data, frozenRun));
     if (data != null) {
       final notes = container.read(notesRepositoryProvider);
@@ -186,7 +208,7 @@ class PreviewWorld {
     }
     if (frozenRun != null) {
       container.read(synthesisRunningProvider.notifier).setRunning(true);
-      container.read(synthesisProgressProvider.notifier).set(frozenRun.progress);
+      container.read(synthesisProgressProvider.notifier).set(spec.frozenReading ? frozenRun.reading : frozenRun.progress);
     }
     return container;
   }

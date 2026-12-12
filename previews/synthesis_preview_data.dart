@@ -289,6 +289,17 @@ class PreviewFrozenRun {
         index: 2,
         total: 3,
       );
+
+  /// The app reading its instruction texts into the writing model (Round 8, answer r8-07 of the user): the
+  /// third of four, 0:45 in, with no word to read.
+  SynthesisProgress get reading => SynthesisProgress(
+        step: SynthesisStep.readingInstructions,
+        words: 0,
+        modelFile: SynthesisModelProfile.qwen3_4b.modelFileName,
+        startedAt: now.subtract(const Duration(seconds: 45)),
+        index: 3,
+        total: 4,
+      );
 }
 
 /// One note of the preview and what was said to make it.

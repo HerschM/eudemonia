@@ -7,6 +7,10 @@ import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 /// Shown after the name of the writing model that suits the phone (Round 8, decision 18).
 const String modelRecommendedText = '(Recommended)';
 
+/// Shown under the state of the writing model's card while the app reads its instruction texts into that
+/// model, once, right after it is downloaded or chosen (Round 8, answer r8-07 of the user, 2026-12-12).
+const String modelPreparingText = 'Getting ready for your first notes. This takes about two minutes and happens once.';
+
 /// Decimal units: `661 MB`, `2.5 GB`, `1.1 GB`. GB gets one decimal, MB none.
 String formatModelBytes(int bytes) {
   final megabytes = (bytes / 1e6).round();

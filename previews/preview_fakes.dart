@@ -397,6 +397,11 @@ class PreviewSynthesisRunner implements SynthesisRunner {
 
   @override
   Future<void> stopRewrite(String clusterId) async {}
+
+  /// The preview reads no instruction texts: the models start no reading (the production runner is not
+  /// here to be told), and the entry that shows what the model setup screen says meanwhile holds one.
+  @override
+  Future<SynthesisRunResult> prepareReadings() async => SynthesisRunResult.nothingToDo;
 }
 
 /// The model files on a phone. A download moves on each time the library polls the files after the

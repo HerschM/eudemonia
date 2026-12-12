@@ -17,6 +17,7 @@ import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/session_actions.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_progress.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_run_history.dart';
+import 'package:eudaemonia/features/synthesis/application/synthesis_trigger_controller.dart';
 import 'package:eudaemonia/features/synthesis/application/thought_synthesis_state.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/domain/checklist_ticks.dart';
@@ -25,6 +26,7 @@ import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_engine.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_model_profile.dart';
+import 'package:eudaemonia/features/synthesis/domain/synthesis_prompts.dart';
 
 /// [noModel]: no language model is downloaded and chosen, so nothing was started.
 enum SynthesisRunResult { completed, nothingToDo, busy, preempted, failed, noModel }
@@ -86,6 +88,10 @@ class SynthesisRunner {
   /// call, so it only has to outlast one turn including its stop timeout.
   static const Duration wakeLockWindow = Duration(minutes: 10);
 
+  /// The user turn of the prompts that read the instruction texts (see [prepareReadings]): the smallest
+  /// one the chat format needs after a start, in the form of a real turn. The reply to it is thrown away.
+  static const String _readingTurn = 'Thoughts:\n1. Ready.';
+
   final NotesRepository _notes;
   final SynthesisRepository _sessions;
   final List<SynthesisCluster> Function() _readSessions;
@@ -126,6 +132,12 @@ class SynthesisRunner {
   /// Told how every run ended, once [isRunning] is false again; not told of a run refused as
   /// [SynthesisRunResult.busy] because another was in progress (that one reports its own end).
   final void Function(SynthesisRunResult result)? _onRunEnded;
+
+  /// Told once when [prepareReadings] has ended for any reason after it took the language model slot (not when
+  /// it was refused before: `busy`, `noModel`, `nothingToDo`), after the model is freed and [isRunning] is
+  /// false. Never told by a run, and not [_onRunEnded]: a reading is no Synthesis run, but the trigger looks
+  /// again at what a run's end would have started. A callback that throws is logged and ignored.
+  final void Function()? _onPreparationEnded;
   final int maxAutomaticAttempts;
 
   bool _running = false;
@@ -162,6 +174,7 @@ class SynthesisRunner {
     this._now = DateTime.now,
     this._onRewriteFinished,
     this._onRunEnded,
+    this._onPreparationEnded,
     this.maxAutomaticAttempts = maxAutomaticSynthesisAttempts,
   });
 
@@ -204,13 +217,8 @@ class SynthesisRunner {
     final hasFlagged = _readSessions().any((s) => s.isReprocessing);
     if (candidates.isEmpty && !hasFlagged) return SynthesisRunResult.nothingToDo;
 
-    if (_isCaptureActive() || _lifecycle.isBusy) return SynthesisRunResult.busy;
-    if (!await _lifecycle.evictModels(reason: 'Synthesis run')) return SynthesisRunResult.busy;
-    // Capture may have started while the speech model was being evicted.
-    if (_isCaptureActive()) return SynthesisRunResult.busy;
-    _preempted = false;
-    if (!_arbiter.tryAcquireLanguage(onPreempt: _preempt)) return SynthesisRunResult.busy;
-    final released = _released = Completer<void>();
+    final released = await _takeLanguageSlot(reason: 'Synthesis run');
+    if (released == null) return SynthesisRunResult.busy;
 
     _onRunningChanged?.call(true);
     final watch = Stopwatch()..start();
@@ -243,23 +251,13 @@ class SynthesisRunner {
       await _countAttempts(candidates);
       notesWritten = await _work(candidates, failedIds, profile, folders, steps);
     } catch (e, stack) {
-      if (_preempted || e is LlmCancelledException) {
-        _logger?.info('[Synthesis] Run preempted by capture; uncommitted work is redone next run.');
-        result = SynthesisRunResult.preempted;
-      } else {
-        _logger?.error('[Synthesis] Run failed', error: e, stackTrace: stack);
-        result = SynthesisRunResult.failed;
-      }
+      result = _endedBy(e, stack,
+          preempted: 'Run preempted by capture; uncommitted work is redone next run.', failed: 'Run failed');
     } finally {
       // The speech model may load as soon as the slot is released, so free this one first.
-      await _llm.dispose();
-      _arbiter.releaseLanguage();
-      _released = null;
-      released.complete();
+      await _freeLanguageModel(released);
       await _settleThoughts(candidates, failedIds, startTexts, result);
-      await _wakeLock?.release();
-      _publish(null);
-      _onRunningChanged?.call(false);
+      await _endHolding();
     }
     _logger?.info('[Synthesis] Run ended: ${result.name} after ${watch.elapsed.inSeconds}s; '
         '${failedIds.length} thought(s) not synthesized.');
@@ -287,8 +285,142 @@ class SynthesisRunner {
     return result;
   }
 
+  /// Reads the app's own instruction texts into the kept readings (`IMPLEMENTATION.md` 4.D), once, right
+  /// after a writing model is downloaded or chosen (Round 8, answer r8-07 of the user, 2026-12-12), so
+  /// that the first Synthesis does not spend minutes reading them. The user was told: "the app reads its
+  /// instructions once right after the writing model is downloaded or chosen ... The writing model is in
+  /// memory during that time, as it is during a Synthesis."
+  ///
+  /// A preparation is a kind of run: it refuses as a run does (`busy` while another run or preparation is
+  /// going, while capture is active or the speech model is in use; `noModel` without a chosen writing
+  /// model), takes the language model slot with the same preemption (a recording stops it at once, the
+  /// model is unloaded and released), holds the wake lock, loads the model and frees everything at its end.
+  /// What it does in between: declares the fixed starts of the profile and the folders as now, and asks the
+  /// model one token for each start of `SynthesisEngine.promptStartsOfAnOrdinaryRun` in turn (the texts the
+  /// first runs meet, the organised note's text last), after the start and the smallest user turn its chat
+  /// format needs (the reply is thrown away). The model's reading of a start is kept by the loop that reads it;
+  /// one that is kept already is restored, which takes no time to speak of.
+  ///
+  /// It counts no attempt, touches no thought and no note, records no run time and tells no run end
+  /// ([_onRunEnded] feeds the messages and the trigger, which are about Synthesis runs): one that fails or
+  /// is preempted is not repeated, and the first run reads what is missing, as it did before. Without
+  /// a cache folder for the readings nothing would be kept, so it is [SynthesisRunResult.nothingToDo]
+  /// and the model is not loaded. A preparation that took the slot, however it ended, tells
+  /// [_onPreparationEnded] once at the end, so that the trigger looks again at what it held up. Never throws.
+  Future<SynthesisRunResult> prepareReadings() async {
+    if (_running) return SynthesisRunResult.busy;
+    _running = true;
+    var tookSlot = false;
+    try {
+      final done = await _prepareReadings();
+      tookSlot = done.tookSlot;
+      return done.result;
+    } catch (e, stack) {
+      _logger?.error('[Synthesis] Reading the instructions could not start', error: e, stackTrace: stack);
+      return SynthesisRunResult.failed;
+    } finally {
+      _running = false;
+      if (tookSlot) _tellPreparationEnded();
+    }
+  }
+
+  /// Tells [_onPreparationEnded]. What it does or fails to do never changes the preparation's result.
+  void _tellPreparationEnded() {
+    try {
+      _onPreparationEnded?.call();
+    } catch (e, stack) {
+      _logger?.error('[Synthesis] A listener of the end of the reading of the instructions failed',
+          error: e, stackTrace: stack);
+    }
+  }
+
+  /// [tookSlot] is false when it was refused before the language model slot was taken.
+  Future<({SynthesisRunResult result, bool tookSlot})> _prepareReadings() async {
+    final profile = _profile();
+    if (profile == null) return (result: SynthesisRunResult.noModel, tookSlot: false);
+    if (_llm.config.promptReadingsDirectory == null) return (result: SynthesisRunResult.nothingToDo, tookSlot: false);
+    // Also resolved once: folders edited meanwhile apply to the readings a run makes.
+    final folders = await _folders();
+    final released = await _takeLanguageSlot(reason: 'Reading the instructions');
+    if (released == null) return (result: SynthesisRunResult.busy, tookSlot: false);
+
+    _onRunningChanged?.call(true);
+    final watch = Stopwatch()..start();
+    final steps = _RunSteps(publish: _publish, modelFile: profile.modelFileName, startedAt: _now(), words: 0);
+    _logger?.info('[Synthesis] Reading the instructions started: model ${profile.modelFileName}.');
+    var result = SynthesisRunResult.completed;
+    var read = 0;
+    try {
+      steps.report(SynthesisStep.readingInstructions);
+      final engine = await _loadEngine(profile, folders);
+      // Not every fixed start: those the first runs meet, the organised note's text last (the store keeps a
+      // limited number of readings and deletes the one used longest ago).
+      final starts = engine.promptStartsOfAnOrdinaryRun();
+      for (final (position, start) in starts.indexed) {
+        _checkPreempted();
+        steps.report(SynthesisStep.readingInstructions, index: position + 1, total: starts.length);
+        await _generateTurn(start + chatPromptEnd(profile.chatFormat, _readingTurn), 1);
+        read++;
+      }
+    } catch (e, stack) {
+      result = _endedBy(e, stack,
+          preempted: 'Reading the instructions preempted by capture; the first run reads what is missing.',
+          failed: 'Reading the instructions failed');
+    } finally {
+      await _freeLanguageModel(released);
+      await _endHolding();
+    }
+    _logger?.info('[Synthesis] Reading the instructions ended: ${result.name} after ${watch.elapsed.inSeconds}s; '
+        '$read text(s) read.');
+    return (result: result, tookSlot: true);
+  }
+
   void _checkPreempted() {
     if (_preempted) throw const LlmCancelledException();
+  }
+
+  /// Takes the language model slot for a run or a preparation: null when capture is active, the speech
+  /// model is in use or holds the slot, or another model could not be evicted. Otherwise the slot is
+  /// held, [_preempt] is what the arbiter calls when a recording needs the speech model, and the
+  /// completer returned completes once the language model has been unloaded and released
+  /// ([_freeLanguageModel]).
+  Future<Completer<void>?> _takeLanguageSlot({required String reason}) async {
+    if (_isCaptureActive() || _lifecycle.isBusy) return null;
+    if (!await _lifecycle.evictModels(reason: reason)) return null;
+    // Capture may have started while the speech model was being evicted.
+    if (_isCaptureActive()) return null;
+    _preempted = false;
+    if (!_arbiter.tryAcquireLanguage(onPreempt: _preempt)) return null;
+    return _released = Completer<void>();
+  }
+
+  /// Unloads the language model and gives the slot back, in this order: the speech model may load as soon
+  /// as the slot is released.
+  Future<void> _freeLanguageModel(Completer<void> released) async {
+    await _llm.dispose();
+    _arbiter.releaseLanguage();
+    _released = null;
+    released.complete();
+  }
+
+  /// The end of what [_takeLanguageSlot] began, after the model is freed: the CPU may sleep, no step is
+  /// told any more and the owner learns that nothing holds the model.
+  Future<void> _endHolding() async {
+    await _wakeLock?.release();
+    _publish(null);
+    _onRunningChanged?.call(false);
+  }
+
+  /// How a run or a preparation stopped by [error] ended: preempted when capture asked for the speech
+  /// model (or the model call was cancelled), failed otherwise. [preempted] and [failed] are what the
+  /// log says of each.
+  SynthesisRunResult _endedBy(Object error, StackTrace stack, {required String preempted, required String failed}) {
+    if (_preempted || error is LlmCancelledException) {
+      _logger?.info('[Synthesis] $preempted');
+      return SynthesisRunResult.preempted;
+    }
+    _logger?.error('[Synthesis] $failed', error: error, stackTrace: stack);
+    return SynthesisRunResult.failed;
   }
 
   /// Tells [_onProgress] where the run is. A listener that throws never breaks the run.
@@ -337,48 +469,7 @@ class SynthesisRunner {
     List<FolderDefinition> folders,
     _RunSteps steps,
   ) async {
-    final dir = await _modelsDir();
-    if (dir == null) throw Exception('Could not resolve models directory path.');
-    await _wakeLock?.hold(wakeLockWindow);
-    // A recording may have preempted the run while it was still preparing; nothing is loaded yet.
-    _checkPreempted();
-    final loading = _loading = _llm.initialize('$dir/${profile.modelFileName}');
-    try {
-      await loading;
-    } finally {
-      _loading = null;
-    }
-    _checkPreempted();
-
-    final engine = SynthesisEngine(
-      generate: (prompt, maxTokens, {grammar}) async {
-        await _wakeLock?.hold(wakeLockWindow);
-        // A rewrite the user stopped between two of its model calls starts no further call.
-        if (_rewriteStopped) throw const _RewriteStopped();
-        // A write turn in progress is finished, also when it takes more than one model call.
-        if (!_writing) _checkPreempted();
-        final LlmGeneration g;
-        try {
-          g = await _llm.generate(prompt, maxOutputTokens: maxTokens, grammar: grammar);
-        } on LlmCancelledException {
-          if (_rewriteStopped) throw const _RewriteStopped();
-          rethrow;
-        }
-        final restored =
-            g.restoredPromptTokens > 0 ? ', ${g.restoredPromptTokens} of them restored from a kept reading' : '';
-        _logger?.info('[Synthesis] Turn: ${g.promptTokens} prompt tokens (${g.reusedPromptTokens} reused$restored) read in '
-            '${_seconds(g.readMs)}s; ${g.outputTokens} output tokens written in ${_seconds(g.writeMs)}s; '
-            'threads ${g.readingThreads} reading / ${g.writingThreads} writing on cores ${g.allowedCores}.');
-        return (text: g.text, hitOutputCap: g.hitOutputCap);
-      },
-      profile: profile,
-      folders: folders,
-      onRejected: (kind, ids, reason) =>
-          _logger?.warning('[Synthesis] Rejected $kind reply for thought ids $ids: $reason'),
-    );
-    // The instruction texts of this run's prompts, declared to the model just loaded: only the
-    // model's reading of these may be kept in a file between runs (user decision 2026-12-07).
-    _llm.setFixedPromptStarts(engine.fixedPromptStarts());
+    final engine = await _loadEngine(profile, folders);
 
     // The style and thoughts each session's note was last written from in this run. The user may
     // delete or edit a thought, or choose another style, while a note is being written; such a
@@ -579,6 +670,58 @@ class SynthesisRunner {
       }
     }
     return notesWritten;
+  }
+
+  /// Loads the language model of [profile] and returns the engine that asks it its turns, with the fixed
+  /// starts of [profile] and [folders] declared to it. A recording that preempted meanwhile is
+  /// honoured as soon as nothing is half-way: before the load and once it has settled.
+  Future<SynthesisEngine> _loadEngine(SynthesisModelProfile profile, List<FolderDefinition> folders) async {
+    final dir = await _modelsDir();
+    if (dir == null) throw Exception('Could not resolve models directory path.');
+    await _wakeLock?.hold(wakeLockWindow);
+    // A recording may have preempted the run while it was still preparing; nothing is loaded yet.
+    _checkPreempted();
+    final loading = _loading = _llm.initialize('$dir/${profile.modelFileName}');
+    try {
+      await loading;
+    } finally {
+      _loading = null;
+    }
+    _checkPreempted();
+
+    final engine = SynthesisEngine(
+      generate: _generateTurn,
+      profile: profile,
+      folders: folders,
+      onRejected: (kind, ids, reason) =>
+          _logger?.warning('[Synthesis] Rejected $kind reply for thought ids $ids: $reason'),
+    );
+    // The instruction texts of this run's prompts, declared to the model just loaded: only the
+    // model's reading of these may be kept in a file between runs (user decision 2026-12-07).
+    _llm.setFixedPromptStarts(engine.fixedPromptStarts());
+    return engine;
+  }
+
+  /// One model call, for the engine's turns and for the reading of the instruction texts.
+  Future<SynthesisReply> _generateTurn(String prompt, int maxTokens, {String? grammar}) async {
+    await _wakeLock?.hold(wakeLockWindow);
+    // A rewrite the user stopped between two of its model calls starts no further call.
+    if (_rewriteStopped) throw const _RewriteStopped();
+    // A write turn in progress is finished, also when it takes more than one model call.
+    if (!_writing) _checkPreempted();
+    final LlmGeneration g;
+    try {
+      g = await _llm.generate(prompt, maxOutputTokens: maxTokens, grammar: grammar);
+    } on LlmCancelledException {
+      if (_rewriteStopped) throw const _RewriteStopped();
+      rethrow;
+    }
+    final restored =
+        g.restoredPromptTokens > 0 ? ', ${g.restoredPromptTokens} of them restored from a kept reading' : '';
+    _logger?.info('[Synthesis] Turn: ${g.promptTokens} prompt tokens (${g.reusedPromptTokens} reused$restored) read in '
+        '${_seconds(g.readMs)}s; ${g.outputTokens} output tokens written in ${_seconds(g.writeMs)}s; '
+        'threads ${g.readingThreads} reading / ${g.writingThreads} writing on cores ${g.allowedCores}.');
+    return (text: g.text, hitOutputCap: g.hitOutputCap);
   }
 
   /// The plan that writes flagged session [s] again from all its thoughts, in its style.
@@ -839,7 +982,7 @@ final synthesisRunEndProvider =
     NotifierProvider<SynthesisRunEndNotifier, ({int count, SynthesisRunResult? result})>(SynthesisRunEndNotifier.new);
 
 final Provider<SynthesisRunner> synthesisRunnerProvider = Provider<SynthesisRunner>((ref) {
-  return SynthesisRunner(
+  final runner = SynthesisRunner(
     notes: ref.watch(notesRepositoryProvider),
     sessions: ref.watch(synthesisRepositoryProvider.notifier),
     readSessions: () => ref.read(synthesisRepositoryProvider),
@@ -863,5 +1006,15 @@ final Provider<SynthesisRunner> synthesisRunnerProvider = Provider<SynthesisRunn
     // Read when a rewrite ends, so the runner does not build the actions up front.
     onRewriteFinished: (id, style, failure) => ref.read(sessionActionsProvider).rewriteFinished(id, style, failure),
     onRunEnded: (result) => ref.read(synthesisRunEndProvider.notifier).ended(result),
+    // Read when a reading of the instruction texts ends, not at build: the trigger holds this runner.
+    onPreparationEnded: () => ref.read(synthesisTriggerControllerProvider).onPreparationEnded(),
   );
+  // The app reads its instruction texts once right after a writing model is downloaded or chosen (Round 8,
+  // answer r8-07 of the user). A direct callback, not ref.listen: the download may finish while no screen
+  // is mounted, and Riverpod pauses the listeners of a provider nobody watches. The result is of no
+  // interest: a preparation that is refused, preempted or failed is not repeated.
+  final models = ref.read(modelLibraryControllerProvider.notifier);
+  models.onWritingModelReady = () => unawaited(runner.prepareReadings());
+  ref.onDispose(() => models.onWritingModelReady = null);
+  return runner;
 });

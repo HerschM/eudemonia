@@ -29,6 +29,9 @@ class PreviewEntries {
 
   static String modelSetupId(int scenario) => 'model_setup_$scenario';
 
+  /// The model setup screen while the app reads its instruction texts into the 4B (held at one moment).
+  static const String modelReadingId = 'model_setup_reading';
+
   /// A screen of the app on its own, in the app's theme.
   static Widget _screenApp(Widget screen) => MaterialApp(
         title: 'Eudae',
@@ -72,6 +75,14 @@ class PreviewEntries {
             world: PreviewWorldSpec.modelSetup(scenario),
             app: (_) => _screenApp(const ModelSetupScreen()),
           ),
+        // The reading of the instruction texts that follows a writing model being set up (Round 8, answer
+        // r8-07): its line on the card, held at one moment.
+        PreviewEntry(
+          id: modelReadingId,
+          label: 'On-device models: reading the instructions (frozen)',
+          world: PreviewWorldSpec.modelSetupReading(),
+          app: (_) => _screenApp(const ModelSetupScreen()),
+        ),
       ];
 
   /// Screens of later stages: not in the app, so apart from the list above.

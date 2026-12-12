@@ -18,6 +18,8 @@ String describeSynthesisStep(SynthesisProgress progress) => switch (progress.ste
         progress.total <= 1 ? 'Writing your note' : 'Writing note ${progress.index} of ${progress.total}',
       SynthesisStep.rewriting =>
         progress.total <= 1 ? 'Rewriting your note' : 'Rewriting note ${progress.index} of ${progress.total}',
+      // One text for every text read (Round 8, answer r8-07): the time so far is the run line's.
+      SynthesisStep.readingInstructions => 'Reading the instructions for the first time',
     };
 
 /// The time since the run started: `0:07 so far`, `1:10 so far`, `12:03 so far`. Minutes are not

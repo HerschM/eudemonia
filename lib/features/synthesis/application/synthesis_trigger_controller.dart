@@ -179,6 +179,18 @@ class SynthesisTriggerController {
     unawaited(_evaluate('model changed', grace: settleDelay));
   }
 
+  /// A reading of the app's instruction texts has ended, however it ended (`SynthesisRunner.prepareReadings`,
+  /// Round 8, answer r8-07). It holds the model like a run but tells no run end: that feeds the messages and
+  /// the rules about runs that failed, which are about Synthesis. So what a run's end would have started waits
+  /// for this: the flagged sessions are checked again, and the waiting thoughts are judged again, one whose
+  /// deadline passed meanwhile starting after [settleDelay]. Nothing that a failed run or a run in a row blocked
+  /// is unblocked, and no start is counted.
+  void onPreparationEnded() {
+    if (_disposed) return;
+    _scheduleRewriteCheck();
+    unawaited(_evaluate('reading of the instructions ended', grace: settleDelay));
+  }
+
   /// A run ended, whoever started it.
   void onRunEnded(SynthesisRunResult result) {
     if (_disposed) return;
