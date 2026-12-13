@@ -201,7 +201,8 @@ void main() {
       expect(shell.native.state.isRecording, isFalse);
       expect(search, findsOneWidget);
       expect(find.byKey(const Key('recording_timer_text')), findsNothing);
-      expect(find.text('Captured a new note [#01]'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('Thought #01 captured'), findsOneWidget);
     });
 
     testWidgets('the state carries over when the tab changes', (tester) async {

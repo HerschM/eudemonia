@@ -6,11 +6,22 @@ import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
 
 import 'synthesis_cluster.dart';
 
-/// `#S-NN` for [number], e.g. `#S-02`.
+/// `#S-NN` for [number], e.g. `#S-02`: the STORED form of a note's label. It is the identifier old
+/// builds, backups and phone-to-phone copies also read, so its format never changes; what the user
+/// reads is [noteLabel] of it.
 String formatSessionLabel(int number) => '#S-${number.toString().padLeft(2, '0')}';
 
-/// Numeric part of a `#S-NN` label, or 0 when it cannot be parsed.
-int sessionLabelNumber(String label) => int.tryParse(label.replaceFirst('#S-', '')) ?? 0;
+/// Numeric part of a `#S-NN` (stored) or `#N-NN` (read) label, or 0 when it cannot be parsed.
+int sessionLabelNumber(String label) => int.tryParse(label.replaceFirst('#S-', '').replaceFirst('#N-', '')) ?? 0;
+
+/// What the user reads for the stored label [stored]: `#S-07` reads `#N-07`. Anything that does not
+/// start with `#S-` is returned unchanged, so it is idempotent on `#N-07`.
+///
+/// TASK-163 (the user, 2026-12-14): a note's label reads `#N-NN` wherever it is shown, copied or
+/// shared. Only the reading changes: the stored `sequenceNumber` stays `#S-NN` (no migration, no
+/// rewrite on load or save), so every screen shows a label through this function or
+/// [SynthesisCluster.label], and logs, sorting and numbering keep the stored form.
+String noteLabel(String stored) => stored.startsWith('#S-') ? '#N-${stored.substring(3)}' : stored;
 
 DateTime calendarDayOf(DateTime time) => DateTime(time.year, time.month, time.day);
 
@@ -53,9 +64,9 @@ List<SynthesisCluster> renumberSessionsByDay(List<SynthesisCluster> sessions) {
   ];
 }
 
-/// How a thought refers to the session that consumed it: `#S-02` when the session is from the
-/// day of [relativeTo] (the thought's capture time), else `#S-02 · 23/11`.
+/// How a thought refers to the session that consumed it, as the user reads it: `#N-02` when the
+/// session is from the day of [relativeTo] (the thought's capture time), else `#N-02 · 23/11`.
 String sessionReferenceLabel(SynthesisCluster session, {required DateTime relativeTo}) =>
     session.sessionDay == calendarDayOf(relativeTo)
-        ? session.sequenceNumber
-        : '${session.sequenceNumber} · ${formatDayMonth(session.sessionDay)}';
+        ? session.label
+        : '${session.label} · ${formatDayMonth(session.sessionDay)}';

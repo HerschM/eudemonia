@@ -30,14 +30,15 @@ void main() {
     });
 
     test('a rewrite that failed names the note, and the style when the user chose one', () {
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
       expect(describeNotice(rewrite(RewriteFailureKind.styleChange)),
-          '#S-01 could not be rewritten as Journal entry. It is unchanged.');
-      expect(describeNotice(rewrite(RewriteFailureKind.again)), '#S-01 could not be written again. It is unchanged.');
+          '#N-01 could not be rewritten as Journal entry. It is unchanged.');
+      expect(describeNotice(rewrite(RewriteFailureKind.again)), '#N-01 could not be written again. It is unchanged.');
     });
 
     test('the too-long case keeps its own sentence with the note in front', () {
       expect(describeNotice(rewrite(RewriteFailureKind.tooLong)),
-          '#S-01: This note is too long for a short summary. It is unchanged.');
+          '#N-01: This note is too long for a short summary. It is unchanged.');
     });
 
     test('a run that failed', () {

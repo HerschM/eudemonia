@@ -97,7 +97,8 @@ void main() {
 
     actions.rewriteFinished('c1', 'journal', noValidReply);
 
-    expect(sayings(), '#S-01 could not be rewritten as Journal entry. It is unchanged.');
+    // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+    expect(sayings(), '#N-01 could not be rewritten as Journal entry. It is unchanged.');
     expect(events().single.rewrite, RewriteFailureKind.styleChange);
     expect(events().single.seen, isFalse);
     expect(container.read(synthesisRepositoryProvider).single.appliedStyleId, defaultNoteStyleId);
@@ -139,7 +140,7 @@ void main() {
 
     actions.rewriteFinished('c1', defaultNoteStyleId, noValidReply);
 
-    expect(sayings(), '#S-01 could not be written again. It is unchanged.');
+    expect(sayings(), '#N-01 could not be written again. It is unchanged.');
     expect(events().single.rewrite, RewriteFailureKind.again);
     expect(container.read(restyleNoticeProvider), isNull, reason: 'no SnackBar before, none now');
   });
@@ -150,7 +151,7 @@ void main() {
 
     actions.rewriteFinished('c1', 'journal', noValidReply);
 
-    expect(sayings(), '#S-01 could not be written again. It is unchanged.');
+    expect(sayings(), '#N-01 could not be written again. It is unchanged.');
     expect(container.read(restyleNoticeProvider)?.message, 'Could not rewrite this note as "Journal entry". It is unchanged.');
   });
 
@@ -160,9 +161,20 @@ void main() {
 
     actions.rewriteFinished('c1', 'concise', tooLongForShortSummary);
 
-    expect(sayings(), '#S-04: This note is too long for a short summary. It is unchanged.');
+    expect(sayings(), '#N-04: This note is too long for a short summary. It is unchanged.');
     expect(events().single.rewrite, RewriteFailureKind.tooLong);
     expect(container.read(restyleNoticeProvider)?.message, 'This note is too long for a short summary. It is unchanged.');
+  });
+
+  test('a new message keeps the stored label #S-01 and is read as #N-01 (TASK-163)', () async {
+    final actions = await start([_note('c1', '#S-01')]);
+    await actions.applyStyle('c1', 'journal');
+
+    actions.rewriteFinished('c1', 'journal', noValidReply);
+
+    expect(events().single.label, '#S-01', reason: 'nothing that is kept holds the reading form');
+    expect(describeNotice(events().single), startsWith('#N-01 '));
+    expect(container.read(synthesisRepositoryProvider).single.sequenceNumber, '#S-01', reason: 'the note keeps its stored label');
   });
 
   test('one message per note: a second failure replaces the first, another note has its own', () async {
@@ -175,7 +187,7 @@ void main() {
     actions.rewriteFinished('c1', 'concise', noValidReply);
 
     expect(events().map((e) => e.id), ['rewrite:c2', 'rewrite:c1']);
-    expect(describeNotice(events().last), '#S-01 could not be rewritten as Short summary. It is unchanged.');
+    expect(describeNotice(events().last), '#N-01 could not be rewritten as Short summary. It is unchanged.');
   });
 
   test('a rewrite of a note that no longer exists leaves no message', () async {

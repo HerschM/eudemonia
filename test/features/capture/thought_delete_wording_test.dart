@@ -49,16 +49,17 @@ void main() {
     });
 
     test('the only thought of a note: the note is deleted too', () {
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
       expect(
         describeThoughtDeleteConsequence(session: _session(thoughts: [1]), noteId: 1, thoughtCreatedAt: created),
-        'Note #S-02 "Garden plans" will be deleted too.',
+        'Note #N-02 "Garden plans" will be deleted too.',
       );
     });
 
     test('a note with other thoughts is rewritten without this one', () {
       expect(
         describeThoughtDeleteConsequence(session: _session(thoughts: [1, 2]), noteId: 1, thoughtCreatedAt: created),
-        'Note #S-02 "Garden plans" will be rewritten without this thought.',
+        'Note #N-02 "Garden plans" will be rewritten without this thought.',
       );
     });
 
@@ -69,7 +70,7 @@ void main() {
           noteId: 1,
           thoughtCreatedAt: created,
         ),
-        'Note #S-02 "Garden plans" will lose the words of this thought.',
+        'Note #N-02 "Garden plans" will lose the words of this thought.',
       );
     });
 
@@ -80,7 +81,7 @@ void main() {
           noteId: 1,
           thoughtCreatedAt: created,
         ),
-        'Note #S-02 "Garden plans" was edited by hand, so its text stays as it is; this thought is only removed from its source thoughts.',
+        'Note #N-02 "Garden plans" was edited by hand, so its text stays as it is; this thought is only removed from its source thoughts.',
       );
     });
 
@@ -91,7 +92,7 @@ void main() {
           noteId: 1,
           thoughtCreatedAt: created,
         ),
-        'Note #S-02 "Garden plans" will be deleted too.',
+        'Note #N-02 "Garden plans" will be deleted too.',
       );
     });
 
@@ -101,7 +102,7 @@ void main() {
         noteId: 1,
         thoughtCreatedAt: created,
       );
-      expect(text, 'Note #S-02 · 26/11 "Garden plans" will be rewritten without this thought.');
+      expect(text, 'Note #N-02 · 26/11 "Garden plans" will be rewritten without this thought.');
     });
 
     test('a note without a title block is named by its first words', () {
@@ -110,7 +111,7 @@ void main() {
         noteId: 1,
         thoughtCreatedAt: created,
       );
-      expect(text, 'Note #S-02 "Buy seeds and soil" will be deleted too.');
+      expect(text, 'Note #N-02 "Buy seeds and soil" will be deleted too.');
     });
   });
 }

@@ -14,7 +14,7 @@ Key noteRowKey(String clusterId) => Key('note_row_$clusterId');
 /// The colour a note's card has: waiting for a rewrite, finished, or finished without actions.
 enum NoteRowTone { processed, synthesized, rewriting }
 
-/// One note of the list: `#S-02` badge, title, time, unread dot and chevron, and under it the
+/// One note of the list: `#N-02` badge, title, time, unread dot and chevron, and under it the
 /// note itself ([body]) while [open]. Pure presentational widget.
 class NoteRow extends StatelessWidget {
   final String clusterId;

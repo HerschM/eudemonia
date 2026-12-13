@@ -219,6 +219,7 @@ class SessionActions {
     if (session != null) {
       _rewriteFailed(AppNotice.rewriteFailed(
         clusterId: clusterId,
+        // The stored form, like everything kept: `describeNotice` shows it as the user reads it.
         label: session.sequenceNumber,
         styleId: styleId,
         styleLabel: noteStyleLabel(styleId),

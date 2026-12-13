@@ -6,6 +6,7 @@ import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/notices/application/notice_log.dart';
 import 'package:eudaemonia/features/notices/application/notice_log_store.dart';
 import 'package:eudaemonia/features/notices/domain/app_notice.dart';
+import 'package:eudaemonia/features/notices/presentation/notice_texts.dart';
 
 import 'notice_test_support.dart';
 
@@ -70,6 +71,29 @@ void main() {
       final reloaded = again.read(noticeLogProvider.notifier);
       await reloaded.ready;
       expect(again.read(noticeLogProvider).events, [rewriteNotice('c1')]);
+    });
+
+    test('a message stored with #S-01 before TASK-163 is kept as stored and read as #N-01', () async {
+      final old = jsonEncode({
+        'events': [
+          {
+            'kind': 'rewriteFailed',
+            'time': DateTime(2026, 12, 12, 10).millisecondsSinceEpoch,
+            'seen': false,
+            'clusterId': 'c1',
+            'label': '#S-01',
+            'styleId': 'journal',
+            'styleLabel': 'Journal entry',
+            'rewrite': 'styleChange',
+          },
+        ],
+      });
+      final reloaded = makeContainer(InMemoryNoticeLogStore(old));
+      await reloaded.read(noticeLogProvider.notifier).ready;
+
+      final message = reloaded.read(noticeLogProvider).events.single;
+      expect(message.label, '#S-01', reason: 'the log is not rewritten on load');
+      expect(describeNotice(message), '#N-01 could not be rewritten as Journal entry. It is unchanged.');
     });
 
     test('one message per note: a newer failure replaces the older one', () async {

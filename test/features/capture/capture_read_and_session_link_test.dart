@@ -188,12 +188,23 @@ void main() {
       final clubbed = Note(correctedText: 'Clubbed thought', state: ThoughtState.synthesized, isRead: true)..id = 41;
       await pumpCapture(tester, [clubbed], clusters: [sessionOf('session-7', '#S-02', [clubbed])]);
 
-      expect(find.text('🧩 Synthesized in #S-02'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('🧩 Synthesized in #N-02'), findsOneWidget);
       await tester.tap(find.byKey(const Key('synthesized_badge')));
       await tester.pump();
 
       expect(container.read(synthesisFocusRequestProvider), 'session-7');
       expect(find.text('That note no longer exists.'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('the badge reads #N-NN while the note is stored as #S-NN (TASK-163)', (tester) async {
+      final clubbed = Note(correctedText: 'Clubbed thought', state: ThoughtState.synthesized, isRead: true)..id = 41;
+      await pumpCapture(tester, [clubbed], clusters: [sessionOf('session-7', '#S-02', [clubbed])]);
+
+      expect(find.text('🧩 Synthesized in #N-02'), findsOneWidget);
+      expect(find.textContaining('#S-'), findsNothing);
+      expect(container.read(synthesisRepositoryProvider).single.sequenceNumber, '#S-02', reason: 'what is stored is unchanged');
       await unmount(tester);
     });
 

@@ -474,7 +474,8 @@ void main() {
       final events = <String>[];
       await _pump(tester, SingleChildScrollView(child: body(_note(expanded: true), events: events)));
 
-      expect(find.text('ORIGIN RAW NOTES (2)'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('THOUGHTS (2)'), findsOneWidget);
       expect(find.text('#01'), findsOneWidget);
       expect(find.text('02:35 PM'), findsOneWidget);
       expect(find.text('First thought'), findsOneWidget);

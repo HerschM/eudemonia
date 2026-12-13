@@ -272,7 +272,7 @@ class SynthesisView extends StatelessWidget {
             onRead: () => onNoteRead(id),
             child: NoteRow(
               clusterId: id,
-              number: note.sequenceNumber,
+              number: note.label,
               title: noteListTitle(note.synthesizedContent),
               timeLabel: formatNoteTime(note.sessionStart),
               unread: note.isUnread,

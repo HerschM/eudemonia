@@ -34,7 +34,7 @@ class ThoughtCard extends StatefulWidget {
   /// The card glows for a moment: it is the thought just brought into view.
   final bool highlighted;
 
-  /// Identifier of the synthesis session that consumed this thought (e.g. `#S-02`).
+  /// The label of the note that consumed this thought, as the user reads it (e.g. `#N-02`).
   final String? synthesizedSessionLabel;
 
   /// Opens the session that consumed this thought; makes the Synthesized badge a button.

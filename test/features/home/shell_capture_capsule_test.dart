@@ -101,7 +101,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
     expect(native.state.isRecording, isFalse);
-    expect(find.text('Captured a new note [#01]'), findsOneWidget);
+    // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+    expect(find.text('Thought #01 captured'), findsOneWidget);
   });
 
   testWidgets('the timer shows the recording length limit native reports', (tester) async {

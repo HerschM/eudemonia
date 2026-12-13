@@ -101,10 +101,21 @@ void main() {
     // Newest first: the note (21/11) before the thought (20/11).
     // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
     expect(labels, ['Notes', 'Thoughts']);
-    expect(find.text('#S-02 · Garden plan'), findsOneWidget);
+    // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+    expect(find.text('#N-02 · Garden plan'), findsOneWidget);
     expect(find.text('#04 · 20/11  02:37 PM'), findsOneWidget);
     expect(find.textContaining('21/11'), findsOneWidget, reason: 'the note row shows its date');
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the result of a note reads #N-NN while the note is stored as #S-NN (TASK-163)', (tester) async {
+    await pumpHome(tester, notes: [cluster('c1', '# Garden plan\n\nPlant tomatoes in May', number: '#S-02')]);
+
+    await type(tester, 'garden');
+
+    expect(find.text('#N-02 · Garden plan'), findsOneWidget);
+    expect(find.textContaining('#S-'), findsNothing);
+    expect(container.read(synthesisRepositoryProvider).single.sequenceNumber, '#S-02', reason: 'what is stored is unchanged');
   });
 
   testWidgets('the matched words are bold in the snippet', (tester) async {

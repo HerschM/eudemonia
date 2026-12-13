@@ -1,5 +1,6 @@
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/synthesis/domain/note_style.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart' show noteLabel;
 
 /// Lightweight representation of an origin raw note within a synthesis cluster.
 class SynthesisOriginNote {
@@ -34,7 +35,9 @@ class SynthesisOriginNote {
 /// Clustered and synthesized thought session according to UX.md Section 6.
 class SynthesisCluster {
   final String clusterId;
-  final String sequenceNumber; // e.g. "#S-01", numbered per day of [sessionDay]
+  /// The stored label, e.g. "#S-01", numbered per day of [sessionDay]. Never shown: what the user
+  /// reads is [label]. The stored form stays `#S-NN` (TASK-163, the user, 2026-12-14).
+  final String sequenceNumber;
   final String folder; // Predefined folder e.g. "Ideas", "Work", "Todos", "Journal", "Uncategorized"
   final String synthesizedContent;
   final DateTime sessionStart;
@@ -62,6 +65,9 @@ class SynthesisCluster {
     this.isUnread = false,
     this.isActionExtracted = true,
   });
+
+  /// The label the user reads: `#N-01` for the stored `#S-01` (see `noteLabel`).
+  String get label => noteLabel(sequenceNumber);
 
   /// The calendar day the session's `#S-NN` number belongs to: the day of [sessionStart].
   /// The number is assigned once; if [sessionStart] later moves to another day the label is kept.

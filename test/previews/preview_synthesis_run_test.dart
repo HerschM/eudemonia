@@ -139,7 +139,8 @@ void main() {
       await settle(tester, const Duration(milliseconds: 700));
       expect(find.byKey(const Key('synthesis_run_step')), findsNothing);
       expect(banner, findsNothing);
-      expect(find.text('#S-07'), findsOneWidget, reason: 'the two waiting thoughts became the next note of today');
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('#N-07'), findsOneWidget, reason: 'the two waiting thoughts became the next note of today');
       expect(tester.takeException(), isNull);
 
       expect((await tester.runAsync(SharedPreferences.getInstance))!.getKeys(), isEmpty);

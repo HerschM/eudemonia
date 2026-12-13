@@ -111,7 +111,8 @@ void main() {
       // Notes by day: a title row each, the unread dot, a note waiting for its rewrite.
       expect(find.textContaining('TODAY —'), findsOneWidget);
       expect(card('n24'), findsOneWidget);
-      expect(find.text('#S-06'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('#N-06'), findsOneWidget);
       expect(find.text('Roadmap review'), findsOneWidget);
       expect(find.byKey(const Key('unread_dot_n24')), findsOneWidget);
       expect(find.byKey(const Key('expand_raw_notes_n24')), findsNothing, reason: 'a closed note shows no thoughts');
@@ -153,7 +154,7 @@ void main() {
       expect(find.byKey(const Key('edit_text_button_n24')), findsNothing);
       await tester.tap(find.byKey(const Key('expand_raw_notes_n24')));
       await settle(tester, const Duration(milliseconds: 400));
-      expect(find.text('ORIGIN RAW NOTES (3)'), findsOneWidget);
+      expect(find.text('THOUGHTS (3)'), findsOneWidget);
       expect(find.text('Move Out'), findsNothing, reason: 'thoughts are only listed in Read mode');
 
       await openNote(tester, 'n23');
@@ -174,7 +175,7 @@ void main() {
       await settle(tester, const Duration(milliseconds: 2800));
       expect(find.byKey(const Key('pending_synthesis_batch_banner')), findsNothing);
       expect(find.text('Rewriting…'), findsNothing, reason: 'the run ended the rewrite of the flagged note');
-      expect(find.text('#S-07'), findsOneWidget, reason: 'the two waiting thoughts became the next note of today');
+      expect(find.text('#N-07'), findsOneWidget, reason: 'the two waiting thoughts became the next note of today');
       expect(tester.takeException(), isNull);
       await leavePreview(tester);
     });
@@ -225,7 +226,7 @@ void main() {
       await reveal(tester, find.byKey(const Key('own_words_write_again_n25')));
       await tester.tap(find.byKey(const Key('own_words_write_again_n25')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('Writing #S-05 again as "Organised"...'), findsOneWidget);
+      expect(find.text('Writing #N-05 again as "Organised"...'), findsOneWidget);
       await hideSnackBar(tester);
       await settle(tester, const Duration(milliseconds: 2800));
 
@@ -274,7 +275,7 @@ void main() {
       // This picked 'Key points', which is hidden now (owner's decision 2026-12-09); it picks 'Journal entry'.
       await tester.tap(find.text('Journal entry'));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('Applying style "Journal entry" to #S-06...'), findsOneWidget);
+      expect(find.text('Applying style "Journal entry" to #N-06...'), findsOneWidget);
       expect(find.text('Rewriting…'), findsWidgets);
       await hideSnackBar(tester);
       await settle(tester, const Duration(milliseconds: 2800));
@@ -340,7 +341,7 @@ void main() {
       expect(find.text('Move Out'), findsNWidgets(3));
       await tester.tap(find.text('Move Out').first);
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.textContaining('Reassign Raw Note'), findsOneWidget);
+      expect(find.textContaining('Move thought'), findsOneWidget);
       await tester.tap(find.byKey(const Key('ejection_make_independent_note_button')));
       await settle(tester, const Duration(milliseconds: 600));
       expect(find.text('Promoted [$firstThought] to independent synthesized note.'), findsOneWidget);
@@ -352,10 +353,10 @@ void main() {
       await settle(tester, const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('merge_button_n24')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('Merge Session #S-06'), findsOneWidget);
+      expect(find.text('Merge note #N-06'), findsOneWidget);
       await tester.tap(find.byKey(const Key('merge_target_n23')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('Merged [#S-06] into #S-05'), findsOneWidget);
+      expect(find.text('Merged [#N-06] into #N-05'), findsOneWidget);
       expect(card('n24'), findsNothing, reason: 'consolidated into #S-05 and removed');
       await leavePreview(tester);
     });
@@ -466,7 +467,7 @@ void main() {
       await tester.scrollUntilVisible(spoken, 200, scrollable: find.descendant(of: find.byType(CaptureScreen), matching: find.byType(Scrollable)).first);
       await settle(tester, const Duration(milliseconds: 300));
       expect(spoken, findsOneWidget);
-      final label = find.textContaining('#S-06');
+      final label = find.textContaining('#N-06');
       expect(label, findsWidgets, reason: 'the card names the note it was written into');
 
       // The name leads to the note: Synthesis opens on it, open, with the three thoughts it was written from.
@@ -490,7 +491,7 @@ void main() {
       await tester.tap(find.byKey(const Key('floating_capture_button_active')));
       await settle(tester, const Duration(milliseconds: 600));
       expect(find.byKey(const Key('floating_capture_button')), findsOneWidget);
-      expect(find.text('Captured a new note [#17]'), findsOneWidget);
+      expect(find.text('Thought #17 captured'), findsOneWidget);
       expect(find.text('#17'), findsOneWidget);
       expect(find.textContaining('Transcribing'), findsNWidgets(2));
 

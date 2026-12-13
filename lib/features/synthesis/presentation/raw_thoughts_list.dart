@@ -28,7 +28,7 @@ class RawThoughtsList extends StatelessWidget {
         const Divider(color: AppColors.borderSubtle, height: 1),
         const SizedBox(height: 10),
         Text(
-          'ORIGIN RAW NOTES (${thoughts.length})',
+          'THOUGHTS (${thoughts.length})',
           style: const TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.bold,

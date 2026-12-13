@@ -74,7 +74,8 @@ void main() {
       expect(find.byKey(const Key('synthesize_now_banner_button')), findsNothing);
       expect(find.textContaining('ready for Synthesis'), findsNothing);
       expect(find.textContaining('could not be written'), findsNothing);
-      expect(find.text('No synthesis sessions yet'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('No notes yet'), findsOneWidget);
       expect(find.text('Synthesize Thoughts Now'), findsNothing, reason: 'nothing waits');
       expect(tester.takeException(), isNull);
     });

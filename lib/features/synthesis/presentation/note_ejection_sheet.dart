@@ -69,7 +69,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
   /// `#S-02`, or `#S-02 · 23/11` when [target] is from another day than the session the note leaves.
   String _targetLabel(SynthesisCluster target) {
     final from = widget.currentCluster?.sessionStart;
-    return from == null ? target.sequenceNumber : sessionReferenceLabel(target, relativeTo: from);
+    return from == null ? target.label : sessionReferenceLabel(target, relativeTo: from);
   }
 
   @override
@@ -98,7 +98,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Reassign Raw Note [${widget.rawNote.formattedSequence}]',
+                'Move thought ${widget.rawNote.formattedSequence}',
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -133,7 +133,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
-                        'Select Target Clubbed Note',
+                        'Choose a note',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -153,7 +153,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                     ),
                     child: const Center(
                       child: Text(
-                        'No other clubbed sessions available to merge into.',
+                        'No other note to move it to.',
                         style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                       ),
                     ),
@@ -270,7 +270,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Move to another clubbed note',
+                                  'Move to another note',
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -279,7 +279,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  'Select an existing synthesis session to append this note.',
+                                  'Add this thought to a note you already have.',
                                   style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                                 ),
                               ],
@@ -318,7 +318,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Make it an independent note',
+                                  'Make it its own note',
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -327,7 +327,7 @@ class _NoteEjectionModalState extends State<NoteEjectionModal> {
                                 ),
                                 SizedBox(height: 2),
                                 Text(
-                                  'Detach this note into its own standalone synthesized session.',
+                                  'This thought becomes a new note.',
                                   style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                                 ),
                               ],

@@ -156,7 +156,8 @@ void main() {
     expect(find.text('Choose a writing model first'), findsOneWidget);
     expect(stored().isReprocessing, isFalse);
     expect(runner.runs, 0);
-    expect(find.textContaining('Writing #S-01 again'), findsNothing);
+    // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+    expect(find.textContaining('Writing #N-01 again'), findsNothing);
     await tester.pump(const Duration(seconds: 5));
     await unmount(tester);
   });

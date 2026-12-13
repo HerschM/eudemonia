@@ -249,7 +249,8 @@ void main() {
       expect(stored('a').isReprocessing, isTrue);
       expect(stored('a').synthesizedContent, _ownNote, reason: 'the note is as it was until the model has written');
       expect(runner.runs, 1);
-      expect(find.text('Writing #S-09 again as "Journal entry"...'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('Writing #N-09 again as "Journal entry"...'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });
@@ -262,7 +263,7 @@ void main() {
       expect(stored('a').appliedStyleId, defaultNoteStyleId);
       expect(stored('a').isReprocessing, isTrue);
       expect(runner.runs, 1);
-      expect(find.text('Writing #S-09 again as "Organised"...'), findsOneWidget);
+      expect(find.text('Writing #N-09 again as "Organised"...'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });

@@ -165,7 +165,8 @@ void main() {
             findsOneWidget);
 
         // 4. Header elements: Sequence number, unread dot, style, merge
-        expect(find.text('#S-01'), findsOneWidget);
+        // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+        expect(find.text('#N-01'), findsOneWidget);
         expect(find.byKey(const Key('unread_dot_cluster_1')), findsOneWidget);
         expect(find.byKey(const Key('style_button_cluster_1')), findsOneWidget);
         expect(find.byKey(const Key('merge_button_cluster_1')), findsOneWidget);
@@ -182,7 +183,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verified origin notes are shown
-        expect(find.text('ORIGIN RAW NOTES (2)'), findsOneWidget);
+        expect(find.text('THOUGHTS (2)'), findsOneWidget);
         expect(find.text('#01'), findsOneWidget);
         expect(find.text('#02'), findsOneWidget);
 
@@ -353,10 +354,10 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.text('No synthesis sessions yet'), findsOneWidget);
+        expect(find.text('No notes yet'), findsOneWidget);
         expect(
           find.text(
-              'Thoughts captured in close proximity or sharing similar context will be automatically clustered here.'),
+              'Eudae writes your thoughts into notes and lists them here.'),
           findsOneWidget,
         );
       },

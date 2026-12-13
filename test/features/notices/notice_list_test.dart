@@ -43,13 +43,22 @@ void main() {
     await pump(tester, [failedThoughts, rewrite, run, unread]);
 
     expect(find.text('2 thoughts could not be written into notes.'), findsOneWidget);
-    expect(find.text('#S-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
+    // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+    expect(find.text('#N-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
     expect(find.text('Synthesis stopped before it finished. What was waiting is still waiting.'), findsOneWidget);
     expect(find.text('3 notes you have not read yet.'), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('notice_row_failedThoughts')), matching: find.text('View')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('notice_row_rewrite:c1')), matching: find.text('Try again')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('notice_row_run')), matching: find.text('Try again')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('notice_row_unreadNotes')), matching: find.text('View')), findsOneWidget);
+  });
+
+  testWidgets('a message stored before the label changed (#S-01) is shown with #N-01 (TASK-163)', (tester) async {
+    await pump(tester, [rewriteNotice('c1', label: '#S-01'), rewriteNotice('c2', label: '#S-02 · 23/11', kind: RewriteFailureKind.again)]);
+
+    expect(find.text('#N-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
+    expect(find.text('#N-02 · 23/11 could not be written again. It is unchanged.'), findsOneWidget);
+    expect(find.textContaining('#S-'), findsNothing);
   });
 
   testWidgets('a failure has a red dot and a dismiss button; information has the unread dot and none', (tester) async {
@@ -122,7 +131,7 @@ void main() {
     final dismissed = <String>[];
     await pump(tester, [tooLong], onDismiss: (n) => dismissed.add(n.id));
 
-    expect(find.text('#S-09: This note is too long for a short summary. It is unchanged.'), findsOneWidget);
+    expect(find.text('#N-09: This note is too long for a short summary. It is unchanged.'), findsOneWidget);
     expect(find.byKey(const Key('notice_action_rewrite:c9')), findsNothing);
     expect(find.text('Try again'), findsNothing);
     await tester.tap(find.byKey(const Key('notice_dismiss_rewrite:c9')));

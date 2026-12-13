@@ -281,7 +281,8 @@ void main() {
       await tester.tap(deleteIn('Only thought.'));
       await tester.pumpAndSettle();
       expect(find.text('Delete thought #02?'), findsOneWidget);
-      expect(find.text('Note #S-03 "Garden plans" will be deleted too.'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('Note #N-03 "Garden plans" will be deleted too.'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('confirm_delete_cancel')));
       await tester.pumpAndSettle();
@@ -302,7 +303,7 @@ void main() {
 
       await tester.tap(deleteIn('Thought A.'));
       await tester.pumpAndSettle();
-      expect(find.text('Note #S-03 "Garden plans" will be rewritten without this thought.'), findsOneWidget);
+      expect(find.text('Note #N-03 "Garden plans" will be rewritten without this thought.'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('confirm_delete_button')));
       await tester.pumpAndSettle();
@@ -320,7 +321,7 @@ void main() {
       await tester.tap(deleteIn('Thought A.'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Note #S-03 "Garden plans" was edited by hand, so its text stays as it is; '
+        find.text('Note #N-03 "Garden plans" was edited by hand, so its text stays as it is; '
             'this thought is only removed from its source thoughts.'),
         findsOneWidget,
       );

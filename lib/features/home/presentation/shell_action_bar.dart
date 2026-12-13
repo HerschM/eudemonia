@@ -28,7 +28,7 @@ double shellActionBarClearanceOf(BuildContext context) =>
 /// thought), an obround search bubble taking the remaining width, and a round microphone bubble
 /// wired to the one [captureControllerProvider]. While recording, the search bubble shows the
 /// recording timer instead. It sits in the shell Scaffold's floating-action-button slot, so a
-/// SnackBar (the `Captured a new note [#NN]` message included) is laid out above it, never over it.
+/// SnackBar (the `Thought #NN captured` message included) is laid out above it, never over it.
 class ShellActionBar extends ConsumerWidget {
   const ShellActionBar({super.key});
 
@@ -42,7 +42,7 @@ class ShellActionBar extends ConsumerWidget {
         backgroundColor: AppColors.surfaceElevated,
         duration: const Duration(seconds: 2),
         content: Text(
-          'Captured a new note [#${sequence.toString().padLeft(2, '0')}]',
+          'Thought #${sequence.toString().padLeft(2, '0')} captured',
           style: const TextStyle(color: AppColors.textPrimary),
         ),
       ),

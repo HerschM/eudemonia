@@ -129,7 +129,8 @@ void main() {
       expect(s.source, SearchSource.synthesis);
       expect(s.clusterId, 'n1');
       expect(s.noteId, isNull);
-      expect(s.title, '#S-02 · Garden plan');
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(s.title, '#N-02 · Garden plan');
       expect(s.date, DateTime(2026, 11, 21, 9, 5));
       final c = results.last;
       expect(c.source, SearchSource.capture);

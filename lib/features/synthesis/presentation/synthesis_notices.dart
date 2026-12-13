@@ -144,14 +144,14 @@ class EmptySynthesisState extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const Text(
-              'No synthesis sessions yet',
+              'No notes yet',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 6),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32.0),
               child: Text(
-                'Thoughts captured in close proximity or sharing similar context will be automatically clustered here.',
+                'Eudae writes your thoughts into notes and lists them here.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary.withValues(alpha: 0.8)),
               ),

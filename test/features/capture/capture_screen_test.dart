@@ -297,7 +297,8 @@ void main() {
 
       expect(find.text('Clubbed thought.'), findsOneWidget);
       expect(find.text('Loose thought.'), findsNothing);
-      expect(find.textContaining('Synthesized in #S-04'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.textContaining('Synthesized in #N-04'), findsOneWidget);
     });
 
     testWidgets('a thought consumed by a session of another day names that day', (tester) async {
@@ -322,7 +323,7 @@ void main() {
 
       final dd = dayBefore.day.toString().padLeft(2, '0');
       final mm = dayBefore.month.toString().padLeft(2, '0');
-      expect(find.textContaining('Synthesized in #S-03 · $dd/$mm'), findsOneWidget);
+      expect(find.textContaining('Synthesized in #N-03 · $dd/$mm'), findsOneWidget);
     });
 
     testWidgets('filters that match nothing explain themselves', (tester) async {
@@ -360,7 +361,7 @@ void main() {
 
       expect(channel.state.isRecording, isFalse);
       expect(find.byKey(const Key('floating_capture_button')), findsOneWidget);
-      expect(find.text('Captured a new note [#01]'), findsOneWidget);
+      expect(find.text('Thought #01 captured'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

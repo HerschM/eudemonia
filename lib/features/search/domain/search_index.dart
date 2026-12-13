@@ -81,7 +81,7 @@ List<SearchResult> searchThoughtsAndNotes(
     results.add(SearchResult(
       source: SearchSource.synthesis,
       clusterId: note.clusterId,
-      title: '${note.sequenceNumber} · $title',
+      title: '${note.label} · $title',
       date: note.sessionStart,
       snippet: snippet.text,
       matches: snippet.matches,

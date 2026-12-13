@@ -114,7 +114,7 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Merge Session ${sourceCluster.sequenceNumber}',
+                    'Merge note ${sourceCluster.label}',
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
@@ -135,7 +135,7 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
             const SizedBox(height: 6),
             Text(
               // Round 6, decision 10: a merge appends and is finished at once.
-              'Move every thought of ${sourceCluster.sequenceNumber} into another note. Its text is added underneath that note\'s text; nothing is rewritten.',
+              'Move every thought of ${sourceCluster.label} into another note. Its text is added underneath that note\'s text; nothing is rewritten.',
               style: TextStyle(
                 fontSize: 12,
                 height: 1.4,
@@ -161,7 +161,7 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
                 ),
                 child: const Center(
                   child: Text(
-                    'No other synthesis sessions available to merge into.',
+                    'No other note to merge into.',
                     style: TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
@@ -246,7 +246,7 @@ class _NoteMergeModalState extends State<NoteMergeModal> {
                                           ),
                                         ),
                                         Text(
-                                          '• ${target.originNotes.length} notes',
+                                          '• ${target.originNotes.length} ${target.originNotes.length == 1 ? 'thought' : 'thoughts'}',
                                           style: TextStyle(
                                             fontSize: 11,
                                             color: AppColors.textSecondary

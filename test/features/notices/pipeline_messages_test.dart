@@ -142,7 +142,8 @@ void main() {
       await openSheet(tester);
 
       expect(find.text('Messages'), findsOneWidget);
-      expect(find.text('#S-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('#N-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
       expect(find.text('1 thought could not be written into a note.'), findsOneWidget);
       expect(tester.getTopLeft(find.text('Messages')).dy, lessThan(tester.getTopLeft(find.text('Stage 1: Capture')).dy));
       expect(tester.getBottomLeft(find.byKey(const Key('notice_row_failedThoughts'))).dy,
@@ -245,7 +246,7 @@ void main() {
 
       shell.container.read(noticeLogProvider.notifier).add(failedRewrite());
       await tester.pumpAndSettle();
-      expect(find.text('#S-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
+      expect(find.text('#N-01 could not be rewritten as Journal entry. It is unchanged.'), findsOneWidget);
 
       await closeSheet(tester);
       expect(dot, findsNothing);
@@ -359,7 +360,7 @@ void main() {
       expect(note.appliedStyleId, 'journal');
       expect(note.isReprocessing, isTrue);
       expect(runner.runs, 1);
-      expect(find.text('#S-01 could not be rewritten as Journal entry. It is unchanged.'), findsNothing);
+      expect(find.text('#N-01 could not be rewritten as Journal entry. It is unchanged.'), findsNothing);
       await unmount(tester);
     });
 

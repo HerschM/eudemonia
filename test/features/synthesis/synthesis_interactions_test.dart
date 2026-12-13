@@ -234,7 +234,8 @@ void main() {
       expect(older, lessThan(top(card('old'))));
 
       // Three sessions are called #S-01; every one is its own row.
-      expect(find.text('#S-01'), findsNWidgets(3));
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('#N-01'), findsNWidgets(3));
       expect(find.byKey(const Key('note_row_y1')), findsOneWidget);
       expect(find.byKey(const Key('note_row_t1')), findsOneWidget);
       await unmount(tester);
@@ -252,9 +253,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('merge_target_y1')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('merge_target_y1')), matching: find.text('#S-01 · ${_dayMonth(_at(1))}')),
+      expect(find.descendant(of: find.byKey(const Key('merge_target_y1')), matching: find.text('#N-01 · ${_dayMonth(_at(1))}')),
           findsOneWidget);
-      expect(find.descendant(of: find.byKey(const Key('merge_target_t2')), matching: find.text('#S-02')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const Key('merge_target_t2')), matching: find.text('#N-02')), findsOneWidget);
       await unmount(tester);
     });
 
@@ -276,7 +277,7 @@ void main() {
       await tester.tap(find.byKey(const Key('ejection_move_to_another_clubbed_note_button')));
       await tester.pumpAndSettle();
 
-      expect(find.descendant(of: find.byKey(const Key('target_cluster_y1')), matching: find.text('#S-01 · ${_dayMonth(_at(1))}')),
+      expect(find.descendant(of: find.byKey(const Key('target_cluster_y1')), matching: find.text('#N-01 · ${_dayMonth(_at(1))}')),
           findsOneWidget);
       await unmount(tester);
     });

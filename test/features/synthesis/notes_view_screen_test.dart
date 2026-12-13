@@ -175,7 +175,8 @@ void main() {
       expect(find.textContaining('YESTERDAY —'), findsOneWidget);
       expect(find.text('Flat visit'), findsOneWidget);
       expect(find.text('02:35 PM'), findsOneWidget);
-      expect(find.text('#S-02'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('#N-02'), findsOneWidget);
       expect(find.byKey(const Key('unread_dot_t2')), findsOneWidget);
       expect(find.byKey(const Key('unread_dot_t1')), findsNothing);
       double top(String id) => tester.getTopLeft(find.byKey(Key('note_row_$id'))).dy;
@@ -376,7 +377,7 @@ void main() {
       expect(stored('a').appliedStyleId, 'journal');
       expect(stored('a').isReprocessing, isTrue);
       expect(runner.runs, 1);
-      expect(find.text('Applying style "Journal entry" to #S-01...'), findsOneWidget);
+      expect(find.text('Applying style "Journal entry" to #N-01...'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.text('Journal entry')), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
@@ -455,14 +456,14 @@ void main() {
       await pumpScreen(tester, [_note('a', '#S-01', _at(0, 9)), _note('b', '#S-02', _at(0, 11))], prefs: openEditPrefs);
 
       await tapAndSettle(tester, find.byKey(const Key('merge_button_a')));
-      expect(find.text('Merge Session #S-01'), findsOneWidget);
+      expect(find.text('Merge note #N-01'), findsOneWidget);
       await tester.tap(find.byKey(const Key('merge_target_b')));
       await tester.pumpAndSettle();
 
       final remaining = container.read(synthesisRepositoryProvider);
       expect(remaining.map((c) => c.clusterId), ['b']);
       expect(remaining.single.originNotes, hasLength(4));
-      expect(find.text('Merged [#S-01] into #S-02'), findsOneWidget);
+      expect(find.text('Merged [#N-01] into #N-02'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });
@@ -482,7 +483,7 @@ void main() {
       await pumpScreen(tester, [_note('a', '#S-01', _at(0, 9)), _note('b', '#S-02', _at(0, 11))], prefs: openEditPrefs);
 
       await tapAndSettle(tester, find.byKey(const Key('delete_cluster_a')));
-      expect(find.text('Delete note #S-01 "Flat visit"?'), findsOneWidget);
+      expect(find.text('Delete note #N-01 "Flat visit"?'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('confirm_delete_consequence'))).data,
         // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
@@ -515,7 +516,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(stored('a').originNotes.map((o) => o.id), [secondId]);
       expect(stored('b').originNotes.map((o) => o.id), contains(firstId));
-      expect(find.text('Moved [#01] to #S-02'), findsOneWidget);
+      expect(find.text('Moved [#01] to #N-02'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
 
       // One thought left: it cannot be moved out.
@@ -1272,7 +1273,7 @@ void main() {
       expect(runner.runs, 0);
       expect(find.text('Rewriting…'), findsNothing);
       expect(find.text('Small note'), findsOneWidget, reason: 'drawn as a heading of the merged note');
-      expect(find.text('Merged [#S-01] into #S-02'), findsOneWidget);
+      expect(find.text('Merged [#N-01] into #N-02'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });
@@ -1288,7 +1289,7 @@ void main() {
       expect(stored('a').appliedStyleId, 'journal');
       expect(stored('a').isReprocessing, isTrue);
       expect(runner.runs, 1);
-      expect(find.text('Writing #S-01 again as "Journal entry"...'), findsOneWidget);
+      expect(find.text('Writing #N-01 again as "Journal entry"...'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await unmount(tester);
     });

@@ -1,7 +1,12 @@
 import 'package:eudaemonia/features/notices/domain/app_notice.dart';
+import 'package:eudaemonia/features/synthesis/domain/session_numbering.dart';
 
 /// The title of the section of the status sheet that lists the messages.
 const String noticesSectionTitle = 'Messages';
+
+/// The note of a failed rewrite as the user reads it (TASK-163, the user, 2026-12-14): a message keeps
+/// the stored label `#S-01`, which reads `#N-01` like the rows.
+String _noteOf(AppNotice notice) => noteLabel('${notice.label}');
 
 /// What the message says.
 String describeNotice(AppNotice notice) => switch (notice.kind) {
@@ -13,9 +18,9 @@ String describeNotice(AppNotice notice) => switch (notice.kind) {
           : '${notice.count} recordings could not be transcribed.',
       NoticeKind.rewriteFailed => switch (notice.rewrite) {
           RewriteFailureKind.styleChange =>
-            '${notice.label} could not be rewritten as ${notice.styleLabel}. It is unchanged.',
-          RewriteFailureKind.tooLong => '${notice.label}: This note is too long for a short summary. It is unchanged.',
-          _ => '${notice.label} could not be written again. It is unchanged.',
+            '${_noteOf(notice)} could not be rewritten as ${notice.styleLabel}. It is unchanged.',
+          RewriteFailureKind.tooLong => '${_noteOf(notice)}: This note is too long for a short summary. It is unchanged.',
+          _ => '${_noteOf(notice)} could not be written again. It is unchanged.',
         },
       NoticeKind.runFailed => 'Synthesis stopped before it finished. What was waiting is still waiting.',
       NoticeKind.unreadNotes => notice.count == 1

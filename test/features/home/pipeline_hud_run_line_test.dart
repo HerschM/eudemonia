@@ -145,7 +145,8 @@ void main() {
       await pump(tester, rewriting: 1);
       expect(find.text('1 note waiting to be rewritten'), findsOneWidget);
       await pump(tester);
-      expect(find.text('All sessions consolidated'), findsOneWidget);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('All thoughts are in notes'), findsOneWidget);
     });
 
     testWidgets('a run line is never shown for a run that is not working', (tester) async {
@@ -217,7 +218,7 @@ void main() {
 
     testWidgets('Stage 2 follows the run: nothing yet, the step with its time, then back', (tester) async {
       await openSheet(tester, history: [_record(110), _record(120), _record(130)]);
-      expect(find.text('All sessions consolidated'), findsOneWidget);
+      expect(find.text('All thoughts are in notes'), findsOneWidget);
 
       // Asked for, not yet holding the model: no progress, so the line of before.
       container.read(synthesisRunningProvider.notifier).setRunning(true);
@@ -249,7 +250,7 @@ void main() {
       container.read(synthesisRunningProvider.notifier).setRunning(false);
       await tester.pump();
       expect(inSheet(find.byKey(const Key('synthesis_run_step'))), findsNothing);
-      expect(find.text('All sessions consolidated'), findsOneWidget);
+      expect(find.text('All thoughts are in notes'), findsOneWidget);
     });
 
     testWidgets('a rewrite with no new thoughts names the note being rewritten', (tester) async {

@@ -279,7 +279,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     _dropMovedNote();
     final confirmed = await confirmDelete(
       context,
-      question: deleteNoteQuestion(note.sequenceNumber, noteListTitle(note.synthesizedContent)),
+      question: deleteNoteQuestion(note.label, noteListTitle(note.synthesizedContent)),
       consequence: deleteNoteConsequence(note.originNotes.length),
     );
     if (!confirmed || !mounted) return;
@@ -301,19 +301,19 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     if (!mounted) return;
     StyleRewriterModal.show(
       context,
-      sequenceLabel: note.sequenceNumber,
+      sequenceLabel: note.label,
       selectedPresetId: note.appliedStyleId,
       onWriteAgain: note.isHandEdited || note.needsNoModel
           ? null
           : () {
               if (!_canWriteIn(note.appliedStyleId)) return;
               unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, note.appliedStyleId));
-              _showMessage('Writing ${note.sequenceNumber} again as "${noteStyleLabel(note.appliedStyleId)}"...');
+              _showMessage('Writing ${note.label} again as "${noteStyleLabel(note.appliedStyleId)}"...');
             },
       onSelectPreset: (preset) {
         if (!_canWriteIn(preset.id)) return;
         unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, preset.id));
-        _showMessage('Applying style "${preset.name}" to ${note.sequenceNumber}...');
+        _showMessage('Applying style "${preset.name}" to ${note.label}...');
       },
     );
   }
@@ -328,8 +328,8 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     if (!_canWriteIn(styleId)) return;
     unawaited(ref.read(sessionActionsProvider).applyStyle(note.clusterId, styleId));
     _showMessage(styleId == originalWordsStyleId
-        ? 'Applying style "$originalWordsLabel" to ${note.sequenceNumber}...'
-        : 'Writing ${note.sequenceNumber} again as "${noteStyleLabel(styleId)}"...');
+        ? 'Applying style "$originalWordsLabel" to ${note.label}...'
+        : 'Writing ${note.label} again as "${noteStyleLabel(styleId)}"...');
   }
 
   /// Turns the note's text into the in-place editor. A note being rewritten may be edited too (Save
@@ -380,7 +380,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       onMergeToTargetCluster: (target) {
         ref.read(synthesisRepositoryProvider.notifier).mergeClusters(note.clusterId, target.clusterId);
         _showMessage(
-            'Merged [${note.sequenceNumber}] into ${sessionReferenceLabel(target, relativeTo: note.sessionStart)}');
+            'Merged [${note.label}] into ${sessionReferenceLabel(target, relativeTo: note.sessionStart)}');
       },
     );
   }

@@ -57,8 +57,9 @@ class AppNotice {
   final int count;
   final Set<int> thoughtIds;
 
-  /// The note of a failed rewrite, its `#S-01` label as the rows show it, the style the rewrite was
-  /// for and that style's label (kept, so a message outlives a change of the style list).
+  /// The note of a failed rewrite, its stored label (`#S-01`, which `describeNotice` shows as the rows
+  /// do, `#N-01`), the style the rewrite was for and that style's label (kept, so a message outlives a
+  /// change of the style list).
   final String? clusterId;
   final String? label;
   final String? styleId;

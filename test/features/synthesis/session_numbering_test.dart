@@ -217,11 +217,12 @@ void main() {
     final session = stored('a', '#S-02', DateTime(2026, 11, 23, 23, 50));
 
     test('the plain label when the session is from the day the thought was captured', () {
-      expect(sessionReferenceLabel(session, relativeTo: DateTime(2026, 11, 23, 23, 55)), '#S-02');
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(sessionReferenceLabel(session, relativeTo: DateTime(2026, 11, 23, 23, 55)), '#N-02');
     });
 
     test('the label with the session day when the thought is from another day', () {
-      expect(sessionReferenceLabel(session, relativeTo: DateTime(2026, 11, 24, 0, 10)), '#S-02 · 23/11');
+      expect(sessionReferenceLabel(session, relativeTo: DateTime(2026, 11, 24, 0, 10)), '#N-02 · 23/11');
     });
 
     test('day and month use the thought timestamp convention', () {

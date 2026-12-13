@@ -80,7 +80,7 @@ class NoteActionRow extends StatelessWidget {
           prefix: 'Style',
           label: styleLabel,
           trailing: Icons.arrow_drop_down,
-          tooltip: 'AI Style Re-Writer',
+          tooltip: 'Change style',
           onTap: onStyle,
         ),
         _ActionChip(
@@ -94,14 +94,14 @@ class NoteActionRow extends StatelessWidget {
             key: Key('merge_button_$clusterId'),
             icon: Icons.merge_type,
             label: 'Merge',
-            tooltip: 'Merge Session',
+            tooltip: 'Merge with another note',
             onTap: onMerge,
           ),
         _ActionChip(
           key: Key('delete_cluster_$clusterId'),
           icon: Icons.delete_outline,
           label: 'Delete',
-          tooltip: 'Delete Cluster',
+          tooltip: 'Delete note',
           onTap: onDelete,
         ),
         if (onCopy != null)

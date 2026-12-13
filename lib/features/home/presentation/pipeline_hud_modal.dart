@@ -34,7 +34,7 @@ String describeSynthesisStage({required int readyThoughts, required int rewritin
   if (readyThoughts > 0) return describeThoughtsReadyForSynthesis(readyThoughts);
   if (synthesizing) return rewriting > 0 ? 'Rewriting ${_notes(rewriting)}' : 'Writing your notes';
   if (rewriting > 0) return '${_notes(rewriting)} waiting to be rewritten';
-  return 'All sessions consolidated';
+  return 'All thoughts are in notes';
 }
 
 class PipelineHudModal extends StatelessWidget {

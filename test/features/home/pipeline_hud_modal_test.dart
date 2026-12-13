@@ -123,18 +123,19 @@ void main() {
     testWidgets('a rewrite with no new thoughts shows as a rewrite in progress, as the chip does', (tester) async {
       await openSheet(tester, sessions: [_session('a', flagged: true), _session('b')]);
       expect(find.text('1 note waiting to be rewritten'), findsOneWidget);
-      expect(find.text('All sessions consolidated'), findsNothing);
+      // TASK-163 (the user, 2026-12-14): a note's label reads #N-NN and the older words are gone.
+      expect(find.text('All thoughts are in notes'), findsNothing);
 
       container.read(synthesisRunningProvider.notifier).setRunning(true);
       await tester.pump();
       expect(find.text('Rewriting 1 note'), findsOneWidget);
-      expect(find.text('All sessions consolidated'), findsNothing);
+      expect(find.text('All thoughts are in notes'), findsNothing);
       expect(container.read(pipelineStatusProvider).isActive, isTrue);
 
       container.read(synthesisRunningProvider.notifier).setRunning(false);
       container.read(synthesisRepositoryProvider.notifier).clearReprocessing('a');
       await tester.pump();
-      expect(find.text('All sessions consolidated'), findsOneWidget);
+      expect(find.text('All thoughts are in notes'), findsOneWidget);
     });
 
     testWidgets('a run with nothing counted yet still shows that it is working', (tester) async {
@@ -142,7 +143,7 @@ void main() {
       container.read(synthesisRunningProvider.notifier).setRunning(true);
       await tester.pump();
       expect(find.text('Writing your notes'), findsOneWidget);
-      expect(find.text('All sessions consolidated'), findsNothing);
+      expect(find.text('All thoughts are in notes'), findsNothing);
     });
 
     testWidgets('the counts change while the sheet is open', (tester) async {
