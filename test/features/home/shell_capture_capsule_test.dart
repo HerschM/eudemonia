@@ -68,7 +68,8 @@ void main() {
   Rect rectOf(WidgetTester tester, Finder finder) => tester.getRect(finder);
 
   Future<void> openSynthesis(WidgetTester tester) async {
-    await tester.tap(find.text('Synthesis'));
+    // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+    await tester.tap(find.text('Notes'));
     await tester.pumpAndSettle();
     expect(find.byType(SynthesisScreen), findsOneWidget);
   }
@@ -119,7 +120,7 @@ void main() {
     await tester.tap(find.byKey(const Key('floating_capture_button')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
-    await tester.tap(find.text('Synthesis'));
+    await tester.tap(find.text('Notes'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));
 

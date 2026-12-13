@@ -153,9 +153,10 @@ void main() {
       expect(scrolled, greaterThan(before));
       expect(tabs(tester).index, 0, reason: 'a vertical drag does not change the stage');
 
-      await tester.tap(find.text('Synthesis'));
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      await tester.tap(find.text('Notes'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Capture'));
+      await tester.tap(find.text('Thoughts'));
       await tester.pumpAndSettle();
       expect(tester.state<ScrollableState>(list).position.pixels, scrolled);
       await unmount(tester);
@@ -169,7 +170,7 @@ void main() {
       expect(bar.overlayColor!.resolve({WidgetState.pressed}), Colors.transparent);
       expect(bar.overlayColor!.resolve({WidgetState.hovered}), Colors.transparent);
 
-      await tester.tap(find.text('Synthesis'));
+      await tester.tap(find.text('Notes'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(tabs(tester).animation!.value, inExclusiveRange(0.0, 1.0), reason: 'the pill is sliding');
@@ -187,7 +188,7 @@ void main() {
         Note(correctedText: 'Seen clubbed', state: ThoughtState.synthesized, isRead: true),
       ]);
 
-      expect(find.text('Capture (2)'), findsOneWidget);
+      expect(find.text('Thoughts (2)'), findsOneWidget);
       await unmount(tester);
     });
   });
@@ -219,7 +220,7 @@ void main() {
       expect(find.text('Synthesizing…'), findsNothing, reason: 'no words in the pill');
 
       // On the Synthesis screen the banner shows it too.
-      await tester.tap(find.text('Synthesis'));
+      await tester.tap(find.text('Notes'));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byKey(const Key('synthesize_now_banner_button')), findsOneWidget);

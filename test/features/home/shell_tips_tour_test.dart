@@ -70,7 +70,8 @@ void main() {
     await settle(tester);
     expect(shell.container.read(tipsTourProvider), Hint.firstNote);
 
-    await tester.tap(find.descendant(of: find.byType(TabBar), matching: find.textContaining('Capture')));
+    // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+    await tester.tap(find.descendant(of: find.byType(TabBar), matching: find.textContaining('Thoughts')));
     await settle(tester);
 
     expect(tabs(tester).index, 0);

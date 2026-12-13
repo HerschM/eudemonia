@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
 import 'package:eudaemonia/features/theme/app_theme.dart';
 import 'package:eudaemonia/main.dart' show EudaemoniaApp;
@@ -50,7 +51,7 @@ class PreviewEntries {
         // pipeline sheet, each reached the way a user reaches it.
         PreviewEntry(
           id: appId,
-          label: 'The app (Capture, Synthesis, Settings)',
+          label: 'The app ($thoughtsScreenName, $notesScreenName, Settings)',
           world: PreviewWorldSpec.populated(),
           app: (_) => const EudaemoniaApp(),
         ),

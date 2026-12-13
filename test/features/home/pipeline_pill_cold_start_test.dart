@@ -50,7 +50,8 @@ void main() {
       // Round 6, decision 6: the chip is symbols only; the count is its badge and its tooltip.
       expect(find.byTooltip('3 in pipeline'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('top_ai_pipeline_circle')), matching: find.text('3')), findsOneWidget);
-      expect(find.text('Capture (3)'), findsOneWidget);
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      expect(find.text('Thoughts (3)'), findsOneWidget);
     });
 
     testWidgets('Pipeline pill reads In Sync and the badge is suppressed when nothing is queued',
@@ -59,7 +60,7 @@ void main() {
 
       // Round 6, decision 6: the chip is symbols only; `In sync` is its tooltip.
       expect(find.byTooltip('In sync'), findsOneWidget);
-      expect(find.text('Capture'), findsOneWidget);
+      expect(find.text('Thoughts'), findsOneWidget);
     });
 
     testWidgets('Capture screen carries no machine-status banner; that lives in the pipeline pill',

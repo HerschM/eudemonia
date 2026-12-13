@@ -587,7 +587,8 @@ void main() {
           ),
         ),
       );
-      expect(find.byTooltip('Open in Capture'), findsNWidgets(2));
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      expect(find.byTooltip('Open in Thoughts'), findsNWidgets(2));
 
       await tester.tap(find.text('Two'));
       expect(opened, [8]);
@@ -602,7 +603,7 @@ void main() {
     testWidgets('without onOpenThought a thought is not tappable and shows no arrow', (tester) async {
       await _pump(tester, SingleChildScrollView(child: RawThoughtsList(thoughts: [_thought(7, 'One'), _thought(8, 'Two')])));
       expect(find.byKey(const Key('raw_thought_open_7')), findsNothing);
-      expect(find.byTooltip('Open in Capture'), findsNothing);
+      expect(find.byTooltip('Open in Thoughts'), findsNothing);
     });
 
     testWidgets('without onMoveOut the list is read only', (tester) async {

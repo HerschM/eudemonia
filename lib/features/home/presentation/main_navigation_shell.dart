@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/home/application/pipeline_status.dart';
@@ -170,8 +171,8 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
           children: [
             ShellTopBar(
               controller: _tabController,
-              captureLabel: _formatTabTitle('Capture', totalCaptureUnread),
-              synthesisLabel: _formatTabTitle('Synthesis', totalSynthesisUnread),
+              captureLabel: _formatTabTitle(thoughtsScreenName, totalCaptureUnread),
+              synthesisLabel: _formatTabTitle(notesScreenName, totalSynthesisUnread),
               onOpenSettings: _openSettings,
             ),
             Expanded(

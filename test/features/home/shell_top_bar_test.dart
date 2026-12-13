@@ -41,8 +41,9 @@ void main() {
 
       expect(find.text('Eudae'), findsNothing);
       expect(find.byType(AppBar), findsNothing);
-      expect(find.text('Capture (12)'), findsOneWidget);
-      expect(find.text('Synthesis (12)'), findsOneWidget);
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      expect(find.text('Thoughts (12)'), findsOneWidget);
+      expect(find.text('Notes (12)'), findsOneWidget);
       expect(find.byTooltip(entry.key), findsOneWidget);
       // No words in the chip.
       expect(find.descendant(of: chipFinder, matching: find.textContaining(RegExp('[A-Za-z]'))), findsNothing);
@@ -81,7 +82,7 @@ void main() {
       }
 
       // The tab labels sit inside their tab and, set in the phone's font, keep their full size.
-      for (final label in ['Capture (12)', 'Synthesis (12)']) {
+      for (final label in ['Thoughts (12)', 'Notes (12)']) {
         final text = find.text(label);
         final drawn = tester.getRect(text);
         final tab = tester.getRect(find.widgetWithText(Tab, label));
@@ -163,10 +164,10 @@ void main() {
 
   testWidgets('the tabs keep switching stages', (tester) async {
     await shell.pump(tester, clusters: [shellTestCluster(1)]);
-    await tester.tap(find.text('Synthesis'));
+    await tester.tap(find.text('Notes'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('synthesis_mode_toggle')), findsOneWidget);
-    await tester.tap(find.text('Capture'));
+    await tester.tap(find.text('Thoughts'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('synthesis_mode_toggle')), findsNothing);
   });

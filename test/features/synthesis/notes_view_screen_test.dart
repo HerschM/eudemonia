@@ -485,7 +485,8 @@ void main() {
       expect(find.text('Delete note #S-01 "Flat visit"?'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('confirm_delete_consequence'))).data,
-        'Its 2 thoughts stay in Capture and become ready for Synthesis again.',
+        // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+        'Its 2 thoughts stay in Thoughts and become ready for Synthesis again.',
       );
       expect(find.byKey(const Key('confirm_delete_button')), findsOneWidget, reason: 'one dialog only');
       expect(container.read(synthesisRepositoryProvider), hasLength(2), reason: 'nothing deleted yet');
@@ -1210,7 +1211,7 @@ void main() {
       final firstId = a.originNotes.first.id;
       final secondId = a.originNotes.last.id;
       expect(container.read(captureFocusRequestProvider), isNull);
-      expect(find.byTooltip('Open in Capture'), findsNWidgets(2));
+      expect(find.byTooltip('Open in Thoughts'), findsNWidgets(2));
 
       await tapAndSettle(tester, find.byKey(Key('raw_thought_open_$secondId')));
       expect(container.read(captureFocusRequestProvider), secondId);

@@ -159,7 +159,8 @@ void main() {
       expect(hintHeading(hint), isNotEmpty, reason: hint.id);
     }
     expect({for (final h in Hint.values) hintHeading(h)}.length, Hint.values.length);
-    expect(hintHeading(Hint.firstThought), 'Capture');
+    // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+    expect(hintHeading(Hint.firstThought), 'Thoughts');
     expect(hintHeading(Hint.automaticSynthesis), 'Synthesis');
   });
 

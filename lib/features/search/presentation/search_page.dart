@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
 import 'package:eudaemonia/features/search/domain/search_index.dart';
@@ -166,7 +167,7 @@ class _ResultRow extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppColors.pillRadius),
                     ),
                     child: Text(
-                      isCapture ? 'Capture' : 'Synthesis',
+                      isCapture ? thoughtsScreenName : notesScreenName,
                       key: const Key('search_source_label'),
                       style: TextStyle(color: accent, fontSize: 11, fontWeight: FontWeight.w600),
                     ),

@@ -1,4 +1,5 @@
 import 'package:eudaemonia/core/formatting/thought_timestamp.dart';
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/synthesis/presentation/note_markdown.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
 
@@ -44,8 +45,8 @@ String deleteNoteQuestion(String number, String title) => 'Delete note $number "
 /// What deleting a note does to its thoughts (`SynthesisRepository.deleteCluster`): they are not
 /// deleted, they go back to waiting for Synthesis.
 String deleteNoteConsequence(int thoughtCount) => thoughtCount == 1
-    ? 'Its 1 thought stays in Capture and becomes ready for Synthesis again.'
-    : 'Its $thoughtCount thoughts stay in Capture and become ready for Synthesis again.';
+    ? 'Its 1 thought stays in $thoughtsScreenName and becomes ready for Synthesis again.'
+    : 'Its $thoughtCount thoughts stay in $thoughtsScreenName and become ready for Synthesis again.';
 
 /// Shown in the text editor when an empty text is refused.
 const String emptyNoteRefusal = 'A note cannot be empty.';

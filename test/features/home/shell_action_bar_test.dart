@@ -141,7 +141,8 @@ void main() {
 
     testWidgets('the row is on Synthesis too', (tester) async {
       await shell.pump(tester, clusters: [shellTestCluster(1)]);
-      await tester.tap(find.text('Synthesis'));
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      await tester.tap(find.text('Notes'));
       await tester.pumpAndSettle();
 
       expect(pen, findsOneWidget);
@@ -206,7 +207,7 @@ void main() {
     testWidgets('the state carries over when the tab changes', (tester) async {
       await shell.pump(tester, clusters: [shellTestCluster(1)]);
       await startRecording(tester);
-      await tester.tap(find.text('Synthesis'));
+      await tester.tap(find.text('Notes'));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump(const Duration(milliseconds: 500));
 
@@ -263,7 +264,7 @@ void main() {
 
     testWidgets('the last note on Synthesis scrolls clear of the row', (tester) async {
       await shell.pump(tester, clusters: [for (var i = 1; i <= 14; i++) shellTestCluster(i)]);
-      await tester.tap(find.text('Synthesis'));
+      await tester.tap(find.text('Notes'));
       await tester.pumpAndSettle();
 
       await tester.fling(find.byType(ListView).last, const Offset(0, -6000), 4000);

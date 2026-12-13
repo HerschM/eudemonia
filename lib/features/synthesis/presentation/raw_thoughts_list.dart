@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
@@ -7,7 +8,7 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 /// mode) every thought of a note with more than one also has a Move Out button; a note of a
 /// single thought has none, so no session is left without thoughts. With [onOpenThought] every
 /// thought is tappable as a whole (`raw_thought_open_<id>`, with a small arrow, tooltip
-/// `Open in Capture`) and reports its id, so the user can go back to it in Capture; Move Out
+/// `Open in Thoughts`) and reports its id, so the user can go back to it in Capture; Move Out
 /// stays its own button. Pure presentational widget.
 class RawThoughtsList extends StatelessWidget {
   final List<SynthesisOriginNote> thoughts;
@@ -142,7 +143,7 @@ class _ThoughtTile extends StatelessWidget {
         if (onOpen != null) ...[
           const SizedBox(width: 6),
           const Tooltip(
-            message: 'Open in Capture',
+            message: 'Open in $thoughtsScreenName',
             child: Padding(
               padding: EdgeInsets.only(top: 2),
               child: Icon(Icons.arrow_forward_ios_rounded, size: 12, color: AppColors.textTertiary),

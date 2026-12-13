@@ -28,8 +28,9 @@ void main() {
 
   /// The screen is shown again: the user goes to Capture and comes back.
   Future<void> revisit(WidgetTester tester) async {
-    await openTab(tester, 'Capture');
-    await openTab(tester, 'Synthesis');
+    // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+    await openTab(tester, 'Thoughts');
+    await openTab(tester, 'Notes');
   }
 
   Future<void> dismiss(WidgetTester tester, Hint hint) async {
@@ -49,7 +50,7 @@ void main() {
     testWidgets('is the app of a user who has seen every hint: Capture and Synthesis show none', (tester) async {
       await pumpPreview(tester);
       expectOnly(null);
-      await openTab(tester, 'Capture');
+      await openTab(tester, 'Thoughts');
       expectOnly(null);
       await leavePreview(tester);
     });
@@ -76,8 +77,8 @@ void main() {
       await dismiss(tester, Hint.firstThought);
       expectOnly(null);
 
-      await openTab(tester, 'Synthesis');
-      await openTab(tester, 'Capture');
+      await openTab(tester, 'Notes');
+      await openTab(tester, 'Thoughts');
       expectOnly(Hint.appWasClosed);
       expect(
         find.text(
@@ -97,7 +98,7 @@ void main() {
       await dismiss(tester, Hint.firstThought);
       expectOnly(null);
 
-      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Notes');
       expectOnly(Hint.automaticSynthesis);
       expect(
         find.text('Eudae turns thoughts into notes on its own: after 3 thoughts, or 15 minutes after the last one. Change this in Settings.'),
@@ -113,7 +114,7 @@ void main() {
     testWidgets('a note is written, and the hints follow, one each visit of the screen', (tester) async {
       await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
       await dismiss(tester, Hint.firstThought);
-      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Notes');
       await dismiss(tester, Hint.automaticSynthesis);
 
       await tester.tap(find.byKey(const Key('synthesize_now_banner_button')));
@@ -155,7 +156,7 @@ void main() {
     testWidgets('a second note brings the hint about merging, above the notes', (tester) async {
       await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
       await dismiss(tester, Hint.firstThought);
-      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Notes');
       await dismiss(tester, Hint.automaticSynthesis);
       await tester.tap(find.byKey(const Key('synthesize_now_banner_button')));
       await settle(tester, const Duration(milliseconds: 4000));
@@ -189,7 +190,7 @@ void main() {
     testWidgets('Edit with a note open brings the options, a move brings the folder description', (tester) async {
       await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
       await dismiss(tester, Hint.firstThought);
-      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Notes');
       await dismiss(tester, Hint.automaticSynthesis);
       await tester.tap(find.byKey(const Key('synthesize_now_banner_button')));
       await settle(tester, const Duration(milliseconds: 4000));
@@ -291,7 +292,7 @@ void main() {
       await settle(tester, const Duration(milliseconds: 600));
       expect(tour(Hint.firstNote), findsNothing);
       expectOnly(Hint.automaticSynthesis);
-      await openTab(tester, 'Capture');
+      await openTab(tester, 'Thoughts');
       expectOnly(Hint.firstThought);
       expect(find.text('Next'), findsNothing, reason: 'ordinary hints have no Next');
       expect(tester.takeException(), isNull);
@@ -304,7 +305,7 @@ void main() {
       await showMe(tester, Hint.firstThought);
       expect(tour(Hint.firstThought), findsOneWidget);
 
-      await openTab(tester, 'Synthesis');
+      await openTab(tester, 'Notes');
       expect(tour(Hint.firstThought), findsNothing);
       for (final tip in Hint.values) {
         expect(tour(tip), findsNothing, reason: tip.id);

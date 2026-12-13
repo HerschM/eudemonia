@@ -60,7 +60,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
 
         // FR9.10: unread follows "not yet seen" only; a synthesized thought is no exception.
-        expect(find.text('Capture (2)'), findsOneWidget);
+        // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+        expect(find.text('Thoughts (2)'), findsOneWidget);
       },
     );
 
@@ -138,9 +139,9 @@ void main() {
 
         // 4. Tab Zero-Suppression Rules
         // Capture has 2 unread notes + 1 queue item = 3
-        expect(find.text('Capture (3)'), findsOneWidget);
+        expect(find.text('Thoughts (3)'), findsOneWidget);
         // Synthesis has 1 unread cluster = 1
-        expect(find.text('Synthesis (1)'), findsOneWidget);
+        expect(find.text('Notes (1)'), findsOneWidget);
 
         // 5. Exactly two stages, each half the bar, and no overflow at 360dp
         expect(find.byType(Tab), findsNWidgets(2));
@@ -148,8 +149,8 @@ void main() {
         expect(find.text('Action'), findsNothing);
         // Each stage owns half of the bar: label centres sit at 1/4 and 3/4 of its width
         final bar = tester.getRect(find.byType(TabBar));
-        final captureX = tester.getCenter(find.widgetWithText(Tab, 'Capture (3)')).dx;
-        final synthesisX = tester.getCenter(find.widgetWithText(Tab, 'Synthesis (1)')).dx;
+        final captureX = tester.getCenter(find.widgetWithText(Tab, 'Thoughts (3)')).dx;
+        final synthesisX = tester.getCenter(find.widgetWithText(Tab, 'Notes (1)')).dx;
         expect(captureX, closeTo(bar.left + bar.width * 0.25, 2));
         expect(synthesisX, closeTo(bar.left + bar.width * 0.75, 2));
         expect(tester.takeException(), isNull);
@@ -175,15 +176,15 @@ void main() {
         await tester.pumpAndSettle();
 
         // Initially on Capture; zero-suppressed labels carry no count
-        expect(find.text('Capture'), findsOneWidget);
-        expect(find.text('Synthesis'), findsOneWidget);
+        expect(find.text('Thoughts'), findsOneWidget);
+        expect(find.text('Notes'), findsOneWidget);
         expect(find.byKey(const Key('synthesis_mode_toggle')), findsNothing);
 
-        await tester.tap(find.text('Synthesis'));
+        await tester.tap(find.text('Notes'));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('synthesis_mode_toggle')), findsOneWidget);
 
-        await tester.tap(find.text('Capture'));
+        await tester.tap(find.text('Thoughts'));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('synthesis_mode_toggle')), findsNothing);
       },

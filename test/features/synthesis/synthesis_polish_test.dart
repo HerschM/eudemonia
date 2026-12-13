@@ -192,8 +192,9 @@ void main() {
   group('delete wording', () {
     test('names the note and says its thoughts stay and wait for Synthesis', () {
       expect(deleteNoteQuestion('#S-04', 'Flat visit'), 'Delete note #S-04 "Flat visit"?');
-      expect(deleteNoteConsequence(3), 'Its 3 thoughts stay in Capture and become ready for Synthesis again.');
-      expect(deleteNoteConsequence(1), 'Its 1 thought stays in Capture and becomes ready for Synthesis again.');
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      expect(deleteNoteConsequence(3), 'Its 3 thoughts stay in Thoughts and become ready for Synthesis again.');
+      expect(deleteNoteConsequence(1), 'Its 1 thought stays in Thoughts and becomes ready for Synthesis again.');
     });
   });
 

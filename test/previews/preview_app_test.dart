@@ -70,8 +70,9 @@ void main() {
       // The app opens on Synthesis when notes exist; a thought not yet seen counts on Capture.
       final waiting = data.thoughts.where((t) => !t.isRead).length + data.queue.where((q) => !q.isSilent && q.status.name == 'transcribing').length;
       final unreadNotes = data.notes.where((n) => n.isUnread).length;
-      expect(find.text('Capture ($waiting)'), findsOneWidget);
-      expect(find.text('Synthesis ($unreadNotes)'), findsOneWidget);
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      expect(find.text('Thoughts ($waiting)'), findsOneWidget);
+      expect(find.text('Notes ($unreadNotes)'), findsOneWidget);
       expect(find.byType(SynthesisScreen), findsOneWidget);
 
       // The owner's decision: no scenario selector over the Synthesis screen.
@@ -363,7 +364,7 @@ void main() {
   group('the Capture tab', () {
     testWidgets('lists the thoughts by day in every state, with the production view bar and no filter dropdowns', (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       expect(find.byType(CaptureScreen), findsOneWidget);
@@ -388,7 +389,7 @@ void main() {
 
     testWidgets('the view panel filters the thoughts: Failed leaves the failed recording, Unread the unread ones', (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       Future<void> pick(String key) async {
@@ -422,7 +423,7 @@ void main() {
     testWidgets('a thought Synthesis could not write is under Failed with its line and Try again, and Try again writes it', (tester) async {
       final unwritten = data.thoughts.firstWhere(isSynthesisFailed);
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       // Yesterday evening, below today's thoughts: in the failed look, with the line under its text.
@@ -457,7 +458,7 @@ void main() {
 
     testWidgets('a synthesized thought names its note and opens it in Synthesis', (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       final thoughtOfN24 = data.notes.firstWhere((n) => n.clusterId == 'n24').originNotes.last;
@@ -479,7 +480,7 @@ void main() {
     testWidgets('a recording becomes a thought: the mic bubble records, the thought is transcribed a moment later',
         (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       await tester.tap(find.byKey(const Key('floating_capture_button')));
@@ -502,7 +503,7 @@ void main() {
 
     testWidgets('Retry on the failed recording transcribes it', (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       await tester.tap(find.text('Retry'));
@@ -517,7 +518,7 @@ void main() {
 
     testWidgets('the pen bubble opens the written-note sheet and a saved note is a thought of Capture', (tester) async {
       await pumpPreview(tester);
-      await tester.tap(find.textContaining('Capture ('));
+      await tester.tap(find.textContaining('Thoughts ('));
       await settle(tester, const Duration(milliseconds: 600));
 
       await tester.tap(find.byKey(const Key('write_note_button')));

@@ -407,7 +407,8 @@ void main() {
       expect(_thoughtField, findsOneWidget);
       final active = shell.container.read(activeInPlaceEditProvider);
 
-      await tester.tap(find.text('Synthesis'));
+      // TASK-160 (the user, 2026-12-13, point 3): the screens are named Thoughts and Notes.
+      await tester.tap(find.text('Notes'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('note_text_tap_cluster_1')));
       await tester.pumpAndSettle();

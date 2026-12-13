@@ -1,3 +1,4 @@
+import 'package:eudaemonia/core/screen_names.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart' show describeNoteOrigin;
 
@@ -104,7 +105,7 @@ HintText hintText(
 
 /// The short heading of [hint] on the Tips screen in Settings.
 String hintHeading(Hint hint) => switch (hint) {
-      Hint.firstThought => 'Capture',
+      Hint.firstThought => thoughtsScreenName,
       Hint.appWasClosed => 'When the app was closed',
       Hint.automaticSynthesis => 'Synthesis',
       Hint.firstNote => 'Your first note',
