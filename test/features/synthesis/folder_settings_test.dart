@@ -68,6 +68,36 @@ class FakeJournalFlag implements JournalDefaultFlagStore {
 }
 
 void main() {
+  // The tour of the tips offers its field for the line about work only while a line would be kept
+  // (user decision 2026-12-13).
+  group('workTakesALine', () {
+    FolderDefinition work({String? description, String? parent}) {
+      final starter = defaultFolders.firstWhere((f) => f.name == workFolderName);
+      return FolderDefinition(
+        name: workFolderName,
+        description: description ?? starter.description,
+        defaultStyleId: starter.defaultStyleId,
+        parent: parent,
+      );
+    }
+
+    test('the folders the app starts with take a line', () {
+      expect(workTakesALine(defaultFolders), isTrue);
+    });
+
+    test('not once Work has a description of the user\'s own, also one made from a line', () {
+      final others = defaultFolders.where((f) => f.name != workFolderName);
+      expect(workTakesALine([work(description: 'My bakery.'), ...others]), isFalse);
+      expect(workTakesALine([work(description: workDescriptionWith('I run a bakery')), ...others]), isFalse);
+    });
+
+    test('not without a Work folder at the top level', () {
+      final others = defaultFolders.where((f) => f.name != workFolderName).toList();
+      expect(workTakesALine(others), isFalse);
+      expect(workTakesALine([work(parent: others.first.name), ...others]), isFalse);
+    });
+  });
+
   late MemoryFolderStore store;
   late SynthesisSessionStore sessionStore;
 

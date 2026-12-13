@@ -8,7 +8,9 @@ import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dar
 import 'package:eudaemonia/features/hints/presentation/hint_bubble.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
 import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 import 'package:eudaemonia/features/theme/app_theme.dart';
 import '../../previews/preview_test_harness.dart' show loadPhoneFonts;
 import 'hint_test_support.dart';
@@ -29,6 +31,8 @@ void main() {
     double textScale = 1.0,
     SynthesisSettings? settings,
     bool startTour = true,
+    List<FolderDefinition>? storedFolders,
+    FolderSettingsNotifier Function()? folders,
   }) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -38,8 +42,11 @@ void main() {
     container = ProviderContainer(overrides: [
       dismissedHintsStoreProvider.overrideWithValue(store),
       synthesisSettingsStoreProvider.overrideWithValue(MemorySynthesisSettingsStore(settings)),
+      folderStoreProvider.overrideWithValue(MemoryHintFolderStore(storedFolders)),
+      if (folders != null) foldersProvider.overrideWith(folders),
     ]);
     addTearDown(container.dispose);
+    await container.read(foldersProvider.notifier).loaded;
     if (startTour) container.read(tipsTourProvider.notifier).start(tip);
     await tester.pumpWidget(UncontrolledProviderScope(
       container: container,
@@ -123,7 +130,9 @@ void main() {
     expect(find.text('Tip 10 of 10'), findsOneWidget);
   });
 
-  testWidgets('the last tip has Done only, no Next and no End tour', (tester) async {
+  // `Done only` until 2026-12-13; since the user's "yes add the field and save option there" the last tip,
+  // the one about work, may also carry `Save` (tested below).
+  testWidgets('the last tip has Done, no Next and no End tour', (tester) async {
     await pump(tester, Hint.values.last);
     expect(find.byKey(TourHintBubble.doneKey), findsOneWidget);
     expect(find.text('Done'), findsOneWidget);
@@ -161,17 +170,108 @@ void main() {
     expect(container.read(dismissedHintsProvider).dismissed, isEmpty);
   });
 
-  testWidgets('shows only the words: no field for the line about work, no Edit description, no Got it', (tester) async {
+  // Until 2026-12-13 the tip about work showed only its words too. The user, asked whether it should carry
+  // its field: "yes add the field and save option there."
+  testWidgets('the tip about work has its field and Save, no Not now and no Got it; the tip about a folder shows only its words',
+      (tester) async {
     await pump(tester, Hint.workLine);
-    expect(find.byType(TextField), findsNothing);
-    expect(find.text(workLineSaveLabel), findsNothing);
+    expect(find.byKey(TourHintBubble.workLineFieldKey), findsOneWidget);
+    expect(find.text(workLineFieldHint), findsOneWidget);
+    expect(find.byKey(TourHintBubble.workLineSaveKey), findsOneWidget);
+    expect(find.text(workLineSaveLabel), findsOneWidget);
     expect(find.text(workLineNotNowLabel), findsNothing);
     expect(find.text(gotItLabel), findsNothing);
+    expect(find.text('Tip 10 of 10'), findsOneWidget);
+    expect(find.byKey(TourHintBubble.doneKey), findsOneWidget);
+    final save = tester.getRect(find.byKey(TourHintBubble.workLineSaveKey));
+    expect(save.height, greaterThanOrEqualTo(40));
+    expect(save.right, lessThanOrEqualTo(tester.getRect(find.byKey(TourHintBubble.doneKey)).left),
+        reason: 'Save, then Done');
 
     await pump(tester, Hint.folderDescription);
     expect(find.text(editDescriptionLabel), findsNothing);
     expect(find.text(gotItLabel), findsNothing);
     expect(find.text('Next'), findsOneWidget);
+  });
+
+  group('the line about work on the tour', () {
+    late SpyFolders spy;
+
+    Future<void> pumpWork(WidgetTester tester) async {
+      spy = SpyFolders();
+      await pump(tester, Hint.workLine, folders: () => spy);
+    }
+
+    testWidgets('Save keeps the cleaned line, dismisses the one-time hint that asks the same and ends the tour',
+        (tester) async {
+      await pumpWork(tester);
+      await tester.enterText(find.byKey(TourHintBubble.workLineFieldKey), '  I run   a bakery. \n');
+      await tester.tap(find.byKey(TourHintBubble.workLineSaveKey));
+      await tester.pump();
+
+      expect(spy.described, ['I run a bakery']);
+      expect(container.read(dismissedHintsProvider).dismissed, {Hint.workLine});
+      expect(container.read(tipsTourProvider), isNull);
+    });
+
+    testWidgets('Save with nothing typed keeps nothing, dismisses nothing and ends the tour', (tester) async {
+      await pumpWork(tester);
+      await tester.enterText(find.byKey(TourHintBubble.workLineFieldKey), '   ');
+      await tester.tap(find.byKey(TourHintBubble.workLineSaveKey));
+      await tester.pump();
+
+      expect(spy.described, isEmpty);
+      expect(container.read(dismissedHintsProvider).dismissed, isEmpty);
+      expect(container.read(tipsTourProvider), isNull);
+    });
+
+    testWidgets('Done ends the tour and keeps nothing of what was typed', (tester) async {
+      await pumpWork(tester);
+      await tester.enterText(find.byKey(TourHintBubble.workLineFieldKey), 'I run a bakery');
+      await tester.tap(find.byKey(TourHintBubble.doneKey));
+      await tester.pump();
+
+      expect(spy.described, isEmpty);
+      expect(container.read(dismissedHintsProvider).dismissed, isEmpty);
+      expect(container.read(tipsTourProvider), isNull);
+    });
+
+    testWidgets('a tap in the field, and typing, leave the tour where it is', (tester) async {
+      await pumpWork(tester);
+      await tester.tap(find.byKey(TourHintBubble.workLineFieldKey));
+      await tester.enterText(find.byKey(TourHintBubble.workLineFieldKey), 'I run a bakery');
+      await tester.pump();
+
+      expect(container.read(tipsTourProvider), Hint.workLine);
+      expect(spy.described, isEmpty);
+    });
+
+    testWidgets('really stored: the line becomes part of the description of Work', (tester) async {
+      await pump(tester, Hint.workLine);
+      await tester.enterText(find.byKey(TourHintBubble.workLineFieldKey), 'I run a bakery');
+      await tester.tap(find.byKey(TourHintBubble.workLineSaveKey));
+      await tester.pumpAndSettle();
+
+      final work = container.read(foldersProvider).firstWhere((f) => f.name == workFolderName);
+      expect(work.description, workDescriptionWith('I run a bakery'));
+    });
+
+    testWidgets('once Work has a description of the user\'s own there is no field and no Save: the words and Done',
+        (tester) async {
+      await pump(
+        tester,
+        Hint.workLine,
+        storedFolders: [
+          for (final f in defaultFolders)
+            if (f.name == workFolderName) f.copyWith(description: 'My bakery, its orders and its staff.') else f,
+        ],
+      );
+
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(workLineSaveLabel), findsNothing);
+      expect(find.text(hintText(Hint.workLine).plain), findsOneWidget);
+      expect(find.byKey(TourHintBubble.doneKey), findsOneWidget);
+    });
   });
 
   testWidgets('has the key of the tip, apart from the key of the ordinary hint, and is one HintBubble', (tester) async {

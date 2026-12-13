@@ -877,9 +877,12 @@ void main() {
         expect(tester.getBottomLeft(tourBubble(tip)).dy, lessThanOrEqualTo(tester.getTopLeft(card('b')).dy));
         expect(tester.getTopLeft(tourBubble(tip)).dy,
             greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('synthesis_mode_toggle'))).dy));
-        // Only its words: no field, no Save, no Not now.
-        expect(find.byType(TextField), findsNothing);
-        expect(find.text(workLineSaveLabel), findsNothing);
+        // Only its words, except the tip about work: it has its field and Save since the user's decision of
+        // 2026-12-13 ("yes add the field and save option there"); until then it showed its words alone too.
+        // Never Not now, which belongs to the one-time hint.
+        expect(find.byType(TextField), tip == Hint.workLine ? findsOneWidget : findsNothing);
+        expect(find.text(workLineSaveLabel), tip == Hint.workLine ? findsOneWidget : findsNothing);
+        expect(find.text(workLineNotNowLabel), findsNothing);
         expect(tester.takeException(), isNull);
         await unmount(tester);
       });

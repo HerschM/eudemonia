@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_bubble.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
+import 'package:eudaemonia/features/synthesis/application/folder_settings.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
+import 'package:eudaemonia/features/synthesis/domain/folder_definition.dart';
 
 /// The bubble of [tip] as a screen shows it while the tour of the tips is on (TASK-157, user decision
 /// 2026-12-13): only the tip's words (as the Tips screen reads them, with what they need of the screen:
@@ -15,6 +18,12 @@ import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dar
 /// the last tip. A tap on its body does nothing; it dismisses nothing and stores nothing (that is
 /// `ConnectedHintBubble`'s, which this does not fold in). When it appears below the fold it scrolls itself
 /// into view.
+///
+/// One tip can be acted on here (user decision 2026-12-13: "yes add the field and save option there"): the
+/// one that asks what the user does has its field and `Save` while a line would still be kept
+/// ([workTakesALine]). `Save` keeps the line as the person's description of Work (`describeWork`), dismisses
+/// the one-time hint that asks the same question, since it is answered, and moves the tour on; with nothing
+/// typed it only moves on. Once Work has a description of the user's own the tip shows its words alone.
 class TourHintBubble extends ConsumerStatefulWidget {
   final Hint tip;
 
@@ -32,6 +41,8 @@ class TourHintBubble extends ConsumerStatefulWidget {
   static const Key nextKey = Key('tour_next');
   static const Key endKey = Key('tour_end');
   static const Key doneKey = Key('tour_done');
+  static const Key workLineFieldKey = Key('tour_work_line_field');
+  static const Key workLineSaveKey = Key('tour_work_line_save');
 
   @override
   ConsumerState<TourHintBubble> createState() => _TourHintBubbleState();
@@ -65,12 +76,24 @@ class _TourHintBubbleState extends ConsumerState<TourHintBubble> {
     });
   }
 
+  /// Keeps the line typed about work, if there is one, and moves the tour on.
+  void _saveWorkLine(String typed) {
+    final line = cleanWorkLine(typed);
+    if (line.isNotEmpty) {
+      unawaited(ref.read(foldersProvider.notifier).describeWork(line));
+      // The question is answered: the one-time hint that asks it need not come.
+      ref.read(dismissedHintsProvider.notifier).dismiss(Hint.workLine);
+    }
+    ref.read(tipsTourProvider.notifier).next();
+  }
+
   @override
   Widget build(BuildContext context) {
     final tip = widget.tip;
     final settings = tip == Hint.automaticSynthesis ? ref.watch(synthesisSettingsProvider) : null;
     final tour = ref.read(tipsTourProvider.notifier);
     final isLast = tipAfter(tip) == null;
+    final takesWorkLine = tip == Hint.workLine && workTakesALine(ref.watch(foldersProvider));
     return HintBubble(
       key: TourHintBubble.keyOf(tip),
       text: hintText(
@@ -81,12 +104,23 @@ class _TourHintBubbleState extends ConsumerState<TourHintBubble> {
         inactivityMinutes: settings?.inactivityMinutes ?? 15,
       ),
       caption: tourCaption(tipNumber(tip), tipCount),
-      buttons: isLast
-          ? [HintButton(key: TourHintBubble.doneKey, label: tourDoneLabel, onPressed: (_) => tour.end())]
-          : [
-              HintButton(key: TourHintBubble.endKey, label: tourEndLabel, onPressed: (_) => tour.end()),
-              HintButton(key: TourHintBubble.nextKey, label: tourNextLabel, onPressed: (_) => tour.next()),
-            ],
+      field: takesWorkLine
+          ? const HintField(
+              key: TourHintBubble.workLineFieldKey,
+              hintText: workLineFieldHint,
+              maxLength: maxWorkLineLength,
+            )
+          : null,
+      buttons: [
+        if (takesWorkLine)
+          HintButton(key: TourHintBubble.workLineSaveKey, label: workLineSaveLabel, onPressed: _saveWorkLine),
+        if (isLast)
+          HintButton(key: TourHintBubble.doneKey, label: tourDoneLabel, onPressed: (_) => tour.end())
+        else ...[
+          HintButton(key: TourHintBubble.endKey, label: tourEndLabel, onPressed: (_) => tour.end()),
+          HintButton(key: TourHintBubble.nextKey, label: tourNextLabel, onPressed: (_) => tour.next()),
+        ],
+      ],
     );
   }
 }

@@ -102,6 +102,12 @@ final FolderDefinition _uncategorized = defaultFolders.firstWhere((f) => f.name 
 /// The description the default Work folder starts with.
 final String _starterWorkDescription = defaultFolders.firstWhere((f) => f.name == workFolderName).description;
 
+/// Whether [FolderSettingsNotifier.describeWork] would keep a line in [folders]: there is a top-level Work
+/// folder and its description is still the one the app starts with (a description of the user's own is
+/// never replaced). The tour of the tips shows its field for the line only then (user decision 2026-12-13).
+bool workTakesALine(List<FolderDefinition> folders) => folders
+    .any((f) => f.name == workFolderName && f.parent == null && f.description == _starterWorkDescription);
+
 /// The style the default Journal folder starts with (user decision 2026-12-07, `Journal`).
 final String _journalDefaultStyle = defaultFolders.firstWhere((f) => f.name == journalFolderName).defaultStyleId;
 
