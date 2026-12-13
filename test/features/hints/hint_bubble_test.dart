@@ -255,4 +255,67 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('the controller of the field', () {
+    Widget bubbleWith(TextEditingController? controller, List<String> pressed) => HintBubble(
+          text: const HintText([HintSpan('A question.')]),
+          field: HintField(key: const Key('field'), hintText: 'Words', maxLength: 1000, maxLines: 4, controller: controller),
+          buttons: [HintButton(key: const Key('go'), label: 'Go', onPressed: pressed.add)],
+        );
+
+    TextEditingController? fieldController(WidgetTester tester) =>
+        tester.widget<TextField>(find.byKey(const Key('field'))).controller;
+
+    testWidgets('one that is given is the one the field uses: it shows what it holds and what is typed goes to it',
+        (tester) async {
+      final given = TextEditingController(text: 'Typed before.');
+      addTearDown(given.dispose);
+      final pressed = <String>[];
+      await pump(tester, bubbleWith(given, pressed));
+      expect(fieldController(tester), same(given));
+      expect(find.text('Typed before.'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('field')), 'Typed now.');
+      expect(given.text, 'Typed now.');
+      await tester.tap(find.byKey(const Key('go')));
+      expect(pressed, ['Typed now.']);
+    });
+
+    testWidgets('one that is given is not freed with the bubble: its owner keeps the words', (tester) async {
+      final given = TextEditingController();
+      addTearDown(given.dispose);
+      await pump(tester, bubbleWith(given, []));
+      await tester.enterText(find.byKey(const Key('field')), 'Kept.');
+      await tester.pumpWidget(const SizedBox());
+      // A controller that was freed refuses to change.
+      given.text = 'Still usable.';
+      expect(given.text, 'Still usable.');
+
+      await pump(tester, bubbleWith(given, []));
+      expect(find.text('Still usable.'), findsOneWidget);
+    });
+
+    testWidgets('without one the bubble has its own, as before, and frees it', (tester) async {
+      final pressed = <String>[];
+      await pump(tester, bubbleWith(null, pressed));
+      final own = fieldController(tester)!;
+      await tester.enterText(find.byKey(const Key('field')), 'Own words.');
+      expect(own.text, 'Own words.');
+      await tester.tap(find.byKey(const Key('go')));
+      expect(pressed, ['Own words.']);
+
+      await tester.pumpWidget(const SizedBox());
+      expect(() => own.text = 'after', throwsFlutterError);
+    });
+
+    testWidgets('without a field the buttons are given nothing typed', (tester) async {
+      final pressed = <String>[];
+      await pump(tester, HintBubble(
+        text: const HintText([HintSpan('A hint.')]),
+        buttons: [HintButton(key: const Key('go'), label: 'Go', onPressed: pressed.add)],
+      ));
+      await tester.tap(find.byKey(const Key('go')));
+      expect(pressed, ['']);
+    });
+  });
 }

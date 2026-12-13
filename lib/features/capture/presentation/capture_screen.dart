@@ -12,6 +12,7 @@ import 'package:eudaemonia/features/capture/presentation/capture_view_panel.dart
 import 'package:eudaemonia/features/capture/presentation/thought_delete_wording.dart';
 import 'package:eudaemonia/features/capture/thought_actions.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_facts.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
 import 'package:eudaemonia/features/feedback/domain/feedback_ask.dart';
 import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
@@ -314,9 +315,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           );
     // The card that asks for feedback (TASK-161) takes the place of this screen's hint, and only when there is no
     // hint to show: not before the dismissed hints are read (a hint may be due), not in a visit in which a hint
-    // was dismissed, not during the tour.
+    // was dismissed, not during the tour. What it counts, and whether a thought is being recorded or transcribed
+    // (then it waits, TASK-164), both screens take from the same facts.
+    final askFacts = ref.watch(feedbackAskFactsProvider);
     final feedbackDue = feedbackAskDue(
-      thoughtsWithText: allThoughts.where(_hasText).length,
+      thoughtsWithText: askFacts.thoughtsWithText,
+      captureBusy: askFacts.captureBusy,
       answered: ref.watch(feedbackAskAnsweredProvider),
       hintDue: hint != null || !dismissedHints.loaded,
       hintDismissedThisVisit: _hintDismissedThisVisit,
@@ -560,8 +564,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
   }
 
   /// A thought whose text is stored: transcribed (or written) and not a recording still being worked on.
-  bool _hasText(Note n) =>
-      n.id > 0 && (n.state == ThoughtState.processed || n.state == ThoughtState.synthesized);
+  bool _hasText(Note n) => thoughtHasText(n);
 
   /// The card of [note], with [hint] (the bubble of the hint due on Capture) directly under it.
   Widget _buildCard(Note note, {Widget? hint}) {

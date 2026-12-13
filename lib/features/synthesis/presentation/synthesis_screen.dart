@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_facts.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
+import 'package:eudaemonia/features/feedback/domain/feedback_ask.dart';
+import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
 import 'package:eudaemonia/features/hints/application/due_hints.dart';
 import 'package:eudaemonia/features/hints/application/hint_placement.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
@@ -524,6 +528,28 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
             _moved = null;
           }),
         );
+      }
+    }
+    // The card that asks for feedback (TASK-161) is shown here too (TASK-164, the user, 2026-12-14), at the top of
+    // the list, and only when there is nothing else to show: no tip of the tour, no hint of this screen (the
+    // dismissed hints are read, and none is due), none dismissed in this visit. The answer and the facts are only
+    // looked at when nothing else decides.
+    if (tourTip == null && hintBubble == null && dismissedHints.loaded) {
+      final answered = ref.watch(feedbackAskAnsweredProvider);
+      if (answered == false) {
+        final askFacts = ref.watch(feedbackAskFactsProvider);
+        final feedbackDue = feedbackAskDue(
+          thoughtsWithText: askFacts.thoughtsWithText,
+          captureBusy: askFacts.captureBusy,
+          answered: answered,
+          hintDue: false,
+          hintDismissedThisVisit: _hintDismissedThisVisit,
+          tourRunning: false,
+        );
+        if (feedbackDue) {
+          hintPlacement = const HintPlacement(HintPlace.top);
+          hintBubble = const FeedbackCard();
+        }
       }
     }
     // Without a chosen writing model a run cannot start, so the buttons lead to the choice (FR16.5).

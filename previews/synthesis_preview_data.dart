@@ -249,10 +249,10 @@ class SynthesisPreviewData {
     return PreviewDataSet(thoughts: waiting, notes: const [], queue: const []);
   }
 
-  /// What a user holds who has captured sixteen thoughts and has not written a note yet (the `feedback card`
-  /// entry, TASK-161): spoken and typed thoughts of today and yesterday, all read, none part of a note, so
-  /// the app opens on Thoughts, where the card that asks for feedback shows under the newest. Invented, like
-  /// the rest.
+  /// What a user holds who has captured twenty-two thoughts and has not written a note yet (the `feedback card`
+  /// entry, TASK-161; the card comes after 20 thoughts, TASK-164): spoken and typed thoughts of three days, all
+  /// read, none part of a note, so the app opens on Thoughts, where the card that asks for feedback shows under
+  /// the newest. Invented, like the rest.
   static PreviewDataSet feedbackAsk() {
     const texts = [
       'Order the new filter for the kitchen tap before the weekend.',
@@ -270,10 +270,16 @@ class SynthesisPreviewData {
       'Cancel the streaming subscription I no longer use.',
       'A shorter title for the talk: what small teams get right.',
       'Water the plants on the balcony, the basil especially.',
+      'Pick up the dry cleaning on the way back from the station.',
+      'Ask the landlord about the broken latch on the back door.',
+      'The playlist for the long drive needs more quiet songs.',
+      'Renew the library card before it expires on the thirtieth.',
+      'A note to self: stop saying yes to Thursday evening calls.',
+      'Plan the surprise for Mia, something near the water.',
       'Send the invoice to the venue before noon.',
     ];
     // A thought every hour and a half or so, the newest twenty minutes ago: whenever the preview is looked at,
-    // none of them lies in the future, and the list runs over today and yesterday.
+    // none of them lies in the future, and the list runs over three days.
     final newest = DateTime.now().subtract(const Duration(minutes: 20));
     final thoughts = <Note>[
       for (var i = 0; i < texts.length; i++)
@@ -288,6 +294,19 @@ class SynthesisPreviewData {
     ];
     _numberByDay(thoughts, const []);
     return PreviewDataSet(thoughts: thoughts, notes: const [], queue: const []);
+  }
+
+  /// What a user holds who has captured more than twenty thoughts, has notes, and has not answered the card that
+  /// asks for feedback (the `feedback card on Notes` entry, TASK-164): the thoughts and notes of [build], so the
+  /// app opens on Notes, where the card shows at the top of the list. Without the recording being transcribed:
+  /// the card waits for a thought on its way (the recording that failed stays, it does not hold the card back).
+  static PreviewDataSet feedbackAskWithNotes() {
+    final data = build();
+    return PreviewDataSet(
+      thoughts: data.thoughts,
+      notes: data.notes,
+      queue: [for (final item in data.queue) if (item.status != AudioQueueStatus.transcribing) item],
+    );
   }
 
   /// A dozen invented earlier runs of the preview's writing model (`SynthesisModelProfile.qwen3_4b`),

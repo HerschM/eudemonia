@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/core/platform/mail_composer.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_draft.dart';
 import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
 import 'package:eudaemonia/features/feedback/presentation/feedback_texts.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_bubble.dart';
@@ -35,16 +36,23 @@ class _SilentLogger extends AppLogger {
   Future<void> warning(String message) async {}
 }
 
-/// The card the way a screen shows it: there while it has not been answered.
+/// The card the way a screen shows it: there while it has not been answered. [cards] says how many are shown:
+/// one (a screen), two (both screens mounted) or none (the card is gone for a while, as while a thought is
+/// being recorded).
 class _Host extends ConsumerWidget {
-  const _Host();
+  final ValueNotifier<int> cards;
+
+  const _Host(this.cards);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final answered = ref.watch(feedbackAskAnsweredProvider);
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [if (answered == false) const FeedbackCard()],
+    return ValueListenableBuilder<int>(
+      valueListenable: cards,
+      builder: (context, count, _) => ListView(
+        padding: const EdgeInsets.all(16),
+        children: [if (answered == false) for (var i = 0; i < count; i++) const FeedbackCard()],
+      ),
     );
   }
 }
@@ -56,6 +64,7 @@ void main() {
 
   late MemoryFeedbackAskStore store;
   late _RecordingComposer composer;
+  late ValueNotifier<int> cards;
 
   Future<void> pump(WidgetTester tester, {double textScale = 1.0}) async {
     tester.view.physicalSize = const Size(360, 800);
@@ -64,6 +73,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     store = MemoryFeedbackAskStore();
     composer = _RecordingComposer();
+    cards = ValueNotifier<int>(1);
+    addTearDown(cards.dispose);
     await tester.pumpWidget(ProviderScope(
       overrides: [
         feedbackAskStoreProvider.overrideWithValue(store),
@@ -76,7 +87,7 @@ void main() {
           data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
-        home: const Scaffold(body: _Host()),
+        home: Scaffold(body: _Host(cards)),
       ),
     ));
     await tester.pump();
@@ -84,6 +95,9 @@ void main() {
 
   bool? answered(WidgetTester tester) =>
       ProviderScope.containerOf(tester.element(find.byType(_Host))).read(feedbackAskAnsweredProvider);
+
+  TextEditingController draft(WidgetTester tester) =>
+      ProviderScope.containerOf(tester.element(find.byType(_Host))).read(feedbackDraftProvider);
 
   Finder card() => find.byKey(const Key('feedback_card'));
   Finder field() => find.byKey(const Key('feedback_card_field'));
@@ -121,6 +135,58 @@ void main() {
 
   });
 
+  group('what is typed', () {
+    testWidgets('is typed in the one controller of the draft, kept outside the card', (tester) async {
+      await pump(tester);
+      expect(tester.widget<TextField>(field()).controller, same(draft(tester)));
+      await tester.enterText(field(), 'The notes miss names.');
+      expect(draft(tester).text, 'The notes miss names.');
+    });
+
+    testWidgets('is still there when the card went and came back', (tester) async {
+      await pump(tester);
+      await tester.enterText(field(), 'Words that wait.');
+      cards.value = 0;
+      await tester.pump();
+      expect(card(), findsNothing);
+      expect(draft(tester).text, 'Words that wait.');
+
+      cards.value = 1;
+      await tester.pump();
+      expect(card(), findsOneWidget);
+      expect(tester.widget<TextField>(field()).controller!.text, 'Words that wait.');
+      expect(find.text('Words that wait.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('two cards at once, as on two screens that are both mounted, show and edit the same words',
+        (tester) async {
+      await pump(tester);
+      cards.value = 2;
+      await tester.pump();
+      expect(card(), findsNWidgets(2));
+      await tester.enterText(field().first, 'Typed in the first.');
+      await tester.pump();
+      expect(tester.widget<TextField>(field().last).controller!.text, 'Typed in the first.');
+      expect(find.text('Typed in the first.'), findsNWidgets(2));
+
+      await tester.enterText(field().last, 'Typed in the second.');
+      await tester.pump();
+      expect(tester.widget<TextField>(field().first).controller!.text, 'Typed in the second.');
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a card shown later opens with the words of the card before it', (tester) async {
+      await pump(tester);
+      cards.value = 0;
+      await tester.pump();
+      draft(tester).text = 'Left by the card before.';
+      cards.value = 1;
+      await tester.pump();
+      expect(find.text('Left by the card before.'), findsOneWidget);
+    });
+  });
+
   group('Send', () {
     testWidgets('opens the draft to the product address with the typed words as the body, and answers the card',
         (tester) async {
@@ -139,6 +205,26 @@ void main() {
       expect(store.answered, isTrue);
       expect(store.saves, 1);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('after a draft was opened the typed words are cleared', (tester) async {
+      await pump(tester);
+      await tester.enterText(field(), 'Sent words.');
+      await tester.tap(send());
+      await tester.pump();
+      expect(composer.calls.single.body, 'Sent words.');
+      expect(draft(tester).text, isEmpty);
+    });
+
+    testWidgets('with words typed in the card of another screen, hands over those words', (tester) async {
+      await pump(tester);
+      cards.value = 2;
+      await tester.pump();
+      await tester.enterText(field().last, 'Typed in the second card.');
+      await tester.tap(send().first);
+      await tester.pump();
+      expect(composer.calls.single.body, 'Typed in the second card.');
+      expect(draft(tester).text, isEmpty);
     });
 
     testWidgets('hands over the words as typed, trimmed, lines and all', (tester) async {
@@ -196,6 +282,7 @@ void main() {
       expect(store.saves, 0);
       expect(card(), findsOneWidget);
       expect(tester.widget<TextField>(field()).controller!.text, 'The words I typed.');
+      expect(draft(tester).text, 'The words I typed.', reason: 'a draft no mail app took leaves the words');
     });
 
     testWidgets('after a failed draft the person can send again, and then it is answered', (tester) async {
@@ -227,6 +314,7 @@ void main() {
       expect(card(), findsNothing);
       expect(store.answered, isTrue);
       expect(store.saves, 1);
+      expect(draft(tester).text, 'Words that are not sent.', reason: 'Not now leaves the words; the card is gone anyway');
     });
   });
 

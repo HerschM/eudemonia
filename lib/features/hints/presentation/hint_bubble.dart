@@ -26,7 +26,11 @@ class HintField {
   /// How many lines the field shows before it scrolls. Above one, Enter starts a new line.
   final int maxLines;
 
-  const HintField({this.key, required this.hintText, required this.maxLength, this.maxLines = 1});
+  /// What the field is typed in, when its owner keeps the words beyond the bubble (the card that asks for
+  /// feedback). The owner frees it: the bubble only uses it. Without one the bubble has its own, freed with it.
+  final TextEditingController? controller;
+
+  const HintField({this.key, required this.hintText, required this.maxLength, this.maxLines = 1, this.controller});
 }
 
 /// A one-time hint: a small highlighted bubble (an accent border, the colour of the cards, text in the
@@ -58,11 +62,14 @@ class HintBubble extends StatefulWidget {
 }
 
 class _HintBubbleState extends State<HintBubble> {
-  final TextEditingController _controller = TextEditingController();
+  /// The bubble's own controller, made when its field was not given one; never one that was given.
+  TextEditingController? _ownController;
+
+  TextEditingController get _controller => widget.field?.controller ?? (_ownController ??= TextEditingController());
 
   @override
   void dispose() {
-    _controller.dispose();
+    _ownController?.dispose();
     super.dispose();
   }
 

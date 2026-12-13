@@ -127,10 +127,15 @@ class PreviewWorldSpec {
   /// above 0 shows the hint about the app having been closed (Round 8, answers r8-06 and r8-03).
   final int waitedWithoutApp;
 
-  /// A user who has captured sixteen thoughts, has seen every hint and has not answered the card that asks for
-  /// feedback (TASK-161): `SynthesisPreviewData.feedbackAsk()`, no note yet, so the app opens on Thoughts and the
-  /// card shows under the newest thought. Otherwise the card is answered: the app of a user who has seen it.
+  /// A user who has captured more than twenty thoughts, has seen every hint and has not answered the card that
+  /// asks for feedback (TASK-161): `SynthesisPreviewData.feedbackAsk()`, no note yet, so the app opens on Thoughts
+  /// and the card shows under the newest thought; with [feedbackAskOnNotes] the thoughts and notes of the
+  /// populated app. Otherwise the card is answered: the app of a user who has seen it.
   final bool feedbackAskPending;
+
+  /// The user of [feedbackAskPending] has notes (`SynthesisPreviewData.feedbackAskWithNotes()`), so the app opens
+  /// on Notes and the card shows at the top of the list (TASK-164).
+  final bool feedbackAskOnNotes;
 
   const PreviewWorldSpec({
     this.withData = true,
@@ -147,6 +152,7 @@ class PreviewWorldSpec {
     this.freshUser = false,
     this.waitedWithoutApp = 0,
     this.feedbackAskPending = false,
+    this.feedbackAskOnNotes = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -163,9 +169,10 @@ class PreviewWorldSpec {
     );
   }
 
-  /// The app of a user with sixteen thoughts, the models ready and every hint seen, whose card that asks for
-  /// feedback has not been answered (the `feedback card` entry, TASK-161).
-  static PreviewWorldSpec feedbackCard() {
+  /// The app of a user with more than twenty thoughts, the models ready and every hint seen, whose card that asks
+  /// for feedback has not been answered (the `feedback card` entries, TASK-161): with no note, or with
+  /// [onNotes] the notes of the populated app (TASK-164).
+  static PreviewWorldSpec feedbackCard({bool onNotes = false}) {
     final speech = ModelCatalogue.parakeetV2;
     final writing = ModelCatalogue.qwen3_4b;
     ModelAvailability ready(ModelSpec m) =>
@@ -175,6 +182,7 @@ class PreviewWorldSpec {
       selectedSpeechModelId: speech.id,
       selectedLanguageModelId: writing.id,
       feedbackAskPending: true,
+      feedbackAskOnNotes: onNotes,
     );
   }
 
@@ -246,7 +254,7 @@ class PreviewWorld {
         : spec.freshUser
             ? SynthesisPreviewData.freshUser()
             : spec.feedbackAskPending
-                ? SynthesisPreviewData.feedbackAsk()
+                ? (spec.feedbackAskOnNotes ? SynthesisPreviewData.feedbackAskWithNotes() : SynthesisPreviewData.feedbackAsk())
                 : SynthesisPreviewData.build();
     final frozenRun = spec.frozenRun || spec.frozenReading ? PreviewFrozenRun() : null;
     final container = ProviderContainer(overrides: overrides(spec, data, frozenRun));
@@ -273,7 +281,7 @@ class PreviewWorld {
     final permissions = PreviewPermissionGateway(microphone: spec.microphone, notification: spec.notifications);
     final clock = PreviewClock(newest: data?.newest);
     // A user who has just begun, or who has thoughts and no note yet, has no messages and no runs behind them.
-    final nothingYet = data == null || spec.freshUser || spec.feedbackAskPending;
+    final nothingYet = data == null || spec.freshUser || data.notes.isEmpty;
     return [
       appLoggerProvider.overrideWithValue(PreviewLogger()),
 

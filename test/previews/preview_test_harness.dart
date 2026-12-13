@@ -41,7 +41,11 @@ Future<void> openMenu(WidgetTester tester) async {
 /// Opens the gallery menu and picks the entry [id].
 Future<void> pickEntry(WidgetTester tester, String id) async {
   await openMenu(tester);
-  await tester.tap(find.byKey(Key('preview_entry_$id')));
+  // With every entry the menu is taller than a phone-high window and scrolls: the entry is brought into view first.
+  final item = find.byKey(Key('preview_entry_$id'));
+  await tester.ensureVisible(item);
+  await tester.pump();
+  await tester.tap(item);
   await settle(tester, const Duration(milliseconds: 1200));
 }
 
