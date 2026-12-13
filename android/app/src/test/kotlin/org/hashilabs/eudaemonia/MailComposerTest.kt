@@ -59,4 +59,38 @@ class MailComposerTest {
         assertTrue(body.endsWith(line))
         assertEquals(1, body.trimStart('\n').lines().size)
     }
+
+    @Test
+    fun `a blank or missing text leaves the body as it was, byte for byte`() {
+        val line = MailComposer.buildLine("1.0.0", 4L, "16", "Pixel 7a")
+        val today = "\n\n$line"
+        assertEquals(today, MailComposer.bodyWith(line, null))
+        assertEquals(today, MailComposer.bodyWith(line, ""))
+        assertEquals(today, MailComposer.bodyWith(line, "   \n\t "))
+    }
+
+    @Test
+    fun `a typed text comes first, trimmed, then an empty line and the last line`() {
+        val line = MailComposer.buildLine("1.0.0", 4L, "16", "Pixel 7a")
+        assertEquals("The widget is slow.\n\n$line", MailComposer.bodyWith(line, "The widget is slow."))
+        assertEquals("Two\nlines.\n\n$line", MailComposer.bodyWith(line, "  \nTwo\nlines.\n\n "))
+    }
+
+    @Test
+    fun `an overlong text is cut to the most the draft takes`() {
+        val line = MailComposer.buildLine("1.0.0", 4L, "16", "Pixel 7a")
+        assertEquals(4000, MailComposer.MAX_BODY_CHARS)
+        val exact = "a".repeat(4000)
+        assertEquals("$exact\n\n$line", MailComposer.bodyWith(line, exact))
+        val body = MailComposer.bodyWith(line, "a".repeat(5000))
+        assertEquals("a".repeat(4000) + "\n\n$line", body)
+    }
+
+    @Test
+    fun `a cut never leaves half of a character at the end`() {
+        val line = MailComposer.buildLine("1.0.0", 4L, "16", "Pixel 7a")
+        // The emoji is two chars; the limit falls between them.
+        val text = "a".repeat(3999) + "\uD83D\uDE00" + "b"
+        assertEquals("a".repeat(3999) + "\n\n$line", MailComposer.bodyWith(line, text))
+    }
 }

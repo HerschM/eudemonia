@@ -542,12 +542,13 @@ class PreviewExternalLinkOpener implements ExternalLinkOpener {
   Future<bool> open(Uri address) async => true;
 }
 
-/// Opens no mail app: the Send feedback row just reports that a draft was handed over.
+/// Opens no mail app: the Send feedback row and the card that asks for feedback just report that a draft was
+/// handed over.
 class PreviewMailComposer implements MailComposer {
   const PreviewMailComposer();
 
   @override
-  Future<bool> compose({required String to, required String subject}) async => true;
+  Future<bool> compose({required String to, required String subject, String body = ''}) async => true;
 }
 
 /// A logger that keeps nothing, so a preview writes no log file.

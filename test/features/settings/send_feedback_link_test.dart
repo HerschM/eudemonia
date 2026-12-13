@@ -116,7 +116,7 @@ class _RecordingComposer implements MailComposer {
   _RecordingComposer({required this.result});
 
   @override
-  Future<bool> compose({required String to, required String subject}) async {
+  Future<bool> compose({required String to, required String subject, String body = ''}) async {
     calls.add((to, subject));
     return result;
   }

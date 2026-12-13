@@ -152,6 +152,7 @@ void main() {
     test('is a MailComposer that reports a draft handed over and opens nothing', () async {
       const MailComposer composer = PreviewMailComposer();
       expect(await composer.compose(to: 'hello@hashilabs.org', subject: 'Eudae feedback'), isTrue);
+      expect(await composer.compose(to: 'hello@hashilabs.org', subject: 'Eudae feedback', body: 'Typed words.'), isTrue);
     });
   });
 }

@@ -249,6 +249,47 @@ class SynthesisPreviewData {
     return PreviewDataSet(thoughts: waiting, notes: const [], queue: const []);
   }
 
+  /// What a user holds who has captured sixteen thoughts and has not written a note yet (the `feedback card`
+  /// entry, TASK-161): spoken and typed thoughts of today and yesterday, all read, none part of a note, so
+  /// the app opens on Thoughts, where the card that asks for feedback shows under the newest. Invented, like
+  /// the rest.
+  static PreviewDataSet feedbackAsk() {
+    const texts = [
+      'Order the new filter for the kitchen tap before the weekend.',
+      'The landlord said the heating gets serviced on Tuesday morning.',
+      'Idea for the newsletter: one small thing I learned each week.',
+      'Ask Priya whether the programme needs a second proofread.',
+      'Book the dentist, any day after the fifteenth.',
+      'The walk by the river at six was the best part of the day.',
+      'Remember to back up the photos from the trip.',
+      'Tell Sam the staging build can wait until Monday.',
+      'Try the lentil soup from the blue cookbook on Sunday.',
+      'The quote from the printer is lower than expected, accept it.',
+      'Look into a standing desk, the back has been complaining.',
+      'Call Mum about the visit, she suggested the second weekend.',
+      'Cancel the streaming subscription I no longer use.',
+      'A shorter title for the talk: what small teams get right.',
+      'Water the plants on the balcony, the basil especially.',
+      'Send the invoice to the venue before noon.',
+    ];
+    // A thought every hour and a half or so, the newest twenty minutes ago: whenever the preview is looked at,
+    // none of them lies in the future, and the list runs over today and yesterday.
+    final newest = DateTime.now().subtract(const Duration(minutes: 20));
+    final thoughts = <Note>[
+      for (var i = 0; i < texts.length; i++)
+        Note(
+          rawText: texts[i],
+          correctedText: texts[i],
+          createdAt: newest.subtract(Duration(minutes: 95 * (texts.length - 1 - i))),
+          isRead: true,
+          isWritten: i % 5 == 3,
+          originalAudioPath: i % 5 == 3 ? null : '/preview/recordings/rec_${_firstThoughtId + i}.wav',
+        )..id = _firstThoughtId + i,
+    ];
+    _numberByDay(thoughts, const []);
+    return PreviewDataSet(thoughts: thoughts, notes: const [], queue: const []);
+  }
+
   /// A dozen invented earlier runs of the preview's writing model (`SynthesisModelProfile.qwen3_4b`),
   /// over the last twelve days, as the phone would have measured them (`SynthesisRunRecord`): from
   /// 70 to 175 words, taking about 0.8 seconds a word. Twelve are enough for the app to give a range

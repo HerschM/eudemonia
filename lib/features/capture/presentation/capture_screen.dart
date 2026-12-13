@@ -12,6 +12,9 @@ import 'package:eudaemonia/features/capture/presentation/capture_view_panel.dart
 import 'package:eudaemonia/features/capture/presentation/thought_delete_wording.dart';
 import 'package:eudaemonia/features/capture/thought_actions.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
+import 'package:eudaemonia/features/feedback/domain/feedback_ask.dart';
+import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
 import 'package:eudaemonia/features/hints/application/due_hints.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/hints/application/tips_tour.dart';
@@ -309,8 +312,18 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
             waitedWithoutApp: waitedWithoutApp,
             hintDismissedThisVisit: _hintDismissedThisVisit,
           );
+    // The card that asks for feedback (TASK-161) takes the place of this screen's hint, and only when there is no
+    // hint to show: not before the dismissed hints are read (a hint may be due), not in a visit in which a hint
+    // was dismissed, not during the tour.
+    final feedbackDue = feedbackAskDue(
+      thoughtsWithText: allThoughts.where(_hasText).length,
+      answered: ref.watch(feedbackAskAnsweredProvider),
+      hintDue: hint != null || !dismissedHints.loaded,
+      hintDismissedThisVisit: _hintDismissedThisVisit,
+      tourRunning: tour != null,
+    );
     final newestWithText = displayed.where(_hasText).firstOrNull?.id;
-    final hintNoteId = hint == null && tourBubble == null ? null : newestWithText;
+    final hintNoteId = hint == null && tourBubble == null && !feedbackDue ? null : newestWithText;
     final tourAtTop = tourBubble != null && newestWithText == null ? tourBubble : null;
 
     final list = ListView.builder(
@@ -332,11 +345,13 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
           hint: row.id != hintNoteId
               ? null
               : tourBubble ??
-                  ConnectedHintBubble(
-                    key: ValueKey(hint),
-                    hint: hint!,
-                    onDismissed: () => setState(() => _hintDismissedThisVisit = true),
-                  ),
+                  (hint == null
+                      ? const FeedbackCard()
+                      : ConnectedHintBubble(
+                          key: ValueKey(hint),
+                          hint: hint,
+                          onDismissed: () => setState(() => _hintDismissedThisVisit = true),
+                        )),
         );
       },
     );

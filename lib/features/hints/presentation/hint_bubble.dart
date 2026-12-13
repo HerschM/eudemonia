@@ -15,7 +15,7 @@ class HintButton {
   const HintButton({this.key, required this.label, this.onPressed});
 }
 
-/// The one-line text field of a [HintBubble].
+/// The text field of a [HintBubble]: one line unless [maxLines] says more.
 class HintField {
   final Key? key;
   final String hintText;
@@ -23,7 +23,10 @@ class HintField {
   /// The most that can be typed.
   final int maxLength;
 
-  const HintField({this.key, required this.hintText, required this.maxLength});
+  /// How many lines the field shows before it scrolls. Above one, Enter starts a new line.
+  final int maxLines;
+
+  const HintField({this.key, required this.hintText, required this.maxLength, this.maxLines = 1});
 }
 
 /// A one-time hint: a small highlighted bubble (an accent border, the colour of the cards, text in the
@@ -172,10 +175,11 @@ class _HintBubbleState extends State<HintBubble> {
                       TextField(
                         key: field.key,
                         controller: _controller,
-                        maxLines: 1,
+                        minLines: field.maxLines > 1 ? 1 : null,
+                        maxLines: field.maxLines,
                         inputFormatters: [LengthLimitingTextInputFormatter(field.maxLength)],
                         textCapitalization: TextCapitalization.sentences,
-                        textInputAction: TextInputAction.done,
+                        textInputAction: field.maxLines > 1 ? TextInputAction.newline : TextInputAction.done,
                         style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
                         decoration: _fieldDecoration(field),
                       ),

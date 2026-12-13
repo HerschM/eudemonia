@@ -26,6 +26,32 @@ void main() {
     expect(calls.single.arguments, {'to': 'hello@hashilabs.org', 'subject': 'Eudae feedback'});
   });
 
+  test('carries the words the person typed as the body, whole', () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return true;
+    });
+
+    const typed = 'The widget is slow.\nAnd the "Send" button is small & hard to hit; café ☕';
+    expect(
+      await const MethodChannelMailComposer().compose(to: 'hello@hashilabs.org', subject: 'Eudae feedback', body: typed),
+      isTrue,
+    );
+    expect(calls.single.arguments, {'to': 'hello@hashilabs.org', 'subject': 'Eudae feedback', 'body': typed});
+  });
+
+  test('an empty body is not sent: the native side writes the draft with room to write', () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return true;
+    });
+
+    await const MethodChannelMailComposer().compose(to: 'hello@hashilabs.org', subject: 's', body: '');
+    expect((calls.single.arguments as Map).containsKey('body'), isFalse);
+  });
+
   test('reports failure when no mail app took the draft', () async {
     messenger.setMockMethodCallHandler(channel, (call) async => false);
     expect(await const MethodChannelMailComposer().compose(to: 'hello@hashilabs.org', subject: 's'), isFalse);

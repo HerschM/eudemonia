@@ -27,6 +27,8 @@ class PreviewEntries {
   static const String synthesisRunId = 'synthesis_run';
   static const String firstLaunchId = 'first_launch';
   static const String hintsId = 'hints';
+  // Not `feedback_card`: the gallery keys the app of an entry by its id, and the card has that key.
+  static const String feedbackCardId = 'feedback_ask';
   static const String designMocksId = 'design_mocks';
 
   static String modelSetupId(int scenario) => 'model_setup_$scenario';
@@ -70,6 +72,14 @@ class PreviewEntries {
           id: hintsId,
           label: 'Hints (a new user: each shows once, the next after it was dismissed)',
           world: PreviewWorldSpec.hints(),
+          app: (_) => const EudaemoniaApp(),
+        ),
+        // The card that asks once for feedback (TASK-161): the app of a user with sixteen thoughts who has seen
+        // every hint and not answered it; `Send` hands a draft to a mail composer that opens nothing.
+        PreviewEntry(
+          id: feedbackCardId,
+          label: 'Feedback card (after 15 thoughts)',
+          world: PreviewWorldSpec.feedbackCard(),
           app: (_) => const EudaemoniaApp(),
         ),
         PreviewEntry(

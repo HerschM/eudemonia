@@ -1,4 +1,5 @@
 import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
@@ -102,6 +103,20 @@ class PreviewDismissedHintsStore implements DismissedHintsStore {
 
   @override
   Future<void> save(Set<Hint> hints) async => _stored = {...hints};
+}
+
+/// Whether the card that asks for feedback (TASK-161) has been answered, in memory: answered in every entry
+/// but the one that shows the card, so that no other entry changes.
+class PreviewFeedbackAskStore implements FeedbackAskStore {
+  bool _answered;
+
+  PreviewFeedbackAskStore({required this._answered});
+
+  @override
+  Future<bool> loadAnswered() async => _answered;
+
+  @override
+  Future<void> saveAnswered() async => _answered = true;
 }
 
 class PreviewAndroidBackupStore implements AndroidBackupStore {

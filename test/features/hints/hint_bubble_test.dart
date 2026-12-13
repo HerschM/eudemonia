@@ -220,4 +220,39 @@ void main() {
       expect(find.textContaining('Join it with another note.'), findsOneWidget);
     });
   });
+
+  group('the lines of the field', () {
+    TextField fieldOf(WidgetTester tester) => tester.widget<TextField>(find.byKey(const Key('field')));
+
+    testWidgets('a field has one line unless it is given more: Enter finishes', (tester) async {
+      await pump(
+        tester,
+        const HintBubble(
+          text: HintText([HintSpan('A question.')]),
+          field: HintField(key: Key('field'), hintText: workLineFieldHint, maxLength: maxWorkLineLength),
+        ),
+      );
+      expect(fieldOf(tester).maxLines, 1);
+      expect(fieldOf(tester).minLines, isNull);
+      expect(fieldOf(tester).textInputAction, TextInputAction.done);
+    });
+
+    testWidgets('a field given more lines grows from one to that many and Enter starts a new line', (tester) async {
+      await pump(
+        tester,
+        const HintBubble(
+          text: HintText([HintSpan('A question.')]),
+          field: HintField(key: Key('field'), hintText: 'Words', maxLength: 1000, maxLines: 4),
+        ),
+      );
+      expect(fieldOf(tester).minLines, 1);
+      expect(fieldOf(tester).maxLines, 4);
+      expect(fieldOf(tester).textInputAction, TextInputAction.newline);
+      final oneLine = tester.getSize(find.byKey(const Key('field'))).height;
+      await tester.enterText(find.byKey(const Key('field')), 'one\ntwo\nthree');
+      await tester.pump();
+      expect(tester.getSize(find.byKey(const Key('field'))).height, greaterThan(oneLine));
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

@@ -15,6 +15,7 @@ import 'package:eudaemonia/features/capture/recording_retention.dart';
 import 'package:eudaemonia/features/capture/recording_retention_settings.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
 import 'package:eudaemonia/features/capture/written_note_capture.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
 import 'package:eudaemonia/features/introduction/application/introduction_settings.dart';
 import 'package:eudaemonia/features/models/application/model_settings.dart';
@@ -126,6 +127,11 @@ class PreviewWorldSpec {
   /// above 0 shows the hint about the app having been closed (Round 8, answers r8-06 and r8-03).
   final int waitedWithoutApp;
 
+  /// A user who has captured sixteen thoughts, has seen every hint and has not answered the card that asks for
+  /// feedback (TASK-161): `SynthesisPreviewData.feedbackAsk()`, no note yet, so the app opens on Thoughts and the
+  /// card shows under the newest thought. Otherwise the card is answered: the app of a user who has seen it.
+  final bool feedbackAskPending;
+
   const PreviewWorldSpec({
     this.withData = true,
     this.introductionSeen = true,
@@ -140,6 +146,7 @@ class PreviewWorldSpec {
     this.frozenReading = false,
     this.freshUser = false,
     this.waitedWithoutApp = 0,
+    this.feedbackAskPending = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -153,6 +160,21 @@ class PreviewWorldSpec {
       selectedSpeechModelId: speech.id,
       selectedLanguageModelId: writing.id,
       frozenRun: frozenRun,
+    );
+  }
+
+  /// The app of a user with sixteen thoughts, the models ready and every hint seen, whose card that asks for
+  /// feedback has not been answered (the `feedback card` entry, TASK-161).
+  static PreviewWorldSpec feedbackCard() {
+    final speech = ModelCatalogue.parakeetV2;
+    final writing = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return PreviewWorldSpec(
+      models: {speech.id: ready(speech), writing.id: ready(writing)},
+      selectedSpeechModelId: speech.id,
+      selectedLanguageModelId: writing.id,
+      feedbackAskPending: true,
     );
   }
 
@@ -223,7 +245,9 @@ class PreviewWorld {
         ? null
         : spec.freshUser
             ? SynthesisPreviewData.freshUser()
-            : SynthesisPreviewData.build();
+            : spec.feedbackAskPending
+                ? SynthesisPreviewData.feedbackAsk()
+                : SynthesisPreviewData.build();
     final frozenRun = spec.frozenRun || spec.frozenReading ? PreviewFrozenRun() : null;
     final container = ProviderContainer(overrides: overrides(spec, data, frozenRun));
     if (data != null) {
@@ -248,6 +272,8 @@ class PreviewWorld {
   static List<Override> overrides(PreviewWorldSpec spec, PreviewDataSet? data, [PreviewFrozenRun? frozenRun]) {
     final permissions = PreviewPermissionGateway(microphone: spec.microphone, notification: spec.notifications);
     final clock = PreviewClock(newest: data?.newest);
+    // A user who has just begun, or who has thoughts and no note yet, has no messages and no runs behind them.
+    final nothingYet = data == null || spec.freshUser || spec.feedbackAskPending;
     return [
       appLoggerProvider.overrideWithValue(PreviewLogger()),
 
@@ -263,12 +289,14 @@ class PreviewWorld {
       notesViewPrefsStoreProvider.overrideWithValue(PreviewNotesViewPrefsStore()),
       // The hints dismissed: all of them, but for the entry that shows them one after the other.
       dismissedHintsStoreProvider.overrideWithValue(PreviewDismissedHintsStore(dismissedAll: !spec.freshUser)),
+      // The card that asks for feedback: answered, but for the entry that shows it.
+      feedbackAskStoreProvider.overrideWithValue(PreviewFeedbackAskStore(answered: !spec.feedbackAskPending)),
       androidBackupStoreProvider.overrideWithValue(PreviewAndroidBackupStore()),
       recordingRetentionStoreProvider.overrideWithValue(PreviewRecordingRetentionStore()),
       // The list of messages: a rewrite and a run that failed, in memory (never shared preferences); none
       // for a user who has just begun.
       noticeLogStoreProvider.overrideWithValue(
-        PreviewNoticeLogStore(data == null || spec.freshUser ? const [] : SynthesisPreviewData.messages(data)),
+        PreviewNoticeLogStore(nothingYet ? const [] : SynthesisPreviewData.messages(data)),
       ),
       // The one-time switch of the Journal folder to its default style has nothing to do on the
       // mock folders and must not read shared preferences: the flag is in memory and already set.
@@ -287,7 +315,7 @@ class PreviewWorld {
       // runs in memory, none on a fresh install (never shared preferences). A frozen run's clock
       // stands still, so the time so far of the picture is the same whenever it is looked at.
       synthesisRunHistoryStoreProvider.overrideWithValue(
-        InMemorySynthesisRunHistoryStore(data == null || spec.freshUser ? const [] : SynthesisPreviewData.runHistory()),
+        InMemorySynthesisRunHistoryStore(nothingYet ? const [] : SynthesisPreviewData.runHistory()),
       ),
       if (frozenRun != null) synthesisRunClockProvider.overrideWithValue(() => frozenRun.now),
 

@@ -168,6 +168,7 @@ class MainActivity: FlutterActivity() {
                             this,
                             call.argument<String>(MailComposer.ARGUMENT_TO),
                             call.argument<String>(MailComposer.ARGUMENT_SUBJECT),
+                            call.argument<String>(MailComposer.ARGUMENT_BODY),
                         ),
                     )
                 } else {
