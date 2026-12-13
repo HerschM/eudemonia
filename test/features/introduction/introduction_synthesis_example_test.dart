@@ -289,7 +289,7 @@ void main() {
     });
 
     // The test font is about 1.7 times as wide as a phone's: two lines of the example wrap here that take
-    // one line on a phone, so the drawing is 29 px taller here than there. The floor of 0.8 holds in the
+    // one line on a phone, so the drawing is 27 px taller here than there (296 against 269). The floor of 0.8 holds in the
     // phone's font (`introduction_synthesis_example_phone_font_test.dart`); in this widest case it was 0.8
     // and is 0.75 since the note has more air (user decision 2026-12-13: "the spacing of the synthesised
     // note needs to be improved. it looks very cramped up").

@@ -23,8 +23,9 @@ abstract final class _Moment {
 
 /// The Synthesis step's drawing: three thoughts, then the note Eudae wrote from them
 /// (`IntroductionExample`). Laid out at a fixed size, 300 px wide, in its own text size: the page scales
-/// the whole drawing, so the person's text size does not change it. Every line has its own room, so the
-/// height does not depend on the font. Nothing in it can be tapped.
+/// the whole drawing, so the person's text size does not change it. Every line has its own room; the second
+/// thought and the note's first point may take a second line in a wide font, and only there does the height
+/// depend on the font (27 px more in the test font than in a phone's). Nothing in it can be tapped.
 class IntroductionSynthesisExample extends StatelessWidget {
   /// 0 to 1, the progress of the drawing's entrance.
   final double v;
