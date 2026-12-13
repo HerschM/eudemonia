@@ -12,7 +12,8 @@ class ModelFileSpec {
 
   /// Where the file can be fetched from, as `https://` addresses, never empty. The first is tried
   /// first; when it fails because of the source (the address no longer answers or serves a wrong
-  /// copy), native tries the next one (Round 8, decision 16). Every file has one address today.
+  /// copy), native tries the next one (Round 8, decision 16). Since 2026-12-13 every file has two: its source
+  /// and the copy on `models.hashilabs.org` ([ModelCatalogue]).
   final List<String> urls;
 
   /// Lower-case hex SHA-256 of the complete file.

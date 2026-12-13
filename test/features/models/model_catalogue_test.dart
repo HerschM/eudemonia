@@ -107,10 +107,6 @@ void main() {
         'parakeet-v2/joiner.int8.onnx': ['$repo/joiner.int8.onnx', '$copy/joiner.int8.onnx'],
         'parakeet-v2/tokens.txt': ['$repo/tokens.txt', '$copy/tokens.txt'],
       });
-      expect(ModelCatalogue.qwen3_4b.files.single.urls.last,
-          'https://models.hashilabs.org/qwen3-4b/22c9fc8a/Qwen3-4B-Q4_K_M.gguf');
-      expect(ModelCatalogue.qwen3_1_7b.files.single.urls.last,
-          'https://models.hashilabs.org/qwen3-1.7b/d7f544ee/Qwen3-1.7B-Q4_K_M.gguf');
       expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.sha256}, {
         'parakeet-v2/encoder.int8.onnx': '92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b',
         'parakeet-v2/decoder.int8.onnx': '4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41',
@@ -118,6 +114,13 @@ void main() {
         'parakeet-v2/tokens.txt': 'ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d',
       });
       expect(ModelCatalogue.parakeetV2.totalBytes, 652282309 + 7257753 + 1739080 + 9384);
+    });
+
+    test('the writing models have their copies as second addresses', () {
+      expect(ModelCatalogue.qwen3_4b.files.single.urls.last,
+          'https://models.hashilabs.org/qwen3-4b/22c9fc8a/Qwen3-4B-Q4_K_M.gguf');
+      expect(ModelCatalogue.qwen3_1_7b.files.single.urls.last,
+          'https://models.hashilabs.org/qwen3-1.7b/d7f544ee/Qwen3-1.7B-Q4_K_M.gguf');
     });
 
     test('language models carry the profile that loads their file', () {
