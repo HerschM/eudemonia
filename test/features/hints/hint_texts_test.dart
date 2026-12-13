@@ -42,21 +42,23 @@ void main() {
 
   // TASK-132, refinement 2: the note's hint only promises what is there. The sentence about moving a thought
   // out is the user's wording with the real label (`Move Out`) and `a thought`, and only for a note of two or
-  // more thoughts: a note of one thought has no such button.
+  // more thoughts: a note of one thought has no such button. Where the button is found is the user's wording
+  // too (message of 2026-12-13, about 16:30, point 4: "press Move Out on Edit screen for individual thoughts").
   group('the first note (the user\'s words), with the real labels of that note', () {
     test('of two thoughts, with the sentence about moving a thought out', () {
       final text = hintText(Hint.firstNote, thoughtsInNote: 2);
       expect(
         text.plain,
-        'Your first note. Tap the text to change it. From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out.',
+        'Your first note. Tap the text to change it. From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out on Edit screen for individual thoughts.',
       );
-      expect(text.labels, ['From 2 thoughts', 'Move Out']);
+      expect(text.labels, ['From 2 thoughts', 'Move Out', 'Edit']);
     });
 
     test('of more thoughts, the same', () {
       final text = hintText(Hint.firstNote, thoughtsInNote: 5);
       expect(text.plain, contains('From 5 thoughts shows what you said. If you want to shift a thought'));
-      expect(text.labels, ['From 5 thoughts', 'Move Out']);
+      expect(text.plain, endsWith('press Move Out on Edit screen for individual thoughts.'));
+      expect(text.labels, ['From 5 thoughts', 'Move Out', 'Edit']);
     });
 
     test('of one thought it ends after what you said: nothing can be moved out of it', () {

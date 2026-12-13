@@ -169,7 +169,12 @@ void main() {
         ),
       );
       final icon = tester.widget<Icon>(find.descendant(of: find.byKey(const Key('style_button_a')), matching: find.byIcon(Icons.draw_outlined)));
-      expect(icon.color, isNot(AppColors.accentAI));
+      // The violet that the decision of 2026-11-27 took out of the restyle selection was the accent for AI of
+      // that time. Since the Honey palette (Round 6, decision 5) the app has one accent, and `accentAI` is that
+      // same colour; by the user's message of 2026-12-13 (about 16:30, point 5) the Style chip is drawn in it,
+      // like `Merge`. So the assertion names the violet itself, where it was `isNot(AppColors.accentAI)`.
+      expect(icon.color, isNot(const Color(0xFF8B5CF6)));
+      expect(icon.color, AppColors.accentAction);
     });
 
     testWidgets('the Rewrite button of the hand-edit warning is not violet', (tester) async {

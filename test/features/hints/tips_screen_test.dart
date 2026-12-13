@@ -123,7 +123,7 @@ void main() {
 
     testWidgets('shows the longest variants of the hints that have two: two thoughts and the Merge chip', (tester) async {
       await pump(tester, size: const Size(360, 5000));
-      expect(find.textContaining('From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out.'),
+      expect(find.textContaining('From 2 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out on Edit screen for individual thoughts.'),
           findsOneWidget);
       expect(find.textContaining('Merge: Join it with another note.'), findsOneWidget);
     });

@@ -6,8 +6,10 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 /// What the user can do to one note in Edit mode: file it under a folder (a chooser sheet with a
 /// search field, see `NoteFolderSheet`; the chip names the note's folder, `Parent › Child` for a
 /// folder inside another), choose its style, edit its text, merge it into another
-/// note, delete it, and copy it (`note_copy_button`, when [onCopy] is given). Pure presentational
-/// widget; every action is a callback. Keys, all from the session's `clusterId`:
+/// note, delete it, and copy it (`note_copy_button`, when [onCopy] is given). Every action is drawn in
+/// the one colour [actionColor] (user decision 2026-12-13: all but `Merge` were grey, and "it feels like
+/// those options are not available"). Pure presentational widget; every action is a callback. Keys, all
+/// from the session's `clusterId`:
 /// `cluster_folder_dropdown_<id>`, `style_button_<id>`, `edit_text_button_<id>`, `merge_button_<id>`
 /// and `delete_cluster_<id>`.
 class NoteActionRow extends StatelessWidget {
@@ -33,6 +35,9 @@ class NoteActionRow extends StatelessWidget {
 
   /// Copies the note as plain text; null leaves the copy control out.
   final VoidCallback? onCopy;
+
+  /// The colour of every action of the row: the one `Merge` always had.
+  static const Color actionColor = AppColors.accentAction;
 
   const NoteActionRow({
     super.key,
@@ -62,7 +67,6 @@ class NoteActionRow extends StatelessWidget {
           icon: Icons.folder_outlined,
           label: folderPathLabel(folder, folderParents),
           trailing: Icons.arrow_drop_down,
-          color: AppColors.textSecondary,
           tooltip: 'Move to folder',
           onTap: () async {
             final chosen = await NoteFolderSheet.show(context,
@@ -76,7 +80,6 @@ class NoteActionRow extends StatelessWidget {
           prefix: 'Style',
           label: styleLabel,
           trailing: Icons.arrow_drop_down,
-          color: AppColors.textSecondary,
           tooltip: 'AI Style Re-Writer',
           onTap: onStyle,
         ),
@@ -84,7 +87,6 @@ class NoteActionRow extends StatelessWidget {
           key: Key('edit_text_button_$clusterId'),
           icon: Icons.edit_outlined,
           label: 'Edit text',
-          color: AppColors.textSecondary,
           onTap: onEditText,
         ),
         if (canMerge)
@@ -92,7 +94,6 @@ class NoteActionRow extends StatelessWidget {
             key: Key('merge_button_$clusterId'),
             icon: Icons.merge_type,
             label: 'Merge',
-            color: AppColors.accentAction,
             tooltip: 'Merge Session',
             onTap: onMerge,
           ),
@@ -100,7 +101,6 @@ class NoteActionRow extends StatelessWidget {
           key: Key('delete_cluster_$clusterId'),
           icon: Icons.delete_outline,
           label: 'Delete',
-          color: AppColors.textTertiary,
           tooltip: 'Delete Cluster',
           onTap: onDelete,
         ),
@@ -114,7 +114,7 @@ class NoteActionRow extends StatelessWidget {
               child: const SizedBox(
                 width: 32,
                 height: 32,
-                child: Icon(Icons.copy_outlined, size: 16, color: AppColors.textSecondary),
+                child: Icon(Icons.copy_outlined, size: 16, color: actionColor),
               ),
             ),
           ),
@@ -130,7 +130,6 @@ class _ActionChip extends StatelessWidget {
   /// A dimmer word before the [label], e.g. `Style` before the name of the style.
   final String? prefix;
   final String label;
-  final Color color;
   final String? tooltip;
   final VoidCallback onTap;
 
@@ -138,7 +137,6 @@ class _ActionChip extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
-    required this.color,
     required this.onTap,
     this.trailing,
     this.prefix,
@@ -147,6 +145,7 @@ class _ActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const color = NoteActionRow.actionColor;
     Widget chip = Material(
       color: color.withValues(alpha: 0.12),
       shape: RoundedRectangleBorder(

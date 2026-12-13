@@ -14,6 +14,7 @@ import 'package:eudaemonia/features/synthesis/presentation/raw_thoughts_list.dar
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_bar.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_filtering.dart';
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_texts.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/theme/widgets/thinking_indicator.dart';
 
 import 'notes_view_test_support.dart';
@@ -763,6 +764,44 @@ void main() {
   });
 
   group('NoteActionRow', () {
+    // The user's message of 2026-12-13, about 16:30, point 5: "all the options in the edit section are grey
+    // except 'Merge' option. It feels like those options are not available. mark them also as yellow same
+    // as 'Merge option'."
+    testWidgets('every action is drawn in the colour of Merge, so none looks unavailable', (tester) async {
+      await _pump(
+        tester,
+        NoteActionRow(
+          clusterId: 'a',
+          folder: 'Work',
+          folderNames: const ['Work', 'Uncategorized'],
+          styleLabel: 'Organised',
+          canMerge: true,
+          onFolderChanged: (_) {},
+          onStyle: () {},
+          onEditText: () {},
+          onMerge: () {},
+          onDelete: () {},
+          onCopy: () {},
+        ),
+      );
+      Color labelColor(String key, String label) => tester
+          .widget<Text>(find.descendant(of: find.byKey(Key(key)), matching: find.text(label)))
+          .style!
+          .color!;
+      Color iconColor(String key) =>
+          tester.widget<Icon>(find.descendant(of: find.byKey(Key(key)), matching: find.byType(Icon)).first).color!;
+
+      final merge = labelColor('merge_button_a', 'Merge');
+      expect(merge, AppColors.accentAction);
+      expect(labelColor('cluster_folder_dropdown_a', 'Work'), merge);
+      expect(labelColor('style_button_a', 'Organised'), merge);
+      expect(labelColor('edit_text_button_a', 'Edit text'), merge);
+      expect(labelColor('delete_cluster_a', 'Delete'), merge);
+      for (final key in ['cluster_folder_dropdown_a', 'style_button_a', 'edit_text_button_a', 'merge_button_a', 'delete_cluster_a', 'note_copy_button']) {
+        expect(iconColor(key), merge, reason: key);
+      }
+    });
+
     testWidgets('a folder that is not in the list is still offered for the note that is in it', (tester) async {
       await _pump(
         tester,

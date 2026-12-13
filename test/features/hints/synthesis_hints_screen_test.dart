@@ -286,7 +286,7 @@ void main() {
       await pump(tester, notes: [note('a', 1, thoughts: 1), note('b', 2, thoughts: 3)]);
       expectOnly(Hint.firstNote);
       expect(
-        find.text('Your first note. Tap the text to change it. From 3 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out.'),
+        find.text('Your first note. Tap the text to change it. From 3 thoughts shows what you said. If you want to shift a thought to a separate note, press Move Out on Edit screen for individual thoughts.'),
         findsOneWidget,
       );
       final card = tester.getRect(find.byKey(const Key('synthesis_cluster_card_b')));

@@ -64,7 +64,9 @@ String _count(int n, String one, String many) => '$n ${n == 1 ? one : many}';
 /// note and the line about work are the user's own words; the one about the app having been closed is the
 /// last item of that list, its words follow answer r8-03). A hint tells only what is there: [thoughtsInNote]
 /// is how many thoughts the first note was written from (its `From N thoughts` label is the note's own,
-/// see `describeNoteOrigin`; a note of one thought has no `Move Out`, so its hint does not speak of it),
+/// see `describeNoteOrigin`; a note of one thought has no `Move Out`, so its hint does not speak of it;
+/// where `Move Out` is found is in the user's words of 2026-12-13, "press Move Out on Edit screen for
+/// individual thoughts"),
 /// [mergeChipShown] whether the `Merge` chip is on the row of actions (two or more notes),
 /// [noteThreshold] and [inactivityMinutes] the settings of automatic synthesis now. The Tips screen
 /// shows the longest variants.
@@ -85,7 +87,7 @@ HintText hintText(
         'after the last one. Change this in Settings.',
     Hint.firstNote => 'Your first note. Tap the text to change it. `${describeNoteOrigin(thoughtsInNote)}` '
         'shows what you said.'
-        '${thoughtsInNote >= 2 ? ' If you want to shift a thought to a separate note, press `Move Out`.' : ''}',
+        '${thoughtsInNote >= 2 ? ' If you want to shift a thought to a separate note, press `Move Out` on `Edit` screen for individual thoughts.' : ''}',
     Hint.editHasMore => '`Edit` has more: move a note to another folder, change its style, merge two notes, delete.',
     Hint.editOptions => "`Folder` (the chip with the folder's name): Move this note to another folder.\n"
         '`Style`: Have it written again, for example as a journal entry.\n'

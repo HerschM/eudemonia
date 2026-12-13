@@ -56,7 +56,7 @@ CONTACT
 Eudae is made by one person at Hashi Labs. Write to hello@hashilabs.org and you will get a reply from the person who built it.
 <!-- END FULL V2 -->
 
-Open points on this text: (1) "recording and transcription will stay free" is a public promise and needs the founder's decision; (2) "works from the lock screen" and "works without a connection" rest on the specification and on engineering's statement that the only host is huggingface.co, and neither was tested by this workstream (the licence check Play may have added has not been tried in airplane mode); (3) the "EARLY ACCESS" block must be rewritten for the paywall build.
+Open points on this text: (1) "recording and transcription will stay free" is a public promise and needs the founder's decision; (2) "works from the lock screen" and "works without a connection" rest on the specification and on engineering's statement that the only host is huggingface.co (engineering, 2026-12-13: the coming build has a second host for the same downloads, models.hashilabs.org; [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) Section 1, row 8), and neither was tested by this workstream (the licence check Play may have added has not been tried in airplane mode); (3) the "EARLY ACCESS" block must be rewritten for the paywall build.
 
 ## App title options (max 30 characters)
 
