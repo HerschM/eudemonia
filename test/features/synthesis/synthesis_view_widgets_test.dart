@@ -126,6 +126,22 @@ void main() {
           body: body,
         );
 
+    // User decision 2026-12-13: the folder's name is bold, and the note starts a little below it.
+    testWidgets('the folder under the title is bold', (tester) async {
+      await _pump(tester, row(folderLabel: 'Work'));
+
+      expect(tester.widget<Text>(find.text('Work')).style!.fontWeight, FontWeight.w700);
+    });
+
+    testWidgets('an open note starts a little below its row', (tester) async {
+      await _pump(tester, row(open: true, folderLabel: 'Work', body: const Text('The note.')));
+      await tester.pumpAndSettle();
+
+      final rowBottom = tester.getRect(find.byKey(const Key('note_row_a'))).bottom;
+      expect(tester.getRect(find.text('The note.')).top - rowBottom, NoteRow.bodyTopGap);
+      expect(NoteRow.bodyTopGap, greaterThan(0));
+    });
+
     // TASK-113 (Round 6, decision 10): a rewrite can be stopped from the row.
     testWidgets('a note being rewritten has a Stop button beside the indicator, in the same row', (tester) async {
       var stops = 0;

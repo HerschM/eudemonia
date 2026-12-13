@@ -71,6 +71,9 @@ class NoteRow extends StatelessWidget {
   static const Duration openDuration = Duration(milliseconds: 200);
   static const double minHeight = 56;
 
+  /// The space between the row (title and folder) and the body of an open note.
+  static const double bodyTopGap = 6;
+
   /// The most the `Rewriting…` indicator and its Stop take of the row.
   static const double maxRewritingWidth = 140;
 
@@ -152,9 +155,12 @@ class NoteRow extends StatelessWidget {
                                     label,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
+                                    // Bold and at full strength: the folder is easily overlooked otherwise
+                                    // (user decision 2026-12-13).
+                                    style: const TextStyle(
                                       fontSize: 11,
-                                      color: AppColors.textSecondary.withValues(alpha: 0.8),
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.textSecondary,
                                     ),
                                   ),
                                 ),
@@ -217,7 +223,8 @@ class NoteRow extends StatelessWidget {
             duration: openDuration,
             alignment: Alignment.topCenter,
             child: open && body != null
-                ? Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 14), child: body)
+                // A little air between the folder's name and the first line of the note (user decision 2026-12-13).
+                ? Padding(padding: const EdgeInsets.fromLTRB(14, bodyTopGap, 14, 14), child: body)
                 : const SizedBox(width: double.infinity),
           ),
         ],

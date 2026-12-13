@@ -71,5 +71,7 @@ void main() {
   test('the chip tells a screen reader how many messages wait', () {
     expect(describeChipMessages(1), ', 1 message');
     expect(describeChipMessages(4), ', 4 messages');
+    expect(describeChipUnread(1), ', 1 unread note');
+    expect(describeChipUnread(3), ', 3 unread notes');
   });
 }

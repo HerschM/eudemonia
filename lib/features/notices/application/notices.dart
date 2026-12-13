@@ -43,3 +43,9 @@ final noticesProvider = Provider<List<AppNotice>>((ref) {
 final unseenFailureCountProvider = Provider<int>((ref) {
   return ref.watch(noticesProvider).where((n) => n.isFailure && !n.seen).length;
 });
+
+/// How many notes the list of messages counts as not read yet: the chip's unread dot shows while it
+/// is above zero and no failure is unseen (user decision 2026-12-13).
+final unreadNotesMessageCountProvider = Provider<int>((ref) {
+  return ref.watch(noticesProvider).where((n) => n.kind == NoticeKind.unreadNotes).firstOrNull?.count ?? 0;
+});

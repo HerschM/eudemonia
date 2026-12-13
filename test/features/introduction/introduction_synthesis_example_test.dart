@@ -288,8 +288,13 @@ void main() {
       );
     });
 
+    // The test font is about 1.7 times as wide as a phone's: two lines of the example wrap here that take
+    // one line on a phone, so the drawing is 29 px taller here than there. The floor of 0.8 holds in the
+    // phone's font (`introduction_synthesis_example_phone_font_test.dart`); in this widest case it was 0.8
+    // and is 0.75 since the note has more air (user decision 2026-12-13: "the spacing of the synthesised
+    // note needs to be improved. it looks very cramped up").
     for (final scale in [1.0, 1.3]) {
-      testWidgets('at 360x640, text scale $scale, the drawing is scaled by at least 0.8 and nothing overflows', (tester) async {
+      testWidgets('at 360x640, text scale $scale, the drawing is scaled by at least 0.75 in the widest font and nothing overflows', (tester) async {
         await pump(tester, textScale: scale);
         await goToStep(tester, synthesisIndex);
         final natural = tester.getSize(drawing);
@@ -299,7 +304,7 @@ void main() {
         // ignore: avoid_print
         print('360x640, text scale $scale: natural ${natural.height.toStringAsFixed(1)}, rendered ${rendered.toStringAsFixed(1)}, '
             'scale ${(rendered / natural.height).toStringAsFixed(3)}');
-        expect(rendered / natural.height, greaterThanOrEqualTo(0.8));
+        expect(rendered / natural.height, greaterThanOrEqualTo(0.75));
         expect(tester.takeException(), isNull);
       });
     }

@@ -48,6 +48,13 @@ class IntroductionSynthesisExample extends StatelessWidget {
   static const _thoughtWidth = 276.0;
   static const _noteWidth = 288.0;
 
+  /// The air inside the note (user decision 2026-12-13, "it looks very cramped up"): around its lines,
+  /// under the title, between its paragraphs, and above each point.
+  static const _notePadding = 12.0;
+  static const _underTitle = 6.0;
+  static const _betweenParagraphs = 10.0;
+  static const _abovePoint = 6.0;
+
   static TextStyle _style({
     FontWeight weight = FontWeight.w400,
     Color color = AppColors.textPrimary,
@@ -151,7 +158,7 @@ class IntroductionSynthesisExample extends StatelessWidget {
     return _reveal(
       _Moment.tasks[i],
       Padding(
-        padding: const EdgeInsets.only(top: 3),
+        padding: const EdgeInsets.only(top: _abovePoint),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -183,7 +190,7 @@ class IntroductionSynthesisExample extends StatelessWidget {
       _Moment.card,
       Container(
         width: _noteWidth,
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(_notePadding),
         decoration: AppColors.cardDecoration(borderColor: AppColors.accentCapture.withValues(alpha: 0.4)).copyWith(
           borderRadius: BorderRadius.circular(14),
           boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 5))],
@@ -205,16 +212,16 @@ class IntroductionSynthesisExample extends StatelessWidget {
               ),
               dy: 4,
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: _underTitle),
             _reveal(_Moment.text, _words(IntroductionExample.noteText, _style()), dy: 4),
-            const SizedBox(height: 6),
+            const SizedBox(height: _betweenParagraphs),
             _reveal(
               _Moment.heading,
               _words(IntroductionExample.noteHeading, _style(weight: FontWeight.w700)),
               dy: 4,
             ),
             for (var i = 0; i < IntroductionExample.noteTasks.length; i++) _task(i),
-            const SizedBox(height: 6),
+            const SizedBox(height: _betweenParagraphs),
             _reveal(
               _Moment.origin,
               _words(

@@ -34,3 +34,6 @@ String? noticeActionLabel(AppNotice notice) => switch (notice.kind) {
 
 /// What the chip's semantic label gains while its red dot shows: `, 1 message`, `, 3 messages`.
 String describeChipMessages(int count) => count == 1 ? ', 1 message' : ', $count messages';
+
+/// What the chip's semantic label gains while notes are not read yet: `, 1 unread note`, `, 3 unread notes`.
+String describeChipUnread(int count) => count == 1 ? ', 1 unread note' : ', $count unread notes';

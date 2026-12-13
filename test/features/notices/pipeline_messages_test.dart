@@ -15,6 +15,7 @@ import 'package:eudaemonia/features/synthesis/application/thought_synthesis_stat
 import 'package:eudaemonia/features/synthesis/data/synthesis_repository.dart';
 import 'package:eudaemonia/features/synthesis/data/synthesis_session_store.dart';
 import 'package:eudaemonia/features/synthesis/domain/synthesis_cluster.dart';
+import 'package:eudaemonia/features/theme/app_colors.dart';
 
 import '../home/shell_test_harness.dart';
 import 'notice_test_support.dart';
@@ -62,6 +63,7 @@ void main() {
 
   final chip = find.byKey(const Key('top_ai_pipeline_pill'));
   final dot = find.byKey(const Key('top_ai_pipeline_message_dot'));
+  final unreadDot = find.byKey(const Key('top_ai_pipeline_unread_dot'));
 
   SynthesisCluster journalNote() => SynthesisCluster(
         clusterId: 'c1',
@@ -247,6 +249,62 @@ void main() {
 
       await closeSheet(tester);
       expect(dot, findsNothing);
+      await unmount(tester);
+    });
+
+    // User decision 2026-12-13: "I don't see the top left icon unread dots at least".
+    testWidgets('shows the dot of an unread note while a note is not read and nothing failed, and says how many',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpShell(tester, clusters: [journalNote().copyWith(isUnread: true)]);
+
+      expect(unreadDot, findsOneWidget);
+      expect((tester.widget<Container>(unreadDot).decoration! as BoxDecoration).color, AppColors.unreadDot);
+      expect(find.bySemanticsLabel('In sync, 1 unread note'), findsOneWidget);
+      final circle = tester.getRect(find.byKey(const Key('top_ai_pipeline_circle')));
+      expect(circle.width, 44);
+      expect(
+          circle.contains(tester.getRect(unreadDot).topLeft) && circle.contains(tester.getRect(unreadDot).bottomRight),
+          isTrue,
+          reason: 'the dot is inside the circle');
+      semantics.dispose();
+      await unmount(tester);
+    });
+
+    testWidgets('no unread dot while every note is read', (tester) async {
+      await pumpShell(tester, clusters: [journalNote()]);
+
+      expect(unreadDot, findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('the unread dot stays after the sheet was opened and goes when the note is read', (tester) async {
+      await pumpShell(tester, clusters: [journalNote().copyWith(isUnread: true)]);
+
+      await openSheet(tester);
+      await closeSheet(tester);
+      expect(unreadDot, findsOneWidget, reason: 'seeing the list is not reading the note');
+
+      shell.container.read(synthesisRepositoryProvider.notifier).markClusterAsRead('c1');
+      await tester.pump();
+      await tester.pump();
+      expect(unreadDot, findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('a failure not seen yet takes the corner; once it was seen the unread dot is there', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpShell(tester, events: [failedRewrite()], clusters: [journalNote().copyWith(isUnread: true)]);
+
+      expect(dot, findsOneWidget);
+      expect(unreadDot, findsNothing, reason: 'one dot at a time: the failure first');
+      expect(find.bySemanticsLabel('In sync, 1 message, 1 unread note'), findsOneWidget);
+
+      await openSheet(tester);
+      await closeSheet(tester);
+      expect(dot, findsNothing);
+      expect(unreadDot, findsOneWidget);
+      semantics.dispose();
       await unmount(tester);
     });
   });

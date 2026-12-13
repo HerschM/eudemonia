@@ -25,7 +25,9 @@ const double shellTopTapSize = 48.0;
 /// It is also the app's notification icon (Round 8, decision 5): a small red dot in the circle's
 /// top-left corner (the count badge has the top-right) while a failure message has not been
 /// seen, and `, N messages` after the state in its semantic label. Opening the sheet, which
-/// lists the messages, sees them.
+/// lists the messages, sees them. While no failure is unseen and notes are not read yet, the same
+/// corner carries the dot of an unread note (user decision 2026-12-13) and the label says
+/// `, N unread notes`: that dot stays until the notes are read, as the count in the Synthesis tab does.
 class PipelineStatusChip extends ConsumerWidget {
   const PipelineStatusChip({super.key});
 
@@ -33,6 +35,7 @@ class PipelineStatusChip extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(pipelineStatusProvider);
     final unseenMessages = ref.watch(unseenFailureCountProvider);
+    final unreadNotes = ref.watch(unreadNotesMessageCountProvider);
     final synthesisBusy = status.synthesizing;
     final hasActivePipeline = status.pending > 0;
     final active = synthesisBusy || hasActivePipeline;
@@ -59,7 +62,11 @@ class PipelineStatusChip extends ConsumerWidget {
       excludeFromSemantics: true,
       child: Semantics(
         button: true,
-        label: unseenMessages > 0 ? '$description${describeChipMessages(unseenMessages)}' : description,
+        label: [
+          description,
+          if (unseenMessages > 0) describeChipMessages(unseenMessages),
+          if (unreadNotes > 0) describeChipUnread(unreadNotes),
+        ].join(),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -96,7 +103,10 @@ class PipelineStatusChip extends ConsumerWidget {
                         symbol,
                         if (!synthesisBusy && hasActivePipeline)
                           Positioned(top: 1.0, right: 1.0, child: _CountBadge(status.pending)),
-                        if (unseenMessages > 0) const Positioned(top: 3.0, left: 3.0, child: _MessageDot()),
+                        if (unseenMessages > 0)
+                          const Positioned(top: 3.0, left: 3.0, child: _MessageDot())
+                        else if (unreadNotes > 0)
+                          const Positioned(top: 3.0, left: 3.0, child: _UnreadDot()),
                       ],
                     ),
                   ),
@@ -123,6 +133,25 @@ class _MessageDot extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: AppColors.accentError,
+        border: Border.all(color: AppColors.background, width: 1.0),
+      ),
+    );
+  }
+}
+
+/// The dot of notes not read yet, in the place and size of the red one and in the colour of a note's own dot.
+class _UnreadDot extends StatelessWidget {
+  const _UnreadDot();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('top_ai_pipeline_unread_dot'),
+      width: 10.0,
+      height: 10.0,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.unreadDot,
         border: Border.all(color: AppColors.background, width: 1.0),
       ),
     );
