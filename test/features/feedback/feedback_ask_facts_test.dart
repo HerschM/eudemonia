@@ -17,6 +17,9 @@ class _FakeRecorder extends CaptureController {
 
   @override
   bool build() => recording;
+
+  /// The recorder starts or stops.
+  void set(bool value) => state = value;
 }
 
 /// What the screens that may show the card that asks for feedback know about the thoughts (TASK-164, the user,
@@ -169,6 +172,50 @@ void main() {
           isNot(const FeedbackAskFacts(thoughtsWithText: 3, captureBusy: true)));
       expect(const FeedbackAskFacts(thoughtsWithText: 3, captureBusy: false),
           isNot(const FeedbackAskFacts(thoughtsWithText: 4, captureBusy: false)));
+    });
+  });
+
+  // Found by the independent check of 2026-12-14: between the recorder stopping and the recording standing in
+  // the queue nothing else says that a thought is on its way, and the card would show for that moment.
+  group('right after a recording ended', () {
+    testWidgets('it still counts as on its way for the settle time, then no longer', (tester) async {
+      final c = await tester.runAsync(() => build(recording: true));
+      final recorder = c!.read(captureControllerProvider.notifier) as _FakeRecorder;
+      c.listen(feedbackAskFactsProvider, (_, _) {});
+      expect(facts(c).captureBusy, isTrue);
+
+      recorder.set(false);
+      await tester.pump();
+      expect(facts(c).captureBusy, isTrue, reason: 'the recording is not in the queue yet');
+      await tester.pump(feedbackAskSettleTime - const Duration(milliseconds: 100));
+      expect(facts(c).captureBusy, isTrue);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(facts(c).captureBusy, isFalse);
+    });
+
+    testWidgets('a new recording inside the settle time starts the wait anew when it ends', (tester) async {
+      final c = await tester.runAsync(() => build(recording: true));
+      final recorder = c!.read(captureControllerProvider.notifier) as _FakeRecorder;
+      c.listen(feedbackAskFactsProvider, (_, _) {});
+      recorder.set(false);
+      await tester.pump(const Duration(seconds: 2));
+      recorder.set(true);
+      await tester.pump(feedbackAskSettleTime);
+      expect(facts(c).captureBusy, isTrue, reason: 'a recording is on');
+      recorder.set(false);
+      await tester.pump(feedbackAskSettleTime - const Duration(seconds: 1));
+      expect(facts(c).captureBusy, isTrue);
+      await tester.pump(const Duration(seconds: 2));
+      expect(facts(c).captureBusy, isFalse);
+    });
+
+    testWidgets('a recorder that was never on makes nothing wait', (tester) async {
+      final c = await tester.runAsync(() => build());
+      c!.listen(feedbackAskFactsProvider, (_, _) {});
+      await tester.pump();
+      expect(facts(c).captureBusy, isFalse);
+      expect(feedbackAskSettleTime, greaterThan(CaptureController.saveTimeout),
+          reason: 'the recording stands in the queue before the wait is over');
     });
   });
 }

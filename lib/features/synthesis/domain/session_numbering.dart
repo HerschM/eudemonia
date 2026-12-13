@@ -18,8 +18,8 @@ int sessionLabelNumber(String label) => int.tryParse(label.replaceFirst('#S-', '
 /// start with `#S-` is returned unchanged, so it is idempotent on `#N-07`.
 ///
 /// TASK-163 (the user, 2026-12-14): a note's label reads `#N-NN` wherever it is shown, copied or
-/// shared. Only the reading changes: the stored `sequenceNumber` stays `#S-NN` (no migration, no
-/// rewrite on load or save), so every screen shows a label through this function or
+/// shared. Only the reading changes: the stored `sequenceNumber` stays `#S-NN` (this task adds no migration
+/// and no rewrite), so every screen shows a label through this function or
 /// [SynthesisCluster.label], and logs, sorting and numbering keep the stored form.
 String noteLabel(String stored) => stored.startsWith('#S-') ? '#N-${stored.substring(3)}' : stored;
 

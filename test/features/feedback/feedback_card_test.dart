@@ -267,6 +267,21 @@ void main() {
       expect(answered(tester), isTrue);
     });
 
+    testWidgets('a second tap while the draft is being handed over opens no second draft', (tester) async {
+      await pump(tester);
+      composer.hold = Completer<void>();
+      await tester.enterText(field(), 'Words.');
+      await tester.tap(send());
+      await tester.pump();
+      await tester.tap(send());
+      await tester.pump();
+      expect(composer.calls, hasLength(1));
+      composer.hold!.complete();
+      await tester.pump();
+      expect(composer.calls, hasLength(1));
+      expect(answered(tester), isTrue);
+    });
+
     testWidgets('when no mail app takes the draft, says so, leaves the card, the typed words and the answer alone',
         (tester) async {
       await pump(tester);

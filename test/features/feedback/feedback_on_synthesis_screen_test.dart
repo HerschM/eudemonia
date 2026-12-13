@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
 import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
 import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_facts.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_draft.dart';
 import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
@@ -354,6 +355,9 @@ void main() {
 
       nativeChannel.emitState(NativeCaptureState.idle);
       await step(tester);
+      expect(card(), findsNothing, reason: 'the recording that has just ended is not in the queue yet');
+      await tester.pump(feedbackAskSettleTime);
+      await step(tester);
       expect(card(), findsOneWidget);
       await unmount(tester);
     });
@@ -384,6 +388,8 @@ void main() {
       await step(tester);
       expect(card(), findsNothing);
       nativeChannel.emitState(NativeCaptureState.idle);
+      await step(tester);
+      await tester.pump(feedbackAskSettleTime);
       await step(tester);
       expect(find.text('Make the notes shorter.'), findsOneWidget);
       await unmount(tester);

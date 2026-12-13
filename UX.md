@@ -587,21 +587,21 @@ When tapping `[ 🔗 Merge ]` on any synthesis session card:
 ┌────────────────────────────────────────────────────────┐
 │               ••••  DRAG INDICATOR                     │
 │                                                        │
-│  🔗 Merge note #N-02                                   │
-│  Select target session to consolidate raw notes into:  │
-│                                                        │
+│  🔗 Merge note #N-02                              ✕    │
+│  Move every thought of #N-02 into another note. Its    │
+│  text is added underneath that note's text; nothing    │
+│  is rewritten.                                         │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │ [#S-01] 💼 Work                                  │  │ ◄── Target Session Option
-│  │ "Prepare quarterly deliverables before 3 PM sync"│  │
-│  │ ⏱️ 12m session • 1 raw note                       │  │
-│  │ [ Select to Merge ➔ ]                            │  │
+│  │ 🔍 Search notes                                  │  │
 │  └──────────────────────────────────────────────────┘  │
-│                                                        │
-│  [ Cancel ]                                            │
+│  ┌──────────────────────────────────────────────────┐  │
+│  │ [#N-01]  Work • 1 thought                      › │  │ ◄── A note to merge into (a tap chooses it);
+│  │          Prepare quarterly deliverables before…  │  │     one of another day reads `#N-01 · 13/12`
+│  └──────────────────────────────────────────────────┘  │
 └────────────────────────────────────────────────────────┘
 ```
 
-Each candidate session names its folder: `Work › Atlas` for a folder inside another (`Parent › Child`).
+Each candidate note names its folder: `Work › Atlas` for a folder inside another (`Parent › Child`). With no other note the sheet says `No other note to merge into.`; a search that finds none says `No note matches`. *(Redrawn on 2026-12-14 from the sheet as built and seen in the sandbox on the emulator; until then this wireframe showed the first design's words, `Select target session to consolidate raw notes into:`, `1 raw note`, `[ Select to Merge ➔ ]`.)*
 
 ### Raw Note Ejection Modal Wireframe
 When tapping `[ ⤢ Move Out ]` on an origin note inside the expanded drawer:
@@ -614,19 +614,17 @@ When tapping `[ ⤢ Move Out ]` on an origin note inside the expanded drawer:
 │  "Need local embeddings for walk notes"                │
 │                                                        │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │ 📂 Move to Another Clubbed Note                  │  │ ◄── Option 1: Attach to another session
-│  │    Choose target clubbed note:                   │  │
-│  │    ○ [#S-01] Work ("Prepare quarterly deliverables")│
-│  │    ○ [#S-03] Journal ("Morning reflection...")   │  │
-│  └──────────────────────────────────────────────────┘  │
+│  │ 📂 Move to another note                          │  │ ◄── Option 1: opens the list `Choose a note`
+│  │    Add this thought to a note you already have.  │  │     (`#N-01` Work …, `#N-03` Journal …); with
+│  └──────────────────────────────────────────────────┘  │     none: `No other note to move it to.`
 │  ┌──────────────────────────────────────────────────┐  │
-│  │ 📄 Make It An Independent Note                   │  │ ◄── Option 2: Promote to standalone note
-│  │    Detach and generate a separate synthesized note│  │
+│  │ 📄 Make it its own note                          │  │ ◄── Option 2
+│  │    This thought becomes a new note.              │  │
 │  └──────────────────────────────────────────────────┘  │
-│                                                        │
-│  [ Cancel ]                                            │
 └────────────────────────────────────────────────────────┘
 ```
+
+*(The words are those of 2026-12-14, TASK-163; the layout of the two options is as it was. Until then: `Move to Another Clubbed Note`, `Choose target clubbed note:`, `Make It An Independent Note`, `Detach and generate a separate synthesized note`. This sheet was not looked at on a device after the rewording; its texts are asserted by tests.)*
 
 Each candidate note names its folder: `Work › Atlas` for a folder inside another (`Parent › Child`).
 
@@ -1479,13 +1477,14 @@ Opened by `Tips` under `Show introduction`. A normal screen with the back arrow 
 └────────────────────────────────────────────────────────┘
 ```
 
-- **When**: the phone holds 20 or more thoughts that have their text (15 until 2026-12-14) (a stored thought that was transcribed or written: one that is part of a note counts, and so does one that Synthesis could not write, although the screen lists it under Failed; a recording still being transcribed, or one whose transcription failed, does not count), it was read that the card was not answered before, **no thought is being recorded or transcribed** (a recording is on, a recording waits for its text, or a stored thought has no text yet; one that failed does not hold the card back; the card comes back when that is over), no hint of the screen that shows it is due, none was dismissed there in this visit (one bubble per visit, as for the hints), and the tour of the tips is not on. Nothing is shown before the stored answer and the dismissed hints have been read, and nothing when the stored answer cannot be read. An install that already holds 20 thoughts sees it once.
+- **When**: the phone holds 20 or more thoughts that have their text (15 until 2026-12-14) (a stored thought that was transcribed or written: one that is part of a note counts, and so does one that Synthesis could not write, although the screen lists it under Failed; a recording still being transcribed, or one whose transcription failed, does not count), it was read that the card was not answered before, **no thought is being recorded or transcribed** (a recording is on, one ended less than six seconds ago and may not stand in the queue yet, a recording waits for its text, or a stored thought has no text yet; one that failed does not hold the card back; the card comes back when that is over), no hint of the screen that shows it is due, none was dismissed there in this visit (one bubble per visit, as for the hints), and the tour of the tips is not on. Nothing is shown before the stored answer and the dismissed hints have been read, and nothing when the stored answer cannot be read. An install that already holds 20 thoughts sees it once.
 - **Where**: on the first screen in the place of that screen's hint, directly under the newest listed thought that has its text (when a filter leaves no such thought in the list, it is not shown there); on the second screen as the first thing of the list, under the bar with `Read | Edit` and above the banner and the notes, also when there is no note yet. Both screens decide from the same count and the same answer; after `Send` or `Not now` on either it is gone on both.
 - **The typed words are kept** while the app runs: one text is the field of the card on both screens, so the words are the same on `Thoughts` and `Notes` and are still there when the card went away for a recording, moved under a newer thought or was scrolled out of sight. A draft that a mail app took clears them. They are not kept when the app is closed.
 - **`Send`** (key `feedback_card_send`): opens the phone's mail app with the draft of `Send feedback` (to `hello@hashilabs.org`, subject `Eudae feedback`) whose body is what was typed, trimmed, then an empty line, then the line that names the build. An empty field opens the draft all the same. Once a mail app took the draft the card is gone for good. When none takes it, a floating message says `No mail app found. Write to hello@hashilabs.org`, and the card stays with the typed words, so `Send` can be pressed again.
 - **`Not now`** (key `feedback_card_not_now`): the card is gone for good, without any draft. `Send feedback` in Settings stays.
 - **A tap on the card** does nothing (a hint is dismissed by a tap; this card is not). The field (key `feedback_card_field`) starts a new line on Enter. What was typed stays when the card is scrolled out of sight and back.
 - **It is not a hint**: it teaches nothing, so it is not on the Tips screen, not in the tour (`Tip N of 10` stays ten) and not in the rules for installs that already hold thoughts.
+- **The count is live**: when thoughts are deleted and fewer than 20 with their text are left, the card goes again until there are 20. A second tap on `Send` while the draft is being handed over opens no second draft.
 - **Known and left**: when the card goes away for a recording, the keyboard closes with it (the words stay); the typed words do not survive the app being closed; the answer is stored after it is taken, so if storing fails the card comes back at the next start of the app.
 - **Sandbox**: the entries `Feedback card (after 20 thoughts)` (thoughts and no note, so the app opens on the first screen) and `Feedback card on Notes (after 20 thoughts)` (thoughts and notes, so it opens on the second); in every other entry the card counts as answered. *Seen on the Android 16 emulator in the sandbox on 2026-12-14: the card at the top of `Notes`; words typed there shown on `Thoughts`; the card gone during a recording and back after it with the words. Not seen on the user's phone, nor a real mail app receiving the words.*
 

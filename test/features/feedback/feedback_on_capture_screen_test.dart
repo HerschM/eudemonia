@@ -11,6 +11,7 @@ import 'package:eudaemonia/features/ai_processing/model_lifecycle_manager.dart';
 import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
 import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
+import 'package:eudaemonia/features/feedback/application/feedback_ask_facts.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_ask_store.dart';
 import 'package:eudaemonia/features/feedback/application/feedback_draft.dart';
 import 'package:eudaemonia/features/feedback/presentation/feedback_card.dart';
@@ -344,6 +345,12 @@ void main() {
       await step(tester);
     }
 
+    /// The time a recording that has just ended still counts as on its way is over.
+    Future<void> settled(WidgetTester tester) async {
+      await tester.pump(feedbackAskSettleTime);
+      await step(tester);
+    }
+
     testWidgets('while a recording is on the card is not shown, and no hint takes its place; after it, it is shown',
         (tester) async {
       await pump(tester);
@@ -356,8 +363,32 @@ void main() {
       expect(feedback.answered, isFalse, reason: 'hiding the card answers nothing');
 
       await stopRecording(tester);
+      expect(card(), findsNothing, reason: 'the recording that has just ended is not in the queue yet');
+      await settled(tester);
       expect(card(), findsOneWidget);
       expect(tester.getTopLeft(card()).dy, greaterThan(tester.getRect(find.text('Thought 20.')).bottom));
+      await unmount(tester);
+    });
+
+    testWidgets('a recording ends, reaches the queue and is transcribed: the card is away the whole time',
+        (tester) async {
+      await pump(tester);
+      await startRecording(tester);
+      await stopRecording(tester);
+      expect(card(), findsNothing, reason: 'just ended, not in the queue yet');
+
+      setQueue(tester, [inQueue(AudioQueueStatus.pending)]);
+      await step(tester);
+      expect(card(), findsNothing);
+      await settled(tester);
+      expect(card(), findsNothing, reason: 'still waiting for its text');
+      setQueue(tester, [inQueue(AudioQueueStatus.transcribing)]);
+      await step(tester);
+      expect(card(), findsNothing);
+
+      setQueue(tester, [inQueue(AudioQueueStatus.completed)]);
+      await step(tester);
+      expect(card(), findsOneWidget);
       await unmount(tester);
     });
 
@@ -404,6 +435,7 @@ void main() {
       await startRecording(tester);
       expect(card(), findsNothing);
       await stopRecording(tester);
+      await settled(tester);
 
       expect(card(), findsOneWidget);
       expect(tester.widget<TextField>(find.byKey(FeedbackCard.fieldKey)).controller!.text, 'The widget is slow to start.');

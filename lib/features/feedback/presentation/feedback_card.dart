@@ -64,24 +64,33 @@ class _FeedbackCardState extends ConsumerState<FeedbackCard> with AutomaticKeepA
     );
   }
 
+  /// A draft is being handed over: a second tap on `Send` meanwhile opens no second draft.
+  bool _sending = false;
+
   Future<void> _send() async {
+    if (_sending) return;
+    _sending = true;
     // Everything the screen gives is taken before the wait: the mail app takes the phone's screen meanwhile.
     final messenger = ScaffoldMessenger.of(context);
     final composer = ref.read(mailComposerProvider);
     final answered = ref.read(feedbackAskAnsweredProvider.notifier);
     final draft = ref.read(feedbackDraftProvider);
-    final opened = await composer.compose(
-      to: SendFeedbackLink.address,
-      subject: SendFeedbackLink.subject,
-      body: draft.text.trim(),
-    );
-    if (opened) {
-      answered.markAnswered();
-      draft.clear();
-    } else {
-      messenger.showSnackBar(
-        const SnackBar(behavior: SnackBarBehavior.floating, content: Text(SendFeedbackLink.couldNotOpenText)),
+    try {
+      final opened = await composer.compose(
+        to: SendFeedbackLink.address,
+        subject: SendFeedbackLink.subject,
+        body: draft.text.trim(),
       );
+      if (opened) {
+        answered.markAnswered();
+        draft.clear();
+      } else {
+        messenger.showSnackBar(
+          const SnackBar(behavior: SnackBarBehavior.floating, content: Text(SendFeedbackLink.couldNotOpenText)),
+        );
+      }
+    } finally {
+      _sending = false;
     }
   }
 }

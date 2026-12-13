@@ -316,16 +316,19 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     // The card that asks for feedback (TASK-161) takes the place of this screen's hint, and only when there is no
     // hint to show: not before the dismissed hints are read (a hint may be due), not in a visit in which a hint
     // was dismissed, not during the tour. What it counts, and whether a thought is being recorded or transcribed
-    // (then it waits, TASK-164), both screens take from the same facts.
-    final askFacts = ref.watch(feedbackAskFactsProvider);
-    final feedbackDue = feedbackAskDue(
-      thoughtsWithText: askFacts.thoughtsWithText,
-      captureBusy: askFacts.captureBusy,
-      answered: ref.watch(feedbackAskAnsweredProvider),
-      hintDue: hint != null || !dismissedHints.loaded,
-      hintDismissedThisVisit: _hintDismissedThisVisit,
-      tourRunning: tour != null,
-    );
+    // (then it waits, TASK-164), both screens take from the same facts. The facts are only looked at while the
+    // card can still be due: once it was answered nothing counts thoughts or waits after a recording for it.
+    final feedbackAnswered = ref.watch(feedbackAskAnsweredProvider);
+    final askFacts = feedbackAnswered == false ? ref.watch(feedbackAskFactsProvider) : null;
+    final feedbackDue = askFacts != null &&
+        feedbackAskDue(
+          thoughtsWithText: askFacts.thoughtsWithText,
+          captureBusy: askFacts.captureBusy,
+          answered: feedbackAnswered,
+          hintDue: hint != null || !dismissedHints.loaded,
+          hintDismissedThisVisit: _hintDismissedThisVisit,
+          tourRunning: tour != null,
+        );
     final newestWithText = displayed.where(_hasText).firstOrNull?.id;
     final hintNoteId = hint == null && tourBubble == null && !feedbackDue ? null : newestWithText;
     final tourAtTop = tourBubble != null && newestWithText == null ? tourBubble : null;
