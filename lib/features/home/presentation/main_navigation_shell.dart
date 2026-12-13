@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/theme/app_colors.dart';
 import 'package:eudaemonia/features/home/application/pipeline_status.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
@@ -131,6 +132,11 @@ class _MainNavigationShellState extends ConsumerState<MainNavigationShell>
     // A triage choice asked for (the View of the message about unread notes, Round 8, decision 5): show Synthesis.
     ref.listen(synthesisTriageRequestProvider, (previous, triage) {
       if (triage != null) _tabController.animateTo(ShellTab.synthesis.index);
+    });
+    // A tip of the tour asked for (Settings > Tips, then `Next`): show the tab of the screen the tip is on, so
+    // that its bubble is in front. The tour set the tip before it selected the tab, so it is not ended by this.
+    ref.listen(tipsTourProvider, (previous, tip) {
+      if (tip != null) _tabController.animateTo(shellTabOf(tip.screen).index);
     });
     if (!_startTabDecided) return const Scaffold(backgroundColor: AppColors.background);
     final pendingQueueCount = ref.watch(pipelineStatusProvider.select((s) => s.transcribing));

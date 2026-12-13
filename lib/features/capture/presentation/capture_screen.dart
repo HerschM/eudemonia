@@ -14,7 +14,10 @@ import 'package:eudaemonia/features/capture/thought_actions.dart';
 import 'package:eudaemonia/features/capture/thought_recording_player.dart';
 import 'package:eudaemonia/features/hints/application/due_hints.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
+import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/home/presentation/shell_action_bar.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
@@ -235,6 +238,11 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     super.build(context);
     ref.listen(captureFocusRequestProvider, (_, noteId) => unawaited(_handleFocusRequest(noteId)));
     ref.listen(captureStatusRequestProvider, (_, status) => _handleStatusRequest(status));
+    // A step of the tour of the tips that is on this screen starts: the list goes to its top, where the tip's
+    // place is (TASK-157). Nothing else of the user's changes.
+    ref.listen(tipsTourProvider, (_, tip) {
+      if (tip != null && tip.screen == HintScreen.capture) _scrollToTop();
+    });
     // Shown again, the screen offers a hint again (one hint per visit, Round 8, decision 10).
     ref.listen(shellTabActiveProvider(ShellTab.capture), (_, active) {
       if (active) setState(() => _hintDismissedThisVisit = false);
@@ -285,13 +293,25 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     // The hint about a thought (Round 8, decision 10) sits under the newest listed thought that has
     // its text, and is due once Capture holds one. After it, the hint about the app having been closed
     // (answers r8-06 and r8-03), when this start of the app found thoughts that had waited for it.
-    final hint = dueCaptureHint(
-      dismissed: ref.watch(dismissedHintsProvider),
-      thoughtsWithText: allThoughts.where(_hasText).length,
-      waitedWithoutApp: ref.watch(waitedWithoutAppProvider).value ?? 0,
-      hintDismissedThisVisit: _hintDismissedThisVisit,
-    );
-    final hintNoteId = hint == null ? null : displayed.where(_hasText).firstOrNull?.id;
+    //
+    // While the tour of the tips is on (TASK-157) no ordinary hint is shown or dismissed here: a tip of this
+    // screen is shown at the same place whatever was dismissed, or at the top of the list when no listed
+    // thought has its text; a tip of the other screen shows nothing here.
+    final tour = ref.watch(tipsTourProvider);
+    final tourBubble = tour != null && tour.screen == HintScreen.capture ? TourHintBubble(tip: tour) : null;
+    final dismissedHints = ref.watch(dismissedHintsProvider);
+    final waitedWithoutApp = ref.watch(waitedWithoutAppProvider).value ?? 0;
+    final hint = tour != null
+        ? null
+        : dueCaptureHint(
+            dismissed: dismissedHints,
+            thoughtsWithText: allThoughts.where(_hasText).length,
+            waitedWithoutApp: waitedWithoutApp,
+            hintDismissedThisVisit: _hintDismissedThisVisit,
+          );
+    final newestWithText = displayed.where(_hasText).firstOrNull?.id;
+    final hintNoteId = hint == null && tourBubble == null ? null : newestWithText;
+    final tourAtTop = tourBubble != null && newestWithText == null ? tourBubble : null;
 
     final list = ListView.builder(
       controller: _scrollController,
@@ -301,7 +321,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
       padding: EdgeInsets.fromLTRB(16, 12, 16, shellActionBarClearanceOf(context) + 20),
       itemCount: rows.length + 2,
       itemBuilder: (context, index) {
-        if (index == 0) return _buildHeader();
+        if (index == 0) return _buildHeader(tourAtTop: tourAtTop);
         if (index == rows.length + 1) {
           return displayed.isEmpty ? _buildEmptyState(allThoughts.isEmpty) : const SizedBox.shrink();
         }
@@ -309,13 +329,14 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
         if (row is! Note) return DayHeader(label: row as String);
         return _buildCard(
           row,
-          hint: row.id == hintNoteId
-              ? ConnectedHintBubble(
-                  key: ValueKey(hint),
-                  hint: hint!,
-                  onDismissed: () => setState(() => _hintDismissedThisVisit = true),
-                )
-              : null,
+          hint: row.id != hintNoteId
+              ? null
+              : tourBubble ??
+                  ConnectedHintBubble(
+                    key: ValueKey(hint),
+                    hint: hint!,
+                    onDismissed: () => setState(() => _hintDismissedThisVisit = true),
+                  ),
         );
       },
     );
@@ -345,15 +366,24 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen>
     );
   }
 
-  Widget _buildHeader() {
+  /// The banners above the thoughts and, when [tourAtTop] is given (a tip of the tour, and no listed thought
+  /// has its text to carry it), that tip's bubble.
+  Widget _buildHeader({Widget? tourAtTop}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildPermissionBanner(),
         _buildSpeechModelBanner(),
         const SizedBox(height: 8),
+        if (tourAtTop != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: tourAtTop),
       ],
     );
+  }
+
+  /// Takes the list to its top, where every tip of the tour has its place.
+  void _scrollToTop() {
+    if (!_scrollController.hasClients || _scrollController.offset <= 0) return;
+    unawaited(_scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut));
   }
 
   /// Ambient warning shown while capture is not ready: the microphone first, then the

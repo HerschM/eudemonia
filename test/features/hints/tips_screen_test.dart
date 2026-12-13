@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_bubble.dart';
 import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
 import 'package:eudaemonia/features/hints/presentation/tips_screen.dart';
+import 'package:eudaemonia/features/home/application/shell_state.dart';
+import 'package:eudaemonia/features/settings/presentation/tips_link.dart';
 import 'package:eudaemonia/features/settings/settings_screen.dart';
 import 'package:eudaemonia/features/synthesis/application/synthesis_settings.dart';
 import 'package:eudaemonia/features/theme/app_theme.dart';
@@ -104,7 +107,7 @@ void main() {
     });
 
     // Round 8, answers r8-06 and r8-03 (user, 2026-12-12): the tenth hint is listed like every other one.
-    testWidgets('lists the hint about the app having been closed, after the first thought, with no button', (tester) async {
+    testWidgets('lists the hint about the app having been closed, after the first thought, with no Got it', (tester) async {
       await pump(tester, size: const Size(360, 5000));
 
       final heading = find.text('When the app was closed');
@@ -130,7 +133,8 @@ void main() {
       expect(find.textContaining('after 6 thoughts, or 30 minutes after the last one'), findsOneWidget);
     });
 
-    testWidgets('is static: a tap on a hint dismisses nothing, there is no button or field to act with', (tester) async {
+    testWidgets('dismisses nothing: a tap on a hint stores nothing, and it has no field and no button of an ordinary hint',
+        (tester) async {
       await pump(tester, size: const Size(360, 5000));
       await tester.tap(find.text(hintText(Hint.unreadDot).plain));
       await tester.tap(find.text(hintText(Hint.workLine).plain));
@@ -153,6 +157,53 @@ void main() {
       expect(store.saves, 0);
     });
 
+    // TASK-157 (user decision 2026-12-13): the tips are a guided tour; this screen is where it begins.
+    testWidgets('says at the top that a tap on a tip shows it in its place in the app', (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+      expect(tipsIntroLine, 'Tap a tip to see it in its place in the app.');
+      expect(find.text('Tap a tip to see it in its place in the app.'), findsOneWidget);
+      expect(tester.getTopLeft(find.text(tipsIntroLine)).dy, lessThan(tester.getTopLeft(find.text(hintHeading(Hint.firstThought))).dy));
+      expect(tester.getTopLeft(find.text(tipsIntroLine)).dy, lessThan(120), reason: 'directly under the title');
+    });
+
+    testWidgets('gives every bubble a Show me at its lower right, at least 40 dp high', (tester) async {
+      await pump(tester, size: const Size(360, 5000));
+      expect(showMeLabel, 'Show me');
+      expect(find.text('Show me'), findsNWidgets(Hint.values.length));
+      for (final hint in Hint.values) {
+        final button = find.byKey(Key('tip_show_me_${hint.id}'));
+        expect(button, findsOneWidget, reason: hint.id);
+        expect(find.descendant(of: find.byKey(Key('tip_${hint.id}')), matching: button), findsOneWidget, reason: hint.id);
+        final box = tester.getRect(find.byKey(Key('tip_${hint.id}')));
+        final r = tester.getRect(button);
+        expect(r.height, greaterThanOrEqualTo(40), reason: hint.id);
+        expect(r.right, lessThanOrEqualTo(box.right), reason: hint.id);
+        expect(r.right, greaterThan(box.right - 40), reason: hint.id);
+        expect(r.bottom, greaterThan(box.bottom - 24), reason: hint.id);
+      }
+    });
+
+    testWidgets('has no tour on until a tip is tapped, and the back arrow starts none', (tester) async {
+      await pump(tester);
+      final container = ProviderScope.containerOf(tester.element(find.byType(TipsScreen)));
+      expect(container.read(tipsTourProvider), isNull);
+      await tester.tap(find.byKey(const Key('tips_back_button')));
+      await tester.pumpAndSettle();
+      expect(container.read(tipsTourProvider), isNull);
+    });
+
+    testWidgets('fits the width of a 360 phone at twice the text size, with every Show me at least 40 dp high', (tester) async {
+      await pump(tester, size: const Size(360, 9000), textScale: 2.0);
+      expect(tester.takeException(), isNull);
+      for (final hint in Hint.values) {
+        final box = tester.getRect(find.byKey(Key('tip_${hint.id}')));
+        final r = tester.getRect(find.byKey(Key('tip_show_me_${hint.id}')));
+        expect(box.right, lessThanOrEqualTo(360), reason: hint.id);
+        expect(r.height, greaterThanOrEqualTo(40), reason: hint.id);
+        expect(r.right, lessThanOrEqualTo(box.right), reason: hint.id);
+      }
+    });
+
     for (final scale in [1.0, 1.3]) {
       testWidgets('fits the width of a 360 phone at $scale times the text size, every hint down to the last', (tester) async {
         await pump(tester, size: const Size(360, 6000), textScale: scale);
@@ -166,5 +217,104 @@ void main() {
         }
       });
     }
+  });
+  /// The tour begins here: a tap on a tip, or its `Show me`, starts the tour at that tip and brings the shell
+  /// back (Tips and Settings closed). A stand-in for the shell is the first route, Settings is pushed over it
+  /// and Tips over Settings, as the app does.
+  group('starting the tour', () {
+    late MemoryDismissedHintsStore store;
+    late ProviderContainer container;
+
+    Future<void> pumpFromShell(WidgetTester tester, {double textScale = 1.0}) async {
+      tester.view.physicalSize = const Size(360, 5000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      store = MemoryDismissedHintsStore({Hint.firstThought});
+      container = ProviderContainer(overrides: [
+        dismissedHintsStoreProvider.overrideWithValue(store),
+        synthesisSettingsStoreProvider.overrideWithValue(MemorySynthesisSettingsStore()),
+      ]);
+      addTearDown(container.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('the shell'),
+                    TextButton(
+                      key: const Key('open_settings_stand_in'),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const Scaffold(body: Center(child: TipsLink())),
+                        ),
+                      ),
+                      child: const Text('settings'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.byKey(const Key('open_settings_stand_in')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings_tips_link')));
+      await tester.pumpAndSettle();
+      expect(find.byType(TipsScreen), findsOneWidget);
+    }
+
+    void expectBackOnTheShell(WidgetTester tester) {
+      expect(find.byType(TipsScreen), findsNothing, reason: 'Tips is closed');
+      expect(find.byKey(const Key('settings_tips_link')), findsNothing, reason: 'Settings is closed');
+      expect(find.text('the shell'), findsOneWidget, reason: 'the shell is on screen');
+    }
+
+    testWidgets('Show me starts the tour at that tip, selects the tab of its screen and closes Tips and Settings',
+        (tester) async {
+      await pumpFromShell(tester);
+      await tester.tap(find.byKey(const Key('tip_show_me_firstNote')));
+      await tester.pumpAndSettle();
+
+      expect(container.read(tipsTourProvider), Hint.firstNote);
+      expect(container.read(selectedShellTabProvider), ShellTab.synthesis);
+      expectBackOnTheShell(tester);
+    });
+
+    testWidgets('a tap on the bubble does the same, for a tip of Capture as well', (tester) async {
+      await pumpFromShell(tester);
+      await tester.tap(find.text(hintText(Hint.appWasClosed).plain));
+      await tester.pumpAndSettle();
+
+      expect(container.read(tipsTourProvider), Hint.appWasClosed);
+      expect(container.read(selectedShellTabProvider), ShellTab.capture);
+      expectBackOnTheShell(tester);
+    });
+
+    testWidgets('starts the tour once, and changes nothing the user dismissed or stored', (tester) async {
+      await pumpFromShell(tester);
+      final seen = <Hint?>[];
+      container.listen(tipsTourProvider, (_, tip) => seen.add(tip));
+      await tester.tap(find.byKey(const Key('tip_show_me_workLine')));
+      await tester.pumpAndSettle();
+
+      expect(seen, [Hint.workLine], reason: 'the Show me and the tap on the bubble are one start');
+      expect(store.stored, {Hint.firstThought});
+      expect(store.saves, 0);
+    });
+
+    testWidgets('a tip already dismissed is started all the same: nothing is brought back, nothing needed', (tester) async {
+      await pumpFromShell(tester);
+      await tester.tap(find.byKey(const Key('tip_show_me_firstThought')));
+      await tester.pumpAndSettle();
+      expect(container.read(tipsTourProvider), Hint.firstThought);
+      expect(store.stored, {Hint.firstThought});
+    });
   });
 }

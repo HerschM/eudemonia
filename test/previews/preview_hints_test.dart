@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/tips_screen.dart';
+import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
 import 'package:eudaemonia/features/home/presentation/main_navigation_shell.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
@@ -219,6 +222,108 @@ void main() {
       await settle(tester, const Duration(milliseconds: 700));
       expect(find.byType(FolderEditorSheet), findsOneWidget);
       expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+  });
+
+  // TASK-157 (user decision 2026-12-13): the tips of Settings are a guided tour. In the world of the hints
+  // (fresh user, nothing dismissed) a tip opens the screen where its hint appears, `Next` walks on.
+  group('the tour of the tips', () {
+    Finder tour(Hint tip) => find.byKey(TourHintBubble.keyOf(tip));
+
+    Future<void> openTips(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('settings_gear_button')));
+      await settle(tester, const Duration(milliseconds: 700));
+      await tester.scrollUntilVisible(find.byKey(const Key('settings_tips_link')), 200,
+          scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(find.byKey(const Key('settings_tips_link')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('settings_tips_link')));
+      await settle(tester, const Duration(milliseconds: 700));
+      expect(find.byType(TipsScreen), findsOneWidget);
+    }
+
+    Future<void> showMe(WidgetTester tester, Hint tip) async {
+      final button = find.byKey(TipsScreen.showMeKeyOf(tip));
+      await tester.scrollUntilVisible(button, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(button);
+      await tester.pump();
+      await tester.tap(button);
+      await settle(tester, const Duration(milliseconds: 900));
+    }
+
+    TabController tabs(WidgetTester tester) => tester.widget<TabBar>(find.byType(TabBar)).controller!;
+
+    testWidgets('Tips, Show me and Next walk across the tab change, and End tour leaves the hints as they were',
+        (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
+      await openTips(tester);
+      await showMe(tester, Hint.appWasClosed);
+
+      // Tips and Settings are closed: the shell is in front, on Capture, with the tip under the newest thought.
+      expect(find.byType(TipsScreen), findsNothing);
+      expect(find.byKey(const Key('settings_tips_link')), findsNothing);
+      expect(tabs(tester).index, 0);
+      expect(tour(Hint.appWasClosed), findsOneWidget);
+      expectOnly(null);
+      final card = tester.getRect(find.textContaining('Send the updated programme').first);
+      expect(tester.getTopLeft(tour(Hint.appWasClosed)).dy, greaterThan(card.bottom));
+      expect(find.text('Tip 2 of 10'), findsOneWidget);
+
+      // Next crosses to Synthesis: the tab changes and the bubble is under the banner of the waiting thoughts.
+      await tester.tap(find.byKey(TourHintBubble.nextKey));
+      await settle(tester, const Duration(milliseconds: 900));
+      expect(tabs(tester).index, 1);
+      expect(tour(Hint.appWasClosed), findsNothing);
+      expect(tour(Hint.automaticSynthesis), findsOneWidget);
+      expect(tester.getTopLeft(tour(Hint.automaticSynthesis)).dy,
+          greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('pending_synthesis_batch_banner'))).dy));
+      expectOnly(null);
+
+      // No note exists yet in this world: the tip of the first note falls back to the top.
+      await tester.tap(find.byKey(TourHintBubble.nextKey));
+      await settle(tester, const Duration(milliseconds: 600));
+      expect(tour(Hint.firstNote), findsOneWidget);
+      expect(find.text('Tip 4 of 10'), findsOneWidget);
+
+      // The tour is over; nothing was dismissed, so the hint due on Synthesis is the one of the banner.
+      await tester.tap(find.byKey(TourHintBubble.endKey));
+      await settle(tester, const Duration(milliseconds: 600));
+      expect(tour(Hint.firstNote), findsNothing);
+      expectOnly(Hint.automaticSynthesis);
+      await openTab(tester, 'Capture');
+      expectOnly(Hint.firstThought);
+      expect(find.text('Next'), findsNothing, reason: 'ordinary hints have no Next');
+      expect(tester.takeException(), isNull);
+      await leavePreview(tester);
+    });
+
+    testWidgets('changing the tab by hand ends the tour', (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
+      await openTips(tester);
+      await showMe(tester, Hint.firstThought);
+      expect(tour(Hint.firstThought), findsOneWidget);
+
+      await openTab(tester, 'Synthesis');
+      expect(tour(Hint.firstThought), findsNothing);
+      for (final tip in Hint.values) {
+        expect(tour(tip), findsNothing, reason: tip.id);
+      }
+      expectOnly(Hint.automaticSynthesis);
+      await leavePreview(tester);
+    });
+
+    testWidgets('a tip of Synthesis opens Synthesis, and the last tip has Done only, which ends the tour', (tester) async {
+      await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
+      await openTips(tester);
+      await showMe(tester, Hint.workLine);
+      final container = ProviderScope.containerOf(tester.element(find.byType(MainNavigationShell)));
+      expect(container.read(tipsTourProvider), Hint.workLine);
+      expect(tabs(tester).index, 1, reason: 'a tip of Synthesis opens Synthesis');
+      expect(find.byKey(TourHintBubble.doneKey), findsOneWidget, reason: 'the last tip: Done only');
+      await tester.tap(find.byKey(TourHintBubble.doneKey));
+      await settle(tester, const Duration(milliseconds: 600));
+      expect(container.read(tipsTourProvider), isNull);
       await leavePreview(tester);
     });
   });

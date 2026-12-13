@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:eudaemonia/features/hints/application/due_hints.dart';
+import 'package:eudaemonia/features/hints/application/hint_placement.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/models/presentation/model_setup_screen.dart';
@@ -114,6 +117,12 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     _highlightTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Takes the list to its top, where every tip of the tour has its place.
+  void _scrollToTop() {
+    if (!_scrollController.hasClients || _scrollController.offset <= 0) return;
+    unawaited(_scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut));
   }
 
   /// Forgets the note that was just moved: the hint about a folder's description was for its moment.
@@ -408,6 +417,11 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     ref.listen(synthesisFocusRequestProvider, (_, clusterId) => _handleFocusRequest(clusterId));
     ref.listen(synthesisTriageRequestProvider, (_, triage) => _handleTriageRequest(triage));
     ref.listen(restyleNoticeProvider, (_, notice) => _showRestyleNotice(notice));
+    // A step of the tour of the tips that is on this screen starts: the list goes to its top, where the tip's
+    // place is (TASK-157). Nothing else of the user's changes.
+    ref.listen(tipsTourProvider, (_, tip) {
+      if (tip != null && tip.screen == HintScreen.synthesis) _scrollToTop();
+    });
     // Shown again, the screen offers a hint again; left, the note just moved is forgotten (Round 8, decision 10).
     ref.listen(shellTabActiveProvider(ShellTab.synthesis), (_, active) {
       setState(() {
@@ -447,17 +461,42 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
     }
     // The one hint due, from what this screen shows now (Round 8, decision 10).
     final dismissedHints = ref.watch(dismissedHintsProvider);
+    // While the tour of the tips is on (TASK-157) no ordinary hint is shown or dismissed here, the user being
+    // in Edit mode included: that waits until the tour has ended. A tip of this screen is shown at its place
+    // whatever was dismissed; a tip of the other screen shows nothing here.
+    final tourTip = ref.watch(tipsTourProvider);
     // A user in Edit mode has found what Edit has: that hint is dismissed for good, without counting as the
     // hint of this visit.
-    if (tabActive && !prefs.readMode && dismissedHints.loaded && !dismissedHints.contains(Hint.editHasMore)) {
+    if (tourTip == null &&
+        tabActive &&
+        !prefs.readMode &&
+        dismissedHints.loaded &&
+        !dismissedHints.contains(Hint.editHasMore)) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) ref.read(dismissedHintsProvider.notifier).dismiss(Hint.editHasMore);
       });
     }
-    DueHint? hint;
-    if (synthesisHintsLeft(dismissedHints)) {
+    HintPlacement? hintPlacement;
+    Widget? hintBubble;
+    if (tourTip != null) {
+      if (tourTip.screen == HintScreen.synthesis) {
+        final listed = visibleNotes(notes, folder: folder, triage: _triage, keep: _kept, parents: folderParents);
+        final first = listed.firstOrNull;
+        hintPlacement = tourPlacement(
+          tourTip,
+          firstListedId: first?.clusterId,
+          editMode: !prefs.readMode,
+          firstListedOpen: first != null && _isOpen(first.clusterId),
+        );
+        hintBubble = TourHintBubble(
+          tip: tourTip,
+          thoughtsInNote: notes.where((n) => n.clusterId == hintPlacement?.noteId).firstOrNull?.originNotes.length ?? 2,
+          mergeChipShown: notes.length > 1,
+        );
+      }
+    } else if (synthesisHintsLeft(dismissedHints)) {
       final listed = visibleNotes(notes, folder: folder, triage: _triage, keep: _kept, parents: folderParents);
-      hint = dueSynthesisHint(
+      final hint = dueSynthesisHint(
         SynthesisHintFacts(
           pendingThoughts: pendingThoughts,
           noteCount: notes.length,
@@ -472,6 +511,20 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         ),
         dismissedHints,
       );
+      if (hint != null) {
+        hintPlacement = placementOfDueHint(hint);
+        hintBubble = ConnectedHintBubble(
+          key: ValueKey(hint.hint),
+          hint: hint.hint,
+          thoughtsInNote: notes.where((n) => n.clusterId == hint.noteId).firstOrNull?.originNotes.length ?? 2,
+          canMerge: notes.length > 1,
+          movedToFolder: _moved?.folder,
+          onDismissed: () => setState(() {
+            _hintDismissedThisVisit = true;
+            _moved = null;
+          }),
+        );
+      }
     }
     // Without a chosen writing model a run cannot start, so the buttons lead to the choice (FR16.5).
     void synthesizeNow() => hasWritingModel ? startManualSynthesis(context) : openModelSetup(Navigator.of(context));
@@ -499,20 +552,8 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
         pendingThoughts: pendingThoughts,
         synthesisBusy: synthesisBusy,
         runLine: runWorks ? const SynthesisRunLine() : null,
-        hint: hint,
-        hintBubble: hint == null
-            ? null
-            : ConnectedHintBubble(
-                key: ValueKey(hint.hint),
-                hint: hint.hint,
-                thoughtsInNote: notes.where((n) => n.clusterId == hint!.noteId).firstOrNull?.originNotes.length ?? 2,
-                canMerge: notes.length > 1,
-                movedToFolder: _moved?.folder,
-                onDismissed: () => setState(() {
-                  _hintDismissedThisVisit = true;
-                  _moved = null;
-                }),
-              ),
+        hintPlacement: hintPlacement,
+        hintBubble: hintBubble,
         scrollController: _scrollController,
         rowKeyFor: (id) => _rowKeys.putIfAbsent(id, () => GlobalKey(debugLabel: id)),
         onFolderButton: () => setState(() => _panelOpen = !_panelOpen),

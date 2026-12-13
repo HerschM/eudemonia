@@ -28,15 +28,27 @@ class HintField {
 
 /// A one-time hint: a small highlighted bubble (an accent border, the colour of the cards, text in the
 /// secondary size, the app's own labels drawn stronger). A tap on it, or on one of its buttons (after
-/// what that button does), calls [onDismiss]; a tap in its [field] does not. Without [onDismiss] (the
-/// Tips screen) it is only shown. Pure presentational widget: the owner dismisses, stores and acts.
+/// what that button does), calls [onDismiss] (on the Tips screen it starts the tour at the tip, on the
+/// tour's own bubble there is none: a tap does nothing); a tap in its [field] does not. Without
+/// [onDismiss] it is only shown. A [caption] sits at the left of the row of buttons. Pure presentational
+/// widget: the owner dismisses, stores and acts.
 class HintBubble extends StatefulWidget {
   final HintText text;
   final VoidCallback? onDismiss;
   final List<HintButton> buttons;
   final HintField? field;
 
-  const HintBubble({super.key, required this.text, this.onDismiss, this.buttons = const [], this.field});
+  /// A small line at the left of the row of buttons (the tour's `Tip 3 of 10`); shown with the buttons.
+  final String? caption;
+
+  const HintBubble({
+    super.key,
+    required this.text,
+    this.onDismiss,
+    this.buttons = const [],
+    this.field,
+    this.caption,
+  });
 
   @override
   State<HintBubble> createState() => _HintBubbleState();
@@ -79,6 +91,41 @@ class _HintBubbleState extends State<HintBubble> {
           borderSide: const BorderSide(color: AppColors.accentAction),
         ),
       );
+
+  /// The buttons at the lower right, with the caption (if any) at the left of them on the same row.
+  Widget _buttonRow(BuildContext context) {
+    final buttons = Wrap(
+      alignment: WrapAlignment.end,
+      spacing: 4,
+      children: [
+        for (final button in widget.buttons)
+          TextButton(
+            key: button.key,
+            onPressed: () => _press(button),
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.accentAction,
+              minimumSize: const Size(48, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              // The theme's own font, which a style of a button given whole would drop.
+              textStyle: (Theme.of(context).textTheme.labelLarge ?? const TextStyle())
+                  .copyWith(fontSize: 12.5, fontWeight: FontWeight.w700),
+            ),
+            child: Text(button.label),
+          ),
+      ],
+    );
+    final caption = widget.caption;
+    if (caption == null) return buttons;
+    return Row(
+      children: [
+        Expanded(
+          flex: 2,
+          child: Text(caption, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+        ),
+        Expanded(flex: 3, child: buttons),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -136,26 +183,7 @@ class _HintBubbleState extends State<HintBubble> {
                     if (widget.buttons.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Wrap(
-                          alignment: WrapAlignment.end,
-                          spacing: 4,
-                          children: [
-                            for (final button in widget.buttons)
-                              TextButton(
-                                key: button.key,
-                                onPressed: () => _press(button),
-                                style: TextButton.styleFrom(
-                                  foregroundColor: AppColors.accentAction,
-                                  minimumSize: const Size(48, 40),
-                                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                                  // The theme's own font, which a style of a button given whole would drop.
-                                  textStyle: (Theme.of(context).textTheme.labelLarge ?? const TextStyle())
-                                      .copyWith(fontSize: 12.5, fontWeight: FontWeight.w700),
-                                ),
-                                child: Text(button.label),
-                              ),
-                          ],
-                        ),
+                        child: _buttonRow(context),
                       ),
                   ],
                 ),

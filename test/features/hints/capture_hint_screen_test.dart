@@ -9,11 +9,15 @@ import 'package:eudaemonia/features/capture/capture_inbox_ingestor.dart';
 import 'package:eudaemonia/features/capture/native_capture_channel.dart';
 import 'package:eudaemonia/features/capture/presentation/capture_screen.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
+import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/notes/data/note_model.dart';
 import 'package:eudaemonia/features/notes/data/notes_repository.dart';
+import 'package:eudaemonia/features/notes/presentation/thought_card.dart';
 import 'package:eudaemonia/features/settings/background_permission_service.dart';
 import '../capture/capture_screen_test.dart' show FakeQueueItemsNotifier;
 import '../capture/capture_test_doubles.dart';
@@ -341,5 +345,196 @@ void main() {
         await unmount(tester);
       });
     }
+  });
+
+  // TASK-157 (user decision 2026-12-13): while the tour of the tips is on, the screen of the tip shows that
+  // tip's bubble in its place whatever was dismissed, and no ordinary hint is shown or dismissed.
+  group('while the tour of the tips is on', () {
+    Finder tourBubble(Hint tip) => find.byKey(TourHintBubble.keyOf(tip));
+
+    TipsTourNotifier tour(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(CaptureScreen))).read(tipsTourProvider.notifier);
+
+    Hint? tourTip(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(CaptureScreen))).read(tipsTourProvider);
+
+    Future<void> start(WidgetTester tester, Hint tip) async {
+      tour(tester).start(tip);
+      await tester.pumpAndSettle();
+    }
+
+    void expectNoOrdinaryHint() {
+      for (final h in Hint.values) {
+        expect(find.byKey(ConnectedHintBubble.keyOf(h)), findsNothing, reason: h.id);
+      }
+    }
+
+    testWidgets('shows the tip of the first thought under the newest thought that has its text, though it was dismissed',
+        (tester) async {
+      await pump(
+        tester,
+        thoughts: [thought('An older thought.', 1), thought('The newest thought.', 20)],
+        dismissed: {...Hint.values},
+      );
+      expect(bubble(), findsNothing);
+      await start(tester, Hint.firstThought);
+
+      expect(tourBubble(Hint.firstThought), findsOneWidget);
+      expect(find.text(hintText(Hint.firstThought).plain), findsOneWidget);
+      final newest = tester.getRect(find.text('The newest thought.'));
+      final box = tester.getRect(tourBubble(Hint.firstThought));
+      expect(box.top, greaterThan(newest.bottom));
+      expect(tester.getTopLeft(find.text('An older thought.')).dy, greaterThan(box.bottom),
+          reason: 'the older thought is below the tip');
+      expect(find.text('Tip 1 of 10'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('shows the tip about the app having been closed though no thought had waited and it was dismissed',
+        (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {...Hint.values}, waited: 0);
+      await start(tester, Hint.appWasClosed);
+      expect(tourBubble(Hint.appWasClosed), findsOneWidget);
+      expect(find.text(hintText(Hint.appWasClosed).plain), findsOneWidget);
+      expect(tester.getTopLeft(tourBubble(Hint.appWasClosed)).dy, greaterThan(tester.getBottomLeft(find.text('A thought.')).dy));
+      await unmount(tester);
+    });
+
+    testWidgets('shows no ordinary hint: the hint that would be due is not shown, and is back when the tour ends',
+        (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], waited: 2);
+      expect(bubble(), findsOneWidget, reason: 'due before the tour');
+
+      await start(tester, Hint.appWasClosed);
+      expect(bubble(), findsNothing);
+      expectNoOrdinaryHint();
+      expect(tourBubble(Hint.appWasClosed), findsOneWidget);
+
+      tour(tester).end();
+      await tester.pumpAndSettle();
+      expect(tourBubble(Hint.appWasClosed), findsNothing);
+      expect(bubble(), findsOneWidget, reason: 'nothing was dismissed: the first thought is due again');
+      expect(hints.stored, isEmpty);
+      expect(hints.saves, 0);
+      await unmount(tester);
+    });
+
+    testWidgets('a tip of Synthesis shows nothing on Capture, and no ordinary hint either', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], waited: 2);
+      await start(tester, Hint.firstNote);
+      for (final h in Hint.values) {
+        expect(tourBubble(h), findsNothing, reason: h.id);
+      }
+      expectNoOrdinaryHint();
+      await unmount(tester);
+    });
+
+    testWidgets('a tap on the tour\'s bubble dismisses nothing, changes no flag and stores nothing', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], waited: 2);
+      await start(tester, Hint.firstThought);
+      await tester.tap(find.text(hintText(Hint.firstThought).plain));
+      await tester.pumpAndSettle();
+
+      expect(tourBubble(Hint.firstThought), findsOneWidget);
+      expect(tourTip(tester), Hint.firstThought);
+      expect(hints.stored, isEmpty);
+      expect(hints.saves, 0);
+      tour(tester).end();
+      await tester.pumpAndSettle();
+      expect(bubble(), findsOneWidget, reason: 'the first thought is still due: the tour dismissed nothing');
+      await unmount(tester);
+    });
+
+    testWidgets('Next goes from the tip of the first thought to the one about the app having been closed, in the same place',
+        (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {...Hint.values});
+      await start(tester, Hint.firstThought);
+      expect(find.byKey(TourHintBubble.nextKey), findsOneWidget);
+      await tester.tap(find.byKey(TourHintBubble.nextKey));
+      await tester.pumpAndSettle();
+
+      expect(tourBubble(Hint.firstThought), findsNothing);
+      expect(tourBubble(Hint.appWasClosed), findsOneWidget);
+      expect(find.text('Tip 2 of 10'), findsOneWidget);
+      expect(tester.getTopLeft(tourBubble(Hint.appWasClosed)).dy, greaterThan(tester.getBottomLeft(find.text('A thought.')).dy));
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('End tour removes the bubble, and the ordinary hints come back as they were', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)]);
+      await start(tester, Hint.firstThought);
+      await tester.tap(find.byKey(TourHintBubble.endKey));
+      await tester.pumpAndSettle();
+      expect(tourTip(tester), isNull);
+      expect(tourBubble(Hint.firstThought), findsNothing);
+      expect(bubble(), findsOneWidget);
+      expect(hints.stored, isEmpty);
+      await unmount(tester);
+    });
+
+    testWidgets('with no thought listed, its tip is at the top of the list area, under the permission banners',
+        (tester) async {
+      await pump(tester, dismissed: {...Hint.values});
+      await start(tester, Hint.firstThought);
+
+      expect(tourBubble(Hint.firstThought), findsOneWidget);
+      final box = tester.getRect(tourBubble(Hint.firstThought));
+      expect(box.top, lessThan(300), reason: 'at the top');
+      expect(find.text('Tip 1 of 10'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('with only a thought that has no text yet, its tip is at the top as well', (tester) async {
+      await pump(tester, thoughts: [thought('It failed.', 1, state: ThoughtState.failed)], dismissed: {...Hint.values});
+      await start(tester, Hint.appWasClosed);
+      expect(tourBubble(Hint.appWasClosed), findsOneWidget);
+      expect(find.byType(ThoughtCard), findsOneWidget, reason: 'the failed thought is listed');
+      expect(tester.getBottomLeft(tourBubble(Hint.appWasClosed)).dy, lessThanOrEqualTo(tester.getTopLeft(find.byType(ThoughtCard)).dy),
+          reason: 'above the thought, which has no text to carry it');
+      await unmount(tester);
+    });
+
+    testWidgets('takes the list back to the top when a step starts, so the bubble is in view', (tester) async {
+      await pump(
+        tester,
+        thoughts: [for (var i = 1; i <= 14; i++) thought('Thought number $i. ${'More words. ' * 12}', i)],
+        dismissed: {...Hint.values},
+      );
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Thought number 14.'), findsNothing, reason: 'the newest is scrolled out of view');
+
+      await start(tester, Hint.firstThought);
+      await tester.pumpAndSettle();
+
+      final box = tester.getRect(tourBubble(Hint.firstThought));
+      expect(box.top, greaterThanOrEqualTo(0));
+      expect(box.bottom, lessThanOrEqualTo(800));
+      expect(find.textContaining('Thought number 14.'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('ordinary hints have no Next, and no caption', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)]);
+      expect(bubble(), findsOneWidget);
+      expect(find.text('Next'), findsNothing);
+      expect(find.text('End tour'), findsNothing);
+      expect(find.textContaining('Tip 1'), findsNothing);
+      expect(find.text('Got it'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('the tip fits a 360 dp wide screen at 1.3 times the text size', (tester) async {
+      await pump(tester, thoughts: [thought('A thought.', 1)], dismissed: {...Hint.values}, textScale: 1.3);
+      await start(tester, Hint.firstThought);
+      final box = tester.getRect(tourBubble(Hint.firstThought));
+      expect(box.left, greaterThanOrEqualTo(0));
+      expect(box.right, lessThanOrEqualTo(360));
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
   });
 }

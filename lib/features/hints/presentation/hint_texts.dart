@@ -44,6 +44,20 @@ const String workLineFieldHint = 'e.g. I run a small catering business';
 const String workLineSaveLabel = 'Save';
 const String workLineNotNowLabel = 'Not now';
 
+/// The line at the top of the Tips screen: a tap on a tip starts the tour of the tips (TASK-157).
+const String tipsIntroLine = 'Tap a tip to see it in its place in the app.';
+
+/// The small button at the lower right of every bubble of the Tips screen: starts the tour at that tip.
+const String showMeLabel = 'Show me';
+
+/// The buttons of a tip's bubble on the tour: on to the next tip, leave the tour, and on the last tip, finish.
+const String tourNextLabel = 'Next';
+const String tourEndLabel = 'End tour';
+const String tourDoneLabel = 'Done';
+
+/// The caption of a tip's bubble on the tour: which tip of how many it is, as `Tip 3 of 10`.
+String tourCaption(int number, int count) => 'Tip $number of $count';
+
 String _count(int n, String one, String many) => '$n ${n == 1 ? one : many}';
 
 /// The words of [hint] (Round 8, answer r8-06: the list was approved, and the first thought, the first

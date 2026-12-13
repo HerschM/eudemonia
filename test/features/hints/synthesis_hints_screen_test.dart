@@ -4,8 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:eudaemonia/features/hints/application/hint_store.dart';
+import 'package:eudaemonia/features/hints/application/tips_tour.dart';
 import 'package:eudaemonia/features/hints/domain/hint.dart';
 import 'package:eudaemonia/features/hints/presentation/connected_hint_bubble.dart';
+import 'package:eudaemonia/features/hints/presentation/hint_texts.dart';
+import 'package:eudaemonia/features/hints/presentation/tour_hint_bubble.dart';
 import 'package:eudaemonia/features/home/application/shell_state.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
@@ -73,6 +76,8 @@ void main() {
     bool reuseStore = false,
     bool withModel = true,
     DismissedHintsStore? store,
+    // A tour of the tips already on at the first frame (TASK-157).
+    Hint? tour,
   }) async {
     tester.view.physicalSize = Size(360, height);
     tester.view.devicePixelRatio = 1.0;
@@ -94,6 +99,7 @@ void main() {
       if (withModel) activeSynthesisProfileProvider.overrideWithValue(ModelCatalogue.qwen3_4b.profile!),
     ]);
     addTearDown(container.dispose);
+    if (tour != null) container.read(tipsTourProvider.notifier).start(tour);
     await tester.pumpWidget(UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
@@ -802,6 +808,387 @@ void main() {
       slow.stored.complete({Hint.firstNote, Hint.editHasMore, Hint.workLine, Hint.unreadDot});
       await tester.pumpAndSettle();
       expectOnly(null);
+      await unmount(tester);
+    });
+  });
+
+  // TASK-157 (user decision 2026-12-13): while the tour of the tips is on, the screen of the tip shows that
+  // tip's bubble in its place whatever was dismissed and whatever would make the ordinary hint due; no
+  // ordinary hint is shown or dismissed; the tour opens, switches and reads nothing of the user's.
+  group('while the tour of the tips is on', () {
+    Finder tourBubble(Hint tip) => find.byKey(TourHintBubble.keyOf(tip));
+    Finder card(String id) => find.byKey(Key('synthesis_cluster_card_$id'));
+    final everythingDismissed = {...Hint.values};
+
+    TipsTourNotifier tour() => container.read(tipsTourProvider.notifier);
+
+    Future<void> start(WidgetTester tester, Hint tip) async {
+      tour().start(tip);
+      await tester.pumpAndSettle();
+    }
+
+    void expectNoOrdinaryHint() {
+      for (final h in Hint.values) {
+        expect(bubble(h), findsNothing, reason: h.id);
+      }
+    }
+
+    void expectOnlyTour(Hint? tip) {
+      for (final h in Hint.values) {
+        expect(tourBubble(h), h == tip ? findsOneWidget : findsNothing, reason: h.id);
+      }
+    }
+
+    testWidgets('automatic synthesis sits under the banner, though it was dismissed and nothing waits to be written',
+        (tester) async {
+      await pump(tester, pending: 2, dismissed: everythingDismissed);
+      expectNoOrdinaryHint();
+      await start(tester, Hint.automaticSynthesis);
+
+      expectOnlyTour(Hint.automaticSynthesis);
+      expect(find.text('Tip 3 of 10'), findsOneWidget);
+      final banner = tester.getRect(find.byKey(const Key('pending_synthesis_batch_banner')));
+      expect(tester.getTopLeft(tourBubble(Hint.automaticSynthesis)).dy, greaterThanOrEqualTo(banner.bottom));
+      expect(tester.getTopLeft(tourBubble(Hint.automaticSynthesis)).dy, lessThan(banner.bottom + 24),
+          reason: 'directly under it');
+      expect(tester.takeException(), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('automatic synthesis tells the numbers of the settings now', (tester) async {
+      await pump(tester, pending: 2, dismissed: everythingDismissed, settings: const SynthesisSettings(noteThreshold: 4, inactivityMinutes: 20));
+      await start(tester, Hint.automaticSynthesis);
+      expect(find.textContaining('after 4 thoughts, or 20 minutes after the last one'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    for (final tip in [Hint.editHasMore, Hint.mergeNotes, Hint.workLine]) {
+      testWidgets('${tip.id} sits at the top, above the notes, though it was dismissed and is not due', (tester) async {
+        // One note: merging is not due; Read mode with the note closed: Edit has more is not due either.
+        await pump(
+          tester,
+          notes: [note('a', 1), note('b', 2)],
+          prefs: const NotesViewPrefs(readMode: true, notesOpenByDefault: false),
+          dismissed: everythingDismissed,
+        );
+        await start(tester, tip);
+        expectOnlyTour(tip);
+        expect(find.text(hintText(tip).plain), findsOneWidget);
+        expect(tester.getBottomLeft(tourBubble(tip)).dy, lessThanOrEqualTo(tester.getTopLeft(card('b')).dy));
+        expect(tester.getTopLeft(tourBubble(tip)).dy,
+            greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('synthesis_mode_toggle'))).dy));
+        // Only its words: no field, no Save, no Not now.
+        expect(find.byType(TextField), findsNothing);
+        expect(find.text(workLineSaveLabel), findsNothing);
+        expect(tester.takeException(), isNull);
+        await unmount(tester);
+      });
+    }
+
+    testWidgets('the first note sits under the first listed note, with that note\'s number of thoughts, though dismissed',
+        (tester) async {
+      await pump(tester, notes: [note('a', 1, thoughts: 1), note('b', 2, thoughts: 3)], dismissed: everythingDismissed);
+      await start(tester, Hint.firstNote);
+
+      expectOnlyTour(Hint.firstNote);
+      expect(find.textContaining('From 3 thoughts shows what you said.'), findsOneWidget);
+      expect(find.textContaining('press Move Out'), findsOneWidget);
+      final first = tester.getRect(card('b'));
+      final box = tester.getRect(tourBubble(Hint.firstNote));
+      expect(box.top, greaterThanOrEqualTo(first.bottom));
+      expect(box.top, lessThan(first.bottom + 16));
+      expect(tester.getTopLeft(card('a')).dy, greaterThan(box.bottom), reason: 'the older note is below it');
+      await unmount(tester);
+    });
+
+    testWidgets('the first note of one thought does not speak of Move Out', (tester) async {
+      await pump(tester, notes: [note('a', 1, thoughts: 1)], dismissed: everythingDismissed);
+      await start(tester, Hint.firstNote);
+      expect(find.textContaining('From 1 thought shows what you said.'), findsOneWidget);
+      expect(find.textContaining('Move Out'), findsNothing);
+      await unmount(tester);
+    });
+
+    for (final tip in [Hint.folderDescription, Hint.unreadDot]) {
+      testWidgets('${tip.id} sits under the first listed note, though no note was moved and none is unread', (tester) async {
+        await pump(tester, notes: [note('a', 1), note('b', 2)], dismissed: everythingDismissed);
+        await start(tester, tip);
+
+        expectOnlyTour(tip);
+        expect(find.text(hintText(tip).plain), findsOneWidget);
+        final first = tester.getRect(card('b'));
+        final box = tester.getRect(tourBubble(tip));
+        expect(box.top, greaterThanOrEqualTo(first.bottom));
+        expect(box.top, lessThan(first.bottom + 16));
+        expect(tester.getTopLeft(card('a')).dy, greaterThan(box.bottom));
+        // Only its words: no Edit description, no Got it.
+        expect(find.text(editDescriptionLabel), findsNothing);
+        expect(find.text(gotItLabel), findsNothing);
+        await unmount(tester);
+      });
+    }
+
+    testWidgets('the options of Edit sit under the actions of the first listed note when Edit is on and it is open',
+        (tester) async {
+      await pump(tester, notes: [note('a', 1), note('b', 2)], prefs: openEditPrefs, dismissed: everythingDismissed);
+      await start(tester, Hint.editOptions);
+
+      expectOnlyTour(Hint.editOptions);
+      expect(find.textContaining('Join it with another note.'), findsOneWidget, reason: 'two notes: the Merge chip is there');
+      final actions = tester.getRect(find.byKey(const Key('edit_text_button_b')));
+      final box = tester.getRect(tourBubble(Hint.editOptions));
+      expect(box.top, greaterThanOrEqualTo(actions.bottom));
+      expect(tester.getTopLeft(find.byKey(const Key('note_text_tap_b'))).dy, greaterThanOrEqualTo(box.bottom),
+          reason: 'above the text of the note');
+      await unmount(tester);
+    });
+
+    testWidgets('the options of Edit tell of no Merge chip when one note is all there is', (tester) async {
+      await pump(tester, notes: [note('a', 1)], prefs: openEditPrefs, dismissed: everythingDismissed);
+      await start(tester, Hint.editOptions);
+      expect(find.byKey(const Key('merge_button_a')), findsNothing);
+      expect(find.textContaining('Join it with another note.'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('the options of Edit sit under the first listed note in Read mode', (tester) async {
+      await pump(tester, notes: [note('a', 1), note('b', 2)], prefs: openReadPrefs, dismissed: everythingDismissed);
+      await start(tester, Hint.editOptions);
+      expectOnlyTour(Hint.editOptions);
+      final first = tester.getRect(card('b'));
+      final box = tester.getRect(tourBubble(Hint.editOptions));
+      expect(box.top, greaterThanOrEqualTo(first.bottom));
+      expect(box.top, lessThan(first.bottom + 16));
+      expect(find.byKey(const Key('edit_text_button_b')), findsNothing, reason: 'the tour did not switch to Edit');
+      await unmount(tester);
+    });
+
+    testWidgets('the options of Edit sit under the first listed note in Edit mode with the note closed', (tester) async {
+      await pump(
+        tester,
+        notes: [note('a', 1), note('b', 2)],
+        prefs: const NotesViewPrefs(readMode: false, notesOpenByDefault: false),
+        dismissed: everythingDismissed,
+      );
+      await start(tester, Hint.editOptions);
+      expectOnlyTour(Hint.editOptions);
+      final first = tester.getRect(card('b'));
+      final box = tester.getRect(tourBubble(Hint.editOptions));
+      expect(box.top, greaterThanOrEqualTo(first.bottom));
+      expect(box.top, lessThan(first.bottom + 16));
+      expect(find.byKey(const Key('edit_text_button_b')), findsNothing, reason: 'the tour did not open the note');
+      await unmount(tester);
+    });
+
+    for (final tip in [Hint.firstNote, Hint.folderDescription, Hint.unreadDot, Hint.editOptions]) {
+      testWidgets('${tip.id} falls back to the top when no note exists', (tester) async {
+        await pump(tester, dismissed: everythingDismissed);
+        await start(tester, tip);
+        expectOnlyTour(tip);
+        // No note, so no Merge chip for the options of Edit to tell of.
+        expect(find.text(hintText(tip, mergeChipShown: false).plain), findsOneWidget);
+        expect(tester.getTopLeft(tourBubble(tip)).dy,
+            greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('synthesis_mode_toggle'))).dy));
+        expect(tester.takeException(), isNull);
+        await unmount(tester);
+      });
+    }
+
+    testWidgets('a tip at a note falls back to the top when the folder shown lists no note', (tester) async {
+      await pump(tester, notes: [note('a', 1, folder: 'Work')], dismissed: everythingDismissed);
+      await tapAndSettle(tester, find.byKey(const Key('synthesis_folder_button')));
+      await tapAndSettle(tester, find.byKey(const Key('folder_panel_row_Journal')));
+      expect(card('a'), findsNothing);
+      await start(tester, Hint.firstNote);
+      expectOnlyTour(Hint.firstNote);
+      expect(find.textContaining('From 2 thoughts shows what you said.'), findsOneWidget, reason: 'no note to count: the longest');
+      await unmount(tester);
+    });
+
+    testWidgets('a tip of Capture shows nothing on Synthesis, and no ordinary hint either', (tester) async {
+      await pump(tester, notes: [note('a', 1)]);
+      expectOnly(Hint.firstNote);
+      await start(tester, Hint.firstThought);
+      expectOnlyTour(null);
+      expectNoOrdinaryHint();
+      await unmount(tester);
+    });
+
+    testWidgets('no ordinary hint is shown, and the one due is back, not dismissed, when the tour ends', (tester) async {
+      await pump(tester, notes: [note('a', 1, unread: true), note('b', 2, unread: true)], prefs: openReadPrefs);
+      expectOnly(Hint.firstNote);
+
+      await start(tester, Hint.mergeNotes);
+      expectNoOrdinaryHint();
+      expectOnlyTour(Hint.mergeNotes);
+
+      tour().end();
+      await tester.pumpAndSettle();
+      expectOnlyTour(null);
+      expectOnly(Hint.firstNote);
+      expect(hints.stored, isEmpty);
+      expect(hints.saves, 0);
+      await unmount(tester);
+    });
+
+    testWidgets('the hint about a move is not shown during the tour either, and is shown after it', (tester) async {
+      await pump(tester, notes: [note('a', 1), note('b', 2)], prefs: openEditPrefs, dismissed: allBut([Hint.folderDescription]));
+      await moveTo(tester, 'a', 'Personal');
+      expectOnly(Hint.folderDescription);
+
+      await start(tester, Hint.mergeNotes);
+      expectNoOrdinaryHint();
+      expect(hints.stored, allBut([Hint.folderDescription]));
+      await unmount(tester);
+    });
+
+    testWidgets('a tap on the tour\'s bubble dismisses nothing and stores nothing', (tester) async {
+      await pump(tester, notes: [note('a', 1)]);
+      await start(tester, Hint.firstNote);
+      await tapAndSettle(tester, find.textContaining('Your first note.'));
+      expectOnlyTour(Hint.firstNote);
+      expect(container.read(tipsTourProvider), Hint.firstNote);
+      expect(hints.stored, isEmpty);
+      expect(hints.saves, 0);
+      await unmount(tester);
+    });
+
+    testWidgets('being in Edit mode while the tour is on does not dismiss Edit has more: it is found afterwards',
+        (tester) async {
+      await pump(
+        tester,
+        notes: [note('a', 1)],
+        prefs: const NotesViewPrefs(readMode: false, notesOpenByDefault: false),
+        dismissed: {Hint.firstNote},
+        tour: Hint.mergeNotes,
+      );
+      expect(hints.stored, {Hint.firstNote}, reason: 'the tour dismisses nothing, and nothing is dismissed for the user during it');
+      expect(hints.saves, 0);
+
+      tour().end();
+      await tester.pumpAndSettle();
+      expect(hints.stored, contains(Hint.editHasMore), reason: 'in Edit mode they have found it, as ever');
+      await unmount(tester);
+    });
+
+    testWidgets('opens no note, switches no mode, reads nothing', (tester) async {
+      await pump(
+        tester,
+        notes: [note('a', 1, unread: true), note('b', 2, unread: true)],
+        prefs: const NotesViewPrefs(readMode: true, notesOpenByDefault: false),
+        dismissed: everythingDismissed,
+      );
+      for (final tip in [Hint.firstNote, Hint.editOptions, Hint.unreadDot, Hint.mergeNotes]) {
+        await start(tester, tip);
+        expectOnlyTour(tip);
+      }
+      expect(find.byKey(const Key('note_text_tap_b')), findsNothing, reason: 'no note was opened');
+      expect(container.read(notesViewPrefsProvider).readMode, isTrue);
+      expect(container.read(notesViewPrefsProvider).notesOpenByDefault, isFalse);
+      expect(container.read(synthesisRepositoryProvider).where((n) => n.isUnread), hasLength(2), reason: 'nothing was read');
+      await unmount(tester);
+    });
+
+    testWidgets('Next walks from the tip about automatic synthesis to the first note, the bubble moving to its place',
+        (tester) async {
+      await pump(tester, notes: [note('a', 1)], pending: 2, dismissed: everythingDismissed);
+      await start(tester, Hint.automaticSynthesis);
+      expectOnlyTour(Hint.automaticSynthesis);
+
+      await tapAndSettle(tester, find.byKey(TourHintBubble.nextKey));
+      expectOnlyTour(Hint.firstNote);
+      expect(find.text('Tip 4 of 10'), findsOneWidget);
+      expect(tester.getTopLeft(tourBubble(Hint.firstNote)).dy, greaterThanOrEqualTo(tester.getBottomLeft(card('a')).dy));
+      await unmount(tester);
+    });
+
+    testWidgets('the last tip has Done only, and Done ends the tour', (tester) async {
+      await pump(tester, notes: [note('a', 1)], dismissed: everythingDismissed);
+      await start(tester, Hint.workLine);
+      expect(find.byKey(TourHintBubble.doneKey), findsOneWidget);
+      expect(find.byKey(TourHintBubble.nextKey), findsNothing);
+      expect(find.byKey(TourHintBubble.endKey), findsNothing);
+      expect(find.text('Tip 10 of 10'), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(TourHintBubble.doneKey));
+      expectOnlyTour(null);
+      expect(container.read(tipsTourProvider), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('End tour ends it, and the user changing tabs ends it', (tester) async {
+      await pump(tester, notes: [note('a', 1)], dismissed: everythingDismissed);
+      await start(tester, Hint.firstNote);
+      await tapAndSettle(tester, find.byKey(TourHintBubble.endKey));
+      expectOnlyTour(null);
+
+      await start(tester, Hint.firstNote);
+      expectOnlyTour(Hint.firstNote);
+      container.read(selectedShellTabProvider.notifier).select(ShellTab.capture);
+      await tester.pumpAndSettle();
+      expectOnlyTour(null);
+      expect(container.read(tipsTourProvider), isNull);
+      await unmount(tester);
+    });
+
+    testWidgets('ordinary hints have no Next, no End tour and no caption', (tester) async {
+      await pump(tester, notes: [note('a', 1)]);
+      expectOnly(Hint.firstNote);
+      expect(find.text('Next'), findsNothing);
+      expect(find.text('End tour'), findsNothing);
+      expect(find.text('Done'), findsNothing);
+      expect(find.textContaining('Tip '), findsNothing);
+      expect(find.text('Got it'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('takes the list back to the top when a step starts, so the bubble is in view', (tester) async {
+      await pump(
+        tester,
+        notes: [for (var i = 1; i <= 12; i++) note('n$i', i)],
+        prefs: const NotesViewPrefs(readMode: true, notesOpenByDefault: false),
+        dismissed: everythingDismissed,
+        height: 800,
+      );
+      await tester.drag(find.byType(ListView), const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(card('n12'), findsNothing, reason: 'the newest is scrolled out of view');
+
+      await start(tester, Hint.firstNote);
+      final box = tester.getRect(tourBubble(Hint.firstNote));
+      expect(box.top, greaterThanOrEqualTo(0));
+      expect(box.bottom, lessThanOrEqualTo(800));
+      expect(card('n12'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('scrolls itself into view when the first note is open and tall, the tip being below the fold',
+        (tester) async {
+      final tall = SynthesisCluster(
+        clusterId: 'tall',
+        sequenceNumber: '#S-09',
+        folder: 'Work',
+        synthesizedContent: '# A long note\n\n${List.filled(40, 'A paragraph of the long note that fills the screen.\n').join('\n')}',
+        sessionStart: DateTime(2026, 11, 20, 12),
+        sessionEnd: DateTime(2026, 11, 20, 12, 5),
+        sessionDuration: const Duration(minutes: 5),
+        originNotes: const [],
+      );
+      await pump(tester, notes: [tall], prefs: openReadPrefs, dismissed: everythingDismissed, height: 640);
+      await start(tester, Hint.firstNote);
+      await tester.pumpAndSettle();
+      final box = tester.getRect(tourBubble(Hint.firstNote));
+      expect(box.bottom, lessThanOrEqualTo(640), reason: 'the bubble is on screen, not below it');
+      expect(box.top, greaterThanOrEqualTo(0));
+      await unmount(tester);
+    });
+
+    testWidgets('fits a 360 dp wide screen at 1.3 times the text size, under a note', (tester) async {
+      await pump(tester, notes: [note('a', 1)], dismissed: everythingDismissed, textScale: 1.3);
+      await start(tester, Hint.firstNote);
+      final box = tester.getRect(tourBubble(Hint.firstNote));
+      expect(box.left, greaterThanOrEqualTo(0));
+      expect(box.right, lessThanOrEqualTo(360));
+      expect(tester.takeException(), isNull);
       await unmount(tester);
     });
   });
