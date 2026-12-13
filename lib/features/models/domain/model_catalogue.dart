@@ -75,6 +75,14 @@ class ModelCatalogue {
       'https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/'
       '84b478d541cdbf0c296a7ab5f1e20a6f8f998114';
 
+  /// The second address of every file (Round 8, decision 16, answer `r8-05`: the user's own Cloudflare R2
+  /// bucket behind this domain): an unchanged copy, the same bytes and the same SHA-256, under
+  /// `<model>/<first eight characters of the source's revision>/<file name at the source>`. Tried only when
+  /// the first address fails (`ModelDownloadCoordinator`). A copy is never replaced in place: another
+  /// revision gets another path.
+  static const String _mirror = 'https://models.hashilabs.org';
+  static const String _parakeetV2Mirror = '$_mirror/parakeet-tdt-0.6b-v2-int8/84b478d5';
+
   /// Parakeet v2: English only, and the app's only speech model (user decision 2026-11-28). It
   /// beat Parakeet v3 on English (2.0 % against 10.5 % word error rate on 22 real recordings,
   /// 2026-11-27); v3's European-language model is not offered because it has not been tested.
@@ -89,25 +97,25 @@ class ModelCatalogue {
     files: [
       ModelFileSpec(
         relativePath: 'parakeet-v2/encoder.int8.onnx',
-        urls: ['$_parakeetV2Base/encoder.int8.onnx'],
+        urls: ['$_parakeetV2Base/encoder.int8.onnx', '$_parakeetV2Mirror/encoder.int8.onnx'],
         sha256: '92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b',
         sizeBytes: 652282309,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/decoder.int8.onnx',
-        urls: ['$_parakeetV2Base/decoder.int8.onnx'],
+        urls: ['$_parakeetV2Base/decoder.int8.onnx', '$_parakeetV2Mirror/decoder.int8.onnx'],
         sha256: '4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41',
         sizeBytes: 7257753,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/joiner.int8.onnx',
-        urls: ['$_parakeetV2Base/joiner.int8.onnx'],
+        urls: ['$_parakeetV2Base/joiner.int8.onnx', '$_parakeetV2Mirror/joiner.int8.onnx'],
         sha256: '77a29f3e5ac7d37074e0af465391b80f314015d5b97f0f90c6c7767f1d56f428',
         sizeBytes: 1739080,
       ),
       ModelFileSpec(
         relativePath: 'parakeet-v2/tokens.txt',
-        urls: ['$_parakeetV2Base/tokens.txt'],
+        urls: ['$_parakeetV2Base/tokens.txt', '$_parakeetV2Mirror/tokens.txt'],
         sha256: 'ec182b70dd42113aff6c5372c75cac58c952443eb22322f57bbd7f53977d497d',
         sizeBytes: 9384,
       ),
@@ -131,6 +139,7 @@ class ModelCatalogue {
         urls: [
           'https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/'
               '22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf',
+          '$_mirror/qwen3-4b/22c9fc8a/Qwen3-4B-Q4_K_M.gguf',
         ],
         sha256: 'f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a',
         sizeBytes: 2497281312,
@@ -154,6 +163,7 @@ class ModelCatalogue {
         urls: [
           'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/'
               'd7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf',
+          '$_mirror/qwen3-1.7b/d7f544ee/Qwen3-1.7B-Q4_K_M.gguf',
         ],
         sha256: 'b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897',
         sizeBytes: 1107409472,

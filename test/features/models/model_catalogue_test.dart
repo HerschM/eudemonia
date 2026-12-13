@@ -4,13 +4,31 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ModelCatalogue data', () {
-    test('every URL is https and pinned to a 40-hex revision', () {
+    // Until 2026-12-13 every file had this one address. Since the user's own second source (Round 8,
+    // decision 16, answer `r8-05`: "yes I have hashilabs.org bought and hosted via cloudfare itself", the
+    // bucket and the domain set up by the user on 2026-12-13) it is the first of two.
+    test('the first address of every file is https and pinned to a 40-hex revision', () {
       final pinned = RegExp(r'^https://huggingface\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/[^/]+$');
       for (final model in ModelCatalogue.all) {
         for (final file in model.files) {
-          for (final url in file.urls) {
-            expect(pinned.hasMatch(url), isTrue, reason: url);
-          }
+          expect(pinned.hasMatch(file.urls.first), isTrue, reason: file.urls.first);
+        }
+      }
+    });
+
+    test('the second address of every file is the copy on models.hashilabs.org: the same file name under the '
+        'first eight characters of the same revision', () {
+      final source = RegExp(r'^https://huggingface\.co/[^/]+/[^/]+/resolve/([0-9a-f]{40})/([^/]+)$');
+      final copy = RegExp(r'^https://models\.hashilabs\.org/([a-z0-9.\-]+)/([0-9a-f]{8})/([^/]+)$');
+      for (final model in ModelCatalogue.all) {
+        for (final file in model.files) {
+          expect(file.urls, hasLength(2), reason: file.relativePath);
+          final first = source.firstMatch(file.urls[0])!;
+          final second = copy.firstMatch(file.urls[1]);
+          expect(second, isNotNull, reason: file.urls[1]);
+          expect(second!.group(1), model.id, reason: 'the folder is the model\'s id: ${file.urls[1]}');
+          expect(second.group(2), first.group(1)!.substring(0, 8), reason: 'the same revision: ${file.urls[1]}');
+          expect(second.group(3), first.group(2), reason: 'the same file name: ${file.urls[1]}');
         }
       }
     });
@@ -81,12 +99,18 @@ void main() {
     test('v2 is pinned to one commit of its repository and carries the verified hashes', () {
       const repo = 'https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/'
           '84b478d541cdbf0c296a7ab5f1e20a6f8f998114';
+      // The second address of each: the user's own copy (Round 8, answer `r8-05`, in place since 2026-12-13).
+      const copy = 'https://models.hashilabs.org/parakeet-tdt-0.6b-v2-int8/84b478d5';
       expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.urls}, {
-        'parakeet-v2/encoder.int8.onnx': ['$repo/encoder.int8.onnx'],
-        'parakeet-v2/decoder.int8.onnx': ['$repo/decoder.int8.onnx'],
-        'parakeet-v2/joiner.int8.onnx': ['$repo/joiner.int8.onnx'],
-        'parakeet-v2/tokens.txt': ['$repo/tokens.txt'],
+        'parakeet-v2/encoder.int8.onnx': ['$repo/encoder.int8.onnx', '$copy/encoder.int8.onnx'],
+        'parakeet-v2/decoder.int8.onnx': ['$repo/decoder.int8.onnx', '$copy/decoder.int8.onnx'],
+        'parakeet-v2/joiner.int8.onnx': ['$repo/joiner.int8.onnx', '$copy/joiner.int8.onnx'],
+        'parakeet-v2/tokens.txt': ['$repo/tokens.txt', '$copy/tokens.txt'],
       });
+      expect(ModelCatalogue.qwen3_4b.files.single.urls.last,
+          'https://models.hashilabs.org/qwen3-4b/22c9fc8a/Qwen3-4B-Q4_K_M.gguf');
+      expect(ModelCatalogue.qwen3_1_7b.files.single.urls.last,
+          'https://models.hashilabs.org/qwen3-1.7b/d7f544ee/Qwen3-1.7B-Q4_K_M.gguf');
       expect({for (final f in ModelCatalogue.parakeetV2.files) f.relativePath: f.sha256}, {
         'parakeet-v2/encoder.int8.onnx': '92a10bd9c23936ea0566c29f963bc57c2a5df4261b6a8921c39abea66557ca8b',
         'parakeet-v2/decoder.int8.onnx': '4d097bae3bac5c96018d5293ba39f1b657296102b142affda40378f38b020f41',
