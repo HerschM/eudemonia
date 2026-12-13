@@ -1105,7 +1105,7 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('the last tip has Done only, and Done ends the tour', (tester) async {
+    testWidgets('the last tip has Done and no Next, and Done ends the tour', (tester) async {
       await pump(tester, notes: [note('a', 1)], dismissed: everythingDismissed);
       await start(tester, Hint.workLine);
       expect(find.byKey(TourHintBubble.doneKey), findsOneWidget);

@@ -313,14 +313,14 @@ void main() {
       await leavePreview(tester);
     });
 
-    testWidgets('a tip of Synthesis opens Synthesis, and the last tip has Done only, which ends the tour', (tester) async {
+    testWidgets('a tip of Synthesis opens Synthesis, and the last tip has Done and no Next, which ends the tour', (tester) async {
       await pumpPreview(tester, entry: PreviewEntries.hintsId, size: const Size(360, 780));
       await openTips(tester);
       await showMe(tester, Hint.workLine);
       final container = ProviderScope.containerOf(tester.element(find.byType(MainNavigationShell)));
       expect(container.read(tipsTourProvider), Hint.workLine);
       expect(tabs(tester).index, 1, reason: 'a tip of Synthesis opens Synthesis');
-      expect(find.byKey(TourHintBubble.doneKey), findsOneWidget, reason: 'the last tip: Done only');
+      expect(find.byKey(TourHintBubble.doneKey), findsOneWidget, reason: 'the last tip: Done, no Next');
       await tester.tap(find.byKey(TourHintBubble.doneKey));
       await settle(tester, const Duration(milliseconds: 600));
       expect(container.read(tipsTourProvider), isNull);
