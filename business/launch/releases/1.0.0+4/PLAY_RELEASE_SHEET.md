@@ -25,7 +25,7 @@ What has not been verified is in Section 8.
 | Built | 2026-12-14 18:48 from the code of commit `238db6e`: `lib/`, `android/` and `pubspec` were exactly that commit's when the bundle was built (what this release work added besides, the store pictures tooling, its tests and the documents, is not part of the app) |
 | Signed with | the upload key, `CN=Eudae upload key, O=hashilabs.org` (SHA-256 `84:46:59…70:54`, the same key as builds 1 to 3); `jarsigner -verify`: `jar verified` |
 | Inside | 64-bit ARM only (13 libraries); no `debuggable`; the debug symbols are in the bundle; the new notification symbol is in it |
-| Checks | `dart analyze`: no issues. `flutter test test/`: 3,565 passed, 19 skipped. Android unit tests: exit 0 (17:58; no Android file has changed since). Upgrade check on the emulator from build 3 to this code (`238db6e`): **running when this was written (started 18:47); its result is in `TASKS.md`, TASK-169. Do not upload before it has passed.** |
+| Checks | `dart analyze`: no issues. `flutter test test/`: 3,565 passed, 19 skipped. Android unit tests: exit 0 (17:58; no Android file has changed since). Upgrade check on the emulator from build 3 to this code (`238db6e`): 155 passed, 0 failed, 1 skipped by design; first launch 13 of 13 (2026-12-14, 18:47 to 18:54). |
 
 **Two earlier bundles of the same day are replaced by this one. Upload only a file with the hash above.** The first (17:14, SHA-256 `10d9d42e…f9d5`) had the microphone as the notification's symbol; the second (18:14, `2a27f8c8…6f5a`) had the introduction's word standing against the example on short screens.
 
