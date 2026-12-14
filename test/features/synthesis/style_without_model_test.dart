@@ -113,7 +113,8 @@ void main() {
   Future<void> openStyleSheet(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('style_button_a')));
     await tester.pumpAndSettle();
-    expect(find.text('AI Style Re-Writer'), findsOneWidget);
+    // TASK-165 (the user, 2026-12-14): the last older words are gone.
+    expect(find.text('Change style'), findsOneWidget);
   }
 
   testWidgets('a style chosen with no writing model says so, with Choose, and applies nothing', (tester) async {

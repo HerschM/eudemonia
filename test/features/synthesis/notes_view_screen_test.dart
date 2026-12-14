@@ -369,7 +369,8 @@ void main() {
       await pumpScreen(tester, [_note('a', '#S-01', _at(0))], prefs: openEditPrefs);
 
       await tapAndSettle(tester, find.byKey(const Key('style_button_a')));
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.text('Change style'), findsOneWidget);
       // User decision 2026-12-07 (styles): this picked 'Key points', which is hidden now; it picks 'Journal entry'.
       await tester.tap(find.text('Journal entry'));
       await tester.pumpAndSettle();
@@ -393,14 +394,14 @@ void main() {
       expect(find.text('Rewriting in a style replaces your own edits to this note.'), findsOneWidget);
       await tester.tap(find.byKey(const Key('rewrite_cancel_button')));
       await tester.pumpAndSettle();
-      expect(find.text('AI Style Re-Writer'), findsNothing);
+      expect(find.text('Change style'), findsNothing);
       expect(stored('a').appliedStyleId, manualStyleId);
       expect(runner.runs, 0);
 
       await tapAndSettle(tester, find.byKey(const Key('style_button_a')));
       await tester.tap(find.byKey(const Key('rewrite_confirm_button')));
       await tester.pumpAndSettle();
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      expect(find.text('Change style'), findsOneWidget);
       // User decision 2026-12-07 (styles): this picked 'Casual note', which is hidden now; it picked
       // 'Actionable next steps'. User decision 2026-12-09 (`style-actionable`): that is hidden too; it picks 'Journal entry'.
       await tester.tap(find.text('Journal entry'));
@@ -1251,7 +1252,7 @@ void main() {
       if (find.byKey(const Key('rewrite_confirm_button')).evaluate().isNotEmpty) {
         await tapAndSettle(tester, find.byKey(const Key('rewrite_confirm_button')));
       }
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      expect(find.text('Change style'), findsOneWidget);
     }
 
     testWidgets('Merge appends the note under the chosen one at once: no flag, no run, the title kept as a heading',

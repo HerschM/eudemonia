@@ -236,10 +236,10 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
                     // voice thought without one a muted "no longer kept" icon.
                     if (note.isWritten)
                       Tooltip(
-                        message: 'Written note',
+                        message: 'Written thought',
                         excludeFromSemantics: true,
                         child: Semantics(
-                          label: 'Written note',
+                          label: 'Written thought',
                           child: SizedBox.square(
                             key: const Key('written_note_marker'),
                             dimension: _leadingControlBox,
@@ -311,7 +311,7 @@ class _ThoughtCardState extends State<ThoughtCard> with SingleTickerProviderStat
                         padding: EdgeInsets.zero,
                         constraints: const BoxConstraints(),
                         onPressed: widget.onDelete,
-                        tooltip: 'Delete note',
+                        tooltip: 'Delete thought',
                       ),
                   ],
                 ),

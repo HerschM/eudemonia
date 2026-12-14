@@ -8,7 +8,7 @@ object WriteNoteRules {
     /** Save is enabled only while there is something other than whitespace to save. */
     fun canSave(text: CharSequence): Boolean = text.isNotBlank()
 
-    /** Back or Cancel asks `Discard this note?` first whenever closing would lose typed text. */
+    /** Back or Cancel asks `Discard this thought?` first whenever closing would lose typed text. */
     fun asksBeforeClosing(text: CharSequence): Boolean = text.isNotBlank()
 
     /**

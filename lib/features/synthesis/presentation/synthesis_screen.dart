@@ -410,7 +410,7 @@ class _SynthesisScreenState extends ConsumerState<SynthesisScreen> with Automati
       },
       onMakeIndependent: () {
         unawaited(ref.read(sessionActionsProvider).moveThoughtOut(note.clusterId, thought.id));
-        _showMessage('Promoted [${thought.formattedSequence}] to independent synthesized note.');
+        _showMessage('Thought ${thought.formattedSequence} is now its own note.');
       },
     );
   }

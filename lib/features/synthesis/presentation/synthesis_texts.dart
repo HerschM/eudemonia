@@ -69,12 +69,14 @@ String describeNoteOrigin(int thoughtCount) => 'From $thoughtCount ${thoughtCoun
 /// A note's time on its row: `02:35 PM`.
 String formatNoteTime(DateTime time) => formatThoughtTimestamp(time).split('  ').last;
 
-/// Start time of a note, plus the session length once it reaches a minute.
+/// Start time of a note, plus the time its thoughts span once that reaches a minute: `8 min of thoughts`,
+/// `1 h 5 min of thoughts` (TASK-165, the user, 2026-12-14; it read `8m session`).
 String describeSessionSpan(DateTime start, Duration length) {
   final date = formatThoughtTimestamp(start);
   if (length.inMinutes < 1) return date;
   final minutes = length.inMinutes;
-  final text = minutes < 60 ? '${minutes}m session' : '${length.inHours}h ${minutes % 60}m session';
+  final text =
+      minutes < 60 ? '$minutes min of thoughts' : '${length.inHours} h ${minutes % 60} min of thoughts';
   return '$date • ⏱️ $text';
 }
 

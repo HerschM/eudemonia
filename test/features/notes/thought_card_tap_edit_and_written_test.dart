@@ -134,7 +134,8 @@ void main() {
       expect(find.byKey(const Key('written_note_marker')), findsOneWidget);
       expect(find.byKey(const Key('play_audio_button')), findsNothing);
       expect(find.byIcon(Icons.mic_none), findsNothing);
-      expect(find.byTooltip('Written note'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.byTooltip('Written thought'), findsOneWidget);
       expect(
         find.ancestor(of: find.byKey(const Key('written_note_marker')), matching: find.byType(IconButton)),
         findsNothing,
@@ -148,7 +149,7 @@ void main() {
     testWidgets('the pen is announced as Written note', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpCard(tester, Note(correctedText: 'Typed.', isWritten: true));
-      expect(find.bySemanticsLabel(RegExp('Written note')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Written thought')), findsOneWidget);
       handle.dispose();
     });
 

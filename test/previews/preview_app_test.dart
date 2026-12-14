@@ -261,7 +261,8 @@ void main() {
       await settle(tester, const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('style_button_n24')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.text('Change style'), findsOneWidget);
       expect(find.text('Active'), findsOneWidget);
       // The sheet lists the offered styles only (owner's decision 2026-12-09: the pickers offer
       // Organised, Journal entry and Original words).
@@ -295,12 +296,12 @@ void main() {
       expect(find.text('Rewriting in a style replaces your own edits to this note.'), findsOneWidget);
       await tester.tap(find.byKey(const Key('rewrite_cancel_button')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('AI Style Re-Writer'), findsNothing);
+      expect(find.text('Change style'), findsNothing);
       await tester.tap(find.byKey(const Key('style_button_n20')));
       await settle(tester, const Duration(milliseconds: 600));
       await tester.tap(find.byKey(const Key('rewrite_confirm_button')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      expect(find.text('Change style'), findsOneWidget);
       await leavePreview(tester);
     });
 
@@ -344,7 +345,7 @@ void main() {
       expect(find.textContaining('Move thought'), findsOneWidget);
       await tester.tap(find.byKey(const Key('ejection_make_independent_note_button')));
       await settle(tester, const Duration(milliseconds: 600));
-      expect(find.text('Promoted [$firstThought] to independent synthesized note.'), findsOneWidget);
+      expect(find.text('Thought $firstThought is now its own note.'), findsOneWidget);
       await hideSnackBar(tester);
       await settle(tester, const Duration(milliseconds: 2800));
 
@@ -567,7 +568,7 @@ void main() {
       await tester.tap(find.byKey(const Key('top_ai_pipeline_pill')));
       await settle(tester, const Duration(milliseconds: 600));
       expect(find.text('Mind Pipeline Status'), findsOneWidget);
-      expect(find.textContaining('audio recording transcribing'), findsOneWidget);
+      expect(find.textContaining('being transcribed'), findsOneWidget);
       expect(find.textContaining('ready for Synthesis'), findsWidgets);
       expect(find.byKey(const Key('hud_memory_telemetry')), findsOneWidget);
       expect(tester.takeException(), isNull);

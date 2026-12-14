@@ -143,7 +143,7 @@ class StyleRewriterModal extends StatelessWidget {
                 const SizedBox(width: 8),
                 const Expanded(
                   child: Text(
-                    'AI Style Re-Writer',
+                    'Change style',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 18,
@@ -172,7 +172,7 @@ class StyleRewriterModal extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Select an on-device prompt preset to rewrite this synthesized note:',
+              'Choose how this note is written:',
               style: TextStyle(
                 fontSize: 13,
                 color: AppColors.textSecondary.withValues(alpha: 0.8),

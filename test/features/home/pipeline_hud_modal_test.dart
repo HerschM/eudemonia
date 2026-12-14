@@ -148,11 +148,16 @@ void main() {
 
     testWidgets('the counts change while the sheet is open', (tester) async {
       await openSheet(tester);
-      expect(find.text('All raw voice recordings transcribed'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.text('All recordings transcribed'), findsOneWidget);
+
+      container.read(pendingQueueCountProvider.notifier).setCount(1);
+      await tester.pump();
+      expect(find.text('1 recording being transcribed'), findsOneWidget);
 
       container.read(pendingQueueCountProvider.notifier).setCount(2);
       await tester.pump();
-      expect(find.text('2 audio recording transcribing'), findsOneWidget);
+      expect(find.text('2 recordings being transcribed'), findsOneWidget);
 
       await container.read(notesRepositoryProvider).saveNote(Note(correctedText: 'Waiting'));
       container.read(notesRevisionProvider.notifier).bump();

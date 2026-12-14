@@ -155,8 +155,8 @@ class PipelineHudModal extends StatelessWidget {
               stageNumber: '1',
               stageName: 'Capture',
               description: captureTranscribingCount > 0
-                  ? '$captureTranscribingCount audio recording transcribing'
-                  : 'All raw voice recordings transcribed',
+                  ? '$captureTranscribingCount ${captureTranscribingCount == 1 ? 'recording' : 'recordings'} being transcribed'
+                  : 'All recordings transcribed',
               statusColor: captureTranscribingCount > 0
                   ? AppColors.accentWarning
                   : AppColors.accentCapture,

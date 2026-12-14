@@ -78,8 +78,16 @@ void main() {
       ]);
 
       expect(find.text('26/11  02:37 PM'), findsOneWidget);
-      expect(find.textContaining('0m session'), findsNothing);
-      expect(find.text('25/11  09:05 AM • ⏱️ 12m session'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.textContaining('0 min of thoughts'), findsNothing);
+      expect(find.text('25/11  09:05 AM • ⏱️ 12 min of thoughts'), findsOneWidget);
+    });
+
+    test('the time the thoughts span is said in minutes, and in hours and minutes from an hour on', () {
+      final start = DateTime(2026, 11, 25, 9, 5);
+      expect(describeSessionSpan(start, const Duration(seconds: 59)), '25/11  09:05 AM');
+      expect(describeSessionSpan(start, const Duration(minutes: 12)), '25/11  09:05 AM • ⏱️ 12 min of thoughts');
+      expect(describeSessionSpan(start, const Duration(minutes: 65)), '25/11  09:05 AM • ⏱️ 1 h 5 min of thoughts');
     });
 
     testWidgets('the link says thought for one and thoughts for several', (tester) async {

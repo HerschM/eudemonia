@@ -309,7 +309,8 @@ void main() {
   group('the style sheet of a note in its own words', () {
     Future<void> openStyleSheet(WidgetTester tester, String id) async {
       await tapAndSettle(tester, find.byKey(Key('style_button_$id')));
-      expect(find.text('AI Style Re-Writer'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.text('Change style'), findsOneWidget);
     }
 
     testWidgets('lists the offered styles and Original words, never In your own words, and has no Write again row',

@@ -462,7 +462,8 @@ void main() {
       expect(find.text('I liked the flat.'), findsOneWidget);
       expect(find.textContaining('*'), findsNothing);
       expect(find.text('From 2 thoughts'), findsOneWidget);
-      expect(find.text('26/11  02:35 PM • ⏱️ 10m session'), findsOneWidget);
+      // TASK-165 (the user, 2026-12-14): the last older words are gone.
+      expect(find.text('26/11  02:35 PM • ⏱️ 10 min of thoughts'), findsOneWidget);
       for (final key in ['cluster_folder_dropdown_a', 'style_button_a', 'edit_text_button_a', 'merge_button_a', 'delete_cluster_a']) {
         expect(find.byKey(Key(key)), findsNothing, reason: key);
       }

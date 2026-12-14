@@ -26,8 +26,8 @@
     <string name="write_note_hint">Write a thought</string>
     <string name="write_note_cancel">Cancel</string>
     <string name="write_note_save">Save</string>
-    <string name="write_note_discard_question">Discard this note?</string>
+    <string name="write_note_discard_question">Discard this thought?</string>
     <string name="write_note_keep_writing">Keep writing</string>
     <string name="write_note_discard">Discard</string>
-    <string name="write_note_save_failed">The note could not be saved. Try again.</string>
+    <string name="write_note_save_failed">The thought could not be saved. Try again.</string>
 </resources>
