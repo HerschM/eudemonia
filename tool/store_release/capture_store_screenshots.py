@@ -17,7 +17,7 @@ What `run` does:
 
 Single steps, for looking around when a label has changed: `labels`, `tap`, `shot`, `prepare`, `restore`.
 If a run is interrupted, run `restore`: it also removes the temporary PIN. The lock screen's clock is the
-machine's own, so the two lock screen pictures differ from run to run; a list may also rest one pixel higher or
+machine's own, so the lock screen picture differs from run to run; a list may also rest one pixel higher or
 lower. Pictures are compared by eye, not byte for byte.
 """
 import argparse
@@ -332,6 +332,17 @@ def lock():
     time.sleep(2.5)
 
 
+def wait_ready(seconds=180):
+    """Waits until the emulator has started: the one way to know without calling adb oneself."""
+    end = time.time() + seconds
+    while time.time() < end:
+        if shell('getprop sys.boot_completed', check=False).strip() == '1':
+            print('%s is ready' % SERIAL)
+            return
+        time.sleep(3)
+    fail('%s did not finish starting within %d s.' % (SERIAL, seconds))
+
+
 def install(apk):
     if not os.path.isfile(apk):
         fail('no file at %s' % apk)
@@ -499,6 +510,7 @@ def main():
     r.add_argument('--preview-apk', help='build of previews/main_store_screenshots.dart')
     r.add_argument('--second-note-apk', help='the same built with STORE_PICTURES_ENTRY=store_listing_second_note')
     r.add_argument('--app-apk', help='build of the real app, for the lock screen')
+    sub.add_parser('ready', help='wait until the emulator has started')
     sub.add_parser('prepare', help='the shape of the pictures, dark mode, a clean status bar')
     sub.add_parser('restore', help='put the emulator back (also after an interrupted run: it removes the PIN)')
     sub.add_parser('prepare-lock', help='the lock screen of the pictures, locked; then use labels/tap/shot with --awake')
@@ -523,7 +535,9 @@ def main():
     guard(args.serial)
     global KEEP_AWAKE
     KEEP_AWAKE = args.awake
-    if args.command == 'prepare-lock':
+    if args.command == 'ready':
+        wait_ready()
+    elif args.command == 'prepare-lock':
         prepare_lock_screen()
         lock()
     elif args.command == 'run':

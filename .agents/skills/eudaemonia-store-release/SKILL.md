@@ -14,7 +14,7 @@ Owner (user decision 2026-12-14): the engineering orchestrator, because the pict
 ## 1. Rules That Are Never Relaxed
 
 1. **Emulator only.** The pictures are taken from an Android emulator through `tool/store_release/capture_store_screenshots.py`, which refuses any device whose serial is not `emulator-NNNN`. The user's phone holds real notes: no command of this skill names it, and no picture is ever taken from it. Do not call `adb` directly; use the tool's steps (`labels`, `tap`, `shot`).
-2. **One example, nothing else** (the user, 2026-12-14: "for the screenshots keep the example of mom's birthday itself. don't let any other information creep in."). The app in the pictures holds the introduction's example: `previews/store_listing_data.dart` builds it from `IntroductionExample` (`lib/features/introduction/domain/introduction_content.dart`), and `test/previews/preview_store_listing_test.dart` proves it. **Two additions exist, each on the user's own word of the same day, and no agent adds a third**: two folders inside `Work` (`Clients`, `Projects`) for the picture of the folders, and a second note (`Kitchen tap`, a real output of the same pipeline run as the example) in the one picture of a note's actions, because `Merge` shows only when there is another note. Never type another example, never use the populated mock world, never use anything from a person's notes or recordings. A step of the introduction that shows other words (its typed-thought step) is not taken.
+2. **One example, nothing else** (the user, 2026-12-14: "for the screenshots keep the example of mom's birthday itself. don't let any other information creep in."). The app in the pictures holds the introduction's example: `previews/store_listing_data.dart` builds it from `IntroductionExample` (`lib/features/introduction/domain/introduction_content.dart`), and `test/previews/preview_store_listing_test.dart` proves it. **Two additions exist, each on the user's own word of the same day, and no agent adds a third**: two folders inside `Work` (`Clients`, `Projects`; names and descriptions invented by the orchestrator) for the picture of the folders, and a second note (`Kitchen tap`, a real output of the same pipeline run as the example) in the one picture of a note's actions, because `Merge` shows only when there is another note. Never type another example, never use the populated mock world, never use anything from a person's notes or recordings. A step of the introduction that shows other words (its typed-thought step) is not taken.
 3. **The picture is the app.** Each picture is the emulator's whole screen at 1080 x 1920 pixels (9:16), which the app itself draws at that shape. No margins, no resizing, no cropping, no added text, no device frame, no retouching. What is arranged is the emulator (Section 3), never the pixels. When a picture shows something the user calls wrong, the cause is looked for in the app and in Android first (the lock screen's symbol on 2026-12-14 was the app's own, `PRODUCT_SPEC.md` FR10.14): the app is corrected, not the picture.
 4. **Every public sentence is true of the build that is uploaded.** The store text is checked against the code at every release (Section 4). A sentence that is no longer true is reported with its replacement; it is never left because "it was approved once".
 5. **Release gates.** No bundle goes to Google Play while a gate recorded in `TASKS.md` is not met. The standing one: the public privacy policy page names every host the build contacts (Section 6, step 2).
@@ -29,6 +29,7 @@ Source: `https://support.google.com/googleplay/android-developer/answer/9866151`
 - 2 to 8 phone screenshots; PNG or JPEG, a PNG must be 24-bit with no transparency; up to 8 MB each; each side between 320 and 3,840 pixels; the long side at most 2.3 times the short side.
 - To be eligible for recommendation: at least four screenshots of at least 1080 pixels, **9:16 for portrait (at least 1080 x 1920)**. This is why the pictures are 1080 x 1920 and not the phone's own 1080 x 2400.
 - Content: "Screenshots must demonstrate the actual in-app or in-game experience"; taglines at most 20 % of the image; no rankings, awards, prices, testimonials or calls to action ("Download now").
+- Tablets (the 7-inch and 10-inch slots): 9:16 for portrait, 1,080 to 7,680 pixels, so the phone pictures fit them; whether those slots must be filled was not checked.
 - Margins are not asked for anywhere. A picture padded at the sides shows the app small on the store page (the first listing's pictures were the phone's captures padded to 1350 x 2400; the user, 2026-12-14: "the view on the playstore for our sample screens looks very small").
 
 If the page says something else when it is read again, the page wins: change `WIDTH`, `HEIGHT` and `check_picture` in the tool, and this section.
@@ -64,13 +65,14 @@ cp build/app/outputs/flutter-apk/app-release.apk <scratch>/eudae-app-debugkey.ap
 
 ```bash
 ~/Library/Android/sdk/emulator/emulator -avd Medium_Phone -no-snapshot-save -no-boot-anim   # in the background
+python3 tool/store_release/capture_store_screenshots.py --serial emulator-5554 ready   # waits until it has started
 python3 tool/store_release/capture_store_screenshots.py --serial emulator-5554 run --out <scratch>/pictures \
     --preview-apk <scratch>/store-pictures-preview.apk \
     --second-note-apk <scratch>/store-pictures-second-note.apk \
     --app-apk <scratch>/eudae-app-debugkey.apk
 ```
 
-Three and a half to five minutes: give the command a time limit of ten minutes or run it in the background. The tool gives the emulator the shape of the pictures (`wm size 1080x1920`, 420 dpi, so the app is laid out at 411 x 731 dp as on a phone), dark mode and a status bar with a fixed time, Wi-Fi and a full battery; installs each build in turn and opens each screen by the labels a screen reader reads; for the lock screen installs the real app with empty data; then puts the emulator back (size, density, dark mode, screen timeout, PIN, wallpaper, airplane mode, status bar) and checks every picture's format, also when it stopped. The emulator may be the one the upgrade check uses: the tool clears the app's data there, which is fine on an emulator and would never be fine on a phone.
+The first emulator started on a machine is `emulator-5554`; `ready` and every other step refuse a serial that is not an emulator's. The run takes three to five minutes (3 min 23 s on 2026-12-14): give the command a time limit of ten minutes or run it in the background. The tool gives the emulator the shape of the pictures (`wm size 1080x1920`, 420 dpi, so the app is laid out at 411 x 731 dp as on a phone), dark mode and a status bar with a fixed time, Wi-Fi and a full battery; installs each build in turn and opens each screen by the labels a screen reader reads; for the lock screen installs the real app with empty data; then puts the emulator back (size, density, dark mode, screen timeout, PIN, wallpaper, airplane mode, status bar) and checks every picture's format, also when it stopped. The emulator may be the one the upgrade check uses: the tool clears the app's data there, which is fine on an emulator and would never be fine on a phone.
 
 The set (the order is the order on the store page; Google Play takes eight at most):
 
@@ -118,7 +120,7 @@ Facts the scenes rest on (measured on the Android 16 emulator, 2026-12-14):
 - The lock screen needs a real lock: with a temporary PIN (`1234`, removed by `restore`) the padlock is closed and Android does not post its "Set a screen lock" notice.
 - The app's notification shows the pen beside the microphone only when its capture service knows the phone is locked; on a new install the service starts with the first recording, so the scene makes one short recording first.
 - `cmd wallpaper set-dim-amount 1` makes the lock screen black; airplane mode replaces the emulator's carrier name (a real company's) with `Airplane mode`; the lock screen's user icon goes only after the system interface is restarted, and the clean status bar must be set twice after that.
-- At the left of a notification, Android 16 and older show the notification's own symbol (one colour, tinted by the system); newer versions show the launcher icon. The emulator image is Android 16, so the pictures show what most phones show.
+- At the left of a notification, Android 16 shows the notification's own symbol (one colour, tinted by the system; seen on the emulator), as older versions do by Android's long-standing design (not looked at); the user's phone, on a newer version, shows the launcher icon there. The emulator image is Android 16.
 
 ---
 
@@ -126,7 +128,7 @@ Facts the scenes rest on (measured on the Android 16 emulator, 2026-12-14):
 
 The text on the store page is in `business/launch/STORE_LISTING.md` (the block in use is named in the last release sheet). At every release an agent that did not write the text reads **every factual sentence** against the code of the commit being released and answers TRUE (file and line), FALSE or STALE (what the code does instead), or CANNOT TELL FROM CODE. It must cover at least: how a capture starts; playback and correction; how thoughts become notes, **for each language model on offer** (`lib/features/synthesis/domain/synthesis_model_profile.dart`); folders; **the writing styles the app offers** (`lib/features/synthesis/domain/note_style.dart`); search; account, analytics, advertising, backup; **every host the code contacts**; the Android version (`minSdk`), **each model's size** (`lib/features/models/domain/model_catalogue.dart`), Wi-Fi, language; what is free. It also lists what the app does now that the text does not say.
 
-Every FALSE or STALE sentence goes into the release sheet with a replacement sentence that is true for every model on offer. The wording is the user's to approve (it is public); the facts are engineering's.
+Every FALSE or STALE sentence goes into the release sheet with a replacement sentence that is true for every model on offer. A figure that is wrong in the store text is looked for in the other public texts too (the privacy page, `business/launch/PRIVACY_POLICY.md`, `PLAY_SUBMISSION_TEXTS.md`), and **the sentences inside the pictures are read against the store text as well** (on 2026-12-14 the introduction's "One model download" stood in picture 8 beside a store text that names two). The wording is the user's to approve (it is public); the facts are engineering's.
 
 ---
 
@@ -136,7 +138,7 @@ Every FALSE or STALE sentence goes into the release sheet with a replacement sen
 - Source: `git log <commit of the last Play build>..HEAD` and the entries of `TASKS.md` since then. The commit of each Play build is in the release sheets and in the `TASKS.md` handoff.
 - Only what a user sees, and only what is **new since the last Play build**: for each line, find the feature in the code of HEAD and make sure it is absent from the last Play build's commit (`git show <commit>:<file>`). On 2026-12-14 a line named a feature build 3 already had.
 - A line must be true for every model on offer, or say which.
-- Nothing that has not been seen working (on the phone, or on the emulator where the phone is not needed). No promise about the future.
+- Nothing that has not been seen working (on the phone, or on the emulator where the phone is not needed): a line says no more than what was seen (on 2026-12-14 "a quick way to send us feedback" became "a card that asks what we should improve", because a real mail app receiving the words had not been seen). No promise about the future.
 - Count the characters with a script and write the count into the sheet.
 
 ---
