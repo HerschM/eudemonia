@@ -103,7 +103,7 @@ class AutomaticSynthesisSection extends ConsumerWidget {
                           return DropdownMenuItem<int>(
                             value: count,
                             child: Text(
-                              '$count ${count == 1 ? 'note' : 'notes'}',
+                              '$count ${count == 1 ? 'thought' : 'thoughts'}',
                             ),
                           );
                         }).toList(),

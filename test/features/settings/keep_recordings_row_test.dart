@@ -52,7 +52,9 @@ void main() {
     return note;
   }
 
-  Future<void> pumpSettings(WidgetTester tester, {double height = 3000}) async {
+  // TASK-166: the choice of how many thoughts start Synthesis reads `3 thoughts`, which makes its row a little
+  // taller; the window is taller by as much so that the whole of Settings is still built.
+  Future<void> pumpSettings(WidgetTester tester, {double height = 3400}) async {
     tester.view.physicalSize = Size(360, height);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);

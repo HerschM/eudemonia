@@ -18,7 +18,9 @@ void main() {
 
   Future<void> pumpFolders(WidgetTester tester) async {
     // Tall enough that the whole screen fits without scrolling; the Write tile row (user decision 2026-12-04) made it longer.
-    container = await pumpSettingsScreen(tester, folderStore: store, height: 3200);
+    // TASK-166: the choice of how many thoughts start Synthesis reads `3 thoughts`, which makes its row a little
+    // taller; the window is taller by as much so that the whole of Settings is still built.
+    container = await pumpSettingsScreen(tester, folderStore: store, height: 3600);
     await container.read(foldersProvider.notifier).loaded;
     await tester.pumpAndSettle();
   }

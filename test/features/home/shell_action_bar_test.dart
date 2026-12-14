@@ -241,7 +241,8 @@ void main() {
       await tester.tap(find.byKey(const Key('written_note_save')));
       await tester.pumpAndSettle();
 
-      final snackBar = find.textContaining('Saved a written note');
+      // TASK-166 (the user, 2026-12-14): a typed thought is called a thought here too.
+      final snackBar = find.textContaining(RegExp(r'^Thought( #\d+)? saved$'));
       expect(snackBar, findsOneWidget);
       final bar = tester.getRect(find.byType(SnackBar));
       for (final bubble in [pen, search, mic]) {

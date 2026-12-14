@@ -776,6 +776,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(SettingsScreen), findsOneWidget);
+      // TASK-166: the row above this section is a little taller, so the section is scrolled to before it is looked for.
+      await tester.scrollUntilVisible(
+        find.text('NOTES'),
+        200,
+        scrollable: find.descendant(of: find.byType(SettingsScreen), matching: find.byType(Scrollable)).first,
+      );
       expect(find.text('NOTES'), findsOneWidget, reason: 'the new section is part of Settings');
       await tester.tap(find.byKey(const Key('settings_back_button')));
       await tester.pumpAndSettle();

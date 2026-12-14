@@ -7,8 +7,8 @@ import 'package:eudaemonia/features/theme/app_colors.dart';
 /// Opens the compose sheet for a written thought: a bottom sheet that rises with the keyboard,
 /// with a multi-line field (`written_note_field`, hint `Write a thought`), `Save`
 /// (`written_note_save`, disabled while the text is empty) and `Cancel`. Saving stores the thought
-/// through [WrittenNoteCapture], closes the sheet and says `Saved a written note [#NN]`. Closing
-/// with text typed (Cancel, back, a tap outside, a swipe down) asks `Discard this note?` first
+/// through [WrittenNoteCapture], closes the sheet and says `Thought #NN saved`. Closing
+/// with text typed (Cancel, back, a tap outside, a swipe down) asks `Discard this thought?` first
 /// (`written_note_discard_keep`, `written_note_discard_confirm`), so text is never lost silently.
 Future<void> showWrittenNoteSheet(BuildContext context) async {
   final messenger = ScaffoldMessenger.of(context);
@@ -29,7 +29,7 @@ Future<void> showWrittenNoteSheet(BuildContext context) async {
       backgroundColor: AppColors.surfaceElevated,
       duration: const Duration(seconds: 2),
       content: Text(
-        number == null ? 'Saved a written note' : 'Saved a written note [#${number.toString().padLeft(2, '0')}]',
+        number == null ? 'Thought saved' : 'Thought #${number.toString().padLeft(2, '0')} saved',
         style: const TextStyle(color: AppColors.textPrimary),
       ),
     ),
@@ -82,7 +82,7 @@ class _WrittenNoteSheetState extends ConsumerState<_WrittenNoteSheet> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: AppColors.surfaceElevated,
-        title: const Text('Discard this note?', style: TextStyle(fontSize: 16, color: AppColors.textPrimary)),
+        title: const Text('Discard this thought?', style: TextStyle(fontSize: 16, color: AppColors.textPrimary)),
         actions: [
           TextButton(
             key: const Key('written_note_discard_keep'),
@@ -121,7 +121,7 @@ class _WrittenNoteSheetState extends ConsumerState<_WrittenNoteSheet> {
                   Icon(Icons.draw_outlined, size: 18, color: AppColors.accentAction),
                   SizedBox(width: 8),
                   Text(
-                    'Written note',
+                    'Write a thought',
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                   ),
                 ],

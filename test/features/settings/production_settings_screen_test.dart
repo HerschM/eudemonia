@@ -61,6 +61,10 @@ void main() {
       }
       expect(find.textContaining('Trigger After'), findsNothing);
       expect(find.byKey(const Key('synthesis_note_threshold_dropdown')), findsOneWidget);
+      // TASK-166 (the user, 2026-12-14): what the choice counts is thoughts, and it says so (it said notes).
+      final threshold = find.byKey(const Key('synthesis_note_threshold_dropdown'));
+      expect(find.descendant(of: threshold, matching: find.textContaining(RegExp(r'^\d+ thoughts?$'))), findsWidgets);
+      expect(find.descendant(of: threshold, matching: find.textContaining(RegExp(r'^\d+ notes?$'))), findsNothing);
       expect(find.byKey(const Key('synthesis_inactivity_minutes_dropdown')), findsOneWidget);
       final button = tester.widget<ElevatedButton>(find.byKey(const Key('synthesize_buffer_now_button')));
       expect(button.onPressed, isNotNull);

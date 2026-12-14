@@ -60,7 +60,15 @@ void main() {
       await openSheet(tester);
 
       expect(tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus, isTrue, reason: 'autofocused');
-      expect(find.text('Write a thought'), findsOneWidget);
+      // TASK-166 (the user, 2026-12-14): the sheet's title reads Write a thought too (it read Written note),
+      // above the field whose hint says the same.
+      expect(find.text('Write a thought'), findsNWidgets(2));
+      expect(
+        find.descendant(of: find.byKey(const Key('written_note_field')), matching: find.text('Write a thought')),
+        findsOneWidget,
+        reason: 'the hint of the field',
+      );
+      expect(find.text('Written note'), findsNothing);
       expect(find.text('Cancel'), findsOneWidget);
       expect(saveEnabled(tester), isFalse);
       expect(tester.takeException(), isNull);
@@ -89,7 +97,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('written_note_field')), findsNothing, reason: 'the sheet closed');
-      expect(find.text('Saved a written note [#01]'), findsOneWidget);
+      // TASK-166 (the user, 2026-12-14): a typed thought is called a thought here too.
+      expect(find.text('Thought #01 saved'), findsOneWidget);
       final stored = (await repo.getAllNotes()).single;
       expect(stored.correctedText, 'Call the dentist.');
       expect(stored.isWritten, isTrue);
@@ -103,7 +112,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('written_note_field')), findsNothing);
-      expect(find.text('Discard this note?'), findsNothing);
+      expect(find.text('Discard this thought?'), findsNothing);
       expect(await repo.getAllNotes(), isEmpty);
     });
 
@@ -115,7 +124,7 @@ void main() {
 
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
-      expect(find.text('Discard this note?'), findsOneWidget);
+      expect(find.text('Discard this thought?'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('written_note_discard_keep')));
       await tester.pumpAndSettle();
@@ -138,13 +147,13 @@ void main() {
 
       await tester.tapAt(const Offset(180, 20));
       await tester.pumpAndSettle();
-      expect(find.text('Discard this note?'), findsOneWidget);
+      expect(find.text('Discard this thought?'), findsOneWidget);
       await tester.tap(find.byKey(const Key('written_note_discard_keep')));
       await tester.pumpAndSettle();
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Discard this note?'), findsOneWidget);
+      expect(find.text('Discard this thought?'), findsOneWidget);
       await tester.tap(find.byKey(const Key('written_note_discard_keep')));
       await tester.pumpAndSettle();
       expect(find.text('Accidental swipe'), findsOneWidget);

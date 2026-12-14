@@ -31,7 +31,9 @@ void main() {
 
   group('Phone memory and temperature', () {
     testWidgets('starts collapsed, opens on tap and collapses again', (tester) async {
-      await pumpSettingsScreen(tester, height: 3000);
+      // TASK-166: the choice of how many thoughts start Synthesis reads `3 thoughts`, which makes its row a little
+      // taller; every window of this file is taller by as much so that the whole of Settings is still built.
+      await pumpSettingsScreen(tester, height: 3400);
 
       expect(find.text('PHONE MEMORY AND TEMPERATURE'), findsOneWidget);
       expect(find.text('ON-DEVICE AI MEMORY & THERMAL GATING'), findsNothing);
@@ -51,7 +53,7 @@ void main() {
     });
 
     testWidgets('readings refresh every 5 seconds only while it is open', (tester) async {
-      await pumpSettingsScreen(tester, height: 3000);
+      await pumpSettingsScreen(tester, height: 3400);
 
       // Collapsed: nothing is read, however long the screen stays open.
       await tester.pump(const Duration(seconds: 12));
@@ -82,7 +84,7 @@ void main() {
 
   group('Permissions', () {
     testWidgets('starts collapsed and expands to the Microphone and Notifications rows', (tester) async {
-      await pumpSettingsScreen(tester, height: 3000);
+      await pumpSettingsScreen(tester, height: 3400);
 
       expect(find.text('PERMISSIONS'), findsOneWidget);
       expect(find.text('CAPTURE PERMISSIONS'), findsNothing);
@@ -100,7 +102,7 @@ void main() {
     });
 
     testWidgets('no badge while both are granted', (tester) async {
-      await pumpSettingsScreen(tester, height: 3000);
+      await pumpSettingsScreen(tester, height: 3400);
       expect(find.text('Needs attention'), findsNothing);
     });
 
@@ -109,7 +111,7 @@ void main() {
       await pumpSettingsScreen(
         tester,
         permissions: FakePermissionGateway(microphone: PermissionStatus.denied),
-        height: 3000,
+        height: 3400,
       );
 
       expect(find.byKey(const Key('settings_microphone_row')), findsNothing, reason: 'still collapsed');
@@ -125,7 +127,7 @@ void main() {
       await pumpSettingsScreen(
         tester,
         permissions: FakePermissionGateway(notification: PermissionStatus.denied),
-        height: 3600,
+        height: 4000,
       );
       expect(find.text('Needs attention'), findsOneWidget);
 
