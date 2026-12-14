@@ -15,6 +15,11 @@ double introductionDrawingMaxHeight(IntroductionStepKind kind, double pageHeight
   _ => math.min(260.0, 0.36 * pageHeight),
 };
 
+/// The least room the page keeps above and below a drawing, between it and the text under it (the user,
+/// 2026-12-14). It only comes into play where the drawing fills its room: the Synthesis example on a screen
+/// up to about 730 dp tall. Elsewhere the room is larger than the drawing and nothing changes.
+const double introductionDrawingGap = 24;
+
 /// How long the drawing of a step plays. The Synthesis example has three thoughts, a note and its lines to
 /// show one after another and takes about 3.2 seconds; the others come in with the step's text.
 Duration introductionDrawingDuration(IntroductionStepKind kind) => switch (kind) {

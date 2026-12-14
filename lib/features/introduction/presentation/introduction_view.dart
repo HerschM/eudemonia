@@ -431,9 +431,21 @@ class _StepPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    height: math.max(0.45 * height, upper),
-                    child: Center(child: _illustration(context, upper)),
+                  // The drawing, centred in its room. Where it fills the room (the Synthesis example on a
+                  // short screen) it still keeps `introductionDrawingGap` above and below it, and the text
+                  // starts that much lower (the user, 2026-12-14: on a short screen the word under the
+                  // example stood right against the note). A taller screen is laid out as before.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: math.max(0.45 * height, upper)),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        children: [
+                          const Expanded(child: SizedBox(height: introductionDrawingGap)),
+                          _illustration(context, upper),
+                          const Expanded(child: SizedBox(height: introductionDrawingGap)),
+                        ],
+                      ),
+                    ),
                   ),
                   if (step.eyebrow case final eyebrow?) ...[
                     IntroductionFadeUp(
@@ -502,8 +514,9 @@ class _StepPage extends StatelessWidget {
           child: Transform.translate(offset: Offset(-0.35 * offset * width, 0), child: child),
         );
       },
-      child: SizedBox(
-        height: maxHeight,
+      // As tall as the drawing is, and no taller than [maxHeight]: a larger drawing is scaled down.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           // Its own entrance, started with the page: a drawing may take longer than the step's text.
