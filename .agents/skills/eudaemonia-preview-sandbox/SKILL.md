@@ -37,6 +37,8 @@ This skill governs the UI/UX modification, redesign, and rapid prototyping lifec
 ```
 previews/
 ├── main_preview.dart          # Standalone launcher: flutter run -t previews/main_preview.dart -d macos
+├── main_store_screenshots.dart # Launcher for the store listing's pictures: the store_listing entry alone, no strip (skill eudaemonia-store-release)
+├── store_listing_data.dart    # The one example of those pictures, built from the introduction's example (never a second data set)
 ├── preview_gallery.dart       # Thin strip (the menu of entries) over one entry in a phone-wide column; runs an entry in its own world
 ├── preview_entries.dart       # The entries: PreviewEntries.production (screens in lib/), then PreviewEntries.designMocks
 ├── preview_world.dart         # PreviewWorldSpec (the phone the app runs on) and PreviewWorld (the ProviderContainer with every override)

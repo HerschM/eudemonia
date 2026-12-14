@@ -30,6 +30,8 @@ class PreviewEntries {
   // Not `feedback_card`: the gallery keys the app of an entry by its id, and the card has that key.
   static const String feedbackCardId = 'feedback_ask';
   static const String feedbackCardOnNotesId = 'feedback_ask_notes';
+  static const String storeListingId = 'store_listing';
+  static const String storeListingSecondNoteId = 'store_listing_second_note';
   static const String designMocksId = 'design_mocks';
 
   static String modelSetupId(int scenario) => 'model_setup_$scenario';
@@ -91,6 +93,11 @@ class PreviewEntries {
           world: PreviewWorldSpec.feedbackCard(onNotes: true),
           app: (_) => const EudaemoniaApp(),
         ),
+        // The app of the store listing's pictures (the user, 2026-12-14): the introduction's example and nothing
+        // else. `main_store_screenshots.dart` runs this entry with no strip above it, for the pictures themselves.
+        storeListing,
+        // The same with a second note, for the one picture of a note's actions: `Merge` needs another note.
+        storeListingSecondNote,
         PreviewEntry(
           id: firstLaunchId,
           label: 'First launch (introduction, then an empty app)',
@@ -113,6 +120,22 @@ class PreviewEntries {
           app: (_) => _screenApp(const ModelSetupScreen()),
         ),
       ];
+
+  /// The app the pictures of the store listing are taken from.
+  static PreviewEntry get storeListing => PreviewEntry(
+        id: storeListingId,
+        label: 'Store listing pictures (the one example of the introduction)',
+        world: PreviewWorldSpec.storeListingPictures(),
+        app: (_) => const EudaemoniaApp(),
+      );
+
+  /// The same app with a second note beside the example, so that `Merge` shows.
+  static PreviewEntry get storeListingSecondNote => PreviewEntry(
+        id: storeListingSecondNoteId,
+        label: 'Store listing pictures: with a second note (Merge shows)',
+        world: PreviewWorldSpec.storeListingPictures(secondNote: true),
+        app: (_) => const EudaemoniaApp(),
+      );
 
   /// Screens of later stages: not in the app, so apart from the list above.
   static PreviewEntry get designMocks => PreviewEntry(

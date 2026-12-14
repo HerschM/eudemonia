@@ -166,6 +166,7 @@ flowchart TD
         H[".agents/skills/eudaemonia-preview-sandbox/SKILL.md"]
         I[".agents/skills/eudaemonia-task-lifecycle/SKILL.md"]
         J[".agents/skills/eudaemonia-context-reading/SKILL.md"]
+        K[".agents/skills/eudaemonia-store-release/SKILL.md"]
     end
     Tier1 --> Tier2
     Tier1 --> Tier3
@@ -204,9 +205,12 @@ When executing operational engineering procedures, activate the dedicated skill:
 4. **Context Optimization & Targeted Reading**:
    - **Skill**: [`.agents/skills/eudaemonia-context-reading/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-context-reading/SKILL.md)
    - *Use when*: Querying large documentation files dynamically while preserving the LLM context window.
+5. **Store Release (Store Pictures, Store Text, Release Notes, App Bundle & Release Sheet)**:
+   - **Skill**: [`.agents/skills/eudaemonia-store-release/SKILL.md`](file:///Users/harshmavani/Documents/Eudemonia/.agents/skills/eudaemonia-store-release/SKILL.md)
+   - *Use when*: Preparing a new version for Google Play: taking the store listing's pictures from an emulator, checking the store text against the code, writing the release notes, building and checking the signed bundle, and writing the release sheet in `business/launch/releases/<version>/`.
 
 ### C. Business Strategy Router (`business/`, Separate Contract for Market, Pricing & Distribution Work)
-Business work (competitors, positioning, pricing, distribution, platform risk) is governed by its own contract, [`business/AGENTS.md`](file:///Users/harshmavani/Documents/Eudemonia/business/AGENTS.md), which extends Section 1 of this file. Business agents read only `PRODUCT_SPEC.md`, `UX.md` and `business/`; they never read code or engineering documents and never edit the product specification. A business agent starts with `business/AGENTS.md`, then the **Active Handoff** block in `business/BUSINESS_LOG.md`. Subagents: `eudaemonia-market-researcher` (gathers sourced facts) and `eudaemonia-fact-checker` (verifies them independently).
+Business work (competitors, positioning, pricing, distribution, platform risk) is governed by its own contract, [`business/AGENTS.md`](file:///Users/harshmavani/Documents/Eudemonia/business/AGENTS.md), which extends Section 1 of this file. Business agents read only `PRODUCT_SPEC.md`, `UX.md` and `business/`; they never read code or engineering documents and never edit the product specification. One folder under `business/` is written by engineering (user decision 2026-12-14, because the store pictures need the app to be built and run): `business/launch/releases/<version>/`, the pictures and the release sheet of each Google Play release, made by the skill `eudaemonia-store-release`; the business workstream reads it and keeps the marketing wording. A business agent starts with `business/AGENTS.md`, then the **Active Handoff** block in `business/BUSINESS_LOG.md`. Subagents: `eudaemonia-market-researcher` (gathers sourced facts) and `eudaemonia-fact-checker` (verifies them independently).
 
 ---
 
@@ -225,6 +229,8 @@ lib/
 │   └── settings/        # Permissions, diagnostics, system telemetry & configuration
 previews/                # Isolated UI/UX Component Sandbox (0 prod boilerplate)
 ├── main_preview.dart    # Standalone launcher: flutter run -t previews/main_preview.dart -d macos
+├── main_store_screenshots.dart  # Launcher for the store listing's pictures: one entry, no gallery strip (emulator only)
+├── store_listing_data.dart      # The one example of those pictures, built from the introduction's example
 ├── preview_*.dart       # Gallery strip, entries, mock world (provider overrides), in-memory fakes & stores
 ├── synthesis_preview_data.dart  # Mock thoughts, notes & two-level folders (production models)
 ├── mock_data.dart       # Mock data of the design mocks only
@@ -234,6 +240,8 @@ previews/                # Isolated UI/UX Component Sandbox (0 prod boilerplate)
 android/
 ├── app/src/main/kotlin/ # Native capture core, foreground service, notification & home-screen widget
 └── app/src/parked/      # Not compiled: the volume-button trigger and its Accessibility service
+tool/                    # Build scripts and labs (llama.cpp builds, model and prompt labs, the decisions page)
+└── store_release/       # Takes the store listing's pictures from an emulator (skill eudaemonia-store-release)
 test/                    # Unit, widget, and architecture tests mirroring lib/
 ```
 
@@ -251,7 +259,7 @@ test/                    # Unit, widget, and architecture tests mirroring lib/
 
 When a session orchestrates subagents (definitions in `.claude/agents/`):
 
-- **Roles**: The orchestrator designs each change, writes a narrow brief with decisions already made, reviews the returned diff (never just the summary), and owns documentation, git and all communication with the user. `eudaemonia-implementer` writes code and tests. `eudaemonia-verifier` runs the gate read-only. Verification must be independent of the agent that wrote the code.
+- **Roles**: The orchestrator designs each change, writes a narrow brief with decisions already made, reviews the returned diff (never just the summary), and owns documentation, git and all communication with the user. `eudaemonia-implementer` writes code and tests. `eudaemonia-verifier` runs the gate read-only. `eudaemonia-release-preparer` does the mechanical part of a store release by the skill `eudaemonia-store-release` (the pictures, the store text check, the release notes, the release sheet); it is the only subagent that may act on a device (install, tap, clear an app's data), **on an emulator only and only through `tool/store_release/capture_store_screenshots.py`**, which refuses a phone; it may start that emulator, and it never runs `adb` itself (user request 2026-12-14; the verifier, when asked, only reads from a device); the signed bundle stays with the orchestrator. Verification must be independent of the agent that wrote the code.
 - **Escalation**: If a delegated piece is not correct after two attempts, the orchestrator finishes it directly.
 - **Token Economy**: Do not delegate a handful of edits; do not run agents in parallel on overlapping files; measure before optimizing; keep replies short.
 - **Documentation Before Compaction (Zero Knowledge Gap)**: Before any stopping point, and before the conversation is compacted or a new agent is started, the orchestrator must bring these up to date so that no decision, measurement or open question exists only in conversation:

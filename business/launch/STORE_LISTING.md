@@ -6,6 +6,8 @@ Spelling: American. Character counts include spaces and were checked by script. 
 
 ## Early-Access Listing Text for the Build Without a Paywall (v0.2, 2026-12-01; Supersedes the Sections Below Until the Paywall Build)
 
+> **Engineering note, 2026-12-14 (release 1.0.0 build 4; the text below is left as it was submitted)**: checked sentence by sentence against the code of build 4, four sentences of the full description are no longer supported by the app, one of them plainly false (the list of writing styles: the app offers `Organised`, `Journal entry` and `Original words`). The four, with proposed replacements and the full corrected text ready to paste, are in [`releases/1.0.0+4/PLAY_RELEASE_SHEET.md`](releases/1.0.0+4/PLAY_RELEASE_SHEET.md) Section 5. The wording is the founder's to approve. The store pictures of that release are in the same folder; the six in `app screenshots/play_9x16/` are the first listing's.
+
 Written for the Play Console "Default store listing" page. It differs from v0.1 below in these ways: no price, no trial and no "pay once" (the build has no purchases); folders are Work, Personal and Journal plus the user's own (`PRODUCT_SPEC.md`, folder names confirmed 2026-11-26); the transcript is shown as spoken, so no claim that filler words are removed (FR5.2); typed thoughts and search are included (FR9.16, FR9.17); "nothing leaves your phone" is replaced by wording that stays true with the optional Google backup switch; no memory figure is given, because the app itself shows which language models fit the phone (FR16.3).
 
 **App name**: `Eudae: Voice Notes` (18 characters). The name alone is not something anyone searches for.

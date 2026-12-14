@@ -39,6 +39,7 @@ import 'package:eudaemonia/features/synthesis/presentation/notes_view_prefs.dart
 import 'package:eudaemonia/features/synthesis/presentation/synthesis_run_line.dart' show synthesisRunClockProvider;
 import 'preview_fakes.dart';
 import 'preview_stores.dart';
+import 'store_listing_data.dart';
 import 'synthesis_preview_data.dart';
 
 /// One state of the On-device models screen: the phone's memory and where each download stands.
@@ -137,6 +138,14 @@ class PreviewWorldSpec {
   /// on Notes and the card shows at the top of the list (TASK-164).
   final bool feedbackAskOnNotes;
 
+  /// The app of the store listing's pictures (the user, 2026-12-14): it holds the introduction's example and
+  /// nothing else (`StoreListingData`), with the folders of a new install, no message and no earlier run.
+  final bool storeListing;
+
+  /// The app of [storeListing] with a second note, of the day before, so that `Merge` shows among the actions of
+  /// a note (the user, 2026-12-14: "add a small note so that we can see the merge option"). For that one picture.
+  final bool storeListingSecondNote;
+
   const PreviewWorldSpec({
     this.withData = true,
     this.introductionSeen = true,
@@ -153,6 +162,8 @@ class PreviewWorldSpec {
     this.waitedWithoutApp = 0,
     this.feedbackAskPending = false,
     this.feedbackAskOnNotes = false,
+    this.storeListing = false,
+    this.storeListingSecondNote = false,
   });
 
   /// The app as it is in use: thoughts and notes, the speech model and the 4B writing model ready.
@@ -183,6 +194,23 @@ class PreviewWorldSpec {
       selectedLanguageModelId: writing.id,
       feedbackAskPending: true,
       feedbackAskOnNotes: onNotes,
+    );
+  }
+
+  /// The app the store listing's pictures are taken from (the `store listing` entries): the models ready, every
+  /// hint seen, the card that asks for feedback answered, and the one example of the introduction as its data;
+  /// with [secondNote], a second note beside it.
+  static PreviewWorldSpec storeListingPictures({bool secondNote = false}) {
+    final speech = ModelCatalogue.parakeetV2;
+    final writing = ModelCatalogue.qwen3_4b;
+    ModelAvailability ready(ModelSpec m) =>
+        ModelAvailability(ModelAvailabilityKind.ready, downloadedBytes: m.totalBytes, totalBytes: m.totalBytes);
+    return PreviewWorldSpec(
+      models: {speech.id: ready(speech), writing.id: ready(writing)},
+      selectedSpeechModelId: speech.id,
+      selectedLanguageModelId: writing.id,
+      storeListing: true,
+      storeListingSecondNote: secondNote,
     );
   }
 
@@ -251,7 +279,9 @@ class PreviewWorld {
   static Future<ProviderContainer> create(PreviewWorldSpec spec) async {
     final data = !spec.withData
         ? null
-        : spec.freshUser
+        : spec.storeListing
+            ? StoreListingData.build(secondNote: spec.storeListingSecondNote)
+            : spec.freshUser
             ? SynthesisPreviewData.freshUser()
             : spec.feedbackAskPending
                 ? (spec.feedbackAskOnNotes ? SynthesisPreviewData.feedbackAskWithNotes() : SynthesisPreviewData.feedbackAsk())
@@ -281,12 +311,15 @@ class PreviewWorld {
     final permissions = PreviewPermissionGateway(microphone: spec.microphone, notification: spec.notifications);
     final clock = PreviewClock(newest: data?.newest);
     // A user who has just begun, or who has thoughts and no note yet, has no messages and no runs behind them.
-    final nothingYet = data == null || spec.freshUser || data.notes.isEmpty;
+    // The store listing's pictures hold the one example: no message and no earlier run either.
+    final nothingYet = data == null || spec.freshUser || data.notes.isEmpty || spec.storeListing;
     return [
       appLoggerProvider.overrideWithValue(PreviewLogger()),
 
       // Settings stores, in memory.
-      folderStoreProvider.overrideWithValue(PreviewFolderStore(SynthesisPreviewData.folders)),
+      folderStoreProvider.overrideWithValue(
+        PreviewFolderStore(spec.storeListing ? StoreListingData.folders : SynthesisPreviewData.folders),
+      ),
       modelSettingsStoreProvider.overrideWithValue(PreviewModelSettingsStore(ModelSettings(
         selectedSpeechModelId: spec.selectedSpeechModelId,
         selectedLanguageModelId: spec.selectedLanguageModelId,
