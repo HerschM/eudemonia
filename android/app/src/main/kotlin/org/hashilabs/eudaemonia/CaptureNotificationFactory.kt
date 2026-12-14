@@ -154,7 +154,9 @@ class CaptureNotificationFactory(private val context: Context) {
         val tap = if (content.tapOpensWriting) writeNote else openApp
 
         val builder = NotificationCompat.Builder(context, EudaemoniaForegroundService.CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_capture)
+            // The app's own mark, not a microphone (the user, 2026-12-14): on Android versions that show an
+            // app's symbol at the left of a notification, the lock screen and the status bar show Eudae.
+            .setSmallIcon(R.drawable.ic_stat_eudae)
             .setColor(ContextCompat.getColor(context, R.color.capture_accent))
             .setContentTitle(content.title)
             .setContentIntent(tap)

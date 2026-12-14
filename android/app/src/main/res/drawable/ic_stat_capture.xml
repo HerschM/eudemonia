@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monochrome microphone for the status bar; the system tints it, so only the alpha matters. -->
+<!-- Monochrome microphone of the Quick Settings tile (`Record`), an action and not the app's sign; the system
+     tints it, so only the alpha matters. Until 2026-12-14 it was also the notification's symbol (now ic_stat_eudae). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
