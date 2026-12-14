@@ -19,17 +19,19 @@ What has not been verified is in Section 8.
 | | |
 | :-- | :-- |
 | File | `build/app/outputs/bundle/release/app-release.aab` (a copy is at `/private/tmp/claude-501/-Users-harshmavani-Documents-Eudemonia/570405c2-99e2-4250-94f9-152431c24827/scratchpad/apk/eudae-1.0.0-4-play-upload.aab`; the scratch copy does not survive a restart of the Mac, the file under `build/` does until the next bundle is built) |
-| Size | 42,245,360 bytes |
-| SHA-256 | `2a27f8c8366b06f04f7e692dbaad24ba3425d4f8ac78ebf25f6442be5f936f5a` |
+| Size | 42,246,815 bytes |
+| SHA-256 | `2732f92a76f464bba4f285a0b97577526b3af879efb19a4636065676550bc4a8` |
 | Version | 1.0.0, version code 4 |
-| Built | 2026-12-14 18:14 from the code of commit `542e5f6`: `lib/`, `android/` and `pubspec` were exactly that commit's when the bundle was built (what this release work added besides, the store pictures tooling, its tests and the documents, is not part of the app) |
+| Built | 2026-12-14 18:48 from the code of commit `238db6e`: `lib/`, `android/` and `pubspec` were exactly that commit's when the bundle was built (what this release work added besides, the store pictures tooling, its tests and the documents, is not part of the app) |
 | Signed with | the upload key, `CN=Eudae upload key, O=hashilabs.org` (SHA-256 `84:46:59…70:54`, the same key as builds 1 to 3); `jarsigner -verify`: `jar verified` |
 | Inside | 64-bit ARM only (13 libraries); no `debuggable`; the debug symbols are in the bundle; the new notification symbol is in it |
-| Checks before the build | `dart analyze`: no issues. `flutter test test/`: 3,562 passed, 19 skipped. Android unit tests: exit 0. Upgrade check on the emulator from build 3 to this code (`542e5f6`): 155 passed, 0 failed, 1 skipped by design; first launch 13 of 13 (2026-12-14, 17:59 to 18:14). |
+| Checks | `dart analyze`: no issues. `flutter test test/`: 3,565 passed, 19 skipped. Android unit tests: exit 0 (17:58; no Android file has changed since). Upgrade check on the emulator from build 3 to this code (`238db6e`): **running when this was written (started 18:47); its result is in `TASKS.md`, TASK-169. Do not upload before it has passed.** |
 
-**A bundle built at 17:14 the same day (SHA-256 `10d9d42e…f9d5`) is replaced by this one**: it had the microphone as the notification's symbol. Do not upload a file with that hash.
+**Two earlier bundles of the same day are replaced by this one. Upload only a file with the hash above.** The first (17:14, SHA-256 `10d9d42e…f9d5`) had the microphone as the notification's symbol; the second (18:14, `2a27f8c8…6f5a`) had the introduction's word standing against the example on short screens.
 
-**What changed in the app after that first bundle**: the symbol of the capture notification is the Eudae mark (your decision of 2026-12-14). Phones on Android 16 and older show it at the left of the notification and in the status bar, where they showed a microphone; newer phones, like your Pixel, show the launcher icon at the left as before, and the mark in the status bar. The Quick Settings tile `Record` keeps its microphone.
+**What changed in the app after the first bundle, both on your word of 2026-12-14**:
+- The symbol of the capture notification is the Eudae mark. Phones on Android 16 show it at the left of the notification and in the status bar, where they showed a microphone; newer phones, like your Pixel, show the launcher icon at the left as before, and the mark in the status bar. The Quick Settings tile `Record` keeps its microphone.
+- In the introduction, a step's text now starts at least 24 dp under its drawing. It matters on short screens (up to about 730 dp tall), where the Synthesis example fills its area and the word `SYNTHESIS` began directly under the note. On a taller screen, yours among them, nothing moves.
 
 **Permissions** (read from the bundle's own manifest): the same eight Android permissions as build 3 (`RECORD_AUDIO`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MICROPHONE`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `VIBRATE`, `INTERNET`), and the marker `org.hashilabs.eudaemonia.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` that an Android library adds for the app's own internal messages (it grants nothing; it was in the first release too). No new permission, no new foreground service type, no advertising ID. The one addition to the manifest since build 3 is a receiver for an inexact alarm, which needs no permission and no declaration.
 
@@ -76,7 +78,7 @@ What the pictures hold, and what was added on your word of 2026-12-14:
 Things to know about the pictures:
 - They are captures of an emulator's screen, not drawings. Picture 4 is the app that is being released, with its real notification. The other seven are the app's own screens (the same code that is released) in a build made for the pictures, which holds the example in memory in place of a database and starts no model: this is how the example can be shown without recording or writing anything else. For Play Console's question about AI-made assets: the pictures are not AI-made (the icon and the feature graphic still are, as before).
 - The lock screen says `Airplane mode` where a phone shows its carrier. The emulator's carrier name is a real company's, so it was replaced this way.
-- The lock screen's clock and date show when the picture was taken (5:56, Mon, Dec 14); the app's screens show 9:30.
+- The lock screen's clock and date show when the picture was taken (6:47, Mon, Dec 14); the app's screens show 9:30.
 - **Picture 8 says "One model download and you are ready."** That is the introduction's own sentence. The store text, correctly, names two downloads: the speech model, and a language model for Synthesis. The sentence in the app is loose, not the store text; if it bothers you, `one_tap_just_talk.png` can take picture 8's place, and the app's sentence can be corrected in a later build.
 - On the lock screen the wallpaper is black and the padlock is closed (the emulator had a PIN for the picture).
 - **The mark at the left of the notification** is what phones on Android 16 show from this build on (seen on the Android 16 emulator; older versions show a notification's symbol in the same place by Android's long-standing design, and I have not looked at one) (Section 2). Your Pixel shows the full launcher icon in that place, as before.
@@ -174,7 +176,7 @@ A review of an update usually takes from a few hours to a few days; Google gives
 
 ## 8. What Has Not Been Verified
 
-- **Your phone has not run this exact build.** It holds the test build installed on 2026-12-14 at 00:56 (code of `4824bb1`), which you approved. Build 4 adds to it the reworded texts (TASK-165 and TASK-166: thirteen places) and the notification's new symbol (TASK-168). The symbol was seen on the emulator (Android 16): on the lock screen and in the status bar. **Not seen on your phone**: there the status bar should show the mark where it showed a microphone. **Not seen anywhere after the change**: the notification while a recording runs (it is built by the same code with the same symbol). A test build of the same code is ready if you want to look first (`eudae25`).
+- **Your phone has not run this exact build.** Since 18:26 it holds the test build `eudae25` (the code of `542e5f6`: the reworded texts and the notification's new symbol). Build 4 adds one thing to it: the gap in the introduction (TASK-169), which changes nothing on a screen as tall as your phone's. A test build of exactly this code is ready (`eudae26`). The symbol was seen on the emulator (Android 16), on the lock screen and in the status bar; **your own look at the status bar is awaited**. **Not seen anywhere after the change**: the notification while a recording runs (it is built by the same code with the same symbol).
 - **Automatic Synthesis on a phone asleep for a long time** (TASK-143): the alarm that wakes the app is built and tested on the emulator; a full night on the unplugged phone has not proven it.
 - **On a phone, not yet seen**: a real mail app receiving the feedback card's words; a download falling back to the second address; the lock screen's line about waiting thoughts.
 - **Google backup** on Android 9 to 11: not tried on such a phone or image.
