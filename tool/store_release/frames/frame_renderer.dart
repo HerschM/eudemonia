@@ -61,12 +61,12 @@ Future<Image> renderStrip(List<SlotArt> slots, {int threadFirstSlot = 0}) {
         slot.frame.phone,
         Size(capture.width.toDouble(), capture.height.toDouble()),
       );
-      _drawPhone(canvas, background, layout, capture);
+      drawPhone(canvas, background, layout, capture);
       for (var c = 0; c < slot.calloutCrops.length; c++) {
         final crop = slot.calloutCrops[c];
         if (crop == null) continue;
         final spec = slot.frame.callouts[c];
-        _drawCallout(
+        drawCallout(
           canvas,
           background,
           capture,
@@ -133,7 +133,9 @@ void _drawThread(Canvas canvas, FrameBackground background, int threadSlot) {
   }
 }
 
-void _drawPhone(
+/// The phone: a soft shadow, its plain outline and the capture inside it, the
+/// whole turned by the layout's tilt. Also used by the share images.
+void drawPhone(
   Canvas canvas,
   FrameBackground background,
   PhoneLayout layout,
@@ -194,7 +196,10 @@ void _drawPhone(
     ..restore();
 }
 
-void _drawCallout(
+/// An enlarged element: [crop] of [capture] drawn straight at [target] with
+/// rounded corners, a shadow and a hairline outside it. Also used by the share
+/// images.
+void drawCallout(
   Canvas canvas,
   FrameBackground background,
   Image capture,

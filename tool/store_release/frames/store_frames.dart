@@ -160,6 +160,35 @@ class FrameDesign {
   static const double nodeInset = 54;
 }
 
+/// Where a headline stands and how large it is: the left edge, the baseline
+/// of the first line, the distance between the two baselines and the two font
+/// sizes. [store] is the one of every store picture.
+class HeadlineMetrics {
+  const HeadlineMetrics({
+    required this.left,
+    required this.firstBaseline,
+    required this.lineGap,
+    required this.fontSize,
+    required this.keyWordFontSize,
+  });
+
+  static const HeadlineMetrics store = HeadlineMetrics(
+    left: FrameDesign.headlineLeft,
+    firstBaseline: FrameDesign.headlineFirstBaseline,
+    lineGap: FrameDesign.headlineLineGap,
+    fontSize: FrameDesign.headlineFontSize,
+    keyWordFontSize: FrameDesign.keyWordFontSize,
+  );
+
+  final double left;
+  final double firstBaseline;
+  final double lineGap;
+
+  /// The plain words (Inter, semibold) and the key word (Instrument Serif).
+  final double fontSize;
+  final double keyWordFontSize;
+}
+
 /// Where the phone stands in its picture.
 class PhonePlacement {
   const PhonePlacement({

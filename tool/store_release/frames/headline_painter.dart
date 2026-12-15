@@ -42,13 +42,16 @@ Future<void> loadHeadlineFonts(String fontsDir) async {
 class HeadlineLayout {
   HeadlineLayout._(this._painters, this.offsets);
 
-  /// Lays out the headline of [frame] from [FrameDesign.headlineLeft], on the
-  /// baselines of [FrameDesign].
-  factory HeadlineLayout.of(StoreFrame frame) {
+  /// Lays out the headline of [frame] at [metrics]: from the store pictures'
+  /// left edge, on their baselines and at their sizes unless told otherwise.
+  factory HeadlineLayout.of(
+    StoreFrame frame, {
+    HeadlineMetrics metrics = HeadlineMetrics.store,
+  }) {
     final background = frame.background;
     final plain = TextStyle(
       fontFamily: interFamily,
-      fontSize: FrameDesign.headlineFontSize,
+      fontSize: metrics.fontSize,
       fontWeight: FontWeight.w600,
       fontVariations: const [
         FontVariation('wght', FrameDesign.headlineWeight),
@@ -61,7 +64,7 @@ class HeadlineLayout {
     final key = TextStyle(
       fontFamily: serifFamily,
       fontStyle: FontStyle.italic,
-      fontSize: FrameDesign.keyWordFontSize,
+      fontSize: metrics.keyWordFontSize,
       height: 1.0,
       letterSpacing: -1.0,
       color: Color(background.keyWord),
@@ -91,11 +94,11 @@ class HeadlineLayout {
     // The baselines are the same in every picture, so that a line with the
     // larger key word moves neither itself nor the other line.
     final offsets = <Offset>[];
-    var baseline = FrameDesign.headlineFirstBaseline;
+    var baseline = metrics.firstBaseline;
     for (final p in painters) {
       final own = p.computeDistanceToActualBaseline(TextBaseline.alphabetic);
-      offsets.add(Offset(FrameDesign.headlineLeft, baseline - own));
-      baseline += FrameDesign.headlineLineGap;
+      offsets.add(Offset(metrics.left, baseline - own));
+      baseline += metrics.lineGap;
     }
     return HeadlineLayout._(painters, offsets);
   }

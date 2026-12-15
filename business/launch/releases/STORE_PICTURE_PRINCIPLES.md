@@ -151,6 +151,12 @@ Google Play takes eight. Nine are made; the user chose the eight above and keeps
 
 ---
 
+### Share Images for Messages (Not for the Store)
+
+For invitations sent by message (WhatsApp, 2026-12-15), picture 1 is also made with a brand row on top, the store icon and the word `Eudae`, as large as the headline or larger, at 1:1 (1080 x 1080), 4:3 (1440 x 1080) and 9:16 (1080 x 1920), in the release's `preview/` folder. The same truth rules hold (P7). They are never uploaded to Google Play: there a brand row would only repeat the icon and name the store already shows beside the pictures.
+
+---
+
 ## 7. Checklist for Every Set (Before It Goes in the Release Folder)
 
 1. Every headline: two to four words, one key word, none of Google's forbidden words or a call to action, true of this build (Section 6 updated).

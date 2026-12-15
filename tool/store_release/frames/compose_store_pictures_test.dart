@@ -8,6 +8,9 @@
 //   [STORE_OVERVIEW=<png: the eight side by side at 270 px wide>] \
 //   [STORE_PREVIEW=<folder: carousel.png and first_view.png, a sharp look at
 //                   the eight as the store lists them; never uploaded>] \
+//   [STORE_SHARE=<folder: share_9x16.png, share_1x1.png and share_4x3.png,
+//                 picture 1 with the brand row on top, to send in a message;
+//                 never uploaded>] \
 //   [STORE_DRAFT=1] \
 //   ~/flutter/bin/flutter test tool/store_release/frames/compose_store_pictures_test.dart
 //
@@ -20,6 +23,10 @@
 // `<STORE_OUT>/alternatives/`, each drawn in its own place of the strip, so
 // that its thread meets the neighbours. The eight and the spare are drawn as
 // they always were.
+//
+// The share images (`share_images.dart`) are not part of the store set: they
+// go only to STORE_SHARE, and their rules (`share_rules.dart`) stop the run
+// like the others. A missing store icon always stops it.
 
 import 'dart:io';
 import 'dart:math' as math;
@@ -33,6 +40,8 @@ import 'frame_rules.dart';
 import 'headline_painter.dart';
 import 'labels.dart';
 import 'png_rgb.dart';
+import 'share_composer.dart';
+import 'share_images.dart';
 import 'store_frames.dart';
 
 /// The most Google Play takes for one picture.
@@ -56,6 +65,7 @@ void main() {
         outDir: out,
         overviewPath: Platform.environment['STORE_OVERVIEW'],
         previewDir: Platform.environment['STORE_PREVIEW'],
+        shareDir: Platform.environment['STORE_SHARE'],
         draft: Platform.environment['STORE_DRAFT'] == '1',
       );
     },
@@ -88,6 +98,7 @@ Future<void> _compose({
   required String outDir,
   required String? overviewPath,
   required String? previewDir,
+  required String? shareDir,
   required bool draft,
 }) async {
   final started = Stopwatch()..start();
@@ -384,17 +395,40 @@ Future<void> _compose({
     }
   }
 
-  // The format check, on what is on disk: every picture is 1080 x 1920, 8-bit
-  // RGB without alpha, and small enough for Google Play.
+  // The share images, to their own folder: not part of the store set.
+  final shareSizesOnDisk = <String, ({int width, int height})>{};
+  if (shareDir != null && shareDir.isNotEmpty) {
+    try {
+      for (final path in await composeShareImages(
+        rawDir: rawDir,
+        outDir: shareDir,
+        draft: draft,
+        warnings: warnings,
+      )) {
+        written.add(path);
+        final ratio = path.split('/').last.replaceAll('.png', '').substring(6);
+        shareSizesOnDisk[path] = shareSizes[ratio]!;
+      }
+    } on StoreFrameError catch (e) {
+      fail(e.message);
+    }
+  }
+
+  // The format check, on what is on disk: every picture is 1080 x 1920 (a
+  // share image has its own size), 8-bit RGB without alpha, and small enough
+  // for Google Play.
   final formatErrors = <String>[];
   for (final path in written) {
     final bytes = File(path).readAsBytesSync();
     final header = readPngHeader(bytes);
     final isOverview = path == overviewPath;
-    final expectW = isOverview
-        ? FrameDesign.overviewWidth * prepared.length
-        : w;
-    final expectH = isOverview ? h ~/ (w ~/ FrameDesign.overviewWidth) : h;
+    final share = shareSizesOnDisk[path];
+    final expectW =
+        share?.width ??
+        (isOverview ? FrameDesign.overviewWidth * prepared.length : w);
+    final expectH =
+        share?.height ??
+        (isOverview ? h ~/ (w ~/ FrameDesign.overviewWidth) : h);
     final fine =
         header.width == expectW &&
         header.height == expectH &&

@@ -301,10 +301,15 @@ Rect calloutRect(
 }
 
 /// A message when the enlarged element is less than 24 px inside its picture
-/// on any side; otherwise null.
-String? checkCalloutInside(Rect rect, String name) {
+/// on any side; otherwise null. The picture is 1080 x 1920 unless [picture]
+/// says otherwise (the share images).
+String? checkCalloutInside(
+  Rect rect,
+  String name, {
+  Size picture = const Size(1080, 1920),
+}) {
   const inset = FrameDesign.calloutMinInset;
-  final bounds = const Rect.fromLTWH(0, 0, 1080, 1920).deflate(inset);
+  final bounds = (Offset.zero & picture).deflate(inset);
   if (rect.left >= bounds.left &&
       rect.top >= bounds.top &&
       rect.right <= bounds.right &&
