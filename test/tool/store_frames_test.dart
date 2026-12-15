@@ -45,35 +45,39 @@ void main() {
     test('has eight frames with the files, scenes and backgrounds of the '
         'document, and one spare', () {
       expect(storeFrames.map((f) => f.file), [
+        // The order of the user's decision of 2026-12-15: "the second image
+        // should be the one mentioned last "private by design" since that is a
+        // key selling feature ... make the background cream in colour like
+        // other pictures. and make the last picture background as yellow."
         '01_thoughts_to_notes',
-        '02_one_tap_even_locked',
-        '03_sorted_into_folders',
-        '04_find_any_thought',
-        '05_your_note_your_style',
-        '06_every_word_kept',
-        '07_you_stay_in_control',
-        '08_private_by_design',
+        '02_private_by_design',
+        '03_one_tap_even_locked',
+        '04_sorted_into_folders',
+        '05_find_any_thought',
+        '06_your_note_your_style',
+        '07_every_word_kept',
+        '08_you_stay_in_control',
       ]);
       expect(storeFrames.map((f) => f.scene), [
         'synthesis_step',
+        'private',
         // The warm-palette lock screen (user decision 2026-12-15: "I like the
         // alternative for "one tap even locked". we can swap the main one with
-        // that"); the plain `lock_screen` is picture 2's alternative.
+        // that"); the plain `lock_screen` is picture 3's alternative.
         'lock_screen_warm',
         'folders',
         'search',
         'change_style',
         'note',
         'edit_options',
-        'private',
       ]);
       expect(storeFrames.map((f) => f.background), [
         FrameBackground.gold,
-        FrameBackground.ink,
-        FrameBackground.cream,
         FrameBackground.cream,
         FrameBackground.ink,
         FrameBackground.cream,
+        FrameBackground.cream,
+        FrameBackground.ink,
         FrameBackground.cream,
         FrameBackground.gold,
       ]);
@@ -86,23 +90,23 @@ void main() {
       String text(StoreFrame f) => f.headlineLines.join(' / ');
       expect(storeFrames.map(text), [
         'Thoughts in. / Notes out.',
+        'Private / by design.',
         'One tap. / Even locked.',
         'Sorted into / folders.',
         'Find any / thought.',
         'Your note, / your style.',
         'Every word, / kept.',
         'You stay in / control.',
-        'Private / by design.',
       ]);
       expect(storeFrames.map((f) => f.keyWord), [
         'Notes',
+        'Private',
         'locked',
         'folders',
         'thought',
         'style',
         'kept',
         'control',
-        'Private',
       ]);
       expect(text(spareFrame), 'Talk or / type.');
       expect(spareFrame.keyWord, 'type');
@@ -540,15 +544,15 @@ void main() {
   });
 
   group('the alternative frames', () {
-    test('are one, for picture 2, written to their own folder', () {
+    test('are one, for picture 3, written to their own folder', () {
       // The alternative to picture 1 (a row of stickers over a lowered phone)
       // was refused by the user on 2026-12-15 ("it's looking even worse.
       // let's keep the original for that one"): no frame of the set has one.
       expect(alternativeFrames.map((a) => a.alternativeTo), [
-        '02_one_tap_even_locked',
+        '03_one_tap_even_locked',
       ]);
       expect(alternativeFrames.map((a) => a.frame.file), [
-        '02_one_tap_even_locked_alternative',
+        '03_one_tap_even_locked_alternative',
       ]);
       expect(alternativesFolder, 'alternatives');
     });
@@ -564,10 +568,10 @@ void main() {
       }
     });
 
-    test('the alternative to picture 2 is ink on the plain lock screen, the '
+    test('the alternative to picture 3 is ink on the plain lock screen, the '
         'main picture on the warm one, the notification enlarged in both', () {
       final a = alternativeFrames.single;
-      final main = storeFrames[1];
+      final main = storeFrames[2];
       expect(main.scene, 'lock_screen_warm');
       expect(a.frame.scene, 'lock_screen');
       expect(a.frame.background, FrameBackground.ink);
@@ -598,8 +602,8 @@ void main() {
 
   group('the alternatives\' rules catch', () {
     AlternativeFrame alt({
-      String to = '02_one_tap_even_locked',
-      String file = '02_one_tap_even_locked_alternative',
+      String to = '03_one_tap_even_locked',
+      String file = '03_one_tap_even_locked_alternative',
       List<String> lines = const ['One tap.', 'Even locked.'],
       String key = 'locked',
       String scene = 'lock_screen',
@@ -614,7 +618,7 @@ void main() {
         background: FrameBackground.ink,
         headlineLines: lines,
         keyWord: key,
-        phone: storeFrames[1].phone,
+        phone: storeFrames[2].phone,
         callouts: callouts,
       ),
     );
@@ -636,12 +640,12 @@ void main() {
 
     test('a file name that is not that file and _alternative', () {
       expect(
-        problems([alt(file: '02_one_tap_even_locked')]),
-        contains('02_one_tap_even_locked_alternative'),
+        problems([alt(file: '03_one_tap_even_locked')]),
+        contains('03_one_tap_even_locked_alternative'),
       );
       expect(
-        problems([alt(file: '02_other_alternative')]),
-        contains('02_one_tap_even_locked_alternative'),
+        problems([alt(file: '03_other_alternative')]),
+        contains('03_one_tap_even_locked_alternative'),
       );
     });
 

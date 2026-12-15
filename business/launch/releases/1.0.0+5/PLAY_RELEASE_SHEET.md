@@ -42,7 +42,7 @@ Search results for a note now show its words cleanly, without stray checklist ma
 Thank you for testing. Write to hello@hashilabs.org.
 ```
 
-Seen working: on the emulator, a search for `cake` in the store example lists the note as `…she likes. Order a chocolate cake, no nuts.` (picture 4); with build 4 the same line read `…] Order a chocolate cake, no nuts.`
+Seen working: on the emulator, a search for `cake` in the store example lists the note as `…she likes. Order a chocolate cake, no nuts.` (picture 5); with build 4 the same line read `…] Order a chocolate cake, no nuts.`
 
 ---
 
@@ -57,28 +57,30 @@ Folder: [`screenshots/`](screenshots/). Upload the eight in this order to **Phon
 | # | File | Headline (*key word*) | Screen | Shown larger |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | `01_thoughts_to_notes.png` | Thoughts in. *Notes* out. | The introduction's Synthesis step | The three thoughts and the note written from them |
-| 2 | `02_one_tap_even_locked.png` | One tap. Even *locked*. | The lock screen, in a warm system colour | Eudae's notification: its mark, the microphone, the pen, the arrow |
-| 3 | `03_sorted_into_folders.png` | Sorted into *folders*. | The folder panel of `Notes` | `Work`, `Clients`, `Projects` |
-| 4 | `04_find_any_thought.png` | Find any *thought*. | Search for `cake` | The two results: the third thought and the note |
-| 5 | `05_your_note_your_style.png` | Your note, your *style*. | `Change style` | Organised, Journal entry, Original words |
-| 6 | `06_every_word_kept.png` | Every word, *kept*. | The note opened with its thoughts | The three thoughts it came from |
-| 7 | `07_you_stay_in_control.png` | You stay in *control*. | `Edit` on a note | Folder, style, `Edit text`, `Merge`, `Delete`, copy |
-| 8 | `08_private_by_design.png` | *Private* by design. | The introduction's last step | `No account`, `On this phone`, `Works offline` |
+| 2 | `02_private_by_design.png` | *Private* by design. | The introduction's last step | `No account`, `On this phone`, `Works offline` |
+| 3 | `03_one_tap_even_locked.png` | One tap. Even *locked*. | The lock screen, in a warm system colour | Eudae's notification: its mark, the microphone, the pen, the arrow |
+| 4 | `04_sorted_into_folders.png` | Sorted into *folders*. | The folder panel of `Notes` | `Work`, `Clients`, `Projects` |
+| 5 | `05_find_any_thought.png` | Find any *thought*. | Search for `cake` | The two results: the third thought and the note |
+| 6 | `06_your_note_your_style.png` | Your note, your *style*. | `Change style` | Organised, Journal entry, Original words |
+| 7 | `07_every_word_kept.png` | Every word, *kept*. | The note opened with its thoughts | The three thoughts it came from |
+| 8 | `08_you_stay_in_control.png` | You stay in *control*. | `Edit` on a note | Folder, style, `Edit text`, `Merge`, `Delete`, copy |
 
-**Picture 2 is the warm lock screen**, swapped in on your word of 2026-12-15 ("I like the alternative for "one tap even locked". we can swap the main one with that"): the emulator was given the app's accent gold `#E5C98A` as its Material You colour (as a phone with a warm wallpaper colour has it), so Android itself draws the clock and the padlock in cream gold and the notification's card in warm brown; the picture is not recoloured. The date and `Airplane mode` stay white, as Android draws them. The lock screen in the emulator's own colours is kept as [`screenshots/alternatives/02_one_tap_even_locked_alternative.png`](screenshots/alternatives/), not to be uploaded. **Picture 1** keeps its design, with the enlarged example lifted and a little smaller so that `SYNTHESIS` and `From scattered to sorted` below it have clear space (your word of the same day); the horizontal sticker row is not used.
+**The order is yours of 2026-12-15** ("the second image should be the one mentioned last "private by design" since that is a key selling feature ... make the background cream in colour like other pictures. and make the last picture background as yellow"): the first three say what the app does, why it can be trusted, how fast it is, and in search they are one gold, one cream, one dark. Backgrounds: gold, cream, dark, cream, cream, dark, cream, gold.
+
+**Picture 3 is the warm lock screen**, swapped in on your word of 2026-12-15 ("I like the alternative for "one tap even locked". we can swap the main one with that"): the emulator was given the app's accent gold `#E5C98A` as its Material You colour (as a phone with a warm wallpaper colour has it), so Android itself draws the clock and the padlock in cream gold and the notification's card in warm brown; the picture is not recoloured. The date and `Airplane mode` stay white, as Android draws them. The lock screen in the emulator's own colours is kept as [`screenshots/alternatives/03_one_tap_even_locked_alternative.png`](screenshots/alternatives/), not to be uploaded. **Picture 1** keeps its design, with the enlarged example lifted and a little smaller so that `SYNTHESIS` and `From scattered to sorted` below it have clear space (your word of the same day); the horizontal sticker row is not used.
 
 The spare [`screenshots/extra/talk_or_type.png`](screenshots/extra/talk_or_type.png) (*Talk or type.*) stays out, as you decided.
 
 What the pictures hold:
 - The introduction's example (`Mom's birthday`: its three thoughts and its note), in every picture of the app.
-- **Picture 3**: two folders inside `Work`, named `Clients` and `Projects` (they hold no note; `Mom's birthday` stays in `Personal`, as the introduction shows it).
-- **Picture 7 only**: a second note, `Kitchen tap`, of the day before, because `Merge` shows only when there is another note. Only its header is seen. Like the example it was written by the app's own writing pipeline, in the same run of 2026-12-12, from three invented thoughts.
+- **Picture 4**: two folders inside `Work`, named `Clients` and `Projects` (they hold no note; `Mom's birthday` stays in `Personal`, as the introduction shows it).
+- **Picture 8 only**: a second note, `Kitchen tap`, of the day before, because `Merge` shows only when there is another note. Only its header is seen. Like the example it was written by the app's own writing pipeline, in the same run of 2026-12-12, from three invented thoughts.
 - **Not in any picture**: `Move Out` (a note with all its actions and its open thoughts is taller than the screen at this shape) and the lock screen while recording.
 
 Things to know about the pictures:
 - The screens are captures of an emulator, not drawings. The lock screen is the real app (release build with the test key, from `c1c924b`: the code of this bundle), captured with a warm system colour (above). The other screens are the app's own screens (the same code) in a build made for the pictures, which holds the example in memory in place of a database and starts no model; they were captured from commit `9e8e264`, whose app code equals this bundle's (only the version number differs, and no picture shows it). The frames (background, headline, outline, thread) are drawn by the project's own tool from those captures, with two open-licence fonts (Inter, Instrument Serif). For Play Console's question about AI-made assets: the pictures are not AI-made (the icon and the feature graphic still are, as before).
 - The lock screen says `Airplane mode` where a phone shows its carrier (the emulator's carrier name is a real company's); its clock (8:13) and date show when the picture was taken; the app's screens show 9:30. The wallpaper is black and the padlock closed (the emulator had a PIN for the picture).
-- **Inside picture 8's phone the introduction still says "One model download and you are ready."** The store text, correctly, names two downloads. The app's sentence can be corrected in a later build.
+- **Inside picture 2's phone the introduction still says "One model download and you are ready."** The store text, correctly, names two downloads. It is corrected in build 6 (your word of 2026-12-15; TASK-173).
 - **The mark at the left of the notification** is what phones on Android 16 show (seen on the Android 16 emulator); your Pixel shows the full launcher icon in that place.
 
 Icon and feature graphic: unchanged, nothing to upload.
@@ -89,7 +91,7 @@ Icon and feature graphic: unchanged, nothing to upload.
 
 Build 5 changes only how a search result of a note is written; the store text says "Search finds any word across your thoughts and notes.", which stays true. Every other sentence was checked against the code of build 4 on 2026-12-14 ([`../1.0.0+4/PLAY_RELEASE_SHEET.md`](../1.0.0+4/PLAY_RELEASE_SHEET.md) Section 5), and the app code has not changed elsewhere since.
 
-**If the corrected full description of build 4's sheet (Section 5 there, 2,447 characters) was not pasted yet, paste it now.** Its first correction matters: the text still on the store may promise writing styles the app does not have ("bullet points, concise, professional, casual and more"); the app offers three, `Organised`, `Journal entry`, `Original words`, and picture 5 shows them.
+**If the corrected full description of build 4's sheet (Section 5 there, 2,447 characters) was not pasted yet, paste it now.** Its first correction matters: the text still on the store may promise writing styles the app does not have ("bullet points, concise, professional, casual and more"); the app offers three, `Organised`, `Journal entry`, `Original words`, and picture 6 shows them.
 
 ---
 

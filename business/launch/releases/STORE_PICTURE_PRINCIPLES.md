@@ -32,7 +32,7 @@
 
 *From the post:* only the first three pictures are seen in search. *From Google* (Section 3): "prioritize UI in the first three screenshots as much as possible."
 
-*For Eudae:* picture 1 says what the app does (thoughts become notes), picture 2 how fast a thought is caught (one tap, even on the lock screen), picture 3 what the user gets out of it (notes sorted into folders). All three show the app at work, its screens or its notification on a locked phone; never a settings screen or an empty list.
+*For Eudae:* picture 1 says what the app does (thoughts become notes), picture 2 why it can be trusted (private by design: no account, on the phone), picture 3 how fast a thought is caught (one tap, even on the lock screen). The user set this order on 2026-12-15: "I feel that the key features should be shown first ... the second image should be the one mentioned last "private by design" since that is a key selling feature". All three show the app: its screens, its notification on a locked phone, and its introduction's privacy step (a real screen of the app, though mostly words and a padlock rather than a working screen: Google's recommendation of "UI in the first three" is met loosely there, accepted for the weight of privacy); never a settings screen or an empty list.
 
 ### P3. A headline that is understood in half a second: two to four words, one key word set apart
 
@@ -88,7 +88,7 @@ Sources: [Add preview assets](https://support.google.com/googleplay/android-deve
 - Avoid "Device imagery (as this can become obsolete quickly or alienate some users)": the phone outline is therefore a plain rounded shape, no maker's model, no camera hole, no buttons.
 - "Prioritize UI in the first three screenshots as much as possible."
 - Pictures that contain text should exist for each language the listing has (English only today).
-- The status bar: "Do not show service providers or notifications. The battery, WiFi, and cell service logos should be full." The app's screens show a fixed `9:30`, a full Wi-Fi and battery and no notification icon; the lock screen says `Airplane mode` in place of the emulator's carrier (a real company) and so has no cell logo. Picture 2 shows the app's own notification on purpose: it is the feature the picture is about (build 4's plain pictures showed the same and were approved).
+- The status bar: "Do not show service providers or notifications. The battery, WiFi, and cell service logos should be full." The app's screens show a fixed `9:30`, a full Wi-Fi and battery and no notification icon; the lock screen says `Airplane mode` in place of the emulator's carrier (a real company) and so has no cell logo. Picture 3 shows the app's own notification on purpose: it is the feature the picture is about (build 4's plain pictures showed the same and were approved).
 - Tablet and Chromebook screenshots: "Exclude additional text that is not part of your core app experience." **The framed pictures are for the phone slot only**; where the tablet slots are filled, the plain captures of `screenshots/raw/` (9:16, 1080 x 1920) are the ones to use.
 
 ---
@@ -134,18 +134,18 @@ Key word colours: on gold, ink; on cream, deep gold; on ink, the app's accent `#
 | # | Background | Screen | Headline (*key word*) | Enlarged | True because |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 1 | gold | the introduction's Synthesis step: three thoughts become one note | Thoughts in. / *Notes* out. | the three thoughts and the note written from them | Store text: "Eudae turns spoken thoughts into written notes." |
-| 2 | ink | the lock screen with the app's notification, in a warm system colour | One tap. / Even *locked*. | the notification | Store text: "Start a recording from the notification (it works from the lock screen)"; the notification's microphone starts it. |
-| 3 | cream | the folder panel, two folders inside `Work` | Sorted into / *folders*. | `Work`, `Clients`, `Projects` | Store text: "Each note is filed in one folder … and you can add your own folders." |
-| 4 | cream | search for `cake`: a thought and the note | Find any / *thought*. | the two results | Store text: "Search finds any word across your thoughts and notes." |
-| 5 | ink | the style chooser | Your note, / your *style*. | the three styles | The app offers `Organised`, `Journal entry`, `Original words`. |
-| 6 | cream | the note opened, with the three thoughts it came from | Every word, / *kept*. | the three thoughts | The note lists the thoughts it came from, each in the words it was captured in; the app's introduction says "Your own words are never lost." (`introduction_content.dart`). |
-| 7 | cream | a note's actions in Edit mode | You stay in / *control*. | folder, style, edit text, merge, delete, copy | Store text: "You can edit any note by hand"; the actions are on screen. |
-| 8 | gold | the introduction's last step | *Private* / by design. | `No account`, `On this phone`, `Works offline` | Store text: "PRIVATE BY DESIGN … no account, no analytics and no advertising." |
+| 2 | cream | the introduction's last step | *Private* / by design. | `No account`, `On this phone`, `Works offline` | Store text: "PRIVATE BY DESIGN … no account, no analytics and no advertising." |
+| 3 | ink | the lock screen with the app's notification, in a warm system colour | One tap. / Even *locked*. | the notification | Store text: "Start a recording from the notification (it works from the lock screen)"; the notification's microphone starts it. |
+| 4 | cream | the folder panel, two folders inside `Work` | Sorted into / *folders*. | `Work`, `Clients`, `Projects` | Store text: "Each note is filed in one folder … and you can add your own folders." |
+| 5 | cream | search for `cake`: a thought and the note | Find any / *thought*. | the two results | Store text: "Search finds any word across your thoughts and notes." |
+| 6 | ink | the style chooser | Your note, / your *style*. | the three styles | The app offers `Organised`, `Journal entry`, `Original words`. |
+| 7 | cream | the note opened, with the three thoughts it came from | Every word, / *kept*. | the three thoughts | The note lists the thoughts it came from, each in the words it was captured in; the app's introduction says "Your own words are never lost." (`introduction_content.dart`). |
+| 8 | gold | a note's actions in Edit mode | You stay in / *control*. | folder, style, edit text, merge, delete, copy | Store text: "You can edit any note by hand"; the actions are on screen. |
 | spare | cream | the three thoughts, two spoken and one typed | Talk or / *type*. | the typed thought `#02` | Store text: "You can also type a thought instead of speaking it." |
 
 Google Play takes eight. Nine are made; the user chose the eight above and keeps the spare out (2026-12-15: "All the headings look good. and the selected 8 pictures are good and we'll keep them").
 
-**Picture 2 is drawn from the lock screen with a warm system colour** (the user, 2026-12-15, after seeing both: "I like the alternative for "one tap even locked". we can swap the main one with that"). The capture is not recoloured (P7): the emulator is given a warm system colour (Material You seed `E5C98A`, the app's accent), as a phone with a warm wallpaper colour has, and Android itself draws the clock, the padlock and the notification's card warm; the date and `Airplane mode` stay white, as Android draws them. The lock screen in the emulator's own colours is kept as `alternatives/02_one_tap_even_locked_alternative.png`.
+**Picture 3 is drawn from the lock screen with a warm system colour** (the user, 2026-12-15, after seeing both: "I like the alternative for "one tap even locked". we can swap the main one with that"). The capture is not recoloured (P7): the emulator is given a warm system colour (Material You seed `E5C98A`, the app's accent), as a phone with a warm wallpaper colour has, and Android itself draws the clock, the padlock and the notification's card warm; the date and `Airplane mode` stay white, as Android draws them. The lock screen in the emulator's own colours is kept as `alternatives/03_one_tap_even_locked_alternative.png`.
 
 **Tried and not taken (2026-12-15)**: picture 1 as a horizontal sticker row (the three thoughts, the app's mark, the note, left to right, over the `Thoughts` screen and then above it). The user: "it's looking even worse. let's keep the original". At the picture's width the pieces had to shrink to 0.58 of the capture, below the phone's own copy (0.78), so the row read small and busy beside the phone's larger text. Picture 1 keeps the enlarged example over its own place, with clear space above the introduction's own words below it (the user: "space out the pop out sticker with the below text which starts with "From scattered to sorted"").
 
@@ -155,7 +155,7 @@ Google Play takes eight. Nine are made; the user chose the eight above and keeps
 
 1. Every headline: two to four words, one key word, none of Google's forbidden words or a call to action, true of this build (Section 6 updated).
 2. Each picture at full size: the headline is not crossed by the phone or the thread; the phone's screen is the capture (nothing drawn on it); the enlarged element is whole (no word cut by its edge), readable, and over its own place; nothing is cut by the edge between two pictures.
-3. The set at 270 px wide, side by side: each headline readable; the first three tell the story; the colours are those of Section 6 (gold, ink, cream, cream, ink, cream, cream, gold for build 5); the thread leads from one picture to the next.
+3. The set at 270 px wide, side by side: each headline readable; the first three tell the story; the colours are those of Section 6 (gold, cream, ink, cream, cream, ink, cream, gold for build 5: in search the first three are one of each); the thread leads from one picture to the next.
 4. The format check of the tool says `ok` for every file.
 5. The raw captures the frames were made from are kept next to them (`screenshots/raw/`), so anybody can see that the screen in each frame is the app as captured.
 

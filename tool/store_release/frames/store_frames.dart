@@ -1,5 +1,5 @@
 /// The set of store pictures as data: colours, measures and the eight frames
-/// (plus the spare and the alternative to picture 2). Nothing here draws or
+/// (plus the spare and the alternative to picture 3). Nothing here draws or
 /// reads a file.
 ///
 /// The words, scenes and backgrounds follow `STORE_PICTURE_PRINCIPLES.md`
@@ -397,7 +397,7 @@ const CalloutSpec _exampleDrawing = CalloutSpec(
   keepClearBy: 30,
 );
 
-/// Picture 2: the notification's whole row. No label on screen (the Eudae mark
+/// Picture 3: the notification's whole row. No label on screen (the Eudae mark
 /// on its left has none, and no label covers the row), measured from the
 /// capture on 2026-12-15. The row's own corners have a radius of about 72 px.
 /// The same numbers hold on both captures of the lock screen (`lock_screen`
@@ -408,7 +408,7 @@ const CalloutSpec _notificationRow = CalloutSpec(
   cornerRadius: 74,
 );
 
-/// Picture 8: the three chips `No account`, `On this phone`, `Works offline`.
+/// Picture 2: the three chips `No account`, `On this phone`, `Works offline`.
 /// No label on screen (the step's drawing is hidden from the screen reader),
 /// measured from the capture on 2026-12-15.
 const CalloutSpec _privacyChips = CalloutSpec(
@@ -441,7 +441,19 @@ const List<StoreFrame> storeFrames = [
     callouts: [_exampleDrawing],
   ),
   StoreFrame(
-    file: '02_one_tap_even_locked',
+    file: '02_private_by_design',
+    // Second, on cream (user decision 2026-12-15: "the second image should be
+    // the one mentioned last \"private by design\" since that is a key selling
+    // feature ... make the background cream"); it was the eighth, on gold.
+    scene: 'private',
+    background: FrameBackground.cream,
+    headlineLines: ['Private', 'by design.'],
+    keyWord: 'Private',
+    phone: _leftTwoAndHalf,
+    callouts: [_privacyChips],
+  ),
+  StoreFrame(
+    file: '03_one_tap_even_locked',
     // The warm-palette lock screen (user decision 2026-12-15: "I like the
     // alternative for \"one tap even locked\". we can swap the main one with
     // that"); the plain capture is its alternative.
@@ -453,7 +465,7 @@ const List<StoreFrame> storeFrames = [
     callouts: [_notificationRow],
   ),
   StoreFrame(
-    file: '03_sorted_into_folders',
+    file: '04_sorted_into_folders',
     scene: 'folders',
     background: FrameBackground.cream,
     headlineLines: ['Sorted into', 'folders.'],
@@ -468,7 +480,7 @@ const List<StoreFrame> storeFrames = [
     ],
   ),
   StoreFrame(
-    file: '04_find_any_thought',
+    file: '05_find_any_thought',
     scene: 'search',
     background: FrameBackground.cream,
     headlineLines: ['Find any', 'thought.'],
@@ -484,7 +496,7 @@ const List<StoreFrame> storeFrames = [
     ],
   ),
   StoreFrame(
-    file: '05_your_note_your_style',
+    file: '06_your_note_your_style',
     scene: 'change_style',
     background: FrameBackground.ink,
     headlineLines: ['Your note,', 'your style.'],
@@ -501,7 +513,7 @@ const List<StoreFrame> storeFrames = [
     ],
   ),
   StoreFrame(
-    file: '06_every_word_kept',
+    file: '07_every_word_kept',
     scene: 'note',
     background: FrameBackground.cream,
     headlineLines: ['Every word,', 'kept.'],
@@ -512,9 +524,11 @@ const List<StoreFrame> storeFrames = [
     ],
   ),
   StoreFrame(
-    file: '07_you_stay_in_control',
+    file: '08_you_stay_in_control',
+    // Last, on gold (the same decision: "make the last picture background as
+    // yellow").
     scene: 'edit_options',
-    background: FrameBackground.cream,
+    background: FrameBackground.gold,
     headlineLines: ['You stay in', 'control.'],
     keyWord: 'control',
     phone: _rightTwoAndHalf,
@@ -535,15 +549,6 @@ const List<StoreFrame> storeFrames = [
       ),
     ],
   ),
-  StoreFrame(
-    file: '08_private_by_design',
-    scene: 'private',
-    background: FrameBackground.gold,
-    headlineLines: ['Private', 'by design.'],
-    keyWord: 'Private',
-    phone: _leftTwoAndHalf,
-    callouts: [_privacyChips],
-  ),
 ];
 
 /// The ninth picture, made alone: the user chooses which one of the nine stays
@@ -562,15 +567,15 @@ const StoreFrame spareFrame = StoreFrame(
 const int spareThreadSlot = 3;
 
 /// The alternatives to the eight, drawn and written next to them (user request
-/// 2026-12-15). One is left: the lock screen of picture 2 without the warm
+/// 2026-12-15). One is left: the lock screen of picture 3 without the warm
 /// palette. The other alternative (a row of stickers over a lowered phone for
 /// picture 1) was refused by the user the same day: "it's looking even worse.
 /// let's keep the original for that one".
 const List<AlternativeFrame> alternativeFrames = [
   AlternativeFrame(
-    alternativeTo: '02_one_tap_even_locked',
+    alternativeTo: '03_one_tap_even_locked',
     frame: StoreFrame(
-      file: '02_one_tap_even_locked_alternative',
+      file: '03_one_tap_even_locked_alternative',
       scene: 'lock_screen',
       background: FrameBackground.ink,
       headlineLines: ['One tap.', 'Even locked.'],
