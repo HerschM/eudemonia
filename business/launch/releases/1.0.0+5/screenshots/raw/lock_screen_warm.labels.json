@@ -1,0 +1,12 @@
+[
+ {"label": "Record a thought", "bounds": [179, 569, 524, 674]},
+ {"label": "Write a thought", "bounds": [545, 569, 891, 674]},
+ {"label": "Expand", "bounds": [891, 506, 1038, 737]},
+ {"label": "Lock screen", "bounds": [0, 0, 1080, 1920]},
+ {"label": "Airplane mode", "bounds": [42, 0, 862, 105]},
+ {"label": "Wifi signal full.", "bounds": [919, 32, 958, 71]},
+ {"label": "Battery 100 percent.", "bounds": [985, 35, 1005, 69]},
+ {"label": "8:13", "bounds": [74, 105, 485, 404]},
+ {"label": "Tue, Dec 15", "bounds": [84, 404, 301, 453]},
+ {"label": "Device locked", "bounds": [465, 1614, 615, 1764]}
+]

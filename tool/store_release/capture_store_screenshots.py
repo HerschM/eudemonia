@@ -22,13 +22,20 @@ What `run` does:
 The files, all directly in the folder of `--out`, one name for each scene (no order: the composer chooses
 the set and its order):
   synthesis_step, thoughts, note, lock_screen, edit_options, change_style, folders, private, search
-  (the store set), welcome, one_tap_just_talk, folders_settings (spares).
+  (the store set), welcome, one_tap_just_talk, folders_settings (spares), lock_screen_warm (only with
+  --warm-palette: the lock screen again, with a warm system colour).
 Each scene is a pair: <scene>.png (the emulator's whole screen, nothing retouched) and <scene>.labels.json
 (a list of {"label", "bounds": [x1, y1, x2, y2]}, one for every labelled node on that screen, read from the
 screen right after the screencap, in the picture's pixels). A scene whose labels cannot be read stops.
 
+A warm lock screen, an alternative picture (`--warm-palette E5C98A` on `run` and on `prepare-lock`): after the
+normal lock screen is taken, the emulator's system colour (Material You) is given that seed, as a phone with a
+warm wallpaper colour has it, and Android itself draws the clock, the date and the notification's card warm;
+`lock_screen_warm.png` is taken the same way. The picture is never recoloured. `prepare` remembers the system
+colour setting it found and `restore` puts it back (or deletes it when there was none).
+
 Single steps, for looking around when a label has changed: `labels`, `tap`, `key`, `type`, `shot`, `prepare`,
-`restore`.
+`restore`, `palette-status`, `palette-reset`.
 If a run is interrupted, run `restore`: it also removes the temporary PIN. The lock screen's clock is the
 machine's own, so the lock screen picture differs from run to run; a list may also rest one pixel higher or
 lower. Pictures are compared by eye, not byte for byte.
@@ -50,6 +57,7 @@ WIDTH, HEIGHT, DENSITY = 1080, 1920, 420
 MAX_BYTES = 8 * 1024 * 1024  # Google Play: up to 8 MB each
 ADB = os.path.expanduser('~/Library/Android/sdk/platform-tools/adb')
 PIN = '1234'  # of the emulator's lock screen, only while the lock screen pictures are taken
+PALETTE_SETTING = 'theme_customization_overlay_packages'  # Settings.Secure: the system colour (Material You)
 TOUCH_SLOP = 22  # pixels a finger moves before a list starts to follow it (8 dp at 420 dpi)
 
 SERIAL = None
@@ -319,15 +327,37 @@ def remember_settings():
     night = shell('cmd uimode night', check=False).strip().split(':')[-1].strip() or 'no'
     timeout = shell('settings get system screen_off_timeout', check=False).strip()
     shell("echo '%s %s' > %s" % (night, timeout if timeout.isdigit() else '60000', STATE_FILE), check=False)
+    # Second line: the system colour as it is now (`null` when the setting does not exist), for `restore`.
+    shell('settings get secure %s >> %s' % (PALETTE_SETTING, STATE_FILE), check=False)
 
 
 def restore_settings():
-    state = shell('cat %s 2>/dev/null' % STATE_FILE, check=False).split()
+    lines = shell('cat %s 2>/dev/null' % STATE_FILE, check=False).splitlines()
+    state = lines[0].split() if lines else []
     if len(state) == 2:
         shell('cmd uimode night %s' % state[0], check=False)
         shell('settings put system screen_off_timeout %s' % state[1], check=False)
+    if len(lines) > 1 and lines[1].strip():
+        restore_palette(lines[1].strip())
     shell('rm -f %s' % STATE_FILE, check=False)
     shell('settings delete global sysui_demo_allowed', check=False)
+
+
+def palette_value():
+    return shell('settings get secure %s' % PALETTE_SETTING, check=False).strip()
+
+
+def restore_palette(old):
+    """Puts the system colour setting back as `prepare` found it: deleted when there was none (`null`). The old
+    value is read from the state file on the emulator, so that no quotation of it passes through this tool."""
+    if palette_value() == old:
+        return
+    if old == 'null':
+        shell('settings delete secure %s' % PALETTE_SETTING, check=False)
+    else:
+        shell('settings put secure %s "$(sed -n 2p %s)"' % (PALETTE_SETTING, STATE_FILE), check=False)
+    time.sleep(3)  # the system interface applies the colour again
+    print('system colour setting put back: %s' % palette_value())
 
 
 def prepare():
@@ -383,6 +413,62 @@ def restore():
     shell('wm density reset', check=False)
     wake()
     print('emulator restored: %s' % shell('wm size').strip())
+
+
+def palette_overlays():
+    """What the system has applied of its colour: the middle tone of the accent and of the neutral palette, as the
+    overlay service lists them (`color/system_accent1_500`, `color/system_neutral1_500`), so that a change of the
+    colour can be seen."""
+    listing = shell('dumpsys overlay', check=False)
+    return '\n'.join(line.strip() for line in listing.splitlines()
+                     if re.search(r'color/system_(accent1|accent3|neutral1|neutral2)_(500|900)\)', line))
+
+
+def set_warm_palette(seed, style='TONAL_SPOT'):
+    """Gives the emulator a system colour (Material You) with this seed, as a phone with a wallpaper of that colour
+    has it: Android then draws the lock screen's clock, date and notification card in tones of it. The one
+    thing set is the setting the Settings app writes (`theme_customization_overlay_packages`); `restore` puts back
+    what `prepare` found. Waits until the system interface has applied it."""
+    if not re.fullmatch(r'[0-9A-Fa-f]{6}', seed):
+        fail('the palette seed is six hex digits, like E5C98A (not "%s").' % seed)
+    if not re.fullmatch(r'[A-Z_]+', style):
+        fail('the palette style is a name like TONAL_SPOT (not "%s").' % style)
+    before = palette_overlays()
+    value = json.dumps({
+        'android.theme.customization.system_palette': seed.upper(),
+        'android.theme.customization.accent_color': seed.upper(),
+        'android.theme.customization.color_source': 'preset',
+        'android.theme.customization.theme_style': style,
+    }, separators=(',', ':'))
+    shell("settings put secure %s '%s'" % (PALETTE_SETTING, value))
+    end = time.time() + 30
+    while time.time() < end and palette_overlays() == before:
+        time.sleep(1)
+    if palette_overlays() == before:
+        fail('the system did not apply the colour %s within 30 s (palette-status shows what it has).' % seed)
+    # Applied: let it settle (the interface draws itself again), and see that it stays.
+    last = None
+    for _ in range(10):
+        time.sleep(1.5)
+        now = palette_overlays()
+        if now == last:
+            break
+        last = now
+    time.sleep(2)
+    print('system colour set: %s' % palette_value())
+
+
+def palette_reset():
+    """The system's own colour again: deletes the setting (a way back by hand, when a colour was set with
+    `prepare-lock --warm-palette` without `prepare` before it, so that `restore` knows nothing of it)."""
+    shell('settings delete secure %s' % PALETTE_SETTING, check=False)
+    time.sleep(3)
+    print('system colour setting: %s' % palette_value())
+
+
+def palette_status():
+    print('setting: %s' % palette_value())
+    print(palette_overlays() or '(no palette overlay in the overlay service listing)')
 
 
 def wake():
@@ -538,8 +624,10 @@ def edit_scene(out):
     shot(os.path.join(out, 'edit_options.png'))
 
 
-def lock_scenes(out):
-    """The lock screen with the real app's notification, as on a phone in daily use."""
+def lock_scenes(out, warm=None, warm_style='TONAL_SPOT'):
+    """The lock screen with the real app's notification, as on a phone in daily use. With `warm` (a seed such as
+    E5C98A) it is taken a second time after the emulator has been given that system colour: the same screen, drawn
+    by Android in warm tones (`lock_screen_warm.png`). Nothing in either picture is recoloured."""
     global KEEP_AWAKE
     shell('pm clear ' + PACKAGE, check=False)  # emulator only: the real app starts as a new install
     shell('pm grant %s android.permission.RECORD_AUDIO' % PACKAGE, check=False)
@@ -557,6 +645,12 @@ def lock_scenes(out):
     lock()
     wait_for('Write a thought', seconds=20)
     shot(os.path.join(out, 'lock_screen.png'))
+    if warm:
+        set_warm_palette(warm, warm_style)
+        clean_status_bar()  # the interface drew itself again with the new colour
+        lock()
+        wait_for('Write a thought', seconds=20)
+        shot(os.path.join(out, 'lock_screen_warm.png'))
     KEEP_AWAKE = False
 
 
@@ -575,14 +669,14 @@ def run(args):
         if args.app_apk:
             install(args.app_apk)
             try:
-                lock_scenes(out)
+                lock_scenes(out, args.warm_palette, args.warm_style)
             except SystemExit:
                 # The lock screen depends on the system's timing: one more try from a clean lock.
                 print('the lock screen pictures stopped; trying them once more')
                 KEEP_AWAKE = False
                 restore()
                 prepare()
-                lock_scenes(out)
+                lock_scenes(out, args.warm_palette, args.warm_style)
     finally:
         KEEP_AWAKE = False
         restore()
@@ -617,10 +711,16 @@ def main():
     r.add_argument('--preview-apk', help='build of previews/main_store_screenshots.dart')
     r.add_argument('--second-note-apk', help='the same built with STORE_PICTURES_ENTRY=store_listing_second_note')
     r.add_argument('--app-apk', help='build of the real app, for the lock screen')
+    r.add_argument('--warm-palette', metavar='RRGGBB', help='after the lock screen, give the emulator this system colour (Material You seed, e.g. E5C98A) and take lock_screen_warm.png as well')
+    r.add_argument('--warm-style', default='TONAL_SPOT', help='the palette style of --warm-palette (TONAL_SPOT, VIBRANT, EXPRESSIVE, ...)')
     sub.add_parser('ready', help='wait until the emulator has started')
     sub.add_parser('prepare', help='the shape of the pictures, dark mode, a clean status bar')
     sub.add_parser('restore', help='put the emulator back (also after an interrupted run: it removes the PIN)')
-    sub.add_parser('prepare-lock', help='the lock screen of the pictures, locked; then use labels/tap/shot with --awake')
+    pl = sub.add_parser('prepare-lock', help='the lock screen of the pictures, locked; then use labels/tap/shot with --awake')
+    pl.add_argument('--warm-palette', metavar='RRGGBB', help='also give the emulator this system colour (see run)')
+    pl.add_argument('--warm-style', default='TONAL_SPOT', help='the palette style of --warm-palette')
+    sub.add_parser('palette-status', help='print the system colour setting and what the system has applied of it')
+    sub.add_parser('palette-reset', help='delete the system colour setting (the system\'s own colour again)')
     parser.add_argument('--awake', action='store_true', help='wake the screen before every look (single steps on the lock screen)')
     sub.add_parser('labels', help='print what a screen reader finds on screen')
     k = sub.add_parser('key', help='press one key, e.g. KEYCODE_BACK (to look for a way out of a screen)')
@@ -651,7 +751,13 @@ def main():
         guard(args.serial)  # now that it has started, it must say it is an emulator
     elif args.command == 'prepare-lock':
         prepare_lock_screen()
+        if args.warm_palette:
+            set_warm_palette(args.warm_palette, args.warm_style)
         lock()
+    elif args.command == 'palette-status':
+        palette_status()
+    elif args.command == 'palette-reset':
+        palette_reset()
     elif args.command == 'run':
         run(args)
     elif args.command == 'prepare':

@@ -77,6 +77,26 @@ List<String> checkHeadline(StoreFrame frame) {
 List<String> checkCallouts(StoreFrame frame) {
   final problems = <String>[];
   for (final callout in frame.callouts) {
+    for (final rect in callout.keepClearOfRects) {
+      if (rect.length != 4 ||
+          rect[0] < 0 ||
+          rect[1] < 0 ||
+          rect[2] > FrameDesign.pictureWidth ||
+          rect[3] > FrameDesign.pictureHeight ||
+          rect[0] >= rect[2] ||
+          rect[1] >= rect[3]) {
+        problems.add(
+          '${frame.file}: the keep-clear rect $rect must be '
+          '[x1, y1, x2, y2] with x1 < x2 and y1 < y2, inside the '
+          '${FrameDesign.pictureWidth} x ${FrameDesign.pictureHeight} capture',
+        );
+      }
+    }
+    if (callout.keepClearBy < 0) {
+      problems.add(
+        '${frame.file}: keepClearBy ${callout.keepClearBy} must not be below 0',
+      );
+    }
     final rect = callout.rect;
     if (callout.labels.isNotEmpty == (rect != null)) {
       problems.add(
@@ -130,6 +150,67 @@ List<String> checkFrameSet(List<StoreFrame> frames, StoreFrame spare) {
   }
   return problems;
 }
+
+/// Everything wrong with the alternatives to the [frames] (empty when all is
+/// right): each names one of the eight, is called that file and `_alternative`,
+/// keeps that frame's headline and key word, and has a known scene, a phone
+/// inside its picture and an enlarged element.
+List<String> checkAlternatives(
+  List<AlternativeFrame> alternatives,
+  List<StoreFrame> frames,
+) {
+  final problems = <String>[];
+  final seen = <String>{};
+  for (final alternative in alternatives) {
+    final frame = alternative.frame;
+    final name = frame.file;
+    if (!seen.add(name)) problems.add('$name: file name used twice');
+    final originals = frames.where((f) => f.file == alternative.alternativeTo);
+    if (originals.isEmpty) {
+      problems.add(
+        '$name: it is an alternative to "${alternative.alternativeTo}", which '
+        'is not one of the eight (${frames.map((f) => f.file).join(', ')})',
+      );
+    } else {
+      final original = originals.first;
+      if (!_sameLines(frame.headlineLines, original.headlineLines)) {
+        problems.add(
+          '$name: the headline "${frame.headlineLines.join(' / ')}" is not '
+          'that of ${original.file} ("${original.headlineLines.join(' / ')}")',
+        );
+      }
+      if (frame.keyWord != original.keyWord) {
+        problems.add(
+          '$name: the key word "${frame.keyWord}" is not that of '
+          '${original.file} ("${original.keyWord}")',
+        );
+      }
+    }
+    if (name != '${alternative.alternativeTo}_alternative') {
+      problems.add(
+        '$name: its file must be "${alternative.alternativeTo}_alternative"',
+      );
+    }
+    if (!knownScenes.contains(frame.scene)) {
+      problems.add(
+        '$name: unknown scene "${frame.scene}" '
+        '(known: ${knownScenes.join(', ')})',
+      );
+    }
+    problems.addAll(checkHeadline(frame));
+    problems.addAll(checkCallouts(frame));
+    final outside = checkPhoneInside(frame, const Size(1080, 1920));
+    if (outside != null) problems.add('$name: $outside');
+    if (frame.callouts.isEmpty) {
+      problems.add('$name: it needs an enlarged element (a callout)');
+    }
+  }
+  return problems;
+}
+
+bool _sameLines(List<String> a, List<String> b) =>
+    a.length == b.length &&
+    [for (var i = 0; i < a.length; i++) a[i] == b[i]].every((same) => same);
 
 /// Where a phone stands in its picture, with its tilt: maps a point of the
 /// capture to a point of the picture. The capture is drawn inside the plain
@@ -233,6 +314,96 @@ String? checkCalloutInside(Rect rect, String name) {
   return '$name: the enlarged element (${_rectText(rect)}) is nearer than '
       '${inset.round()} px to the edge of the picture '
       '(it must lie inside ${_rectText(bounds)}); change its scale or shift';
+}
+
+/// The four corners of [captureRect] (in capture pixels) in the picture,
+/// seen through the phone: scaled and tilted with it.
+List<Offset> captureRectInPicture(PhoneLayout layout, Rect captureRect) => [
+  layout.capturePointToPicture(captureRect.topLeft),
+  layout.capturePointToPicture(captureRect.topRight),
+  layout.capturePointToPicture(captureRect.bottomRight),
+  layout.capturePointToPicture(captureRect.bottomLeft),
+];
+
+double _cross(Offset a, Offset b, Offset p) =>
+    (b.dx - a.dx) * (p.dy - a.dy) - (b.dy - a.dy) * (p.dx - a.dx);
+
+bool _insideConvex(Offset p, List<Offset> polygon) {
+  var positive = false;
+  var negative = false;
+  for (var i = 0; i < polygon.length; i++) {
+    final side = _cross(polygon[i], polygon[(i + 1) % polygon.length], p);
+    if (side > 0) positive = true;
+    if (side < 0) negative = true;
+  }
+  return !(positive && negative);
+}
+
+double _distanceToSegment(Offset p, Offset a, Offset b) {
+  final d = b - a;
+  final t =
+      (((p - a).dx * d.dx + (p - a).dy * d.dy) / (d.dx * d.dx + d.dy * d.dy))
+          .clamp(0.0, 1.0)
+          .toDouble();
+  return (p - (a + d * t)).distance;
+}
+
+/// The shortest distance between two convex polygons, 0 when they touch or
+/// overlap. Each is given by its corners in order.
+double convexDistance(List<Offset> a, List<Offset> b) {
+  for (final p in a) {
+    if (_insideConvex(p, b)) return 0;
+  }
+  for (final p in b) {
+    if (_insideConvex(p, a)) return 0;
+  }
+  var shortest = double.infinity;
+  for (final (from, to) in [(a, b), (b, a)]) {
+    for (final p in from) {
+      for (var i = 0; i < to.length; i++) {
+        shortest = math.min(
+          shortest,
+          _distanceToSegment(p, to[i], to[(i + 1) % to.length]),
+        );
+      }
+    }
+  }
+  return shortest;
+}
+
+/// A message when the enlarged element [callout] (its border included) comes
+/// nearer than [by] px to the place of a screen element, [places] being the
+/// element's label pattern and its bounds in capture pixels; otherwise null.
+/// The places are seen through the phone, tilt included. A copy that hides a
+/// word of the screen next to it, or crowds it, is wrong: the picture must
+/// show that word with room round it.
+String? checkCalloutKeepsClear(
+  Rect callout,
+  PhoneLayout layout,
+  Map<String, Rect> places,
+  double by,
+  String name,
+) {
+  final outer = callout.inflate(FrameDesign.calloutBorderWidth);
+  final copy = [
+    outer.topLeft,
+    outer.topRight,
+    outer.bottomRight,
+    outer.bottomLeft,
+  ];
+  for (final entry in places.entries) {
+    final distance = convexDistance(
+      copy,
+      captureRectInPicture(layout, entry.value),
+    );
+    if (distance < by) {
+      return '$name: the enlarged element comes within '
+          '${distance.toStringAsFixed(1)} px of "${entry.key}" '
+          '(it must stay ${by.toStringAsFixed(0)} px clear); lower its scale '
+          'or shift it';
+    }
+  }
+  return null;
 }
 
 String _rectText(Rect r) =>

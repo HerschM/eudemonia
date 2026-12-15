@@ -1,5 +1,6 @@
 /// The set of store pictures as data: colours, measures and the eight frames
-/// (plus the spare). Nothing here draws or reads a file.
+/// (plus the spare and the alternative to picture 2). Nothing here draws or
+/// reads a file.
 ///
 /// The words, scenes and backgrounds follow `STORE_PICTURE_PRINCIPLES.md`
 /// Section 6, the colours Section 5.B and the measures Section 5.A. The
@@ -144,6 +145,10 @@ class FrameDesign {
   static const double calloutCornerRadius = 36;
   static const double calloutBorderWidth = 2;
 
+  /// The room an enlarged element leaves to the words named in its
+  /// `keepClearOf`, unless it says otherwise.
+  static const double calloutKeepClearBy = 24;
+
   /// The thread and its round nodes (the user asked on 2026-12-15 for a thread
   /// that reads as one deliberate line at store size, so 8 px, not the 5 px
   /// of Section 5.A, and nodes of radius 18).
@@ -191,6 +196,9 @@ class CalloutSpec {
     this.shiftX = 0,
     this.shiftY = 0,
     this.cornerRadius,
+    this.keepClearOf = const [],
+    this.keepClearOfRects = const [],
+    this.keepClearBy = FrameDesign.calloutKeepClearBy,
   });
 
   /// Patterns of the screen-reader labels recorded with the capture (matched
@@ -221,6 +229,21 @@ class CalloutSpec {
   /// corners where the copy is exactly one card, so that no corner of the
   /// screen behind it shows.
   final double? cornerRadius;
+
+  /// Patterns of the screen-reader labels of the same capture (as in [labels])
+  /// whose places, seen through the phone's scale and tilt, must stay at least
+  /// [keepClearBy] px outside the copy, its border included. For words of the
+  /// screen next to the element that the copy must neither hide nor crowd;
+  /// the run stops when it does.
+  final List<String> keepClearOf;
+
+  /// Words of the screen whose label is larger than the word (a touch target)
+  /// are kept clear of by their measured `[x1, y1, x2, y2]` in capture pixels
+  /// instead; every such rectangle says in a doc comment where it comes from.
+  final List<List<int>> keepClearOfRects;
+
+  /// How far outside the copy those places stay, in pixels of the picture.
+  final double keepClearBy;
 }
 
 /// One picture of the set.
@@ -253,10 +276,32 @@ class StoreFrame {
   final List<CalloutSpec> callouts;
 }
 
+/// A second way to draw one of the eight pictures, next to it: the frame
+/// itself stays as it is (user decision 2026-12-15: "keep this current file as
+/// is with the same name itself, create a new file calling it the alternative
+/// approach").
+///
+/// It is drawn in that frame's own place of the strip, so that its thread
+/// meets the neighbours, and written to [alternativesFolder] as `<that
+/// file>_alternative`. Its headline is the headline of the frame it replaces.
+class AlternativeFrame {
+  const AlternativeFrame({required this.alternativeTo, required this.frame});
+
+  /// The `file` of the one of the eight this is an alternative to.
+  final String alternativeTo;
+
+  /// What is drawn: its file is [alternativeTo] and `_alternative`.
+  final StoreFrame frame;
+}
+
+/// The folder of the output the alternatives are written to.
+const String alternativesFolder = 'alternatives';
+
 /// The scenes the raw captures can have (the names the capture tool writes).
 const List<String> knownScenes = [
   'synthesis_step',
   'lock_screen',
+  'lock_screen_warm',
   'folders',
   'search',
   'change_style',
@@ -328,17 +373,35 @@ const PhonePlacement _leftTwoAndHalf = PhonePlacement(
 );
 
 /// Picture 1: the whole example drawing of the introduction's step (the three
-/// thoughts and the note). The screen reader reads it as one node.
+/// thoughts and the note). The screen reader reads it as one node. It keeps
+/// 30 px clear of the word `SYNTHESIS` and the heading under it, and of `Skip`
+/// above it (user decision 2026-12-15: "space out the pop out sticker with the
+/// below text which starts with "From scattered to sorted""). It is as large as
+/// that allows while it still hides the phone's own copy of the drawing
+/// (0.82; a placement 30 px clear of `SYNTHESIS` leaves no more room).
+///
+/// `Skip` is kept clear of by the word's own pixels, measured from the capture
+/// on 2026-12-15 ([930,112,999,147] and 2 px round it): its label
+/// ([880,63,1049,189], a touch target) reaches 42 px below the word, and 24 px
+/// clear of that label no copy of this size is possible.
 const CalloutSpec _exampleDrawing = CalloutSpec(
   labels: ['Example. Three thoughts*'],
   margin: 12,
-  scale: 0.95,
-  shiftY: 16,
+  scale: 0.82,
+  shiftX: 0,
+  shiftY: -10,
+  keepClearOf: ['SYNTHESIS', 'From scattered to sorted'],
+  keepClearOfRects: [
+    [928, 110, 1001, 149],
+  ],
+  keepClearBy: 30,
 );
 
 /// Picture 2: the notification's whole row. No label on screen (the Eudae mark
 /// on its left has none, and no label covers the row), measured from the
 /// capture on 2026-12-15. The row's own corners have a radius of about 72 px.
+/// The same numbers hold on both captures of the lock screen (`lock_screen`
+/// and `lock_screen_warm`: card colour on the black screen, 2026-12-15).
 const CalloutSpec _notificationRow = CalloutSpec(
   rect: [42, 506, 1038, 737],
   margin: 0,
@@ -379,7 +442,10 @@ const List<StoreFrame> storeFrames = [
   ),
   StoreFrame(
     file: '02_one_tap_even_locked',
-    scene: 'lock_screen',
+    // The warm-palette lock screen (user decision 2026-12-15: "I like the
+    // alternative for \"one tap even locked\". we can swap the main one with
+    // that"); the plain capture is its alternative.
+    scene: 'lock_screen_warm',
     background: FrameBackground.ink,
     headlineLines: ['One tap.', 'Even locked.'],
     keyWord: 'locked',
@@ -494,3 +560,23 @@ const StoreFrame spareFrame = StoreFrame(
 
 /// The place of the thread the spare is drawn with (the fourth picture's).
 const int spareThreadSlot = 3;
+
+/// The alternatives to the eight, drawn and written next to them (user request
+/// 2026-12-15). One is left: the lock screen of picture 2 without the warm
+/// palette. The other alternative (a row of stickers over a lowered phone for
+/// picture 1) was refused by the user the same day: "it's looking even worse.
+/// let's keep the original for that one".
+const List<AlternativeFrame> alternativeFrames = [
+  AlternativeFrame(
+    alternativeTo: '02_one_tap_even_locked',
+    frame: StoreFrame(
+      file: '02_one_tap_even_locked_alternative',
+      scene: 'lock_screen',
+      background: FrameBackground.ink,
+      headlineLines: ['One tap.', 'Even locked.'],
+      keyWord: 'locked',
+      phone: _upright,
+      callouts: [_notificationRow],
+    ),
+  ),
+];

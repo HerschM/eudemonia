@@ -13,6 +13,11 @@
 // is missing, and the enlarged elements of a frame whose labels are missing,
 // with a warning; without it both stop the run. The rules of the set
 // (`frame_rules.dart`) always stop it.
+//
+// The alternatives to some of the eight (`alternativeFrames`) are written to
+// `<STORE_OUT>/alternatives/`, each drawn in its own place of the strip, so
+// that its thread meets the neighbours. The eight and the spare are drawn as
+// they always were.
 
 import 'dart:io';
 import 'dart:math' as math;
@@ -82,7 +87,10 @@ Future<void> _compose({
   required bool draft,
 }) async {
   final started = Stopwatch()..start();
-  final setProblems = checkFrameSet(storeFrames, spareFrame);
+  final setProblems = [
+    ...checkFrameSet(storeFrames, spareFrame),
+    ...checkAlternatives(alternativeFrames, storeFrames),
+  ];
   if (setProblems.isNotEmpty) {
     fail('The set breaks its rules:\n  ${setProblems.join('\n  ')}');
   }
@@ -180,6 +188,42 @@ Future<void> _compose({
         );
         final problem = checkCalloutInside(target, name);
         if (problem != null) errors.add(problem);
+        // The words of the screen the copy must leave room round.
+        final places = <String, ui.Rect>{
+          for (final rect in spec.keepClearOfRects)
+            'the measured rect $rect': ui.Rect.fromLTRB(
+              rect[0].toDouble(),
+              rect[1].toDouble(),
+              rect[2].toDouble(),
+              rect[3].toDouble(),
+            ),
+        };
+        if (spec.keepClearOf.isNotEmpty) {
+          if (labels == null) {
+            final message =
+                '$name: ${labelsFile.path} is missing, the words it must keep '
+                'clear of cannot be found';
+            if (draft) {
+              warnings.add('$message; not checked');
+            } else {
+              errors.add(message);
+            }
+          } else {
+            for (final pattern in spec.keepClearOf) {
+              places[pattern] = labelBounds(labels, pattern);
+            }
+          }
+        }
+        if (places.isNotEmpty) {
+          final clear = checkCalloutKeepsClear(
+            target,
+            layout,
+            places,
+            spec.keepClearBy,
+            name,
+          );
+          if (clear != null) errors.add(clear);
+        }
         if (target.top < headline.bottom + _headlineClearance) {
           errors.add(
             '$name: the enlarged element (from y = ${target.top.round()}) '
@@ -200,6 +244,9 @@ Future<void> _compose({
 
   final prepared = [for (final f in storeFrames) await prepare(f)];
   final spare = await prepare(spareFrame);
+  final alternatives = [
+    for (final a in alternativeFrames) await prepare(a.frame),
+  ];
   if (errors.isNotEmpty) {
     fail('The pictures cannot be made:\n  ${errors.join('\n  ')}');
   }
@@ -234,6 +281,33 @@ Future<void> _compose({
           stripRgba,
           stripWidth: w * prepared.length,
           x: i * w,
+          width: w,
+          height: h,
+        ),
+      ),
+    );
+  }
+  // An alternative: the strip drawn again with it in the place of the picture
+  // it replaces (so that its thread meets the neighbours), and only that slot
+  // cut out.
+  for (var a = 0; a < alternativeFrames.length; a++) {
+    if (alternatives[a].skipped) continue;
+    final slot = storeFrames.indexWhere(
+      (f) => f.file == alternativeFrames[a].alternativeTo,
+    );
+    final again = await renderStrip([
+      for (var i = 0; i < prepared.length; i++)
+        i == slot ? alternatives[a].art : prepared[i].art,
+    ]);
+    write(
+      '$alternativesFolder/${alternativeFrames[a].frame.file}',
+      encodePngRgb(
+        w,
+        h,
+        cropRgbaToRgb(
+          await rgbaOf(again),
+          stripWidth: w * prepared.length,
+          x: slot * w,
           width: w,
           height: h,
         ),

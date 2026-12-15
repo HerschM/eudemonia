@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -55,7 +56,10 @@ void main() {
       ]);
       expect(storeFrames.map((f) => f.scene), [
         'synthesis_step',
-        'lock_screen',
+        // The warm-palette lock screen (user decision 2026-12-15: "I like the
+        // alternative for "one tap even locked". we can swap the main one with
+        // that"); the plain `lock_screen` is picture 2's alternative.
+        'lock_screen_warm',
         'folders',
         'search',
         'change_style',
@@ -532,6 +536,377 @@ void main() {
         () => parseLabels('[{"label": "x", "bounds": [1, 2, 3]}]'),
         throwsA(isA<StoreFrameError>()),
       );
+    });
+  });
+
+  group('the alternative frames', () {
+    test('are one, for picture 2, written to their own folder', () {
+      // The alternative to picture 1 (a row of stickers over a lowered phone)
+      // was refused by the user on 2026-12-15 ("it's looking even worse.
+      // let's keep the original for that one"): no frame of the set has one.
+      expect(alternativeFrames.map((a) => a.alternativeTo), [
+        '02_one_tap_even_locked',
+      ]);
+      expect(alternativeFrames.map((a) => a.frame.file), [
+        '02_one_tap_even_locked_alternative',
+      ]);
+      expect(alternativesFolder, 'alternatives');
+    });
+
+    test('each names one of the eight, is called that file and '
+        '_alternative, and keeps the headline and key word of that frame', () {
+      for (final a in alternativeFrames) {
+        final original = storeFrames.where((f) => f.file == a.alternativeTo);
+        expect(original, hasLength(1), reason: a.frame.file);
+        expect(a.frame.file, '${a.alternativeTo}_alternative');
+        expect(a.frame.headlineLines, original.single.headlineLines);
+        expect(a.frame.keyWord, original.single.keyWord);
+      }
+    });
+
+    test('the alternative to picture 2 is ink on the plain lock screen, the '
+        'main picture on the warm one, the notification enlarged in both', () {
+      final a = alternativeFrames.single;
+      final main = storeFrames[1];
+      expect(main.scene, 'lock_screen_warm');
+      expect(a.frame.scene, 'lock_screen');
+      expect(a.frame.background, FrameBackground.ink);
+      expect(a.frame.background, main.background);
+      expect(a.frame.callouts, hasLength(1));
+      expect(main.callouts, hasLength(1));
+      expect(a.frame.callouts.single.rect, main.callouts.single.rect);
+      expect(knownScenes, containsAll(['lock_screen', 'lock_screen_warm']));
+    });
+
+    test('keep every rule of the document', () {
+      expect(checkAlternatives(alternativeFrames, storeFrames), isEmpty);
+    });
+
+    test('the eight and the spare keep their rules, and an alternative is '
+        'never one of the eight', () {
+      expect(checkFrameSet(storeFrames, spareFrame), isEmpty);
+      expect(storeFrames, hasLength(8));
+      for (final a in alternativeFrames) {
+        expect(
+          storeFrames.map((f) => f.file),
+          isNot(contains(a.frame.file)),
+          reason: 'an alternative is never one of the eight',
+        );
+      }
+    });
+  });
+
+  group('the alternatives\' rules catch', () {
+    AlternativeFrame alt({
+      String to = '02_one_tap_even_locked',
+      String file = '02_one_tap_even_locked_alternative',
+      List<String> lines = const ['One tap.', 'Even locked.'],
+      String key = 'locked',
+      String scene = 'lock_screen',
+      List<CalloutSpec> callouts = const [
+        CalloutSpec(rect: [42, 506, 1038, 737], margin: 0),
+      ],
+    }) => AlternativeFrame(
+      alternativeTo: to,
+      frame: StoreFrame(
+        file: file,
+        scene: scene,
+        background: FrameBackground.ink,
+        headlineLines: lines,
+        keyWord: key,
+        phone: storeFrames[1].phone,
+        callouts: callouts,
+      ),
+    );
+
+    String problems(List<AlternativeFrame> alternatives) =>
+        checkAlternatives(alternatives, storeFrames).join('\n');
+
+    test('a valid alternative is accepted (the helper is sound)', () {
+      expect(checkAlternatives([alt()], storeFrames), isEmpty);
+    });
+
+    test('an alternative to something that is not one of the eight', () {
+      expect(
+        problems([alt(to: 'extra/talk_or_type')]),
+        contains('not one of the eight'),
+      );
+      expect(problems([alt(to: 'nowhere')]), contains('not one of the eight'));
+    });
+
+    test('a file name that is not that file and _alternative', () {
+      expect(
+        problems([alt(file: '02_one_tap_even_locked')]),
+        contains('02_one_tap_even_locked_alternative'),
+      );
+      expect(
+        problems([alt(file: '02_other_alternative')]),
+        contains('02_one_tap_even_locked_alternative'),
+      );
+    });
+
+    test('a headline or key word other than the frame it replaces', () {
+      expect(
+        problems([
+          alt(lines: const ['Locked. Even', 'one tap.']),
+        ]),
+        contains('headline'),
+      );
+      expect(problems([alt(key: 'tap')]), contains('key word'));
+    });
+
+    test('a file name used twice, and an unknown scene', () {
+      expect(problems([alt(), alt()]), contains('used twice'));
+      expect(
+        problems([alt(scene: 'nowhere')]),
+        contains('unknown scene "nowhere"'),
+      );
+    });
+
+    test('an alternative without an enlarged element', () {
+      expect(problems([alt(callouts: const [])]), contains('enlarged'));
+    });
+
+    test('a callout of an alternative with both labels and a rectangle', () {
+      expect(
+        problems([
+          alt(
+            callouts: const [
+              CalloutSpec(labels: ['A'], rect: [0, 0, 10, 10]),
+            ],
+          ),
+        ]),
+        contains('exactly one of labels and rect'),
+      );
+    });
+  });
+
+  group('keeping an enlarged element clear of words of the screen', () {
+    const straight = PhonePlacement(
+      scale: 0.78,
+      centerX: 540,
+      top: 470,
+      tiltDegrees: 0,
+    );
+    const capture = Size(1080, 1920);
+
+    test('a callout names the words and says how far, 24 px unless told '
+        'otherwise', () {
+      const plain = CalloutSpec(labels: ['A']);
+      expect(plain.keepClearOf, isEmpty);
+      expect(plain.keepClearBy, 24);
+      expect(FrameDesign.calloutKeepClearBy, 24);
+      const clear = CalloutSpec(labels: ['A'], keepClearOf: ['B']);
+      expect(clear.keepClearBy, 24);
+    });
+
+    test('picture 1 keeps its enlarged example 30 px clear of SYNTHESIS, '
+        'the heading under it and Skip above it (user decision 2026-12-15: '
+        '"space out the pop out sticker with the below text")', () {
+      final spec = storeFrames[0].callouts.single;
+      expect(spec.keepClearOf, ['SYNTHESIS', 'From scattered to sorted']);
+      expect(spec.keepClearBy, 30);
+      // Skip by the pixels of the word: its label (a touch target,
+      // [880, 63, 1049, 189]) reaches 42 px below it.
+      expect(spec.keepClearOfRects, [
+        [928, 110, 1001, 149],
+      ]);
+      const skipLabel = Rect.fromLTRB(880, 63, 1049, 189);
+      final word = spec.keepClearOfRects.single;
+      expect(
+        skipLabel.contains(Offset(word[0].toDouble(), word[1].toDouble())) &&
+            skipLabel.contains(Offset(word[2].toDouble(), word[3].toDouble())),
+        isTrue,
+        reason: 'the word lies inside its own label',
+      );
+      // The copy is larger than the phone's own, but only as far as the room
+      // lets it be.
+      expect(spec.scale, inInclusiveRange(0.78, 0.9));
+    });
+
+    test(
+      'a keep-clear rectangle must be x1, y1, x2, y2 inside the capture',
+      () {
+        for (final rect in [
+          [0, 0, 10],
+          [10, 0, 10, 10],
+          [0, 20, 10, 10],
+          [0, 0, 1081, 10],
+          [-1, 0, 10, 10],
+        ]) {
+          final bad = frame(
+            callouts: [
+              CalloutSpec(labels: const ['A'], keepClearOfRects: [rect]),
+            ],
+          );
+          expect(
+            checkFrameSet(setWith(0, bad), spareFrame).join('\n'),
+            contains('keep-clear rect'),
+            reason: '$rect',
+          );
+        }
+        final negative = frame(
+          callouts: const [
+            CalloutSpec(labels: ['A'], keepClearBy: -1),
+          ],
+        );
+        expect(
+          checkFrameSet(setWith(0, negative), spareFrame).join('\n'),
+          contains('keepClearBy'),
+        );
+        // A sound one is accepted.
+        final good = frame(
+          callouts: const [
+            CalloutSpec(
+              labels: ['A'],
+              keepClearOfRects: [
+                [928, 110, 1001, 149],
+              ],
+            ),
+          ],
+        );
+        expect(checkFrameSet(setWith(0, good), spareFrame), isEmpty);
+      },
+    );
+
+    test('is the bounds of the first label a pattern matches', () {
+      final labels = parseLabels(
+        '[{"label": "Skip", "bounds": [880, 63, 1049, 189]},'
+        ' {"label": "SYNTHESIS", "bounds": [437, 962, 643, 1006]},'
+        ' {"label": "Skip\\nnow", "bounds": [1, 2, 3, 4]}]',
+      );
+      expect(
+        labelBounds(labels, 'Skip'),
+        const Rect.fromLTRB(880, 63, 1049, 189),
+      );
+      expect(
+        labelBounds(labels, 'SYNTH*'),
+        const Rect.fromLTRB(437, 962, 643, 1006),
+      );
+      expect(
+        () => labelBounds(labels, 'Nowhere'),
+        throwsA(
+          isA<StoreFrameError>().having(
+            (e) => e.message,
+            'message',
+            contains('"Nowhere"'),
+          ),
+        ),
+      );
+    });
+
+    test(
+      'maps a rectangle of the capture through the phone, tilt included',
+      () {
+        final straightQuad = captureRectInPicture(
+          PhoneLayout(straight, capture),
+          const Rect.fromLTWH(100, 200, 300, 400),
+        );
+        // The origin of the capture is the phone's left plus the bezel.
+        final left = 540 - (842.4 + 28) / 2 + 14;
+        expect(straightQuad[0].dx, closeTo(left + 100 * 0.78, 0.01));
+        expect(straightQuad[0].dy, closeTo(470 + 14 + 200 * 0.78, 0.01));
+        expect(straightQuad[2].dx, closeTo(left + 400 * 0.78, 0.01));
+        expect(straightQuad[2].dy, closeTo(470 + 14 + 600 * 0.78, 0.01));
+        final tilted = captureRectInPicture(
+          PhoneLayout(
+            const PhonePlacement(
+              scale: 0.78,
+              centerX: 540,
+              top: 470,
+              tiltDegrees: 10,
+            ),
+            capture,
+          ),
+          const Rect.fromLTWH(100, 200, 300, 400),
+        );
+        // Turned: the top edge no longer lies level (the right end is lower).
+        expect(tilted[1].dy, greaterThan(tilted[0].dy + 10));
+      },
+    );
+
+    test('is the shortest distance between two convex shapes, 0 when they '
+        'touch or overlap', () {
+      const a = [Offset(0, 0), Offset(10, 0), Offset(10, 10), Offset(0, 10)];
+      List<Offset> moved(double dx, double dy) => [
+        for (final p in a) p + Offset(dx, dy),
+      ];
+      expect(convexDistance(a, moved(25, 0)), 15);
+      expect(convexDistance(a, moved(0, -30)), 20);
+      // Across a corner: 3 and 4 give 5.
+      expect(convexDistance(a, moved(13, 14)), closeTo(5, 1e-9));
+      expect(convexDistance(a, moved(10, 0)), 0);
+      expect(convexDistance(a, moved(5, 5)), 0);
+      // One inside the other, and the same either way round.
+      const small = [Offset(2, 2), Offset(4, 2), Offset(4, 4), Offset(2, 4)];
+      expect(convexDistance(a, small), 0);
+      expect(convexDistance(small, a), 0);
+      // A turned square.
+      const diamond = [
+        Offset(20, 5),
+        Offset(25, 0),
+        Offset(30, 5),
+        Offset(25, 10),
+      ];
+      expect(convexDistance(a, diamond), closeTo(10, 1e-9));
+    });
+
+    test('catches a callout that hides, touches or crowds a word, and '
+        'accepts one that leaves the room', () {
+      final layout = PhoneLayout(straight, capture);
+      // A word at x 400..600, y 1000..1040 of the capture: in the picture it
+      // lies from (445.2 .. 601.2, 1264 .. 1295.2).
+      final word = {'WORD': const Rect.fromLTRB(400, 1000, 600, 1040)};
+      final place = captureRectInPicture(layout, word['WORD']!);
+      final top = place.map((p) => p.dy).reduce(math.min);
+      final left = place.map((p) => p.dx).reduce(math.min);
+      final right = place.map((p) => p.dx).reduce(math.max);
+
+      Rect above(double room) =>
+          Rect.fromLTRB(left, top - room - 300, right, top - room);
+      // The copy's border is 2 px outside its rectangle: 30 px of clearance
+      // needs the rectangle 32 px away.
+      expect(checkCalloutKeepsClear(above(32), layout, word, 30, 'x'), isNull);
+      expect(
+        checkCalloutKeepsClear(above(31), layout, word, 30, 'x'),
+        allOf(contains('"WORD"'), contains('30')),
+      );
+      // Hiding it is the worst case.
+      expect(
+        checkCalloutKeepsClear(
+          Rect.fromLTRB(left - 10, top - 10, right + 10, top + 100),
+          layout,
+          word,
+          24,
+          'x',
+        ),
+        contains('within 0.0 px'),
+      );
+      // Beside it counts as well.
+      expect(
+        checkCalloutKeepsClear(
+          Rect.fromLTRB(right + 10, top - 50, right + 200, top + 80),
+          layout,
+          word,
+          24,
+          'x',
+        ),
+        contains('"WORD"'),
+      );
+    });
+
+    test('checks every word and names the one that is too near', () {
+      final layout = PhoneLayout(straight, capture);
+      final words = {
+        'FAR': const Rect.fromLTRB(900, 100, 1000, 140),
+        'NEAR': const Rect.fromLTRB(400, 1000, 600, 1040),
+      };
+      final near = captureRectInPicture(layout, words['NEAR']!);
+      final top = near.map((p) => p.dy).reduce(math.min);
+      final copy = Rect.fromLTRB(300, top - 340, 700, top - 10);
+      final message = checkCalloutKeepsClear(copy, layout, words, 24, 'pic');
+      expect(message, allOf(startsWith('pic:'), contains('"NEAR"')));
+      expect(message, isNot(contains('"FAR"')));
     });
   });
 

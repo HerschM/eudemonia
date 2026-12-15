@@ -66,6 +66,18 @@ bool labelMatches(String label, String want) {
   return label == want || label.split('\n').first == want;
 }
 
+/// The bounds of the first label that [pattern] matches. A pattern that
+/// matches no label is an error.
+Rect labelBounds(List<SceneLabel> labels, String pattern) {
+  for (final label in labels) {
+    if (labelMatches(label.label, pattern)) return label.bounds;
+  }
+  throw StoreFrameError(
+    'no label matches "$pattern" (the capture has: '
+    '${labels.map((l) => '"${l.label.split('\n').first}"').join(', ')})',
+  );
+}
+
 /// The part of the capture an enlarged element shows: the union of the first
 /// label each pattern matches, plus [margin] on every side, cut to the
 /// capture. A pattern that matches no label is an error.

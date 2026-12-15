@@ -1,6 +1,6 @@
 # Store Pictures: Design Principles for Every Google Play Release (Headline, Colour, Phone, Pop-Out, Panorama, Truth)
 
-> **What this file is.** The rules every set of Google Play phone pictures of Eudae follows, from the release of 1.0.0 build 4 on. Written by engineering (`business/AGENTS.md` Section 5: `launch/releases/` is engineering's), read by the business workstream. The procedure that makes the pictures is the skill [`eudaemonia-store-release`](../../../.agents/skills/eudaemonia-store-release/SKILL.md); the code that draws the frames is in `tool/store_release/frames/`. The rules and the headlines here (Sections 2 to 4, 6 and 7) bind the code: when they disagree, the code is corrected, or this file is, on the user's decision. The measures of Section 5 describe the code as built and follow it when it changes.
+> **What this file is.** The rules every set of Google Play phone pictures of Eudae follows, from the release of 1.0.0 build 5 on (the first listing with framed pictures). Written by engineering (`business/AGENTS.md` Section 5: `launch/releases/` is engineering's), read by the business workstream. The procedure that makes the pictures is the skill [`eudaemonia-store-release`](../../../.agents/skills/eudaemonia-store-release/SKILL.md); the code that draws the frames is in `tool/store_release/frames/`. The rules and the headlines here (Sections 2 to 4, 6 and 7) bind the code: when they disagree, the code is corrected, or this file is, on the user's decision. The measures of Section 5 describe the code as built and follow it when it changes.
 >
 > **Why it exists** (the user, 2026-12-15): the store pictures should look like those of successful apps, "a background image which describes what the app does and the app phone screen is showed in the front under the description. That makes it much more informative just by looking at the picture as to what the app and the screen does", and "get these guiding principles written down somewhere in md file so that it can be referenced for later releases images as well."
 
@@ -62,7 +62,7 @@
 
 - Each headline is true of the build that is uploaded, and is traced to a sentence of the store text or to what the app itself shows (Section 6 keeps that trace for the current set). When the store text loses a sentence, the headline that rests on it goes too.
 - The screen in the phone and every enlarged element are the emulator's own capture of the app: scaled and cropped, never retouched, never redrawn, never combined from two screens into one. Nothing in a frame suggests the app does what it does not do.
-- A fault of the app seen in a picture is fixed in the app, not hidden in the picture (2026-12-15: a search result showed `[ ]`; the app was corrected, TASK-170).
+- A fault of the app seen in a picture is fixed in the app, not hidden in the picture (a search result showed `[ ]`: seen in the pictures on 2026-12-14, the app corrected on 2026-12-15, TASK-170).
 
 ### P8. Readable at the size people see it
 
@@ -88,6 +88,8 @@ Sources: [Add preview assets](https://support.google.com/googleplay/android-deve
 - Avoid "Device imagery (as this can become obsolete quickly or alienate some users)": the phone outline is therefore a plain rounded shape, no maker's model, no camera hole, no buttons.
 - "Prioritize UI in the first three screenshots as much as possible."
 - Pictures that contain text should exist for each language the listing has (English only today).
+- The status bar: "Do not show service providers or notifications. The battery, WiFi, and cell service logos should be full." The app's screens show a fixed `9:30`, a full Wi-Fi and battery and no notification icon; the lock screen says `Airplane mode` in place of the emulator's carrier (a real company) and so has no cell logo. Picture 2 shows the app's own notification on purpose: it is the feature the picture is about (build 4's plain pictures showed the same and were approved).
+- Tablet and Chromebook screenshots: "Exclude additional text that is not part of your core app experience." **The framed pictures are for the phone slot only**; where the tablet slots are filled, the plain captures of `screenshots/raw/` (9:16, 1080 x 1920) are the ones to use.
 
 ---
 
@@ -111,7 +113,7 @@ The values below are those of `tool/store_release/frames/store_frames.dart` on 2
 - **Canvas**: 1080 x 1920 pixels each. The eight pictures are drawn as one 8640 x 1920 strip so the thread joins up, then cut into pictures; the spare is drawn alone. Output: 24-bit PNG, no alpha.
 - **Headline**: top left, 80 px from the left edge; first baseline 232 px from the top, second 136 px below it, the same in every picture. Two lines. Plain words: Inter, semibold (600), 92 px. Key word: Instrument Serif Italic, 124 px; a full stop after it stays in the plain font. Both fonts are under the SIL Open Font License and are kept in `tool/store_release/frames/fonts/` with their licences.
 - **Phone**: a plain rounded outline (bezel 14 px, outer corner radius 64 px, on ink a faint cream rim), the capture scaled to 78 % (842 px wide), centred, top edge 470 px from the top, cut by the bottom edge of the picture below the app's bottom row. Tilt: 0, ±2 or ±2.5 degrees, alternating. A soft shadow under it.
-- **Enlarged element**: the capture's own pixels inside a rectangle found by the screen-reader labels recorded with the capture (the union of the named elements plus a margin), or, where the screen has no label for it, a rectangle measured from the capture. Drawn straight, over its place on the phone, at about the capture's own size (0.88 to 1.04 of it, that is 1.1 to 1.3 times the phone's copy: as large as the neighbouring text allows), with rounded corners, a 2 px border and a shadow. It never comes within 24 px of the picture's edge or of the headline.
+- **Enlarged element**: the capture's own pixels inside a rectangle found by the screen-reader labels recorded with the capture (the union of the named elements plus a margin), or, where the screen has no label for it, a rectangle measured from the capture. Drawn straight, over its place on the phone, at about the capture's own size (0.82 to 1.04 of it, that is 1.05 to 1.33 times the phone's copy: as large as the neighbouring text allows), with rounded corners, a 2 px border and a shadow. It never comes within 24 px of the picture's edge or of the headline, nor of the screen's own words it is told to keep clear of (`keepClearOf`; picture 1 keeps 30 px from `SYNTHESIS` and `From scattered to sorted`, and from the word `Skip`, after the user found the enlarged example touching the text below it, 2026-12-15).
 - **Thread**: one smooth wave, 8 px wide, with round nodes (radius 18) beside each edge between two pictures, behind the phones, crossing every edge at a slant.
 
 ### B. Colours (from the app's own palette, `lib/features/theme/app_colors.dart`)
@@ -127,12 +129,12 @@ Key word colours: on gold, ink; on cream, deep gold; on ink, the app's accent `#
 
 ---
 
-## 6. The Current Set and Where Each Headline Comes From (1.0.0 Build 4; Wording Proposed 2026-12-15, the User Approves)
+## 6. The Current Set and Where Each Headline Comes From (1.0.0 Build 5; Headlines and the Eight Approved by the User on 2026-12-15)
 
 | # | Background | Screen | Headline (*key word*) | Enlarged | True because |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 1 | gold | the introduction's Synthesis step: three thoughts become one note | Thoughts in. / *Notes* out. | the three thoughts and the note written from them | Store text: "Eudae turns spoken thoughts into written notes." |
-| 2 | ink | the lock screen with the app's notification | One tap. / Even *locked*. | the notification | Store text: "Start a recording from the notification (it works from the lock screen)"; the notification's microphone starts it. |
+| 2 | ink | the lock screen with the app's notification, in a warm system colour | One tap. / Even *locked*. | the notification | Store text: "Start a recording from the notification (it works from the lock screen)"; the notification's microphone starts it. |
 | 3 | cream | the folder panel, two folders inside `Work` | Sorted into / *folders*. | `Work`, `Clients`, `Projects` | Store text: "Each note is filed in one folder … and you can add your own folders." |
 | 4 | cream | search for `cake`: a thought and the note | Find any / *thought*. | the two results | Store text: "Search finds any word across your thoughts and notes." |
 | 5 | ink | the style chooser | Your note, / your *style*. | the three styles | The app offers `Organised`, `Journal entry`, `Original words`. |
@@ -141,7 +143,11 @@ Key word colours: on gold, ink; on cream, deep gold; on ink, the app's accent `#
 | 8 | gold | the introduction's last step | *Private* / by design. | `No account`, `On this phone`, `Works offline` | Store text: "PRIVATE BY DESIGN … no account, no analytics and no advertising." |
 | spare | cream | the three thoughts, two spoken and one typed | Talk or / *type*. | the typed thought `#02` | Store text: "You can also type a thought instead of speaking it." |
 
-Google Play takes eight. Nine are made; the user chooses which one stays out (the spare is the proposal).
+Google Play takes eight. Nine are made; the user chose the eight above and keeps the spare out (2026-12-15: "All the headings look good. and the selected 8 pictures are good and we'll keep them").
+
+**Picture 2 is drawn from the lock screen with a warm system colour** (the user, 2026-12-15, after seeing both: "I like the alternative for "one tap even locked". we can swap the main one with that"). The capture is not recoloured (P7): the emulator is given a warm system colour (Material You seed `E5C98A`, the app's accent), as a phone with a warm wallpaper colour has, and Android itself draws the clock, the padlock and the notification's card warm; the date and `Airplane mode` stay white, as Android draws them. The lock screen in the emulator's own colours is kept as `alternatives/02_one_tap_even_locked_alternative.png`.
+
+**Tried and not taken (2026-12-15)**: picture 1 as a horizontal sticker row (the three thoughts, the app's mark, the note, left to right, over the `Thoughts` screen and then above it). The user: "it's looking even worse. let's keep the original". At the picture's width the pieces had to shrink to 0.58 of the capture, below the phone's own copy (0.78), so the row read small and busy beside the phone's larger text. Picture 1 keeps the enlarged example over its own place, with clear space above the introduction's own words below it (the user: "space out the pop out sticker with the below text which starts with "From scattered to sorted"").
 
 ---
 
@@ -149,7 +155,7 @@ Google Play takes eight. Nine are made; the user chooses which one stays out (th
 
 1. Every headline: two to four words, one key word, none of Google's forbidden words or a call to action, true of this build (Section 6 updated).
 2. Each picture at full size: the headline is not crossed by the phone or the thread; the phone's screen is the capture (nothing drawn on it); the enlarged element is whole (no word cut by its edge), readable, and over its own place; nothing is cut by the edge between two pictures.
-3. The set at 270 px wide, side by side: each headline readable; the first three tell the story; the colours are those of Section 6 (gold, ink, cream, cream, ink, cream, cream, gold for build 4); the thread leads from one picture to the next.
+3. The set at 270 px wide, side by side: each headline readable; the first three tell the story; the colours are those of Section 6 (gold, ink, cream, cream, ink, cream, cream, gold for build 5); the thread leads from one picture to the next.
 4. The format check of the tool says `ok` for every file.
 5. The raw captures the frames were made from are kept next to them (`screenshots/raw/`), so anybody can see that the screen in each frame is the app as captured.
 
@@ -157,4 +163,4 @@ Google Play takes eight. Nine are made; the user chooses which one stays out (th
 
 ## 8. How to Know Whether It Worked
 
-Play Console offers **store listing experiments**: a share of visitors sees other pictures, and the console reports which set brings more installs. Comparing the plain pictures of build 4 with the framed set would test the bet of Section 1 on Eudae's own visitors. Running one is the user's decision (it changes what the public sees); until then the effect is unknown.
+Play Console offers **store listing experiments**: a share of visitors sees other pictures, and the console reports which set brings more installs. Comparing the plain pictures of build 4's listing with the framed set would test the bet of Section 1 on Eudae's own visitors. Running one is the user's decision (it changes what the public sees); until then the effect is unknown.
