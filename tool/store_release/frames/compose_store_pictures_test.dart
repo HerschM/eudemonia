@@ -6,6 +6,8 @@
 //   STORE_RAW=<folder with <scene>.png and <scene>.labels.json> \
 //   STORE_OUT=<folder for the pictures> \
 //   [STORE_OVERVIEW=<png: the eight side by side at 270 px wide>] \
+//   [STORE_PREVIEW=<folder: carousel.png and first_view.png, a sharp look at
+//                   the eight as the store lists them; never uploaded>] \
 //   [STORE_DRAFT=1] \
 //   ~/flutter/bin/flutter test tool/store_release/frames/compose_store_pictures_test.dart
 //
@@ -53,6 +55,7 @@ void main() {
         rawDir: raw!,
         outDir: out,
         overviewPath: Platform.environment['STORE_OVERVIEW'],
+        previewDir: Platform.environment['STORE_PREVIEW'],
         draft: Platform.environment['STORE_DRAFT'] == '1',
       );
     },
@@ -84,6 +87,7 @@ Future<void> _compose({
   required String rawDir,
   required String outDir,
   required String? overviewPath,
+  required String? previewDir,
   required bool draft,
 }) async {
   final started = Stopwatch()..start();
@@ -350,6 +354,36 @@ Future<void> _compose({
     written.add(overviewPath);
   }
 
+  // The preview is drawn from the files just written, the ones to upload.
+  if (previewDir != null && previewDir.isNotEmpty) {
+    final pictures = <ui.Image>[
+      for (final p in prepared)
+        if (!p.skipped)
+          await _decode(
+            File('$outDir/${p.art.frame.file}.png').readAsBytesSync(),
+          ),
+    ];
+    for (final sheet in _previewSheets) {
+      final image = await _drawPreview(sheet, pictures);
+      final path = '$previewDir/${sheet.name}.png';
+      File(path).parent.createSync(recursive: true);
+      File(path).writeAsBytesSync(
+        encodePngRgb(
+          image.width,
+          image.height,
+          cropRgbaToRgb(
+            await rgbaOf(image),
+            stripWidth: image.width,
+            x: 0,
+            width: image.width,
+            height: image.height,
+          ),
+        ),
+      );
+      print('preview  $path  ${image.width}x${image.height}');
+    }
+  }
+
   // The format check, on what is on disk: every picture is 1080 x 1920, 8-bit
   // RGB without alpha, and small enough for Google Play.
   final formatErrors = <String>[];
@@ -381,4 +415,94 @@ Future<void> _compose({
     'Done in ${(started.elapsedMilliseconds / 1000).toStringAsFixed(1)} s.',
   );
   expect(formatErrors, isEmpty, reason: 'pictures in a wrong format');
+}
+
+/// One sheet of the preview: a sharp look at the set as Google Play lists it,
+/// for the eye only (never uploaded). The layout approximates the store's
+/// (pictures with rounded corners and gaps on its white page); its exact
+/// measures were not taken from Google.
+class _PreviewSheet {
+  const _PreviewSheet(
+    this.name, {
+    required this.pictureWidth,
+    required this.gap,
+    required this.margin,
+    required this.radius,
+    this.sheetWidth,
+  });
+
+  final String name;
+  final double pictureWidth;
+  final double gap;
+  final double margin;
+  final double radius;
+
+  /// The sheet's width; null is as wide as all the pictures. A phone's store
+  /// page is cut at the phone's width.
+  final double? sheetWidth;
+}
+
+const List<_PreviewSheet> _previewSheets = [
+  // The eight side by side at half their size: sharp at any zoom a screen
+  // gives it (the 270-px overview is for the store-size check, not for this).
+  _PreviewSheet('carousel', pictureWidth: 540, gap: 24, margin: 48, radius: 28),
+  // The first pictures as a phone's store page shows them, at the width of the
+  // emulator's screen (1080 px): two whole and the third cut by the edge.
+  _PreviewSheet(
+    'first_view',
+    pictureWidth: 400,
+    gap: 24,
+    margin: 48,
+    radius: 24,
+    sheetWidth: 1080,
+  ),
+];
+
+/// Draws [pictures] (the written 1080 x 1920 files) onto one [sheet], each
+/// scaled down with high filter quality and rounded, with a faint outline so
+/// that a light picture keeps its edge on the white page.
+Future<ui.Image> _drawPreview(_PreviewSheet sheet, List<ui.Image> pictures) {
+  final pw = sheet.pictureWidth;
+  final ph = pw * FrameDesign.pictureHeight / FrameDesign.pictureWidth;
+  final width =
+      (sheet.sheetWidth ??
+              sheet.margin * 2 +
+                  pictures.length * pw +
+                  (pictures.length - 1) * sheet.gap)
+          .round();
+  final height = (sheet.margin * 2 + ph).round();
+  final recorder = ui.PictureRecorder();
+  final canvas = ui.Canvas(recorder)
+    ..drawRect(
+      ui.Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble()),
+      ui.Paint()..color = const ui.Color(0xFFFFFFFF),
+    );
+  for (var i = 0; i < pictures.length; i++) {
+    final left = sheet.margin + i * (pw + sheet.gap);
+    if (left >= width) break;
+    final place = ui.Rect.fromLTWH(left, sheet.margin, pw, ph);
+    final round = ui.RRect.fromRectAndRadius(
+      place,
+      ui.Radius.circular(sheet.radius),
+    );
+    final image = pictures[i];
+    canvas
+      ..save()
+      ..clipRRect(round, doAntiAlias: true)
+      ..drawImageRect(
+        image,
+        ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        place,
+        ui.Paint()..filterQuality = ui.FilterQuality.high,
+      )
+      ..restore()
+      ..drawRRect(
+        round,
+        ui.Paint()
+          ..style = ui.PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = const ui.Color(0x1F000000),
+      );
+  }
+  return recorder.endRecording().toImage(width, height);
 }
