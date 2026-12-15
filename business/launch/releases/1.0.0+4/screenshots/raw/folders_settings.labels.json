@@ -1,0 +1,12 @@
+[
+ {"label": "Settings", "bounds": [452, 109, 628, 164]},
+ {"label": "FOLDERS\nSynthesis files each note in one of these folders. The description tells it what belongs there.", "bounds": [42, 231, 1038, 1814]},
+ {"label": "Work\nthe speaker's job, business, trade or studies, whatever it is: customers and clients, orders, colleagues and staff, projects, deadlines, money earned or owed for work.", "bounds": [42, 438, 1038, 643]},
+ {"label": "Clients\nthe people and companies the work is done for: what they ask for, meetings with them, invoices.", "bounds": [42, 646, 1038, 851]},
+ {"label": "Projects\nwhat is being built or delivered: plans, deadlines, next steps.", "bounds": [42, 853, 1038, 1058]},
+ {"label": "Personal\nthe speaker's private life: home, family and friends, household shopping and errands, appointments, hobbies, private money, things to remember.", "bounds": [42, 1061, 1038, 1265]},
+ {"label": "Journal\nhow the speaker feels: mood, worries, anger or joy about a day or a person, sleep and health, doubts and pride, reflections on life. Also when the feeling is about work or family.\nStyle: Journal entry", "bounds": [42, 1268, 1038, 1520]},
+ {"label": "Uncategorized\nonly when the text fits none of these or makes no sense.", "bounds": [42, 1523, 1038, 1685]},
+ {"label": "Add folder", "bounds": [42, 1688, 1038, 1814]},
+ {"label": "AUTOMATIC SYNTHESIS\nSynthesis turns waiting thoughts into notes by itself. Choose when it starts.\nStart after this many thoughts\nSynthesis starts once this many thoughts are waiting.\nOr after a quiet period\nSynthesis also starts when no new thought has arrived for this long.\nNo thoughts waiting\nStarts by itself when the settings above are met", "bounds": [42, 1866, 1038, 1920]}
+]

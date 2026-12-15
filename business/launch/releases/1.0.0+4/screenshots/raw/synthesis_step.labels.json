@@ -1,0 +1,9 @@
+[
+ {"label": "Skip", "bounds": [880, 63, 1049, 189]},
+ {"label": "Example. Three thoughts: Mom's birthday is on the fourteenth. Book a table at that Italian place she likes. And order a cake. Chocolate, no nuts. Eudae's note, in the folder Personal: Mom's birthday. Mom's birthday is on the 14th. To do: Book a table at the Italian place she likes. Order a chocolate cake, no nuts.", "bounds": [180, 252, 900, 899]},
+ {"label": "SYNTHESIS", "bounds": [437, 962, 643, 1006]},
+ {"label": "From scattered to sorted", "bounds": [125, 1027, 955, 1111]},
+ {"label": "Eudae groups thoughts about the same thing into a single note, files it in the right folder and writes it up cleanly. Your own words are never lost.", "bounds": [74, 1143, 1006, 1384]},
+ {"label": "Step 4 of 5", "bounds": [74, 1713, 257, 1728]},
+ {"label": "Next", "bounds": [859, 1647, 1006, 1794]}
+]

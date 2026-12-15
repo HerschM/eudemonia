@@ -1,0 +1,10 @@
+[
+ {"label": "Change style", "bounds": [126, 707, 872, 775]},
+ {"label": "#N-01", "bounds": [914, 719, 1006, 764]},
+ {"label": "Choose how this note is written:", "bounds": [53, 796, 558, 846]},
+ {"label": "Write again\nFrom this note's thoughts, in the current style (Organised).", "bounds": [53, 888, 1028, 1104]},
+ {"label": "Organised\nActive\nA title, an opening line, points and a checklist of what is still to do, with every detail kept.", "bounds": [53, 1125, 1028, 1343]},
+ {"label": "Journal entry\nA title and paragraphs in your own voice, keeping feelings and reasons.", "bounds": [53, 1364, 1028, 1579]},
+ {"label": "Original words\nYour thoughts exactly as you said or wrote them, in order. Nothing is rewritten.", "bounds": [53, 1600, 1028, 1815]},
+ {"label": "Scrim", "bounds": [0, 0, 1080, 613]}
+]

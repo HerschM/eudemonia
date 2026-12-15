@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Takes the pictures of the Google Play store listing from an Android emulator.
+"""Takes the raw screens of the Google Play store listing from an Android emulator.
+
+The pictures of the listing are framed (a background, a headline, the screen in a phone outline, one element
+enlarged: `tool/store_release/frames/`). This tool takes what the frames are made from: the app's own screens,
+unframed, each with a file that says where every labelled element of that screen sits.
 
 Procedure and rules: the skill `eudaemonia-store-release` (.agents/skills/eudaemonia-store-release/SKILL.md).
 Python 3 standard library only.
@@ -15,12 +19,23 @@ What `run` does:
      mode so that no carrier is named) and takes the lock screen with the app's notification;
   5. puts the emulator back as it was and checks every picture (size, no transparency, weight).
 
-Single steps, for looking around when a label has changed: `labels`, `tap`, `shot`, `prepare`, `restore`.
+The files, all directly in the folder of `--out`, one name for each scene (no order: the composer chooses
+the set and its order):
+  synthesis_step, thoughts, note, lock_screen, edit_options, change_style, folders, private, search
+  (the store set), welcome, one_tap_just_talk, folders_settings (spares).
+Each scene is a pair: <scene>.png (the emulator's whole screen, nothing retouched) and <scene>.labels.json
+(a list of {"label", "bounds": [x1, y1, x2, y2]}, one for every labelled node on that screen, read from the
+screen right after the screencap, in the picture's pixels). A scene whose labels cannot be read stops.
+
+Single steps, for looking around when a label has changed: `labels`, `tap`, `key`, `type`, `shot`, `prepare`,
+`restore`.
 If a run is interrupted, run `restore`: it also removes the temporary PIN. The lock screen's clock is the
 machine's own, so the lock screen picture differs from run to run; a list may also rest one pixel higher or
 lower. Pictures are compared by eye, not byte for byte.
 """
 import argparse
+import html
+import json
 import os
 import re
 import struct
@@ -58,12 +73,15 @@ def shell(command, **kw):
     return adb('shell', command, **kw)
 
 
-def guard(serial):
-    """Only an emulator. The user's phone is never touched by this tool."""
+def guard(serial, starting=False):
+    """Only an emulator. The user's phone is never touched by this tool. `starting`: the emulator may not
+    have registered yet (`ready`), so its own properties cannot be read yet; the serial alone decides."""
     global SERIAL
     if not re.fullmatch(r'emulator-\d+', serial or ''):
         fail('"%s" is not an emulator serial (emulator-NNNN). This tool never runs on a phone.' % serial)
     SERIAL = serial
+    if starting:
+        return
     if shell('getprop ro.kernel.qemu', check=False).strip() != '1' and shell('getprop ro.boot.qemu', check=False).strip() != '1':
         fail('%s does not say it is an emulator (ro.kernel.qemu / ro.boot.qemu).' % serial)
 
@@ -76,14 +94,15 @@ BOUNDS = re.compile(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]')
 
 
 def unescape(text):
-    return (text.replace('&#10;', '\n').replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
-            .replace('&quot;', '"').replace('&apos;', "'").replace('&#39;', "'"))
+    """The dump's XML text as written on screen: &#10; is a line break, &#129513; a symbol outside the basic plane."""
+    return html.unescape(text)
 
 
-def nodes():
-    """Every labelled thing on screen: (label, centre x, centre y, bounds)."""
+def nodes(strict=False, tries=3):
+    """Every labelled thing on screen: (label, centre x, centre y, bounds). A screen that cannot be read gives
+    nothing; `strict` makes that a stop instead (the labels written next to a picture must never be empty)."""
     xml = ''
-    for _ in range(3):
+    for _ in range(tries):
         if KEEP_AWAKE:
             shell('input keyevent KEYCODE_WAKEUP')
         # The old file is removed first: a dump that fails (a screen that never rests, such as a running
@@ -103,6 +122,8 @@ def nodes():
             label = unescape(attrs.get(key, ''))
             if label:
                 found.append((label, (x1 + x2) // 2, (y1 + y2) // 2, (x1, y1, x2, y2)))
+    if strict and not found:
+        fail('the labels on screen could not be read (%d tries): no file is written for this picture.' % tries)
     return found
 
 
@@ -144,8 +165,27 @@ def tap(want, index=0, settle=1.2, seconds=20):
 
 
 def back(settle=1.0):
-    shell('input keyevent KEYCODE_BACK')
+    key('KEYCODE_BACK', settle)
+
+
+def key(name, settle=1.0):
+    if not re.fullmatch(r'KEYCODE_[A-Z0-9_]+', name):
+        fail('"%s" is not a key code (KEYCODE_...).' % name)
+    shell('input keyevent ' + name)
     time.sleep(settle)
+
+
+def type_text(text, settle=1.0):
+    """Types letters, digits, spaces and . , - into the field that has the focus (`input text`)."""
+    if not re.fullmatch(r'[A-Za-z0-9 .,-]+', text):
+        fail('type_text types only letters, digits, spaces and . , - (not "%s").' % text)
+    shell("input text '%s'" % text.replace(' ', '%s'))
+    time.sleep(settle)
+
+
+def keyboard_shown():
+    """Whether the on-screen keyboard is up: what the system's input method service says."""
+    return 'mInputShown=true' in shell('dumpsys input_method', check=False)
 
 
 def scroll_to(want, swipes=12):
@@ -180,12 +220,35 @@ def png_chunk(kind, data):
     return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
 
 
+def labels_path(path):
+    """The file next to a picture that says where its labelled elements sit: <scene>.png -> <scene>.labels.json."""
+    return re.sub(r'\.png$', '', path) + '.labels.json'
+
+
+def labels_of_screen():
+    """What nodes() reads, as the file next to a picture holds it: label and bounds, in the picture's pixels.
+    Two readings of one thing (its description and its text) are kept once."""
+    listing, seen = [], set()
+    for label, _, _, bounds in nodes(strict=True, tries=6):
+        if (label, bounds) in seen:
+            continue
+        seen.add((label, bounds))
+        listing.append({'label': label, 'bounds': list(bounds)})
+    return listing
+
+
 def shot(path):
-    """A picture of the whole screen as a 24-bit PNG (no transparency), as Google Play asks."""
+    """A picture of the whole screen as a 24-bit PNG (no transparency), as Google Play asks, and next to it
+    the labels of that screen (read right after the screencap). The files of an earlier run are removed first:
+    a scene that stops leaves no old picture or labels that look like the new ones."""
+    for old in (path, labels_path(path)):
+        if os.path.exists(old):
+            os.remove(old)
     if KEEP_AWAKE:
         shell('input keyevent KEYCODE_WAKEUP')
     time.sleep(1.0)  # the mark of the last touch and the scroll bar have faded
     raw = adb('exec-out', 'screencap', binary=True)
+    listing = labels_of_screen()  # at once: before the picture is encoded, which takes a second or two
     width, height, pixel_format = struct.unpack('<III', raw[:12])
     if pixel_format != 1:
         fail('the emulator answered with pixel format %d, expected 1 (RGBA 8888).' % pixel_format)
@@ -202,7 +265,9 @@ def shot(path):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, 'wb') as out:
         out.write(png)
-    print('picture %s  %d x %d  %d KB' % (path, width, height, len(png) // 1024))
+    with open(labels_path(path), 'w', encoding='utf-8') as out:  # one line for each label, bounds on it
+        out.write('[\n' + ',\n'.join(' ' + json.dumps(entry, ensure_ascii=False) for entry in listing) + '\n]\n')
+    print('picture %s  %d x %d  %d KB  %d labels' % (path, width, height, len(png) // 1024, len(listing)))
 
 
 def check_picture(path):
@@ -335,6 +400,12 @@ def lock():
 def wait_ready(seconds=180):
     """Waits until the emulator has started: the one way to know without calling adb oneself."""
     end = time.time() + seconds
+    # Until the emulator has registered, there is nothing to ask: wait for it to appear (the serial is
+    # already known to be an emulator's, see guard).
+    try:
+        subprocess.run([ADB, '-s', SERIAL, 'wait-for-device'], capture_output=True, timeout=seconds)
+    except subprocess.TimeoutExpired:
+        fail('%s did not appear within %d s.' % (SERIAL, seconds))
     while time.time() < end:
         if shell('getprop sys.boot_completed', check=False).strip() == '1':
             print('%s is ready' % SERIAL)
@@ -362,7 +433,6 @@ def launch():
 
 def app_scenes(out):
     """The app's own screens, from the store pictures build: the one example of the introduction."""
-    extra = os.path.join(out, 'extra')
     launch()
     wait_for('Thoughts')
 
@@ -370,20 +440,22 @@ def app_scenes(out):
     tap('Thoughts')
     wait_for('~Synthesized in #N-01')
     fit_above('~Synthesized in #N-01', index=2, pad=50)
-    shot(os.path.join(out, '02_thoughts.png'))
+    shot(os.path.join(out, 'thoughts.png'))
+
+    search_scene(out)
 
     # The second screen: the note written from them, opened, with the thoughts it came from.
     tap('Notes')
     tap("~Mom's birthday")
     tap('From 3 thoughts*')
     fit_above('#03*', pad=40)
-    shot(os.path.join(out, '03_note.png'))
+    shot(os.path.join(out, 'note.png'))
 
     # How a note is written: the style chooser, reached from Edit.
     tap('Edit mode')
     tap('Style*')
     wait_for('Change style')
-    shot(os.path.join(out, '06_change_style.png'))
+    shot(os.path.join(out, 'change_style.png'))
     back()
     tap('Read mode')
 
@@ -392,34 +464,67 @@ def app_scenes(out):
     tap('All notes')
     wait_for('Manage folders')
     wait_for('Clients*')
-    shot(os.path.join(out, '07_folders.png'))
+    shot(os.path.join(out, 'folders.png'))
     back()
     tap('Settings')
     wait_for('FOLDERS*')
-    shot(os.path.join(extra, 'folders_settings.png'))
+    shot(os.path.join(out, 'folders_settings.png'))
 
     # The introduction, shown again from Settings: its steps carry their own words.
     scroll_to('Show introduction')
     tap('Show introduction')
     wait_for('Begin')
     time.sleep(1.5)
-    shot(os.path.join(extra, 'welcome.png'))
+    shot(os.path.join(out, 'welcome.png'))
     tap('Begin')
     tap('Next')
     wait_for('Step 2 of 5')
     time.sleep(4)
-    shot(os.path.join(extra, 'one_tap_just_talk.png'))
+    shot(os.path.join(out, 'one_tap_just_talk.png'))
     tap('Next')
     wait_for('Step 3 of 5')  # not taken: this step shows a typed thought that is not part of the example
     tap('Next')
     wait_for('Step 4 of 5')
     time.sleep(5)  # the example plays once, over about three seconds
-    shot(os.path.join(out, '01_from_scattered_to_sorted.png'))
+    shot(os.path.join(out, 'synthesis_step.png'))
     tap('Next')
     wait_for('Done')
     time.sleep(4)
-    shot(os.path.join(out, '08_private.png'))
+    shot(os.path.join(out, 'private.png'))
     tap('Done')
+
+
+SEARCH_QUERY = 'cake'
+# The field's hint is 'Search thoughts and notes', but the screen reader does not read it while the field is
+# empty (measured 2026-12-15): the page is open when its empty-state line is on screen.
+SEARCH_EMPTY_LINE = 'Type a word to search every thought and note.'
+
+
+def search_scene(out):
+    """Search: the bottom row's Search, the query `cake`, the two results (the example's third thought and its
+    note), no keyboard. The app is on its main screen when this starts and is back on it when this ends."""
+    tap('Search')
+    wait_for(SEARCH_EMPTY_LINE)
+    end = time.time() + 10
+    while not keyboard_shown() and time.time() < end:  # the field has the focus when the keyboard is up
+        time.sleep(0.5)
+    type_text(SEARCH_QUERY)
+    wait_for('~order a cake', seconds=15)
+    wait_for("~#N-01 \u00b7 Mom's birthday", seconds=15)
+    # The page asks for the keyboard when it opens; BACK closes the keyboard first and the page only the
+    # next time. The keyboard may also be absent (a hardware keyboard): then BACK would leave the page.
+    for _ in range(3):
+        if not keyboard_shown():
+            break
+        back()
+    if keyboard_shown():
+        fail('the keyboard did not go away on BACK.')
+    wait_for('~order a cake', seconds=5)
+    wait_for("~#N-01 \u00b7 Mom's birthday", seconds=5)
+    wait_for(SEARCH_QUERY)  # the field still holds the query: BACK did not leave the page
+    shot(os.path.join(out, 'search.png'))
+    back()  # the page itself
+    wait_for('Search')  # the bottom row again
 
 
 def edit_scene(out):
@@ -430,7 +535,7 @@ def edit_scene(out):
     tap("~Mom's birthday")
     tap('Edit mode')
     wait_for('Merge*')
-    shot(os.path.join(out, '05_edit_options.png'))
+    shot(os.path.join(out, 'edit_options.png'))
 
 
 def lock_scenes(out):
@@ -451,13 +556,14 @@ def lock_scenes(out):
     tap('Stop and save the recording')
     lock()
     wait_for('Write a thought', seconds=20)
-    shot(os.path.join(out, '04_lock_screen.png'))
+    shot(os.path.join(out, 'lock_screen.png'))
     KEEP_AWAKE = False
 
 
 def run(args):
     global KEEP_AWAKE
     out = args.out
+    os.makedirs(out, exist_ok=True)
     prepare()
     try:
         if args.preview_apk:
@@ -486,6 +592,7 @@ def run(args):
 
 
 def verify(out, stop=True):
+    """Checks every PNG of the folder (and of its `extra` folder, where an older set has one); .json files are not read."""
     bad = False
     for folder in (out, os.path.join(out, 'extra')):
         if not os.path.isdir(folder):
@@ -505,8 +612,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--serial', help='the emulator, e.g. emulator-5554 (never a phone); not needed for `verify`')
     sub = parser.add_subparsers(dest='command', required=True)
-    r = sub.add_parser('run', help='prepare, take every picture, restore, verify')
-    r.add_argument('--out', required=True)
+    r = sub.add_parser('run', help='prepare, take every scene (a .png and a .labels.json each, all in --out), restore, verify')
+    r.add_argument('--out', required=True, help='one flat folder: synthesis_step.png, thoughts.png, note.png, ... each with its .labels.json')
     r.add_argument('--preview-apk', help='build of previews/main_store_screenshots.dart')
     r.add_argument('--second-note-apk', help='the same built with STORE_PICTURES_ENTRY=store_listing_second_note')
     r.add_argument('--app-apk', help='build of the real app, for the lock screen')
@@ -516,15 +623,19 @@ def main():
     sub.add_parser('prepare-lock', help='the lock screen of the pictures, locked; then use labels/tap/shot with --awake')
     parser.add_argument('--awake', action='store_true', help='wake the screen before every look (single steps on the lock screen)')
     sub.add_parser('labels', help='print what a screen reader finds on screen')
+    k = sub.add_parser('key', help='press one key, e.g. KEYCODE_BACK (to look for a way out of a screen)')
+    k.add_argument('name')
+    w = sub.add_parser('type', help='type letters, digits, spaces and . , - into the field that has the focus')
+    w.add_argument('text')
     t = sub.add_parser('tap', help='tap the thing with this label')
     t.add_argument('label')
     t.add_argument('--index', type=int, default=0)
-    s = sub.add_parser('shot', help='take one picture')
+    s = sub.add_parser('shot', help='take one picture and, next to it, <name>.labels.json')
     s.add_argument('path')
     i = sub.add_parser('install', help='install a build on the emulator')
     i.add_argument('apk')
     sub.add_parser('launch', help='open the app freshly')
-    v = sub.add_parser('verify', help='check the pictures of a folder against what Google Play asks')
+    v = sub.add_parser('verify', help='check every .png of a folder (and of its extra/ folder) against what Google Play asks; .json files are ignored')
     v.add_argument('out')
     args = parser.parse_args()
 
@@ -532,11 +643,12 @@ def main():
         return verify(args.out)
     if not args.serial:
         fail('name the emulator with --serial emulator-NNNN.')
-    guard(args.serial)
+    guard(args.serial, starting=args.command == 'ready')
     global KEEP_AWAKE
     KEEP_AWAKE = args.awake
     if args.command == 'ready':
         wait_ready()
+        guard(args.serial)  # now that it has started, it must say it is an emulator
     elif args.command == 'prepare-lock':
         prepare_lock_screen()
         lock()
@@ -551,6 +663,10 @@ def main():
             print('%4d %4d  %r' % (x, y, label[:110]))
     elif args.command == 'tap':
         print(tap(args.label, args.index))
+    elif args.command == 'key':
+        key(args.name)
+    elif args.command == 'type':
+        type_text(args.text)
     elif args.command == 'shot':
         shot(args.path)
     elif args.command == 'install':

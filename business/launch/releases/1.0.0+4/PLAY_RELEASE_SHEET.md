@@ -10,6 +10,8 @@ Track: open testing (the track of build 3). The last Play build was 1.0.0 build 
 
 **Nothing.** The one gate is met: read on 2026-12-14 at 18:25, the public privacy policy page `https://hashilabs.org/eudae/privacy` says "Last updated: 14 December 2026" and names both download addresses, huggingface.co and `models.hashilabs.org`, in the words of [`../../PRIVACY_POLICY.md`](../../PRIVACY_POLICY.md) (draft v0.4). At 16:44 the same day it still named only huggingface.co (the gate recorded in `TASKS.md`, TASK-150). The address of the page is unchanged, so nothing changes in Play Console for it.
 
+**The pictures and the bundle (2026-12-15).** The new picture 4 shows search with the fix of 2026-12-15 (TASK-170, commit `9e8e264`): a note's result shows its words without `[ ]`. The bundle of Section 2 was built on 2026-12-14 from `238db6e` and does not have that fix: in it, the same search shows `…] Order a chocolate cake, no nuts.` So, before the upload: **if build 4 is not uploaded yet**, a new bundle is built from the code with the fix (the gate and the upgrade check run again; Section 2 is then rewritten); **if it is**, picture 4 waits for build 5, or goes up knowing that one line of it differs from the live app until then.
+
 What has not been verified is in Section 8.
 
 ---
@@ -51,37 +53,39 @@ Thank you for testing. Write to hello@hashilabs.org.
 
 ---
 
-## 4. The Store Pictures (Eight, 1080 x 1920, 9:16, No Margins)
+## 4. The Store Pictures (Eight Framed Pictures, 1080 x 1920, 9:16; the Headlines Await Your Approval)
 
-Folder: [`screenshots/`](screenshots/). Upload them in this order to **Phone screenshots**, replacing the six of the first listing. Google Play takes eight at most. Each is the emulator's whole screen as the app draws it at Google Play's shape; nothing is padded, resized, cropped or retouched. The same eight fit the 7-inch and 10-inch tablet slots (Google's help page, read today: tablets take 9:16 pictures of 1,080 to 7,680 pixels); filling those slots is optional as far as I know, and I have not checked that in Play Console.
+**Changed on 2026-12-15 on your word** ("let's modify our pictures also accordingly and make it catchy as per that post reference image changes ... I also want the image of search functionality"). The rules the pictures follow, the reference pictures, and the store-text sentence each headline rests on are in [`../STORE_PICTURE_PRINCIPLES.md`](../STORE_PICTURE_PRINCIPLES.md).
 
-| # | File | What it shows |
-| :-- | :-- | :-- |
-| 1 | `01_from_scattered_to_sorted.png` | The introduction's Synthesis step: three thoughts become one note |
-| 2 | `02_thoughts.png` | The `Thoughts` screen: the three thoughts, two spoken and one typed |
-| 3 | `03_note.png` | The `Notes` screen: the note with its checklist and the thoughts it came from |
-| 4 | `04_lock_screen.png` | The lock screen with Eudae's notification: its mark, the microphone and the pen |
-| 5 | `05_edit_options.png` | `Edit`: folder, style, `Edit text`, `Merge`, `Delete`, copy |
-| 6 | `06_change_style.png` | `Change style`: Organised, Journal entry, Original words |
-| 7 | `07_folders.png` | The folder panel of the `Notes` screen, with `Clients` and `Projects` inside `Work` |
-| 8 | `08_private.png` | The introduction's last step: no account, on this phone, works offline |
+Folder: [`screenshots/`](screenshots/). Upload them in this order to **Phone screenshots**, replacing the six of the first listing. Google Play takes eight at most. Each picture is a coloured background, a headline of two to four words, the app's real screen in a plain phone outline, and one element of that same screen shown again larger over its own place; a thin thread runs from each picture into the next. The screens are the emulator's captures, only scaled and cropped, never retouched; the captures themselves are in [`screenshots/raw/`](screenshots/raw/) (and are valid store pictures as they are, in the plain style of the first listing, if you prefer that). The same eight fit the 7-inch and 10-inch tablet slots (9:16, 1,080 to 7,680 pixels); filling those slots is optional as far as I know, and I have not checked that in Play Console.
 
-Spare pictures, if you want to swap one in: [`screenshots/extra/`](screenshots/extra/) (`welcome.png` and `one_tap_just_talk.png` from the introduction; `folders_settings.png`, the folders with their descriptions in Settings, a long page whose last visible line is cut by the screen's edge).
+| # | File | Headline (*key word*) | Screen | Shown larger |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | `01_thoughts_to_notes.png` | Thoughts in. *Notes* out. | The introduction's Synthesis step | The three thoughts and the note written from them |
+| 2 | `02_one_tap_even_locked.png` | One tap. Even *locked*. | The lock screen | Eudae's notification: its mark, the microphone, the pen |
+| 3 | `03_sorted_into_folders.png` | Sorted into *folders*. | The folder panel of `Notes` | `Work`, `Clients`, `Projects` |
+| 4 | `04_find_any_thought.png` | Find any *thought*. | Search for `cake` | The two results: the third thought and the note |
+| 5 | `05_your_note_your_style.png` | Your note, your *style*. | `Change style` | Organised, Journal entry, Original words |
+| 6 | `06_every_word_kept.png` | Every word, *kept*. | The note opened with its thoughts | The three thoughts it came from |
+| 7 | `07_you_stay_in_control.png` | You stay in *control*. | `Edit` on a note | Folder, style, `Edit text`, `Merge`, `Delete`, copy |
+| 8 | `08_private_by_design.png` | *Private* by design. | The introduction's last step | `No account`, `On this phone`, `Works offline` |
+
+**The headlines are proposals: they are public words and wait for your approval.** Each is short on purpose (the post: "2–4 words with the key word in big italics"); none uses a word Google Play forbids ("Best", "#1", "Top", "New", "Free", "Sale" and the like).
+
+**Nine pictures were made; Google Play takes eight.** The spare, [`screenshots/extra/talk_or_type.png`](screenshots/extra/talk_or_type.png) (*Talk or type.*: the `Thoughts` screen, the typed thought shown larger), is my proposal to leave out. Any of the eight can be swapped for it.
 
 What the pictures hold, and what was added on your word of 2026-12-14:
 - The introduction's example (`Mom's birthday`: its three thoughts and its note), in every picture of the app.
-- **Picture 7**: two folders inside `Work`, named `Clients` and `Projects` (the names are my choice, and so are their descriptions, which show only in the spare picture `folders_settings.png`; they hold no note, and `Mom's birthday` stays in `Personal`, as the introduction shows it).
-- **Picture 5 only**: a second note, `Kitchen tap`, of the day before, because `Merge` shows only when there is another note. Only its header is seen. Like the example it was written by the app's own writing pipeline, in the same run of 2026-12-12, from three invented thoughts.
-- **Not in any picture**: `Move Out`. It sits on each thought when a note's thoughts are open, and a note with all its actions and its open thoughts is taller than the screen at this shape.
-- **Left out on your word**: the lock screen while recording.
+- **Picture 3**: two folders inside `Work`, named `Clients` and `Projects` (the names are my choice; they hold no note, and `Mom's birthday` stays in `Personal`, as the introduction shows it).
+- **Picture 7 only**: a second note, `Kitchen tap`, of the day before, because `Merge` shows only when there is another note. Only its header is seen. Like the example it was written by the app's own writing pipeline, in the same run of 2026-12-12, from three invented thoughts.
+- **Not in any picture**: `Move Out` (a note with all its actions and its open thoughts is taller than the screen at this shape) and, on your word, the lock screen while recording.
 
 Things to know about the pictures:
-- They are captures of an emulator's screen, not drawings. Picture 4 is the app that is being released, with its real notification. The other seven are the app's own screens (the same code that is released) in a build made for the pictures, which holds the example in memory in place of a database and starts no model: this is how the example can be shown without recording or writing anything else. For Play Console's question about AI-made assets: the pictures are not AI-made (the icon and the feature graphic still are, as before).
-- The lock screen says `Airplane mode` where a phone shows its carrier. The emulator's carrier name is a real company's, so it was replaced this way.
-- The lock screen's clock and date show when the picture was taken (6:47, Mon, Dec 14); the app's screens show 9:30.
-- **Picture 8 says "One model download and you are ready."** That is the introduction's own sentence. The store text, correctly, names two downloads: the speech model, and a language model for Synthesis. The sentence in the app is loose, not the store text; if it bothers you, `one_tap_just_talk.png` can take picture 8's place, and the app's sentence can be corrected in a later build.
-- On the lock screen the wallpaper is black and the padlock is closed (the emulator had a PIN for the picture).
-- **The mark at the left of the notification** is what phones on Android 16 show from this build on (seen on the Android 16 emulator; older versions show a notification's symbol in the same place by Android's long-standing design, and I have not looked at one) (Section 2). Your Pixel shows the full launcher icon in that place, as before.
+- The screens are captures of an emulator, not drawings. Picture 2 is the real app with its real notification, built from commit `9e8e264`: the code of the bundle plus the search fix of 2026-12-15 (TASK-170), which changes nothing on the lock screen. The others are the app's own screens (the same code) in a build made for the pictures, which holds the example in memory in place of a database and starts no model. The frames (background, headline, outline, thread) are drawn by the project's own tool from those captures, with two open-licence fonts (Inter, Instrument Serif). For Play Console's question about AI-made assets: the pictures are not AI-made (the icon and the feature graphic still are, as before).
+- **Picture 4 shows search as it is since 2026-12-15** (TASK-170: a note's result shows its words; before, it showed `[ ]` and a stray `]`). See Section 1: the bundle of Section 2 does not have that fix.
+- The lock screen says `Airplane mode` where a phone shows its carrier (the emulator's carrier name is a real company's); its clock and date show when the picture was taken (1:49, Tue, Dec 15); the app's screens show 9:30. The wallpaper is black and the padlock closed (the emulator had a PIN for the picture).
+- **Inside picture 8's phone the introduction still says "One model download and you are ready."** The store text, correctly, names two downloads. The sentence is smaller now but readable at full size; the app's sentence can be corrected in a later build.
+- **The mark at the left of the notification** is what phones on Android 16 show from this build on (seen on the Android 16 emulator); your Pixel shows the full launcher icon in that place.
 
 Icon and feature graphic: unchanged, nothing to upload.
 
@@ -181,4 +185,5 @@ A review of an update usually takes from a few hours to a few days; Google gives
 - **On a phone, not yet seen**: a real mail app receiving the feedback card's words; a download falling back to the second address; the lock screen's line about waiting thoughts.
 - **Google backup** on Android 9 to 11: not tried on such a phone or image.
 - **The store page itself**: how Google shows the new pictures can only be seen after the listing is saved.
+- **Whether the framed pictures bring more installs**: the post's 700 → 5,200 is one designer's unverified claim about another app. Play Console's store listing experiments can compare the framed pictures with the plain ones on real visitors (Section 8 of the principles file); none has been run.
 - **The title of the writing sheet** is `Write a thought`, directly above a field whose hint says the same; `New thought` was offered and is not decided. It ships as it is.
