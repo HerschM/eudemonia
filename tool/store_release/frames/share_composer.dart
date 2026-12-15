@@ -22,8 +22,9 @@ Future<ui.Image> _decode(Uint8List bytes) async {
   return frame.image;
 }
 
-/// Writes the share images to [outDir] and returns the files written. The
-/// headline fonts must be loaded. With [draft], an image whose capture or
+/// Writes the share images and the options to [outDir] and returns the files
+/// written. The headline fonts must be loaded; the fonts of the options are
+/// loaded here. With [draft], an image whose capture or
 /// labels are missing is skipped with a warning added to [warnings]; without
 /// it that stops the run. The icon at [iconPath] must be there, draft or not.
 /// Throws [StoreFrameError] on any problem.
@@ -34,29 +35,35 @@ Future<List<String>> composeShareImages({
   required List<String> warnings,
   String iconPath = ShareBrand.iconAsset,
 }) async {
-  final setProblems = checkShareImages(shareImages, storeFrames);
+  final all = [...shareImages, ...shareOptions];
+  final setProblems = checkShareImages(all, storeFrames);
   if (setProblems.isNotEmpty) {
     throw StoreFrameError(
       'The share images break their rules:\n  ${setProblems.join('\n  ')}',
     );
   }
-  // The icon is the point of the brand row: no draft without it.
-  final iconFile = File(iconPath);
-  if (!iconFile.existsSync()) {
-    throw StoreFrameError(
-      'the store icon $iconPath is missing, the share images cannot be made',
-    );
+  // The icon is the point of the brand row of the share images: no draft
+  // without it. (The options draw the app's mark and need no icon.)
+  ui.Image? icon;
+  if (all.any((i) => i.logo == ShareLogo.storeIcon)) {
+    final iconFile = File(iconPath);
+    if (!iconFile.existsSync()) {
+      throw StoreFrameError(
+        'the store icon $iconPath is missing, the share images cannot be made',
+      );
+    }
+    icon = await _decode(iconFile.readAsBytesSync());
+    if (icon.width != icon.height) {
+      throw StoreFrameError(
+        'the store icon is ${icon.width} x ${icon.height}, it must be square',
+      );
+    }
   }
-  final icon = await _decode(iconFile.readAsBytesSync());
-  if (icon.width != icon.height) {
-    throw StoreFrameError(
-      'the store icon is ${icon.width} x ${icon.height}, it must be square',
-    );
-  }
+  await loadShareFonts('tool/store_release/frames/fonts');
 
   final errors = <String>[];
   final arts = <ShareArt>[];
-  for (final image in shareImages) {
+  for (final image in all) {
     final scene = File('$rawDir/${image.base.scene}.png');
     final labelsFile = File('$rawDir/${image.base.scene}.labels.json');
     if (!scene.existsSync() || !labelsFile.existsSync()) {

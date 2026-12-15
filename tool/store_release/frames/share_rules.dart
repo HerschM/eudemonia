@@ -11,30 +11,61 @@ import 'frame_rules.dart';
 import 'share_images.dart';
 import 'store_frames.dart';
 
-/// The baseline of the brand word and its left edge: the word follows the icon
-/// with [ShareImage.brandGap] between them, and its capital letters are
-/// centred on the icon's height.
-({double left, double baseline}) brandWordPlace(ShareImage image) => (
-  left: ShareBrand.left + image.iconSize + image.brandGap,
-  baseline:
-      image.brandTop +
-      image.iconSize / 2 +
-      image.wordFontSize * ShareBrand.capHeightShare / 2,
-);
+/// The ratio a share image's file name carries: `share_4x3` and
+/// `share_4x3_option_a_instrument_serif` are `4x3`. Null when the name is not
+/// `share_` and something.
+String? shareRatioOf(String file) =>
+    file.startsWith('share_') ? file.substring(6).split('_').first : null;
 
-/// The icon in the picture.
+/// The width of the logo in the picture: the store icon is square, the mark's
+/// ink is a little narrower than high.
+double brandLogoWidth(ShareImage image) => image.logo == ShareLogo.appMark
+    ? image.iconSize * ShareBrand.markInkWidthShare
+    : image.iconSize;
+
+/// The baseline of the brand word and its left edge. With the store icon the
+/// word's text box follows the icon with [ShareImage.brandGap] between them;
+/// with the mark it is the ink of the word's first letter that follows the
+/// mark's ink with that gap. Either way the capitals of the word are centred
+/// on the logo's height.
+({double left, double baseline}) brandWordPlace(ShareImage image) {
+  final cap = image.wordFontSize * image.wordmark.capHeightShare;
+  final after = ShareBrand.left + brandLogoWidth(image) + image.brandGap;
+  return (
+    left: image.logo == ShareLogo.appMark
+        ? after - image.wordFontSize * image.wordmark.inkLeftShare
+        : after,
+    baseline: image.brandTop + image.iconSize / 2 + cap / 2,
+  );
+}
+
+/// The logo in the picture: the icon's square, or the mark's ink.
 Rect brandIconRect(ShareImage image) => Rect.fromLTWH(
   ShareBrand.left,
   image.brandTop,
-  image.iconSize,
+  brandLogoWidth(image),
   image.iconSize,
 );
 
-/// The brand row as the eye sees it: the icon and the word's capital letters,
-/// [wordWidth] px wide.
+/// The brand row as the eye sees it: the logo and the word. With the store icon
+/// the word is its capital letters, [wordWidth] px wide from its text box; with
+/// the mark it is the ink of `Eudae`, from the top of its tallest letter to the
+/// baseline ([wordWidth] is not used).
 Rect brandRowRect(ShareImage image, double wordWidth) {
   final word = brandWordPlace(image);
-  final cap = image.wordFontSize * ShareBrand.capHeightShare;
+  if (image.logo == ShareLogo.appMark) {
+    final mark = image.wordmark;
+    final size = image.wordFontSize;
+    return brandIconRect(image).expandToInclude(
+      Rect.fromLTRB(
+        word.left + mark.inkLeftShare * size,
+        word.baseline - mark.ascenderShare * size,
+        word.left + mark.inkRightShare * size,
+        word.baseline,
+      ),
+    );
+  }
+  final cap = image.wordFontSize * image.wordmark.capHeightShare;
   return brandIconRect(image).expandToInclude(
     Rect.fromLTWH(word.left, word.baseline - cap, wordWidth, cap),
   );
@@ -52,7 +83,7 @@ List<String> checkShareImages(
   for (final image in images) {
     final name = image.file;
     if (!seen.add(name)) problems.add('$name: file name used twice');
-    final ratio = name.startsWith('share_') ? name.substring(6) : null;
+    final ratio = shareRatioOf(name);
     final size = ratio == null ? null : shareSizes[ratio];
     if (size == null) {
       problems.add(
@@ -72,12 +103,27 @@ List<String> checkShareImages(
       );
     }
     problems.addAll(checkHeadline(image.base));
-    if (image.iconSize < ShareBrand.minIconSize ||
+    if (image.logo == ShareLogo.appMark) {
+      if (image.iconSize < ShareBrand.minMarkHeight ||
+          image.iconSize > ShareBrand.maxMarkHeight) {
+        problems.add(
+          '$name: the mark is ${image.iconSize.round()} px high, it must be '
+          '${ShareBrand.minMarkHeight.round()} to '
+          '${ShareBrand.maxMarkHeight.round()}',
+        );
+      }
+    } else if (image.iconSize < ShareBrand.minIconSize ||
         image.iconSize > ShareBrand.maxIconSize) {
       problems.add(
         '$name: the icon is ${image.iconSize.round()} px, it must be '
         '${ShareBrand.minIconSize.round()} to '
         '${ShareBrand.maxIconSize.round()}',
+      );
+    }
+    if (image.wordmark.weight < 100 || image.wordmark.weight > 900) {
+      problems.add(
+        '$name: the wordmark weight ${image.wordmark.weight} is not '
+        '100 to 900',
       );
     }
     if (image.brandGap <= 0) {
@@ -96,10 +142,13 @@ List<String> checkShareImages(
     if (image.iconSize <= metrics.fontSize) {
       problems.add('$name: the icon must be larger than the headline');
     }
-    if (metrics.fontSize < ShareBrand.minHeadlineFontSize) {
+    final minHeadline = image.logo == ShareLogo.appMark
+        ? ShareBrand.minHeadlineFontSizeWithMark
+        : ShareBrand.minHeadlineFontSize;
+    if (metrics.fontSize < minHeadline) {
       problems.add(
         '$name: the headline is ${metrics.fontSize.round()} px, not below '
-        '${ShareBrand.minHeadlineFontSize.round()}',
+        '${minHeadline.round()}',
       );
     }
     if (metrics.keyWordFontSize < metrics.fontSize) {

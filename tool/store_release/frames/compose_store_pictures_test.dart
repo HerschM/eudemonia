@@ -9,8 +9,9 @@
 //   [STORE_PREVIEW=<folder: carousel.png and first_view.png, a sharp look at
 //                   the eight as the store lists them; never uploaded>] \
 //   [STORE_SHARE=<folder: share_9x16.png, share_1x1.png and share_4x3.png,
-//                 picture 1 with the brand row on top, to send in a message;
-//                 never uploaded>] \
+//                 picture 1 with the brand row on top, to send in a message,
+//                 and the three options of the 4:3 one with another brand
+//                 row; never uploaded>] \
 //   [STORE_DRAFT=1] \
 //   ~/flutter/bin/flutter test tool/store_release/frames/compose_store_pictures_test.dart
 //
@@ -42,6 +43,7 @@ import 'labels.dart';
 import 'png_rgb.dart';
 import 'share_composer.dart';
 import 'share_images.dart';
+import 'share_rules.dart';
 import 'store_frames.dart';
 
 /// The most Google Play takes for one picture.
@@ -406,8 +408,8 @@ Future<void> _compose({
         warnings: warnings,
       )) {
         written.add(path);
-        final ratio = path.split('/').last.replaceAll('.png', '').substring(6);
-        shareSizesOnDisk[path] = shareSizes[ratio]!;
+        final file = path.split('/').last.replaceAll('.png', '');
+        shareSizesOnDisk[path] = shareSizes[shareRatioOf(file)]!;
       }
     } on StoreFrameError catch (e) {
       fail(e.message);

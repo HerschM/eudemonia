@@ -7,9 +7,12 @@
 /// capture; the icon is scaled the same way.
 library;
 
+import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart' show FontLoader;
 
 import 'frame_renderer.dart';
 import 'frame_rules.dart';
@@ -32,29 +35,64 @@ class ShareArt {
   /// The raw capture of the base picture's scene.
   final Image capture;
 
-  /// The store icon.
-  final Image icon;
+  /// The store icon (null where no image draws it).
+  final Image? icon;
 
   /// The crop of the capture for each of the image's callouts, in order.
   final List<Rect> calloutCrops;
 }
 
+/// The family the mark's font is registered under (not the app's own).
+const String shareMarkFamily = 'StoreAppLogo';
+
+/// Registers the fonts of the wordmark options and the app's mark from
+/// [fontsDir] (the `fonts` folder next to this file) and the repository's
+/// `assets/fonts`. A file that is missing is an error: a name in a fallback
+/// font would be wrong without looking wrong.
+Future<void> loadShareFonts(String fontsDir) async {
+  Future<void> load(String family, String path) async {
+    final file = File(path);
+    if (!file.existsSync()) {
+      throw StoreFrameError('the font file $path is missing');
+    }
+    final loader = FontLoader(family)
+      ..addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+    await loader.load();
+  }
+
+  for (final wordmark in [
+    ShareWordmark.instrumentSerif,
+    ShareWordmark.fraunces,
+    ShareWordmark.manrope,
+  ]) {
+    await load(wordmark.family, wordmark.fontAsset);
+  }
+  await load(shareMarkFamily, ShareBrand.markFontAsset);
+}
+
 TextPainter _wordPainter(ShareImage image) {
   final size = image.wordFontSize;
+  final wordmark = image.wordmark;
+  // The store icon's row sets the name in the headline's colour; the mark's
+  // row in ink (the same colour on gold).
+  final colour = image.logo == ShareLogo.appMark
+      ? FrameColors.ink
+      : image.base.background.headline;
   return TextPainter(
     text: TextSpan(
       text: ShareBrand.word,
       style: TextStyle(
-        fontFamily: interFamily,
+        fontFamily: wordmark.family,
         fontSize: size,
-        fontWeight: FontWeight.w600,
-        fontVariations: const [
-          FontVariation('wght', FrameDesign.headlineWeight),
-          FontVariation('opsz', 32),
+        fontWeight: FontWeight.values[(wordmark.weight ~/ 100) - 1],
+        fontVariations: [
+          FontVariation('wght', wordmark.weight.toDouble()),
+          if (wordmark.opticalSize != null)
+            FontVariation('opsz', wordmark.opticalSize!),
         ],
-        letterSpacing: -0.02 * size,
+        letterSpacing: wordmark.letterSpacing * size,
         height: 1.0,
-        color: Color(image.base.background.headline),
+        color: Color(colour),
       ),
     ),
     textDirection: TextDirection.ltr,
@@ -106,6 +144,50 @@ Future<Image> renderShareImage(ShareArt art) {
 
 void _drawBrandRow(Canvas canvas, FrameBackground background, ShareArt art) {
   final image = art.image;
+  if (image.logo == ShareLogo.appMark) {
+    _drawMark(canvas, image);
+  } else {
+    _drawStoreIcon(canvas, background, art);
+  }
+  final painter = _wordPainter(image);
+  final word = brandWordPlace(image);
+  final baseline = painter.computeDistanceToActualBaseline(
+    TextBaseline.alphabetic,
+  );
+  painter.paint(canvas, Offset(word.left, word.baseline - baseline));
+}
+
+/// The app's own mark alone, in ink: its glyph, positioned so that its ink
+/// (not its text box) is where the brand row puts the logo.
+void _drawMark(Canvas canvas, ShareImage image) {
+  final ink = brandIconRect(image);
+  final fontSize =
+      image.iconSize / (ShareBrand.markInkBottom - ShareBrand.markInkTop);
+  final painter = TextPainter(
+    text: TextSpan(
+      text: String.fromCharCode(ShareBrand.markCodePoint),
+      style: TextStyle(
+        fontFamily: shareMarkFamily,
+        fontSize: fontSize,
+        height: 1.0,
+        color: const Color(FrameColors.ink),
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  painter.paint(
+    canvas,
+    Offset(
+      ink.left - ShareBrand.markInkLeft * fontSize,
+      ink.top - ShareBrand.markInkTop * fontSize,
+    ),
+  );
+}
+
+/// The store icon: scaled, with rounded corners and a soft shadow under it, as
+/// under the phone and the example.
+void _drawStoreIcon(Canvas canvas, FrameBackground background, ShareArt art) {
+  final image = art.image;
   final rect = brandIconRect(image);
   final round = RRect.fromRectAndRadius(
     rect,
@@ -123,18 +205,17 @@ void _drawBrandRow(Canvas canvas, FrameBackground background, ShareArt art) {
     ..save()
     ..clipRRect(round, doAntiAlias: true);
   canvas.drawImageRect(
-    art.icon,
-    Rect.fromLTWH(0, 0, art.icon.width.toDouble(), art.icon.height.toDouble()),
+    art.icon!,
+    Rect.fromLTWH(
+      0,
+      0,
+      art.icon!.width.toDouble(),
+      art.icon!.height.toDouble(),
+    ),
     rect,
     Paint()
       ..filterQuality = FilterQuality.high
       ..isAntiAlias = true,
   );
   canvas.restore();
-  final painter = _wordPainter(image);
-  final word = brandWordPlace(image);
-  final baseline = painter.computeDistanceToActualBaseline(
-    TextBaseline.alphabetic,
-  );
-  painter.paint(canvas, Offset(word.left, word.baseline - baseline));
 }
