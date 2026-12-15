@@ -1,3 +1,9 @@
+// The final share image (user decision 2026-12-15): of the three options for
+// the name (Instrument Serif, Fraunces, Manrope) the user took none ("not
+// looking good") and chose from a sheet of 24 fonts: "let's go with 11
+// Marcellus but make the letters thicker to suite with the logo. generate the
+// final image". These tests pin that one picture; `shareOptions` holds it
+// alone.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -28,7 +34,8 @@ final List<SceneLabel> _labels = [
 
 /// Where the ink of [text] drawn in [style] lies, as shares of the font size,
 /// from the top left of its text box, and the baseline's share: found by
-/// drawing it large and reading the pixels.
+/// drawing it large and reading the pixels (the stroke of a thickened
+/// wordmark is part of the ink when [style] has one).
 Future<
   ({double left, double top, double right, double bottom, double baseline})
 >
@@ -124,14 +131,10 @@ void main() {
     await loadShareFonts('tool/store_release/frames/fonts');
   });
 
-  group('the three options for the name', () {
-    test('are 4:3 pictures called share_4x3_option_ and a letter and the '
-        'typeface, next to the three share images, not among them', () {
-      expect(shareOptions.map((o) => o.file), [
-        'share_4x3_option_a_instrument_serif',
-        'share_4x3_option_b_fraunces',
-        'share_4x3_option_c_manrope',
-      ]);
+  group('the final share image', () {
+    test('is one 4:3 picture called share_4x3_final, next to the three share '
+        'images, not among them (the options of the name were not taken)', () {
+      expect(shareOptions.map((o) => o.file), ['share_4x3_final']);
       for (final o in shareOptions) {
         expect((o.width, o.height), (1440, 1080), reason: o.file);
         expect(shareRatioOf(o.file), '4x3');
@@ -142,53 +145,64 @@ void main() {
         'share_4x3',
       ]);
       final files = [...shareImages, ...shareOptions].map((i) => i.file);
-      expect(files.toSet(), hasLength(6));
+      expect(files.toSet(), hasLength(4));
     });
 
-    test('set the name in Instrument Serif Regular, Fraunces SemiBold and '
-        'Manrope ExtraBold', () {
-      final a = shareOptions[0].wordmark;
-      final b = shareOptions[1].wordmark;
-      final c = shareOptions[2].wordmark;
-      expect(
-        a.fontAsset,
-        endsWith('instrumentserif/InstrumentSerif-Regular.ttf'),
-      );
-      expect(a.weight, 400);
-      expect(b.fontAsset, endsWith('fraunces/Fraunces-Variable.ttf'));
-      expect(b.weight, 600);
-      expect(b.opticalSize, 144, reason: 'a large optical size');
-      expect(c.fontAsset, endsWith('manrope/Manrope-Variable.ttf'));
-      expect(c.weight, 800);
-      expect(c.letterSpacing, closeTo(-0.02, 1e-9), reason: 'slightly tight');
-      expect({
-        a.family,
-        b.family,
-        c.family,
-        ShareWordmark.inter.family,
-      }, hasLength(4));
-    });
-
-    test('have their fonts in the repository, TrueType, each with its '
-        'licence beside it', () {
-      for (final o in shareOptions) {
-        final file = File(o.wordmark.fontAsset);
-        expect(file.existsSync(), isTrue, reason: o.wordmark.fontAsset);
-        // 0x00010000: the TrueType scaler type.
-        expect(file.readAsBytesSync().sublist(0, 4), [0, 1, 0, 0]);
-        final licence = File('${file.parent.path}/OFL.txt');
-        expect(licence.existsSync(), isTrue, reason: file.parent.path);
-        expect(
-          licence.readAsStringSync(),
-          contains('SIL Open Font License'),
-          reason: o.file,
-        );
+    test('sets the name in Marcellus, the user\'s choice, thickened by a '
+        'stroke round its letters ("make the letters thicker to suite with '
+        'the logo")', () {
+      final marcellus = shareOptions.single.wordmark;
+      expect(marcellus, same(ShareWordmark.marcellus));
+      expect(marcellus.fontAsset, endsWith('marcellus/Marcellus-Regular.ttf'));
+      expect(marcellus.family, 'StoreMarcellus');
+      expect(marcellus.weight, 400, reason: 'Marcellus has one weight');
+      // 4 % of the font size: the hairlines match the mark's lines; at 5 %
+      // the letters begin to blob, at 3 % they stay thin.
+      expect(marcellus.strokeShare, inInclusiveRange(0.03, 0.05));
+      expect(marcellus.strokeShare, 0.04);
+      // The three share images have no stroke.
+      for (final i in shareImages) {
+        expect(i.wordmark.strokeShare, 0, reason: i.file);
       }
+      expect(ShareWordmark.inter.strokeShare, 0);
+      expect({marcellus.family, ShareWordmark.inter.family}, hasLength(2));
+    });
+
+    test('has its font in the repository, TrueType, with its licence beside '
+        'it, and the fonts of the refused options are gone', () {
+      final o = shareOptions.single;
+      final file = File(o.wordmark.fontAsset);
+      expect(file.existsSync(), isTrue, reason: o.wordmark.fontAsset);
+      // 0x00010000: the TrueType scaler type.
+      expect(file.readAsBytesSync().sublist(0, 4), [0, 1, 0, 0]);
+      final licence = File('${file.parent.path}/OFL.txt');
+      expect(licence.existsSync(), isTrue, reason: file.parent.path);
+      expect(licence.readAsStringSync(), contains('SIL Open Font License'));
       expect(
         File(ShareBrand.markFontAsset).existsSync(),
         isTrue,
         reason: 'the app\'s own icon font',
       );
+      for (final gone in [
+        'tool/store_release/frames/fonts/fraunces',
+        'tool/store_release/frames/fonts/manrope',
+        'tool/store_release/frames/fonts/instrumentserif/'
+            'InstrumentSerif-Regular.ttf',
+      ]) {
+        expect(
+          FileSystemEntity.typeSync(gone),
+          FileSystemEntityType.notFound,
+          reason: '$gone was only for the refused options',
+        );
+      }
+      // The headline's fonts stay.
+      for (final kept in [
+        'tool/store_release/frames/fonts/instrumentserif/'
+            'InstrumentSerif-Italic.ttf',
+        'tool/store_release/frames/fonts/inter/Inter-Variable.ttf',
+      ]) {
+        expect(File(kept).existsSync(), isTrue, reason: kept);
+      }
     });
 
     test('draw the app\'s own mark alone, in the app\'s glyph, no square: '
@@ -378,18 +392,26 @@ void main() {
       expect(ink.height, 130);
       expect(ink.width, closeTo(130 * 0.82 / 0.92, 1e-9));
       final word = brandWordPlace(o);
-      // The ink of the first letter begins one gap after the mark's ink.
+      // The ink of the first letter, its stroke included, begins one gap after
+      // the mark's ink.
       expect(
-        word.left + o.wordFontSize * o.wordmark.inkLeftShare,
+        word.left +
+            o.wordFontSize *
+                (o.wordmark.inkLeftShare - o.wordmark.strokeShare / 2),
         closeTo(ink.right + o.brandGap, 1e-9),
       );
       final cap = o.wordFontSize * o.wordmark.capHeightShare;
       expect(word.baseline - cap / 2, closeTo(ink.center.dy, 1e-9));
       final row = brandRowRect(o, 0);
       expect(row.left, 80);
+      // The stroke adds half its width on every side of the letters' ink.
+      final half = o.wordmark.strokeShare / 2;
       expect(
         row.right,
-        closeTo(word.left + o.wordFontSize * o.wordmark.inkRightShare, 1e-9),
+        closeTo(
+          word.left + o.wordFontSize * (o.wordmark.inkRightShare + half),
+          1e-9,
+        ),
       );
       // The tallest letter of the name or the mark sets the row's top.
       expect(
@@ -397,7 +419,7 @@ void main() {
         closeTo(
           [
             ink.top,
-            word.baseline - o.wordFontSize * o.wordmark.ascenderShare,
+            word.baseline - o.wordFontSize * (o.wordmark.ascenderShare + half),
           ].reduce((a, b) => a < b ? a : b),
           1e-9,
         ),
@@ -412,6 +434,7 @@ void main() {
 
     test('has the ratio of a share image\'s name', () {
       expect(shareRatioOf('share_4x3'), '4x3');
+      expect(shareRatioOf('share_4x3_final'), '4x3');
       expect(shareRatioOf('share_4x3_option_a_instrument_serif'), '4x3');
       expect(shareRatioOf('share_1x1'), '1x1');
       expect(shareRatioOf('01_thoughts_to_notes'), isNull);
@@ -443,12 +466,7 @@ void main() {
       );
     });
 
-    for (final wordmark in [
-      ShareWordmark.inter,
-      ShareWordmark.instrumentSerif,
-      ShareWordmark.fraunces,
-      ShareWordmark.manrope,
-    ]) {
+    for (final wordmark in [ShareWordmark.inter, ShareWordmark.marcellus]) {
       test('${wordmark.family}: capital, x-height, ascender and the ink of '
           'Eudae', () async {
         final style = _style(wordmark, 400);
@@ -466,6 +484,36 @@ void main() {
         expect(word.right, closeTo(wordmark.inkRightShare, tolerance));
       });
     }
+  });
+
+  test('the stroke thickens Marcellus by half its width on every side, and '
+      'the counters of a and e stay open', () async {
+    final w = ShareWordmark.marcellus;
+    final plain = _style(w, 400);
+    final outline = TextStyle(
+      fontFamily: w.family,
+      fontSize: 400,
+      height: 1.0,
+      letterSpacing: w.letterSpacing * 400,
+      foreground: Paint()
+        ..color = const Color(0xFF000000)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w.strokeShare * 400
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
+    );
+    final thin = await _ink(ShareBrand.word, plain);
+    final thick = await _ink(ShareBrand.word, outline);
+    final half = w.strokeShare / 2;
+    expect(thick.left, closeTo(thin.left - half, 0.006));
+    expect(thick.right, closeTo(thin.right + half, 0.006));
+    expect(thick.top, closeTo(thin.top - half, 0.006));
+    expect(thick.bottom, closeTo(thin.bottom + half, 0.006));
+    // The "e" is wider than 0.3 of the size, so a stroke of 4 % does not fill
+    // in its counter, and none above 6 % is allowed (a rule).
+    final e = await _ink('e', plain);
+    expect(e.right - e.left, greaterThan(0.3));
+    expect(w.strokeShare, lessThan(0.06));
   });
 
   group('the rules catch, for the mark and the names', () {
@@ -513,6 +561,30 @@ void main() {
       );
     });
 
+    test('a stroke below 0 or above 6 % of the font size', () {
+      ShareWordmark stroked(double share) => ShareWordmark(
+        family: 'X',
+        fontAsset: 'x.ttf',
+        weight: 400,
+        strokeShare: share,
+        capHeightShare: 0.7,
+        xHeightShare: 0.5,
+        ascenderShare: 0.7,
+        inkLeftShare: 0.05,
+        inkRightShare: 2.5,
+      );
+      expect(problems([option(wordmark: stroked(0.061))]), contains('fill in'));
+      expect(problems([option(wordmark: stroked(-0.01))]), contains('fill in'));
+      expect(
+        checkShareImages([option(wordmark: stroked(0.06))], storeFrames),
+        isEmpty,
+      );
+      expect(
+        checkShareImages([option(wordmark: stroked(0))], storeFrames),
+        isEmpty,
+      );
+    });
+
     test('a wordmark weight outside 100 to 900', () {
       const heavy = ShareWordmark(
         family: 'X',
@@ -529,12 +601,11 @@ void main() {
   });
 
   test(
-    'the fonts are real fonts: the name drawn in each has its own width',
+    'the font is a real font: the name drawn in it is wider than 200 px',
     () {
       for (final o in shareOptions) {
         expect(brandWordWidth(o), greaterThan(200), reason: o.file);
       }
-      expect(shareOptions.map(brandWordWidth).toSet(), hasLength(3));
     },
   );
 }

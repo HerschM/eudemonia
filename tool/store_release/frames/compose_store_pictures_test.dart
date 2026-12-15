@@ -10,8 +10,8 @@
 //                   the eight as the store lists them; never uploaded>] \
 //   [STORE_SHARE=<folder: share_9x16.png, share_1x1.png and share_4x3.png,
 //                 picture 1 with the brand row on top, to send in a message,
-//                 and the three options of the 4:3 one with another brand
-//                 row; never uploaded>] \
+//                 and the final 4:3 one, share_4x3_final.png, with the app's
+//                 mark and the name in thickened Marcellus; never uploaded>] \
 //   [STORE_DRAFT=1] \
 //   ~/flutter/bin/flutter test tool/store_release/frames/compose_store_pictures_test.dart
 //

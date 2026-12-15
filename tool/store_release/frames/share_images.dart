@@ -12,11 +12,12 @@
 /// is no thread: each is one picture on its own. Nothing here draws or reads a
 /// file.
 ///
-/// Besides the three, [shareOptions] are the 4:3 picture three more times with
-/// another brand row (user request 2026-12-15: the square box round the logo
-/// and the plain name "looking too plain"): the app's own mark alone, in ink,
-/// and the name in another typeface, three to choose from; the headline is set
-/// smaller so that the brand leads.
+/// Besides the three, [shareOptions] is the final 4:3 picture, with another
+/// brand row (user request 2026-12-15: the square box round the logo and the
+/// plain name "looking too plain"; the user then chose "11 Marcellus but make
+/// the letters thicker to suite with the logo"): the app's own mark alone, in
+/// ink, and the name in Marcellus, thickened by a stroke round its letters; the
+/// headline is set smaller so that the brand leads.
 library;
 
 import 'store_frames.dart';
@@ -85,7 +86,7 @@ enum ShareLogo {
   /// beside it (the three share images).
   storeIcon,
 
-  /// The app's own mark alone in ink, then the word (the options).
+  /// The app's own mark alone in ink, then the word (the final image).
   appMark,
 }
 
@@ -105,6 +106,7 @@ class ShareWordmark {
     required this.inkRightShare,
     this.opticalSize,
     this.letterSpacing = -0.02,
+    this.strokeShare = 0,
   });
 
   /// The name the font is registered under (not the app's own fonts).
@@ -121,6 +123,13 @@ class ShareWordmark {
 
   /// Letter spacing as a share of the font size.
   final double letterSpacing;
+
+  /// A font with a single weight is thickened by drawing each letter twice:
+  /// filled, and again as a stroke of this width round its outline (a share of
+  /// the font size, round joins), in the same colour. The metrics below are
+  /// those of the letters without the stroke; it adds half of its width on
+  /// every side of the ink.
+  final double strokeShare;
 
   /// The height of `E`, of `x` and of `d` above the baseline.
   final double capHeightShare;
@@ -145,50 +154,27 @@ class ShareWordmark {
     inkRightShare: 2.733,
   );
 
-  /// Option a: Instrument Serif Regular, upright.
-  static const ShareWordmark instrumentSerif = ShareWordmark(
-    family: 'StoreInstrumentSerifRegular',
-    fontAsset: 'tool/store_release/frames/fonts/instrumentserif/InstrumentSerif-Regular.ttf',
+  /// Marcellus, Regular (it has no other weight), thickened by a stroke round
+  /// its letters to match the weight of the app's mark (user request
+  /// 2026-12-15: "make the letters thicker to suite with the logo"), a little
+  /// open in its spacing.
+  static const ShareWordmark marcellus = ShareWordmark(
+    family: 'StoreMarcellus',
+    fontAsset:
+        'tool/store_release/frames/fonts/marcellus/Marcellus-Regular.ttf',
     weight: 400,
-    letterSpacing: -0.01,
-    capHeightShare: 0.720,
-    xHeightShare: 0.510,
-    ascenderShare: 0.740,
-    inkLeftShare: 0.013,
-    inkRightShare: 2.048,
-  );
-
-  /// Option b: Fraunces SemiBold at its largest optical size (SOFT and WONK
-  /// at their defaults).
-  static const ShareWordmark fraunces = ShareWordmark(
-    family: 'StoreFraunces',
-    fontAsset: 'tool/store_release/frames/fonts/fraunces/Fraunces-Variable.ttf',
-    weight: 600,
-    opticalSize: 144,
-    letterSpacing: -0.01,
-    capHeightShare: 0.713,
-    xHeightShare: 0.438,
-    ascenderShare: 0.742,
-    inkLeftShare: 0.03,
-    inkRightShare: 2.45,
-  );
-
-  /// Option c: Manrope ExtraBold, a little tight.
-  static const ShareWordmark manrope = ShareWordmark(
-    family: 'StoreManrope',
-    fontAsset: 'tool/store_release/frames/fonts/manrope/Manrope-Variable.ttf',
-    weight: 800,
-    letterSpacing: -0.02,
-    capHeightShare: 0.720,
-    xHeightShare: 0.540,
-    ascenderShare: 0.720,
-    inkLeftShare: 0.06,
-    inkRightShare: 2.912,
+    letterSpacing: 0.02,
+    strokeShare: 0.04,
+    capHeightShare: 0.709,
+    xHeightShare: 0.500,
+    ascenderShare: 0.730,
+    inkLeftShare: 0.08,
+    inkRightShare: 2.782,
   );
 }
 
 /// The three shapes: the file's ratio name and the picture's size in pixels.
-/// A share image is called `share_<ratio>`, and an option `share_<ratio>_` and
+/// A share image is called `share_<ratio>`, the final one `share_<ratio>_` and
 /// its own name.
 const Map<String, ({int width, int height})> shareSizes = {
   '9x16': (width: 1080, height: 1920),
@@ -351,50 +337,42 @@ final List<ShareImage> shareImages = [
   ),
 ];
 
-/// One option: the 4:3 picture with the app's mark alone and the name in
-/// [wordmark]. The headline is 64 px with a key word of 86, set under the
-/// brand; the phone and the example are those of `share_4x3`. The brand row
+/// The final share image (user request 2026-12-15, after the three share
+/// images and three options for the name: "let's go with 4x3 image", then "11
+/// Marcellus but make the letters thicker to suite with the logo. generate the
+/// final image"): the 4:3 picture with the app's mark alone and the name in
+/// thickened Marcellus. The headline is 64 px with a key word of 86, set under
+/// the brand; the phone and the example are those of `share_4x3`. The brand row
 /// (the mark 130 px high) and the headline stand as one block, centred
 /// vertically in the picture: its top is the mark's, its bottom the baseline of
 /// the second line (the capitals are 47 px high, the lines 95 px apart, 56 px
-/// between the mark and the capitals of the first).
-ShareImage _option(String file, ShareWordmark wordmark, double wordFontSize) =>
-    ShareImage(
-      file: file,
-      width: 1440,
-      height: 1080,
-      base: storeFrames.first,
-      logo: ShareLogo.appMark,
-      wordmark: wordmark,
-      brandTop: 376,
-      iconSize: 130,
-      brandGap: 30,
-      wordFontSize: wordFontSize,
-      headline: const HeadlineMetrics(
-        left: ShareBrand.left,
-        firstBaseline: 609,
-        lineGap: 95,
-        fontSize: 64,
-        keyWordFontSize: 86,
-      ),
-      phone: const PhonePlacement(
-        scale: 0.62,
-        centerX: 1030,
-        top: 48,
-        tiltDegrees: 2.5,
-      ),
-      callouts: [exampleFor(scale: 0.65, shiftY: -8, keepClearBy: 24)],
-    );
-
-/// The three options for the app's name, to choose from (user request
-/// 2026-12-15): Instrument Serif Regular, Fraunces SemiBold, Manrope
-/// ExtraBold. Not part of [shareImages]: the three of those stay as they are.
+/// between the mark and the capitals of the first). Not part of [shareImages]:
+/// the three of those stay as they are.
 final List<ShareImage> shareOptions = [
-  _option(
-    'share_4x3_option_a_instrument_serif',
-    ShareWordmark.instrumentSerif,
-    170,
+  ShareImage(
+    file: 'share_4x3_final',
+    width: 1440,
+    height: 1080,
+    base: storeFrames.first,
+    logo: ShareLogo.appMark,
+    wordmark: ShareWordmark.marcellus,
+    brandTop: 376,
+    iconSize: 130,
+    brandGap: 30,
+    wordFontSize: 155,
+    headline: const HeadlineMetrics(
+      left: ShareBrand.left,
+      firstBaseline: 609,
+      lineGap: 95,
+      fontSize: 64,
+      keyWordFontSize: 86,
+    ),
+    phone: const PhonePlacement(
+      scale: 0.62,
+      centerX: 1030,
+      top: 48,
+      tiltDegrees: 2.5,
+    ),
+    callouts: [exampleFor(scale: 0.65, shiftY: -8, keepClearBy: 24)],
   ),
-  _option('share_4x3_option_b_fraunces', ShareWordmark.fraunces, 160),
-  _option('share_4x3_option_c_manrope', ShareWordmark.manrope, 150),
 ];

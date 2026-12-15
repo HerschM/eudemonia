@@ -12,7 +12,7 @@ import 'share_images.dart';
 import 'store_frames.dart';
 
 /// The ratio a share image's file name carries: `share_4x3` and
-/// `share_4x3_option_a_instrument_serif` are `4x3`. Null when the name is not
+/// `share_4x3_final` are `4x3`. Null when the name is not
 /// `share_` and something.
 String? shareRatioOf(String file) =>
     file.startsWith('share_') ? file.substring(6).split('_').first : null;
@@ -31,9 +31,11 @@ double brandLogoWidth(ShareImage image) => image.logo == ShareLogo.appMark
 ({double left, double baseline}) brandWordPlace(ShareImage image) {
   final cap = image.wordFontSize * image.wordmark.capHeightShare;
   final after = ShareBrand.left + brandLogoWidth(image) + image.brandGap;
+  // The ink of a thickened letter reaches half the stroke beyond its outline.
+  final inkLeft = image.wordmark.inkLeftShare - image.wordmark.strokeShare / 2;
   return (
     left: image.logo == ShareLogo.appMark
-        ? after - image.wordFontSize * image.wordmark.inkLeftShare
+        ? after - image.wordFontSize * inkLeft
         : after,
     baseline: image.brandTop + image.iconSize / 2 + cap / 2,
   );
@@ -56,12 +58,13 @@ Rect brandRowRect(ShareImage image, double wordWidth) {
   if (image.logo == ShareLogo.appMark) {
     final mark = image.wordmark;
     final size = image.wordFontSize;
+    final half = mark.strokeShare / 2;
     return brandIconRect(image).expandToInclude(
       Rect.fromLTRB(
-        word.left + mark.inkLeftShare * size,
-        word.baseline - mark.ascenderShare * size,
-        word.left + mark.inkRightShare * size,
-        word.baseline,
+        word.left + (mark.inkLeftShare - half) * size,
+        word.baseline - (mark.ascenderShare + half) * size,
+        word.left + (mark.inkRightShare + half) * size,
+        word.baseline + half * size,
       ),
     );
   }
@@ -118,6 +121,12 @@ List<String> checkShareImages(
         '$name: the icon is ${image.iconSize.round()} px, it must be '
         '${ShareBrand.minIconSize.round()} to '
         '${ShareBrand.maxIconSize.round()}',
+      );
+    }
+    if (image.wordmark.strokeShare < 0 || image.wordmark.strokeShare > 0.06) {
+      problems.add(
+        '$name: the wordmark stroke ${image.wordmark.strokeShare} of the font '
+        'size must be 0 to 0.06, or the letters fill in',
       );
     }
     if (image.wordmark.weight < 100 || image.wordmark.weight > 900) {

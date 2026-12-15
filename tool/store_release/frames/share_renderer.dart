@@ -45,7 +45,7 @@ class ShareArt {
 /// The family the mark's font is registered under (not the app's own).
 const String shareMarkFamily = 'StoreAppLogo';
 
-/// Registers the fonts of the wordmark options and the app's mark from
+/// Registers the font of the final image's wordmark and the app's mark from
 /// [fontsDir] (the `fonts` folder next to this file) and the repository's
 /// `assets/fonts`. A file that is missing is an error: a name in a fallback
 /// font would be wrong without looking wrong.
@@ -60,17 +60,14 @@ Future<void> loadShareFonts(String fontsDir) async {
     await loader.load();
   }
 
-  for (final wordmark in [
-    ShareWordmark.instrumentSerif,
-    ShareWordmark.fraunces,
-    ShareWordmark.manrope,
-  ]) {
-    await load(wordmark.family, wordmark.fontAsset);
-  }
+  await load(ShareWordmark.marcellus.family, ShareWordmark.marcellus.fontAsset);
   await load(shareMarkFamily, ShareBrand.markFontAsset);
 }
 
-TextPainter _wordPainter(ShareImage image) {
+/// The word as a filled text, or with [outline] as the stroke round its
+/// letters that thickens a font of a single weight (same colour, round
+/// joins). Both lay out the same.
+TextPainter _wordPainter(ShareImage image, {bool outline = false}) {
   final size = image.wordFontSize;
   final wordmark = image.wordmark;
   // The store icon's row sets the name in the headline's colour; the mark's
@@ -92,7 +89,16 @@ TextPainter _wordPainter(ShareImage image) {
         ],
         letterSpacing: wordmark.letterSpacing * size,
         height: 1.0,
-        color: Color(colour),
+        color: outline ? null : Color(colour),
+        foreground: outline
+            ? (Paint()
+                ..color = Color(colour)
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = wordmark.strokeShare * size
+                ..strokeJoin = StrokeJoin.round
+                ..strokeCap = StrokeCap.round
+                ..isAntiAlias = true)
+            : null,
       ),
     ),
     textDirection: TextDirection.ltr,
@@ -154,7 +160,11 @@ void _drawBrandRow(Canvas canvas, FrameBackground background, ShareArt art) {
   final baseline = painter.computeDistanceToActualBaseline(
     TextBaseline.alphabetic,
   );
-  painter.paint(canvas, Offset(word.left, word.baseline - baseline));
+  final at = Offset(word.left, word.baseline - baseline);
+  painter.paint(canvas, at);
+  if (image.wordmark.strokeShare > 0) {
+    _wordPainter(image, outline: true).paint(canvas, at);
+  }
 }
 
 /// The app's own mark alone, in ink: its glyph, positioned so that its ink
