@@ -172,6 +172,23 @@ void main() {
       expect(r.snippet, contains('Went for a walk'));
     });
 
+    test('a note\'s snippet shows its words without task boxes or bullet marks', () {
+      final content = '**Mom\'s birthday**\n\nMom\'s birthday is on the 14th.\n\n- She likes Italian food.\n\n'
+          '**To do**\n- [ ] Book a table at the Italian place she likes.\n- [x] Order a chocolate cake, no nuts.';
+      for (final query in ['birthday', 'cake', 'nuts', 'Italian']) {
+        final r = searchThoughtsAndNotes(query, thoughts: const [], notes: [note('a', content)]).single;
+        expect(r.snippet, isNot(contains('[')), reason: query);
+        expect(r.snippet, isNot(contains(']')), reason: query);
+        expect(r.snippet, isNot(contains('- ')), reason: query);
+        expect(r.snippet, isNot(contains('*')), reason: query);
+      }
+      final start = searchThoughtsAndNotes('mom', thoughts: const [], notes: [note('a', content)]).single;
+      expect(start.snippet, startsWith("Mom's birthday Mom's birthday is on the 14th. She likes Italian food. To do Book a table"));
+      final cut = searchThoughtsAndNotes('cake', thoughts: const [], notes: [note('a', content)]).single;
+      expect(cut.snippet, '…she likes. Order a chocolate cake, no nuts.');
+      expect(marked(cut), 'cake');
+    });
+
     test('line breaks in a text become single spaces in the snippet', () {
       final r = searchThoughtsAndNotes('b', thoughts: [thought(1, 'a\n\nb   c')], notes: const []).single;
       expect(r.snippet, 'a b c');

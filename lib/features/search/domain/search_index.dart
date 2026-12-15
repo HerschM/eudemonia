@@ -74,7 +74,9 @@ List<SearchResult> searchThoughtsAndNotes(
   }
   for (final note in notes) {
     final title = noteListTitle(note.synthesizedContent);
-    final plain = _collapse(noteTextForClipboard('', note.synthesizedContent));
+    // The words as the note reads, without task boxes or bullet marks: a snippet showed `[ ]`
+    // when it was cut from the copy text (TASK-170).
+    final plain = _collapse(plainNotePreview(note.synthesizedContent));
     final parentFolder = folderParentOf(folderParents, note.folder) ?? '';
     if (!containsAll('$title\n$plain\n${note.folder}\n$parentFolder')) continue;
     final snippet = _snippet(plain, patterns);
