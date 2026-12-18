@@ -81,6 +81,23 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
   /// its one binary, so every symbol is found in the first library.
   static String libraryPathFor({required bool isIOS}) => isIOS ? 'llama.framework/llama' : 'libllama.so';
 
+  /// How the weights are brought into memory; see [loadModeFor].
+  static llama_load_mode get defaultLoadMode => loadModeFor(isIOS: Platform.isIOS);
+
+  /// Android: direct I/O. Its llama.cpp build repacks the quantised weights into its own buffers
+  /// at load, so a mapped file is held a second time (Qwen3-4B on the Pixel 7a: peak 4.25 GB
+  /// mapped against 2.81 GB read directly) and reading through the page cache would push other
+  /// apps' pages out; llama.cpp falls back to plain reads where direct I/O is not available.
+  ///
+  /// iOS: the memory map, with a llama.cpp build that does not repack (`tool/build_llama_ios.sh`).
+  /// The weights then stay pages of the file, which iOS does not count against the app and can
+  /// drop without ending it. iOS allows one app about 3.1 GB on a 6 GB iPhone and ends it above
+  /// that: measured on an iPhone 13 Pro Max on 2026-12-19, the 1.7B took 1,822 MB of that
+  /// allowance read directly and 504 MB mapped, and the 4B ran only when mapped (653 MB). The price
+  /// is a slower reading of the prompt (IMPLEMENTATION.md 5.B).
+  static llama_load_mode loadModeFor({required bool isIOS}) =>
+      isIOS ? llama_load_mode.LLAMA_LOAD_MODE_MMAP : llama_load_mode.LLAMA_LOAD_MODE_DIRECT_IO;
+
   /// Size of the thread pool; [setThreads] uses at most this many threads.
   static const int threadPoolSize = 8;
 
@@ -140,13 +157,9 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
     llama.llama_backend_init();
 
     // No GPU device at all: the bundled library is CPU only and rejects a main GPU.
-    // Direct I/O, not the default memory map: this llama.cpp repacks the quantised weights into
-    // its own buffers at load, so a mapped file is held a second time (Qwen3-4B on the Pixel 7a:
-    // peak 4.25 GB mapped against 2.81 GB read directly) and reading through the page cache
-    // would push other apps' pages out. llama.cpp falls back to plain reads where direct I/O
-    // is not available.
+    // The load mode differs by platform: see [loadModeFor].
     final modelParams = llama.llama_model_default_params()
-      ..load_mode = llama_load_mode.LLAMA_LOAD_MODE_DIRECT_IO
+      ..load_mode = defaultLoadMode
       ..n_gpu_layers = 0
       ..split_mode = llama_split_mode.LLAMA_SPLIT_MODE_NONE
       ..main_gpu = -1;

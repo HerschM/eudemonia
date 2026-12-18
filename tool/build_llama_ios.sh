@@ -22,8 +22,11 @@
 #   CMAKE     cmake binary (default: PATH)
 #   WORK_DIR  scratch directory (default ${TMPDIR:-/tmp}/eudaemonia-llama-ios)
 #   OUT_DIR   destination (default <repo>/packages/eudae_llama_apple/ios/eudae_llama_apple)
-#   CPU_REPACK  ON (default, as on Android) or OFF: OFF leaves the quantised weights as they are in
-#             the file, so a memory-mapped model stays file pages; for memory experiments.
+#   CPU_REPACK  OFF (default) or ON. OFF leaves the quantised weights as they are in the file, so the
+#             memory-mapped model stays pages of the file, which iOS does not count against the app
+#             (the 4B then runs on a 6 GB iPhone; measured 2026-12-19, IMPLEMENTATION.md 5.B). ON is
+#             what the Android build uses, with direct I/O; on iOS it reads the prompt faster and
+#             costs the app the whole size of the model in its own memory.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -67,7 +70,7 @@ build_slice() {
     -DGGML_BACKEND_DL=OFF \
     -DGGML_NATIVE=OFF \
     -DGGML_CPU_ARM_ARCH="$CPU_ARCH" \
-    -DGGML_CPU_REPACK="${CPU_REPACK:-ON}" \
+    -DGGML_CPU_REPACK="${CPU_REPACK:-OFF}" \
     -DGGML_LLAMAFILE=ON \
     -DLLAMA_CURL=OFF \
     -DLLAMA_HTTPLIB=OFF \
