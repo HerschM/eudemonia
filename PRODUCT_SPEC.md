@@ -158,6 +158,12 @@ The picture every change to Synthesis is measured against. The user chose it in 
   4. **Written notes from outside the app** (the compose window over the lock screen and the notification's inline field are Android mechanisms).
   5. **Backup** (FR17.4 describes Google's backup; on iOS the equivalent is iCloud and computer backup).
   6. **Payment** (FR19 is written for Google Play; on iOS a purchase must go through Apple's in-app purchase).
+- **Decided by the user on 2026-12-18, late evening** (answers to the orchestrator's four recommendations):
+  - **R-iOS 1, capture from outside the app: yes, build it** ("yes we should build this"): a control for the Lock Screen, Control Center and the Action Button, a home-screen widget, and a timer with a stop button while recording.
+  - **R-iOS 2, the lowest version: iOS 18** ("let's consider iOS 18 as minimum for our app and proceed … we should not be held back by older versions").
+  - **R-iOS 3, work in the background: it must work on iOS too** ("we should make this work in iOS as well. how do we keep notes synthesis in the background? There has to be some way. check this in detail else the experience will be very bad"; "let's figure out a way to run it"). `Keep capture ready in the background` is therefore NOT removed on iOS: what it does there is to be designed from what iOS permits (`IMPLEMENTATION.md` 4.I, **Background work on iOS**) and put to the user.
+  - **R-iOS 5, backup: no backup switch on iOS for now** ("sure let's remove it for iOS for now"): the `Google backup` section is not shown on iOS, and the user's notes and recordings are kept out of iCloud and computer backups until the user decides otherwise.
+  - Still open: R-iOS 4 (written notes from outside the app) and R-iOS 6 (payment through Apple).
 - **Not possible on iOS**: the volume-button trigger (FR1; parked on Android as well).
 
 ### A. In-Scope (v1.0 MVP & Active Extensions)
