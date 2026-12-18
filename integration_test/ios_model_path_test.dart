@@ -8,7 +8,9 @@
 //     --dart-define=SAMPLES_DIR=$PWD/integration_test/voice_samples
 //
 // A simulated app can read the Mac's files, which is how the samples reach it.
+import 'dart:async';
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:eudaemonia/features/ai_processing/llm_service.dart';
@@ -38,6 +40,11 @@ Future<String> _resolveSamplesDir() async => _samplesDirDefine.startsWith('@cach
 
 int _rssMb() => ProcessInfo.currentRss ~/ (1024 * 1024);
 
+/// What iOS still allows this app before it ends it for memory (`os_proc_available_memory`), in MB.
+final int Function() _availableBytes = DynamicLibrary.process()
+    .lookupFunction<Size Function(), int Function()>('os_proc_available_memory');
+String _memory() => 'rss=${_rssMb()} MB available=${_availableBytes() ~/ (1024 * 1024)} MB';
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -56,7 +63,7 @@ void main() {
     const writing = _writingModel == '4b' ? ModelCatalogue.qwen3_4b : ModelCatalogue.qwen3_1_7b;
     // ignore: avoid_print
     print('IOS_MODELS writing model ${writing.id} fitsDevice=${ModelCatalogue.fitsDevice(writing, device.totalRamMb)} '
-        'rss=${_rssMb()} MB');
+        '${_memory()}');
     const specs = [ModelCatalogue.parakeetV2, writing];
     final files = [for (final spec in specs) ...spec.files];
     final queries = [for (final f in files) ModelFileQuery(relativePath: f.relativePath, sizeBytes: f.sizeBytes)];
@@ -139,9 +146,14 @@ void main() {
     final llmLoad = Stopwatch()..start();
     await tester.runAsync(() => llm.initialize('$root/${writing.files.single.relativePath}'));
     // ignore: avoid_print
-    print('IOS_LLM loaded in ${llmLoad.elapsedMilliseconds} ms rss=${_rssMb()} MB');
+    print('IOS_LLM loaded in ${llmLoad.elapsedMilliseconds} ms ${_memory()}');
     const prompt = '<|im_start|>user\nName three fruits, separated by commas. /no_think<|im_end|>\n'
         '<|im_start|>assistant\n<think>\n\n</think>\n\n';
+    // The memory every half second while the model works, so a run iOS ends leaves its trail.
+    final trail = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      // ignore: avoid_print
+      print('IOS_MEM ${_memory()}');
+    });
     final turn = Stopwatch()..start();
     final reply = (await tester.runAsync(() => llm.generate(prompt, maxOutputTokens: 40)))!;
     // ignore: avoid_print
@@ -157,10 +169,11 @@ void main() {
     print('IOS_LLM long promptTokens=${long.promptTokens} readMs=${long.readMs} '
         '(${perSecond(long.promptTokens, long.readMs).toStringAsFixed(1)} tok/s) outputTokens=${long.outputTokens} '
         'writeMs=${long.writeMs} (${perSecond(long.outputTokens, long.writeMs).toStringAsFixed(1)} tok/s) '
-        'threads=${long.readingThreads}/${long.writingThreads} rss=${_rssMb()} MB');
+        'threads=${long.readingThreads}/${long.writingThreads} ${_memory()}');
+    trail.cancel();
     await tester.runAsync(llm.dispose);
     // ignore: avoid_print
-    print('IOS_LLM disposed rss=${_rssMb()} MB');
+    print('IOS_LLM disposed ${_memory()}');
     expect(reply.text.trim(), isNotEmpty);
     expect(reply.text.toLowerCase(), contains(','));
   });
