@@ -170,6 +170,13 @@ void main() {
         '(${perSecond(long.promptTokens, long.readMs).toStringAsFixed(1)} tok/s) outputTokens=${long.outputTokens} '
         'writeMs=${long.writeMs} (${perSecond(long.outputTokens, long.writeMs).toStringAsFixed(1)} tok/s) '
         'threads=${long.readingThreads}/${long.writingThreads} ${_memory()}');
+    // A turn that writes long enough to time the writing.
+    const storyPrompt = '<|im_start|>user\nWrite a story of about two hundred words about a lighthouse keeper. '
+        '/no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n';
+    final story = (await tester.runAsync(() => llm.generate(storyPrompt, maxOutputTokens: 150)))!;
+    // ignore: avoid_print
+    print('IOS_LLM story outputTokens=${story.outputTokens} writeMs=${story.writeMs} '
+        '(${perSecond(story.outputTokens, story.writeMs).toStringAsFixed(1)} tok/s) ${_memory()}');
     trail.cancel();
     await tester.runAsync(llm.dispose);
     // ignore: avoid_print
