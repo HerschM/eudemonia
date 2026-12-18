@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:eudaemonia/features/ai_processing/llm_service.dart';
 import 'package:eudaemonia/features/ai_processing/prompt_readings_setup.dart' show promptReadingsFolder;
+import 'package:eudaemonia/features/models/data/model_storage_root.dart';
 import 'package:eudaemonia/features/settings/system_telemetry_service.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,24 @@ import 'support/corpus_session_runner.dart';
 //   TIMING_EXPORT_ONLY=true     runs nothing and deletes nothing: only opens the results of an earlier
 //                               run to `adb pull` (see below)
 //
+// On an iPhone (there is no external files directory there) the work directory is
+// `<getTemporaryDirectory()>/synthesis_eval/timing`, which is the app's `Library/Caches/synthesis_eval/timing`,
+// and a model file name is looked up in the folder of the app's own downloads (`modelStorageRootPath()`,
+// `Application Support/models`); an absolute TIMING_MODEL path works as on Android. The layout under the
+// work directory is the one above. A Mac copies the input in and the results out (no `chmod` is done):
+//   xcrun devicectl device copy to --device <id> --domain-type appDataContainer \
+//     --domain-identifier org.hashilabs.eudaemonia --source <local folder> --destination Library/Caches/synthesis_eval
+//   xcrun devicectl device copy from --device <id> --domain-type appDataContainer \
+//     --domain-identifier org.hashilabs.eudaemonia --source Library/Caches/synthesis_eval/timing --destination <local folder>
+// (`<local folder>` holds `timing/speakers.json` and `timing/sessions/`.) Run with
+//   flutter drive --driver=test_driver/integration_test.dart --target=integration_test/synthesis_run_timing_test.dart \
+//     -d <id> --profile --keep-app-running --dart-define=TIMING_PROFILE=qwen3_1_7b
+// The app's `SystemTelemetryService` has no iOS side yet, so the summary's `appMemoryMb` and thermal fields
+// stay null there; on iOS the test reads two figures itself (`rssMb` from `ProcessInfo.currentRss` and
+// `availableMb`, the app's remaining allowance from `os_proc_available_memory`), puts them into the summary
+// beside the snapshots and prints them in `SYN_TIMING_MEM|...` lines after the model is loaded and at the
+// end of each pass.
+//
 // What the test writes belongs to the app's own user and group, which `adb` is not in, so the test
 // opens its results to every user when it ends (`chmod`), and `adb pull` can then fetch them. Push the
 // input with `adb push` and make its folders writable for the app first:
@@ -70,7 +89,37 @@ Future<Map<String, Object?>> _snapshot() async {
     'thermalStatus': t?.thermalStatus,
     'thermalLabel': t?.thermalStatusLabel,
     'thermalHeadroom': t?.thermalHeadroom,
+    if (Platform.isIOS) ...?_iosMemory(),
   };
+}
+
+/// iOS only: the process's resident memory and what the system still lets the app allocate, in MB
+/// (the app's telemetry service has no iOS side yet). Never called on Android.
+Map<String, Object?>? _iosMemory() {
+  if (!Platform.isIOS) return null;
+  final available = DynamicLibrary.process().lookupFunction<Size Function(), int Function()>('os_proc_available_memory');
+  return {'rssMb': _megabytes(ProcessInfo.currentRss), 'availableMb': _megabytes(available())};
+}
+
+void _printMemory(String pass, String when) {
+  final memory = _iosMemory();
+  if (memory == null) return;
+  // ignore: avoid_print
+  print('SYN_TIMING_MEM|pass=$pass|when=$when|rssMb=${memory['rssMb']}|availableMb=${memory['availableMb']}');
+}
+
+/// The work directory and the folder a relative model file name is looked up in, by platform.
+Future<({Directory root, String modelFolder})> _folders() async {
+  if (Platform.isIOS) {
+    final modelFolder = await modelStorageRootPath();
+    if (modelFolder == null) fail('The folder of the model files is not known.');
+    return (
+      root: Directory('${(await getTemporaryDirectory()).path}/synthesis_eval/timing'),
+      modelFolder: modelFolder,
+    );
+  }
+  final external = (await getExternalStorageDirectory())!;
+  return (root: Directory('${external.path}/synthesis_eval/timing'), modelFolder: external.path);
 }
 
 /// The files of [directory] and their bytes together; zero when it does not exist.
@@ -96,7 +145,7 @@ final int Function(Pointer<Utf8>, int) _chmod = DynamicLibrary.process()
 /// Opens [root] and everything in it that the app owns to every user, so that `adb pull` can read
 /// what the test wrote (the files pushed with `adb` belong to the shell and stay as they are).
 void _openToAdb(Directory root) {
-  if (!root.existsSync()) return;
+  if (Platform.isIOS || !root.existsSync()) return; // iOS: a Mac copies the files with `devicectl`
   for (final entry in [root, ...root.listSync(recursive: true, followLinks: false)]) {
     final path = entry.path.toNativeUtf8();
     try {
@@ -118,8 +167,8 @@ void main() {
   testWidgets('Synthesis run timing on the phone (replay of the corpus without and with kept readings)',
       timeout: const Timeout(Duration(minutes: 180)), (tester) async {
     final profile = corpusProfileNamed(_profileOption, optionName: 'TIMING_PROFILE');
-    final external = (await getExternalStorageDirectory())!;
-    final root = Directory('${external.path}/synthesis_eval/timing');
+    final folders = await _folders();
+    final root = folders.root;
     if (_exportOnly) {
       // Before anything is read or deleted: the results of the earlier run stay as they are.
       _openToAdb(root);
@@ -140,7 +189,7 @@ void main() {
     }
     final modelPath = _modelOption.startsWith('/')
         ? _modelOption
-        : '${external.path}/${_modelOption.isEmpty ? profile.modelFileName : _modelOption}';
+        : '${folders.modelFolder}/${_modelOption.isEmpty ? profile.modelFileName : _modelOption}';
     if (!File(modelPath).existsSync()) fail('Model not found at $modelPath.');
     final modelFile = modelPath.split('/').last;
 
@@ -198,6 +247,7 @@ void main() {
         pass['loadMs'] = watch.elapsedMilliseconds;
         pass['loadSeconds'] = (watch.elapsedMilliseconds / 100).round() / 10;
         pass['afterLoad'] = await _snapshot();
+        _printMemory(name, 'afterLoad');
         save();
 
         final model = LlmServiceCorpusModel(service);
@@ -267,6 +317,7 @@ void main() {
               '|restoredPromptTokens=${result.restoredPromptTokens}|outputTokens=${result.outputTokens}$kept');
         }
         pass['after'] = await _snapshot();
+        _printMemory(name, 'end');
         save();
       } finally {
         // No model is left loaded between the passes or when the test ends.
