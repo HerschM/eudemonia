@@ -32,7 +32,8 @@ class LlamaIsolateEngine implements LlmEngine {
   _IsolatePromptSession? _current;
   int _nextPromptId = 0;
 
-  LlamaIsolateEngine(this.config, [this._logger, this.libraryPath = NativeLlamaBackend.defaultLibraryPath]);
+  LlamaIsolateEngine(this.config, [this._logger, String? libraryPath])
+      : libraryPath = libraryPath ?? NativeLlamaBackend.defaultLibraryPath;
 
   @override
   Future<void> load(String modelPath) async {

@@ -1,0 +1,21 @@
+name: eudae_ios
+description: >
+  The native iOS side of Eudae: the capture core (recording into the capture inbox, haptics, the audio
+  session) and audio playback, answering the same method channels as the Kotlin side on Android. Swift
+  only; this plugin has no Dart API.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: EudaeIosPlugin

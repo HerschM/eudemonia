@@ -92,6 +92,19 @@
 
 ---
 
+## iOS Workstream Handoff (Branch `ios`, Worktree `.claude/worktrees/ios`; Read First When Working on the iOS Version)
+
+> Kept by the orchestrating agent on branch `ios` only. `main` carries one line that points here. Task ids of this workstream are `IOS-NN`, not `TASK-NNN`, so they cannot collide with ids given on `main` while the two branches run side by side (the orchestrator's choice, 2026-12-18).
+
+- **Decision (user, 2026-12-18)**: iOS development starts now, before payment is finished, on its own branch `ios` "just as payments", tested in the iPhone simulator on the Mac because no iPhone and, at present, no Android phone is at hand. Written into `PRODUCT_SPEC.md` Section 5 **R-iOS**, which also lists the six product questions that are open. The design is `IMPLEMENTATION.md` 4.I.
+- **Decision (user, 2026-12-18, evening): the native iOS code is our own Swift core, not ready-made Flutter plugins.** The user asked why Swift is needed when Flutter was chosen to avoid per-platform code; the orchestrator explained that the screens and logic are shared and only the edges to the phone are native (as the Kotlin on Android is), and offered plugins for recording and playback as the quicker path that works only while the app's screen is alive. Answer: "keep the swift core, go ahead".
+- **Where the work is**: the branch is checked out in the worktree `.claude/worktrees/ios` (the main folder stays on `main`, where the business workstream and other sessions work). To look at it: `cd .claude/worktrees/ios`. `git checkout ios` in the main folder fails while the worktree exists, as it did for `payment`.
+- **Git**: `payment` was pushed to GitHub on 2026-12-18 at the user's request (`origin/payment`, one commit `51c7120`). `ios` is committed locally only (never pushed); whether it is pushed as it grows is the user's to say.
+- **On the Mac (2026-12-18)**: Xcode 26.6 (iOS 26.5 SDKs) was already there; CocoaPods 1.17.0 was installed with Homebrew; the iOS simulator runtime (iOS 26.5, build 23F77) was downloaded with `xcodebuild -downloadPlatform iOS`; the simulated phone used is `iPhone 17`.
+- **Rules of this workstream**: the simulator only (no iPhone exists here); one Flutter or Xcode build at a time in this worktree; nothing is uploaded to Apple; no Apple account is signed in by an agent; `main` is merged into `ios` at each stopping point so the branch does not drift; the Android gate (`dart analyze`, `flutter test`, `:app:testDebugUnitTest`) must stay green on this branch too.
+- **Gate on this branch, 2026-12-18 at about 21:56 (verifier, Haiku, independent of the writers; the Android unit tests by the orchestrator)**: `dart analyze` no issues; `flutter test test/` 3,686 passed, 19 skipped; `swift test` 46 tests, 0 failures; `flutter build apk --debug --target-platform android-arm64` builds (the two iOS-only packages do not disturb the Android build); `:app:testDebugUnitTest` passes. `android/gradlew` is git-ignored, so a worktree has none: run the main folder's wrapper against the worktree, `/Users/harshmavani/Documents/Eudemonia/android/gradlew -p android :app:testDebugUnitTest -q`.
+- **What the simulator cannot show** (say so in every report): speed, memory limits, heat, haptics, the Action Button, long locked-phone behaviour.
+
 ## Task Status Legend
 - `[x]` **Completed**: Implemented, verified with unit/widget tests, and passing all quality gates.
 - `[/]` **In Progress**: Active development or test coverage underway.
@@ -974,6 +987,27 @@
 
 ---
 
+
+## Milestone 16: iOS Version (Branch `ios`; User Decision 2026-12-18; `PRODUCT_SPEC.md` R-iOS; Design in `IMPLEMENTATION.md` 4.I; Not Part of Any Release)
+
+- [x] **IOS-01 — Toolchain and a first launch in the iPhone simulator**
+  - **Why**: proves the Dart code, Isar, the speech package and the permission package build and start on iOS, and shows which screens name Android mechanisms.
+  - **Do**: simulator runtime and CocoaPods on the Mac; `NSMicrophoneUsageDescription` in `ios/Runner/Info.plist` ("Eudae records your voice when you capture a thought. The recording stays on this iPhone." — wording by the orchestrator, to be confirmed by the user); `flutter build ios --simulator --debug`; start it on a simulated iPhone; look at the first screens.
+  - **Verify**: the build succeeds; the app opens to the introduction; no crash in the log; a screenshot of each first screen looked at by the orchestrator.
+  - **Done 2026-12-18 at 21:47**: built with `flutter build ios --simulator --debug`, installed and started on the simulated iPhone 17 (iOS 26.5); the introduction's first screen is drawn, Isar opens, no error in the log (`IMPLEMENTATION.md` 5.A). The CocoaPods integration linked nothing and was removed as Flutter advises (5.A). The later screens of the introduction and the screens that name Android mechanisms are looked at in IOS-05.
+- [/] **IOS-02 — llama.cpp for iOS: `tool/build_llama_ios.sh`, `packages/eudae_llama_apple` (a binary-only package), the library path chosen by platform**
+  - **Decided**: the commit pinned in `tool/build_llama_android.sh`; CPU only with the same flags and for the same reasons as Android (measure the GPU later on a real iPhone); device and simulator slices for arm64; one dynamic framework holding llama and ggml, so `NativeLlamaBackend` finds every symbol in the one library it opens; the framework committed like the Android `.so` files.
+  - **Verify**: every `llama_*` and `ggml_*` function the binding calls is exported by both slices; no Metal or Accelerate linked; the gate; the framework inside the built `Runner.app`; a model loaded and a reply generated in the simulator (with IOS-04).
+  - **Built 2026-12-18 (implementer, Sonnet; reviewed by the orchestrator)**: all of the above except the last (`IMPLEMENTATION.md` 5.B). Gate: `dart analyze` no issues; `flutter test test/` 3,686 passed, 19 skipped. Open until IOS-04: a model loaded and a reply generated in the simulator.
+- [/] **IOS-03 — The Swift native core: recording to the capture inbox, playback, haptics; the `capture` and `audio_playback` channels (capture inside the app)**
+  - **Design**: a local Swift package linked by `Runner` (and later by the extension), pure rules in a target testable with `swift test`; the same WAV format, inbox layout and channel messages as the Kotlin core; recording never waits for Flutter and is saved if no engine is alive.
+  - **Built 2026-12-18 (implementer, Opus; reviewed by the orchestrator)**: `packages/eudae_ios` (`IMPLEMENTATION.md` 5.C). `swift test`: 46 tests, 0 failures. `flutter test test/`: 3,686 passed, 19 skipped (unchanged, no Dart code touched). The simulator build links and registers it.
+  - **Simulator test written 2026-12-18 (`integration_test/ios_native_core_test.dart`)**: the llama framework opens from Dart (passes). The recording step does not pass yet: the simulator's link to the Mac's audio hangs at the first use of the microphone and the system ends the app (`IMPLEMENTATION.md` 5.C, last point). **Waiting on the user**: two macOS alert windows are on the Mac's screen, most likely the question whether the Simulator may use the microphone; the user answers them, then the test is run again.
+  - **Open**: a recording made in the simulator and seen as a thought in the app; playback; the three findings at the end of 5.C; the user's word on `playAudio` during a recording.
+- [ ] **IOS-04 — Model files on iOS (`model_files` channel: download, check, device information) and the whole path in the simulator: a recorded thought → transcript → a note**
+- [ ] **IOS-05 — The remaining channels (`processing_wake_lock`, `synthesis_wake`, `system_telemetry`, `mail`, `external_links`, `hardware_buttons`) and every screen that names an Android mechanism (Settings, the introduction, hints, messages)**: list each to the user first; nothing is hidden or reworded without the user's decision (`AGENTS.md` 1.A).
+- [ ] **IOS-06 — Capture from outside the app and work in the background** — blocked on the user's decisions R-iOS 1 to 4.
+- [ ] **IOS-07 — A real iPhone: speed, memory, heat, the lowest iPhone per model; Apple Developer Program, signing, TestFlight** — blocked on an iPhone and on the user's Apple account.
 
 ## After R1: To Be Scheduled With the Payment Setup (User Decision 2026-12-01)
 

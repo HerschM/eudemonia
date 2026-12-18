@@ -142,6 +142,24 @@ The picture every change to Synthesis is measured against. The user chose it in 
   - **Export of notes as Markdown files** (FR11.15, roadmap).
 - **Order of work for R1 (user, 2026-11-26)**: everything needed for launch and Google's app verification first (capture mechanism, scope cut, cosmetic and smoothness fixes, the verification video), then note wording, then functional issues such as heat.
 
+### R-iOS. iOS Version (Development Begun on Branch `ios`, Tested in the iPhone Simulator; User Decision 2026-12-18; Not Part of Any Release; Product Decisions Open)
+
+> [!IMPORTANT]
+> Decided by the user on 2026-12-18: "I want to begin with iOS development since my android phone is anyway unavailable at the moment for testing. Create a separate branch for iOS development just as payments … test the app locally on mac by running iphone emulator if possible since I don't have an iphone handy as of now for testing." This changes the order agreed before (payment first, then iOS) and the non-goal in **B** below. Nothing of it ships until the user decides a release.
+
+- **Decided**:
+  - An iOS version is built on branch `ios` (as payment is built on branch `payment`); `main` and the Android releases are not affected by it until the user merges it.
+  - It is tested in the iPhone simulator on the Mac; there is no iPhone at hand at present, so what only a real iPhone can show (speed, memory limits, heat, the Action Button, behaviour while the phone is locked for long) stays unverified until one is.
+- **What applies unchanged**: every requirement that does not name an Android mechanism: capture inside the app, the capture inbox and queue (FR2, FR3), transcription on the device (FR4), Synthesis and folders (FR5, FR11), storage (FR7), the Capture screen (FR9), model delivery and choice (FR16), settings (FR17, except the Android backup switch), the introduction (FR18), messages (FR20), hints (FR21), search, written notes inside the app, and all of Section 4 (privacy, nothing leaves the device).
+- **What has no identical mechanism on iOS and is NOT decided** (the orchestrator proposes, the user decides; none of this is a requirement until then):
+  1. **Capture from outside the app** (FR10.1 to FR10.5): iOS has no permanent notification with buttons and no quick-settings tile. What it offers instead: a control on the Lock Screen, in Control Center and on the Action Button (iOS 18 and later), a home-screen and Lock Screen widget, a Live Activity with a timer and a stop button while recording, and a Siri shortcut.
+  2. **The lowest iOS version supported.**
+  3. **Work while the app is not on screen** (FR8.1; running FR11.8's automatic Synthesis and transcription while the screen is off, which Android does under a wake lock): iOS allows no service that stays alive; it gives a short time after the app is left and lets it ask for longer runs at moments the system chooses.
+  4. **Written notes from outside the app** (the compose window over the lock screen and the notification's inline field are Android mechanisms).
+  5. **Backup** (FR17.4 describes Google's backup; on iOS the equivalent is iCloud and computer backup).
+  6. **Payment** (FR19 is written for Google Play; on iOS a purchase must go through Apple's in-app purchase).
+- **Not possible on iOS**: the volume-button trigger (FR1; parked on Android as well).
+
 ### A. In-Scope (v1.0 MVP & Active Extensions)
 - Android physical dual-volume key trigger detection via an Accessibility Service.
 - Native haptic feedback delivered directly in Android native code (<20ms).
@@ -167,7 +185,7 @@ The picture every change to Synthesis is measured against. The user chose it in 
 - Cloud synchronization (Dropbox, Google Drive, iCloud) or cross-device sync.
 - Real-time streaming transcription while speaking (batch transcription post-capture is chosen for battery efficiency).
 - Multi-track audio waveform visualizer / complex DAW editing tools (direct audio playback scrubber is supported).
-- iOS platform support (iOS restricts background hardware button interception).
+- iOS platform support (iOS restricts background hardware button interception). **Changed by the user 2026-12-18**: an iOS version is now being built, on its own branch `ios` and outside every release until the user says otherwise; see **R-iOS** above. The reason in brackets still holds for the volume-button trigger (FR1), which stays an Android mechanism.
 
 ---
 
@@ -603,7 +621,7 @@ Until 2026-12-08 all visual prototypes and UI design iterations were built in `p
 - **Cloud Synchronization & External LLMs**: Eudae remains 100% on-device, private, and local-first.
 - **Raw System Prompt Editing & User Persona Box**: Exposing editable system prompts or free-form persona text boxes in Settings is explicitly non-goal for V1. Locking down internal prompts ensures 100% deterministic JSON schemas, prevents mobile token/KV-cache overflow, and eliminates parser regression bugs.
 - **Streaming Live Transcription**: Speech is recorded to local audio files and transcribed after capture confirmation.
-- **iOS & Cross-Platform Native Keys**: Native accessibility service key hooks are strictly targeted at Android.
+- **iOS & Cross-Platform Native Keys**: Native accessibility service key hooks are strictly targeted at Android. This stays true with the iOS version begun on 2026-12-18 (**R-iOS** in Section 5): it gets no key hook.
 
 ---
 

@@ -50,6 +50,7 @@ Eudae is an on-device, zero-friction, voice-first thought capture system for And
 
 - **Frontend**: Flutter / Dart (State management: Riverpod)
 - **Native Android**: Kotlin (native capture core that records from the notification, the home-screen widget and the in-app button; Foreground Service for process keep-alive; the Accessibility Service for the volume-button trigger is parked until after the first public release)
+- **Native iOS (branch `ios`, user decision 2026-12-18; simulator only so far, not part of any release)**: Swift (native capture core and playback in the local package `packages/eudae_ios`; llama.cpp as an embedded framework in `packages/eudae_llama_apple`). The invariants of Section 4 apply to it as written; what has no iOS mechanism yet is listed in `PRODUCT_SPEC.md` Section 5 **R-iOS**
 - **On-Device AI**: Local Speech-to-Text (STT) and Large Language Model (LLM) inference runtimes
 - **Persistence**: Local database (Isar, via the maintained `isar_community` fork) & file storage
 
@@ -71,6 +72,14 @@ Always use these exact CLI commands to build, test, and verify changes.
 - **Run native Android unit tests**:
   ```bash
   cd android && ./gradlew :app:testDebugUnitTest
+  ```
+- **Run native iOS unit tests (the Swift capture rules, on the Mac, no simulator needed)**:
+  ```bash
+  cd packages/eudae_ios/ios/eudae_ios && swift test
+  ```
+- **Build and start the app in the iPhone simulator** (never more than one build at a time in a worktree; steps in `IMPLEMENTATION.md` 5.A):
+  ```bash
+  ~/flutter/bin/flutter build ios --simulator --debug
   ```
 
 ### Static Analysis & Quality Gate
@@ -179,7 +188,7 @@ When an agent or developer requires domain context, route inquiries to the speci
 | :--- | :--- | :--- | :--- |
 | **Product Requirements & PRD** | [`PRODUCT_SPEC.md`](file:///Users/harshmavani/Documents/Eudemonia/PRODUCT_SPEC.md) | User personas, functional requirements (FR), non-goals, and roadmap. | **Wildcard outline search mandatory** (`grep -E -n "^#{2,4} " PRODUCT_SPEC.md`). |
 | **UI/UX Design Contracts** | [`UX.md`](file:///Users/harshmavani/Documents/Eudemonia/UX.md) | Component contracts, theme tokens, ASCII wireframes, layout rules, and accessibility standards. | **Wildcard outline search mandatory** (`grep -E -n "^#{2,3} " UX.md`). |
-| **Subsystem Architecture** | [`IMPLEMENTATION.md`](file:///Users/harshmavani/Documents/Eudemonia/IMPLEMENTATION.md) | Production subsystems (`lib/`), sandbox architecture (`previews/`), bugfix chronicle, and target blueprints. | **Wildcard outline search mandatory** (`grep -E -n "^#{2,3} " IMPLEMENTATION.md`). |
+| **Subsystem Architecture** | [`IMPLEMENTATION.md`](file:///Users/harshmavani/Documents/Eudemonia/IMPLEMENTATION.md) | Production subsystems (`lib/`), sandbox architecture (`previews/`), bugfix chronicle, target blueprints, and the iOS native layer as built (`ios/`, `packages/`; Section 5). | **Wildcard outline search mandatory** (`grep -E -n "^#{2,3} " IMPLEMENTATION.md`). |
 | **Active Task Backlog** | [`TASKS.md`](file:///Users/harshmavani/Documents/Eudemonia/TASKS.md) | Atomic tasks for active and upcoming milestones, spec anchor links, and verification criteria. | Read active milestone at top of file. |
 | **Completed Task Archive** | [`TASKS_archive.md`](file:///Users/harshmavani/Documents/Eudemonia/TASKS_archive.md) | Historical task records (Milestones 1–7) and completed test coverage logs. | Consult only when auditing historical test coverage. |
 
@@ -240,6 +249,10 @@ previews/                # Isolated UI/UX Component Sandbox (0 prod boilerplate)
 android/
 ├── app/src/main/kotlin/ # Native capture core, foreground service, notification & home-screen widget
 └── app/src/parked/      # Not compiled: the volume-button trigger and its Accessibility service
+ios/                     # The iOS app shell (Runner): Info.plist, app delegate; plugins come in as Swift packages, no CocoaPods
+packages/
+├── eudae_ios/           # iOS only: Swift capture core (EudaeCore rules, tested with swift test) & the plugin with the microphone, playback and channels
+└── eudae_llama_apple/   # iOS only: llama.xcframework plus the one-line source target Flutter needs, no logic (built by tool/build_llama_ios.sh)
 tool/                    # Build scripts and labs (llama.cpp builds, model and prompt labs, the decisions page)
 └── store_release/       # Captures the store listing's screens from an emulator; frames/ composes the framed pictures (skill eudaemonia-store-release)
 test/                    # Unit, widget, and architecture tests mirroring lib/

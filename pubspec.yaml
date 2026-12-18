@@ -42,6 +42,10 @@ dependencies:
   ffi: ^2.2.0
   shared_preferences: ^2.5.5
   sherpa_onnx: ^1.13.8
+  eudae_llama_apple:
+    path: packages/eudae_llama_apple
+  eudae_ios:
+    path: packages/eudae_ios
 
 dev_dependencies:
   flutter_test:

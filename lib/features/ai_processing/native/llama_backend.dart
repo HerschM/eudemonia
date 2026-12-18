@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io' show Platform;
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
@@ -72,8 +73,13 @@ abstract class LlamaBackend {
 /// as when the Flutter engine is destroyed or the isolate is killed (see [_LlamaReleases]).
 /// The sampler, the batch and the piece buffer are small and left to [dispose].
 class NativeLlamaBackend implements LlamaBackend, Finalizable {
-  /// The Android library name; the ggml libraries are expected next to it.
-  static const String defaultLibraryPath = 'libllama.so';
+  /// The library to open on this platform; see [libraryPathFor].
+  static String get defaultLibraryPath => libraryPathFor(isIOS: Platform.isIOS);
+
+  /// Android: `libllama.so`, the ggml libraries are expected next to it. iOS: the dynamic
+  /// framework `llama.framework` that the `eudae_llama_apple` plugin embeds; ggml is merged into
+  /// its one binary, so every symbol is found in the first library.
+  static String libraryPathFor({required bool isIOS}) => isIOS ? 'llama.framework/llama' : 'libllama.so';
 
   /// Size of the thread pool; [setThreads] uses at most this many threads.
   static const int threadPoolSize = 8;
@@ -122,8 +128,9 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
     String modelPath, {
     required int contextSize,
     required int batchSize,
-    String libraryPath = defaultLibraryPath,
+    String? libraryPath,
   }) {
+    libraryPath ??= defaultLibraryPath;
     if (contextSize <= 0 || batchSize <= 0 || batchSize > contextSize) {
       throw ArgumentError('Invalid sizes: context $contextSize, batch $batchSize.');
     }

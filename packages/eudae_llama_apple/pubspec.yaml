@@ -1,0 +1,20 @@
+name: eudae_llama_apple
+description: >
+  The llama.cpp library for Eudae on iOS, as a binary only (llama.xcframework, built by
+  tool/build_llama_ios.sh). The Dart side opens it as llama.framework/llama; this plugin has no Dart API.
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        ffiPlugin: true
