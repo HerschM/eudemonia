@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:eudaemonia/features/models/data/model_storage_root.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/ai_processing/audio_queue_service.dart';
 import 'package:eudaemonia/features/ai_processing/cpu_wake_lock.dart';
@@ -996,7 +996,7 @@ final Provider<SynthesisRunner> synthesisRunnerProvider = Provider<SynthesisRunn
     },
     isCaptureActive: () => ref.read(captureControllerProvider) || ref.read(pendingQueueCountProvider) > 0,
     // Same directory the speech model is loaded from.
-    modelsDir: () async => (await getExternalStorageDirectory())?.path,
+    modelsDir: modelStorageRootPath,
     logger: ref.watch(appLoggerProvider),
     wakeLock: ref.watch(synthesisWakeLockProvider),
     onRunningChanged: (running) => ref.read(synthesisRunningProvider.notifier).setRunning(running),

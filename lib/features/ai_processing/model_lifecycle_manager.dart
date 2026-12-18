@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:eudaemonia/features/models/data/model_storage_root.dart';
 import 'package:eudaemonia/core/logger/app_logger.dart';
 import 'package:eudaemonia/features/models/application/model_library_controller.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
@@ -127,8 +127,7 @@ class ModelLifecycleManager {
       if (_modelsDirResolver != null) {
         modelsDirPath = await _modelsDirResolver();
       } else {
-        final extDir = await getExternalStorageDirectory();
-        modelsDirPath = extDir?.path;
+        modelsDirPath = await modelStorageRootPath();
       }
 
       if (modelsDirPath == null) {
