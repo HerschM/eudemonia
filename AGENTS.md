@@ -50,7 +50,7 @@ Eudae is an on-device, zero-friction, voice-first thought capture system for And
 
 - **Frontend**: Flutter / Dart (State management: Riverpod)
 - **Native Android**: Kotlin (native capture core that records from the notification, the home-screen widget and the in-app button; Foreground Service for process keep-alive; the Accessibility Service for the volume-button trigger is parked until after the first public release)
-- **Native iOS (branch `ios`, user decision 2026-12-18; simulator only so far, not part of any release)**: Swift (native capture core and playback in the local package `packages/eudae_ios`; llama.cpp as an embedded framework in `packages/eudae_llama_apple`). The invariants of Section 4 apply to it as written; what has no iOS mechanism yet is listed in `PRODUCT_SPEC.md` Section 5 **R-iOS**
+- **Native iOS (branch `ios`, user decision 2026-12-18; checked in the simulator and, for the model path, on one iPhone since 2026-12-19; not part of any release)**: Swift (native capture core and playback in the local package `packages/eudae_ios`; llama.cpp as an embedded framework in `packages/eudae_llama_apple`). The invariants of Section 4 apply to it as written; what has no iOS mechanism yet is listed in `PRODUCT_SPEC.md` Section 5 **R-iOS**
 - **On-Device AI**: Local Speech-to-Text (STT) and Large Language Model (LLM) inference runtimes
 - **Persistence**: Local database (Isar, via the maintained `isar_community` fork) & file storage
 
