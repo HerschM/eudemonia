@@ -18,10 +18,25 @@ import 'package:eudaemonia/features/models/data/model_storage_root.dart';
 import 'package:eudaemonia/features/models/domain/model_catalogue.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'support/text_eval.dart' show wordErrorRate;
 
-const _samplesDir = String.fromEnvironment('SAMPLES_DIR');
+const _samplesDirDefine = String.fromEnvironment('SAMPLES_DIR');
+
+/// `4b` runs the larger writing model; anything else the 1.7B. The test calls the model files
+/// channel and the writing service directly, so the screen's device-fit rule is not in its way:
+/// that is how the 4B is measured on a phone the rule excludes.
+const _writingModel = String.fromEnvironment('WRITING_MODEL', defaultValue: '1.7b');
+
+/// A real iPhone cannot read the Mac's files: copy the samples into the app's caches folder
+/// (`xcrun devicectl device copy to --domain-type appDataContainer ...`, destination
+/// `Library/Caches/voice_samples`) and pass `SAMPLES_DIR=@caches/voice_samples`.
+Future<String> _resolveSamplesDir() async => _samplesDirDefine.startsWith('@caches/')
+    ? '${(await getTemporaryDirectory()).path}/${_samplesDirDefine.substring('@caches/'.length)}'
+    : _samplesDirDefine;
+
+int _rssMb() => ProcessInfo.currentRss ~/ (1024 * 1024);
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +53,11 @@ void main() {
     expect(device.totalRamMb, isNotNull);
     expect(device.freeStorageBytes, isNotNull);
 
-    const specs = [ModelCatalogue.parakeetV2, ModelCatalogue.qwen3_1_7b];
+    const writing = _writingModel == '4b' ? ModelCatalogue.qwen3_4b : ModelCatalogue.qwen3_1_7b;
+    // ignore: avoid_print
+    print('IOS_MODELS writing model ${writing.id} fitsDevice=${ModelCatalogue.fitsDevice(writing, device.totalRamMb)} '
+        'rss=${_rssMb()} MB');
+    const specs = [ModelCatalogue.parakeetV2, writing];
     final files = [for (final spec in specs) ...spec.files];
     final queries = [for (final f in files) ModelFileQuery(relativePath: f.relativePath, sizeBytes: f.sizeBytes)];
 
@@ -86,8 +105,9 @@ void main() {
     }
 
     // Speech: the synthetic samples, as the Android evaluation reads them.
-    expect(_samplesDir, isNotEmpty, reason: 'pass --dart-define=SAMPLES_DIR=<repo>/integration_test/voice_samples');
-    final manifest = (jsonDecode(File('$_samplesDir/manifest.json').readAsStringSync()) as List)
+    final samplesDir = await _resolveSamplesDir();
+    expect(samplesDir, isNotEmpty, reason: 'pass --dart-define=SAMPLES_DIR=<repo>/integration_test/voice_samples');
+    final manifest = (jsonDecode(File('$samplesDir/manifest.json').readAsStringSync()) as List)
         .cast<Map<String, dynamic>>()
         .where((e) => (e['file'] as String).startsWith('synthetic/') && e['reference'] != null)
         .take(5)
@@ -99,7 +119,7 @@ void main() {
     print('IOS_STT loaded in ${sttLoad.elapsedMilliseconds} ms');
     final errors = <double>[];
     for (final entry in manifest) {
-      final wav = '$_samplesDir/${entry['file']}';
+      final wav = '$samplesDir/${entry['file']}';
       final one = Stopwatch()..start();
       final text = ((await tester.runAsync(() => stt.transcribe(wav))) ?? '').trim();
       final wer = wordErrorRate(entry['reference'] as String, text);
@@ -117,16 +137,30 @@ void main() {
     // Writing: the embedded llama framework loads the model and generates.
     final llm = LLMService(config: const LLMConfig());
     final llmLoad = Stopwatch()..start();
-    await tester.runAsync(() => llm.initialize('$root/${ModelCatalogue.qwen3_1_7b.files.single.relativePath}'));
+    await tester.runAsync(() => llm.initialize('$root/${writing.files.single.relativePath}'));
     // ignore: avoid_print
-    print('IOS_LLM loaded in ${llmLoad.elapsedMilliseconds} ms');
+    print('IOS_LLM loaded in ${llmLoad.elapsedMilliseconds} ms rss=${_rssMb()} MB');
     const prompt = '<|im_start|>user\nName three fruits, separated by commas. /no_think<|im_end|>\n'
         '<|im_start|>assistant\n<think>\n\n</think>\n\n';
     final turn = Stopwatch()..start();
     final reply = (await tester.runAsync(() => llm.generate(prompt, maxOutputTokens: 40)))!;
     // ignore: avoid_print
     print('IOS_LLM ${turn.elapsedMilliseconds} ms promptTokens=${reply.promptTokens} text=${reply.text.trim()}');
+    // A longer turn, for the speed and the memory of reading and writing on this device.
+    final thoughts = List.generate(12, (i) => 'Thought ${i + 1}: I should remember to sort the garage shelves, '
+        'call the plumber about the kitchen tap and plan the weekend trip with the family.').join('\n');
+    final longPrompt = '<|im_start|>user\nRewrite these thoughts as one short organised note with headings.\n'
+        '$thoughts /no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n';
+    final long = (await tester.runAsync(() => llm.generate(longPrompt, maxOutputTokens: 200)))!;
+    double perSecond(int tokens, int ms) => ms <= 0 ? 0 : tokens * 1000 / ms;
+    // ignore: avoid_print
+    print('IOS_LLM long promptTokens=${long.promptTokens} readMs=${long.readMs} '
+        '(${perSecond(long.promptTokens, long.readMs).toStringAsFixed(1)} tok/s) outputTokens=${long.outputTokens} '
+        'writeMs=${long.writeMs} (${perSecond(long.outputTokens, long.writeMs).toStringAsFixed(1)} tok/s) '
+        'threads=${long.readingThreads}/${long.writingThreads} rss=${_rssMb()} MB');
     await tester.runAsync(llm.dispose);
+    // ignore: avoid_print
+    print('IOS_LLM disposed rss=${_rssMb()} MB');
     expect(reply.text.trim(), isNotEmpty);
     expect(reply.text.toLowerCase(), contains(','));
   });
