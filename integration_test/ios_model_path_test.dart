@@ -1,9 +1,20 @@
-// The model path of the iOS version in the simulator (IMPLEMENTATION.md Section 5): the real
+// The model path of the iOS version, in the simulator or on an iPhone (IMPLEMENTATION.md Section 5): the real
 // `model_files` channel downloads and verifies the speech model and the smaller writing model
 // (about 1.8 GB over the network, once; a second run finds them ready), the speech model transcribes
 // the synthetic samples of the repository, and the writing model is loaded from the embedded llama
-// framework and writes a reply. Simulator only: its speed says nothing about an iPhone.
+// framework and writes a reply. In the simulator its speed says nothing about an iPhone.
 //
+// On an iPhone (profile build, the app and its files are kept): copy the samples into the app's
+// caches folder with `xcrun devicectl device copy to --device <id> --domain-type appDataContainer
+// --domain-identifier org.hashilabs.eudaemonia --source <folder with manifest.json and synthetic/>
+// --destination Library/Caches/voice_samples`, then
+//   ~/flutter/bin/flutter drive --driver=test_driver/integration_test.dart \
+//     --target=integration_test/ios_model_path_test.dart -d <device id> --profile --keep-app-running \
+//     --dart-define=SAMPLES_DIR=@caches/voice_samples --dart-define=WRITING_MODEL=1.7b   (or 4b)
+// and reinstall the release app afterwards. It prints the speeds and, every half second, what iOS
+// still allows the app in memory (`IOS_MEM`).
+//
+// In the simulator:
 //   ~/flutter/bin/flutter test integration_test/ios_model_path_test.dart -d <simulator id> \
 //     --dart-define=SAMPLES_DIR=$PWD/integration_test/voice_samples
 //
