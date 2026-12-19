@@ -21,8 +21,10 @@ abstract class LlamaBackend {
   /// `<|im_start|>` read as single tokens.
   List<int> tokenize(String text);
 
-  /// Removes every token at [position] or later from the memory.
-  void truncateMemory(int position);
+  /// Removes every token at [position] or later from the memory. Returns false when the model's
+  /// memory cannot be cut at that position (a model with recurrent state can only be emptied, not
+  /// cut back), in which case the memory is unchanged. Position 0 always succeeds or throws.
+  bool truncateMemory(int position);
 
   /// Decodes [tokens] at positions `start, start + 1, …`. Logits are computed for the last token
   /// only when [logitsForLast]; [sample] reads them. Throws when llama.cpp reports a failure.
@@ -271,11 +273,13 @@ class NativeLlamaBackend implements LlamaBackend, Finalizable {
   }
 
   @override
-  void truncateMemory(int position) {
+  bool truncateMemory(int position) {
     _checkOpen();
-    if (!_llama.llama_memory_seq_rm(_memory, 0, position, -1)) {
+    final removed = _llama.llama_memory_seq_rm(_memory, 0, position, -1);
+    if (!removed && position == 0) {
       throw StateError('llama.cpp could not remove the memory from position $position.');
     }
+    return removed;
   }
 
   @override

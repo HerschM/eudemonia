@@ -69,6 +69,11 @@ class LlmGenerationResult {
 /// is the grid of the whole prompt cut short, so every kept chunk was computed exactly as a cold
 /// run computes it and the reply is the cold reply. Generated tokens are never remembered.
 ///
+/// A model whose memory cannot be cut back (one with recurrent state can only be emptied) is
+/// handled in the same loop: for a prompt that would have reused a prefix it gets the kept reading
+/// of the prompt's fixed start when there is one, and otherwise a cold read from position 0. The
+/// reply is the cold reply either way.
+///
 /// Readings kept in files (user decision 2026-12-07). With a [PromptReadingStore], the memory of
 /// the start of a prompt is also kept in a file and restored by a later loop, so that a fixed
 /// instruction text is read once per model and app build instead of once per run.
@@ -207,7 +212,21 @@ class LlmGenerationLoop {
       saveAt = fixed.length;
     }
     // After a restore the memory holds the restored tokens and nothing else.
-    if (restored == 0) _backend.truncateMemory(keep);
+    if (restored == 0 && !_backend.truncateMemory(keep)) {
+      // The model's memory cannot be cut back (only possible when keep > 0, and it is unchanged).
+      if (store != null && kept != null) {
+        // The kept reading of the fixed start replaces the memory; on failure _restore emptied it.
+        if (_restore(store, kept, fixed)) {
+          keep = restored = fixed.length;
+        } else {
+          keep = 0;
+        }
+      } else {
+        _backend.truncateMemory(0);
+        keep = 0;
+        if (store != null && fixed.isNotEmpty) saveAt = fixed.length;
+      }
+    }
     _remembered = tokens.sublist(0, keep);
     if (store != null && saveAt == keep) _save(store, fixed);
 

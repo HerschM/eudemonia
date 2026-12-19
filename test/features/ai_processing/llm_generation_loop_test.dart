@@ -60,6 +60,10 @@ class FakeBackend implements LlamaBackend {
 
   /// When true, `restoreReading` fills a part of the memory and throws.
   bool failRestore = false;
+
+  /// When true, `truncateMemory` refuses a cut inside the memory (0 < position < tokens held) and
+  /// leaves the memory as it is, as a model with recurrent state does; it can only be emptied.
+  bool refusesCuts = false;
   bool _samplerReady = false;
   bool _disposed = false;
 
@@ -80,10 +84,12 @@ class FakeBackend implements LlamaBackend {
   }
 
   @override
-  void truncateMemory(int position) {
+  bool truncateMemory(int position) {
     _check();
     truncations.add(position);
+    if (refusesCuts && position > 0 && position < memory.length) return false;
     if (position < memory.length) memory.removeRange(position, memory.length);
+    return true;
   }
 
   @override
@@ -922,6 +928,139 @@ void main() {
         // No token of a user text (300 and above, below the control tokens).
         expect(save.tokens.where((t) => t >= 300 && t < 9000), isEmpty);
       }
+    });
+  });
+
+  group('a model whose memory cannot be cut back', () {
+    late Directory dir;
+    late List<String> warnings;
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('loop_refusal_test');
+      warnings = [];
+    });
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    PromptReadingStore store() => PromptReadingStore(root: dir.path, modelKey: 'fake-model', maxBytes: 1 << 20);
+
+    LlmGenerationLoop loopWithStore(FakeBackend b) => LlmGenerationLoop(b,
+        reusePromptPrefix: true, readings: store(), readingMinTokens: 16, onWarning: warnings.add)
+      ..setFixedPromptStarts({tokens(chat(const []))});
+
+    Future<LlmGenerationResult> ask(LlmGenerationLoop l, List<int> p) =>
+        l.run(tokens(p), maxOutputTokens: 100, stopRequested: () => false);
+
+    List<(int, String, bool)> calls(FakeBackend b, {int from = 0}) =>
+        [for (final d in b.decodes) if (d.start >= from) (d.start, d.tokens.join(' '), d.logitsForLast)];
+
+    Future<({FakeBackend backend, LlmGenerationResult result})> coldRun(FakeBackend b, String p) async {
+      b.replies = [1, 2, 3];
+      final r = await LlmGenerationLoop(b, reusePromptPrefix: true)
+          .run(p, maxOutputTokens: 100, stopRequested: () => false);
+      return (backend: b, result: r);
+    }
+
+    final first = chat(seq(30, from: 300));
+    final second = chat(seq(30, from: 700));
+    final fixed = first.sublist(0, 25);
+
+    test('without a store a prompt that would reuse a prefix is read from position 0, with the cold reply', () async {
+      backend.refusesCuts = true;
+      backend.replies = [1, 2, 3];
+      await run(prompt(200));
+      backend.decodes.clear();
+      backend.sampled = 0;
+      final next = '${prompt(130)} ${prompt(170, from: 5000)}';
+      final r = await run(next);
+      final cold = await coldRun(FakeBackend(), next);
+
+      expect(r.reusedPromptTokens, 0);
+      expect(r.restoredPromptTokens, 0);
+      expect([for (final d in backend.promptDecodes) (d.start, d.tokens.length)], [(0, 64), (64, 64), (128, 64), (192, 64), (256, 44)]);
+      expect(calls(backend), calls(cold.backend));
+      expect(r.text, cold.result.text);
+      expect(backend.memory.take(300), [...prompt(130).split(' ').map(int.parse), ...prompt(170, from: 5000).split(' ').map(int.parse)]);
+    });
+
+    test('without a store the same prompt twice gives the same reply, the second read from 0', () async {
+      backend.refusesCuts = true;
+      backend.replies = [1, 2, 3];
+      final a = await run(prompt(200));
+      backend.sampled = 0;
+      final b = await run(prompt(200));
+
+      expect(b.reusedPromptTokens, 0);
+      expect(b.text, a.text);
+      expect(backend.promptDecodes.skip(4).map((d) => d.start), [0, 64, 128, 192]);
+    });
+
+    test('with a store the kept reading of the fixed start is restored and only what follows is decoded', () async {
+      final b = chatBackend()..refusesCuts = true;
+      final l = loopWithStore(b);
+      await ask(l, first);
+      expect(b.saves.single.tokens, fixed);
+      b.decodes.clear();
+      b.restores.clear();
+      b.replies = [1, 2, 3];
+      b.sampled = 0;
+      final r = await ask(l, second);
+      final cold = await coldRun(chatBackend(), tokens(second));
+
+      expect(b.restores, hasLength(1));
+      expect(r.restoredPromptTokens, 25);
+      expect(r.reusedPromptTokens, 25);
+      expect(r.text, cold.result.text);
+      expect(calls(b), calls(cold.backend, from: 25));
+      expect(b.memory.take(second.length), second);
+      expect(warnings, isEmpty);
+    });
+
+    test('with a store a kept reading that cannot be restored is reported and deleted, and the prompt is read from 0', () async {
+      final b = chatBackend()..refusesCuts = true;
+      final l = loopWithStore(b);
+      await ask(l, first);
+      b.decodes.clear();
+      b.failRestore = true;
+      b.replies = [1, 2, 3];
+      b.sampled = 0;
+      final r = await ask(l, second);
+      final cold = await coldRun(chatBackend(), tokens(second));
+
+      expect(r.restoredPromptTokens, 0);
+      expect(r.reusedPromptTokens, 0);
+      expect(warnings.single, contains('restore'));
+      expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+      expect(calls(b), calls(cold.backend));
+      expect(r.text, cold.result.text);
+      expect(b.memory, cold.backend.memory);
+    });
+
+    test('with a store and no kept reading the cold read saves the fixed start as a first prompt does', () async {
+      final b = chatBackend()
+        ..refusesCuts = true
+        ..failSave = true;
+      final l = loopWithStore(b);
+      await ask(l, first);
+      expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+      b.failSave = false;
+      b.saves.clear();
+      b.decodes.clear();
+      final r = await ask(l, second);
+
+      expect(r.reusedPromptTokens, 0);
+      expect(b.saves.single.memory, fixed);
+      expect(b.memory.take(second.length), second);
+    });
+
+    test('a cut at the end of the memory is not a refusal: the kept prefix is reused', () async {
+      backend.refusesCuts = true;
+      await run(prompt(192));
+      backend.decodes.clear();
+      expect(backend.memory, hasLength(192));
+      final r = await run('${prompt(192)} ${prompt(20, from: 5000)}');
+
+      expect(r.reusedPromptTokens, 192);
+      expect([for (final d in backend.promptDecodes) (d.start, d.tokens.length)], [(192, 20)]);
     });
   });
 

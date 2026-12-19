@@ -367,5 +367,50 @@ void main() {
       expect(again.text, cold.text);
       expect(readingFiles(), isEmpty);
     }, timeout: const Timeout(Duration(minutes: 10)));
+
+    // Holds for every model. One whose memory can be cut back reuses the shared start in memory;
+    // one whose memory cannot (recurrent state, for example the `qwen35` architecture) goes on from
+    // the kept reading of the fixed start, or reads the prompt cold when there is no store.
+    test('a later prompt gives the reply of a fresh backend, with and without a store, whether or not the memory can be cut back',
+        () async {
+      Future<String> fresh(String prompt) async {
+        final e = await load(readings: false);
+        final done = await ask(e, prompt);
+        expect(done.reusedPromptTokens, 0);
+        await e.dispose();
+        return done.text;
+      }
+
+      final freshA = await fresh(promptA);
+      final freshB = await fresh(promptB);
+
+      // Without a store: a later prompt reuses the memory or is read cold.
+      final plain = await load(readings: false);
+      expect((await ask(plain, promptA)).text, freshA);
+      final plainB = await ask(plain, promptB);
+      expect(plainB.text, freshB);
+      expect((await ask(plain, promptB)).text, freshB);
+      await plain.dispose();
+
+      // With a store: the first prompt keeps the reading of the fixed start; a later prompt reuses
+      // the memory or restores that reading. Either way the fixed start is not read a second time.
+      final kept = await load();
+      final first = await ask(kept, promptA);
+      expect(first.text, freshA);
+      expect(readingFiles(), hasLength(1));
+      final second = await ask(kept, promptB);
+      expect(second.text, freshB);
+      expect(second.reusedPromptTokens, greaterThanOrEqualTo(200));
+      final again = await ask(kept, promptB);
+      expect(again.text, freshB);
+      expect(again.reusedPromptTokens, greaterThanOrEqualTo(200));
+      expect(readingFiles(), hasLength(1));
+
+      // ignore: avoid_print
+      print('later prompts: without a store reused ${plainB.reusedPromptTokens} of ${plainB.promptTokens} tokens '
+          '(read ${plainB.readMs} ms); with a store reused ${second.reusedPromptTokens}, of which restored from the file '
+          '${second.restoredPromptTokens} (read ${second.readMs} ms), then ${again.reusedPromptTokens} and '
+          '${again.restoredPromptTokens} (read ${again.readMs} ms)');
+    }, timeout: const Timeout(Duration(minutes: 20)));
   });
 }
