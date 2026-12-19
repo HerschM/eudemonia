@@ -29,6 +29,7 @@ tool/synthesis_lab/
   print_style.dart      prints a note style of the app (system text, long-thought text, request) as JSON: `dart run tool/synthesis_lab/print_style.dart <style id>`; the output is what fastlab/w_style.py reads from prompts/style_<id>.json
   fastlab/              prompt trials against a local model server, the judge and the lab versions of the texts (Section 8)
   review/               builds the review pages for the owner (Section 9); answers_round1.json and answers_round2.json are copies of the answers he gave
+  benchmark/            one command that measures a model file on the tuning sessions of the corpus and appends a row to results.tsv (the table of every file measured so far); models.tsv holds the files' sources, sizes and SHA-256; the rule for adding sessions (benchmark/README.md)
   out/                  run results (git-ignored)
 test/native/synthesis_corpus_host_eval_test.dart   the runner: real SynthesisEngine on the host llama.cpp library
 test/native/support/corpus_replay.dart             pure helpers of the runner (run planning)
